@@ -1,5 +1,5 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{zombieKarte,arena,ZK,AK_,TB}from'./karten.js?v=eb3b294d';
+import{zombieKarte,arena,ZK,AK_,TB}from'./karten.js?v=17dba716';
 export{ZK,AK_,TB};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],NR='',GRENZE=60;
@@ -34,7 +34,7 @@ export function feld(s,ziele){const f=new Int16Array(GX*GZ).fill(9999),g=s.z.net
 const wandDazwischen=(s,p,c)=>{const x=c%GX+X0+.5,z=Math.floor(c/GX)+Z0+.5;for(let i=1;i<6;i++){const a=p.x+(x-p.x)*i/6,b=p.z+(z-p.z)*i/6;for(const k of s.deckung)if(k.wand&&Math.abs(a-k.x)<k.w/2&&Math.abs(b-k.z)<k.d/2)return true}return false};
 // Wegpunkt ein paar Schritte voraus, der mit Schulterbreite frei erreichbar ist. passt(x,z) prueft die gerade Linie.
 export function wegpunkt(s,f,x,z,passt){const g=s.z.netz;let c=zelle(x,z);if(g[c]){let b=1e9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]&&f[k]<9999){const d=hyp(k%GX+X0+.5-x,Math.floor(k/GX)+Z0+.5-z)+(wandDazwischen(s,{x,z},k)?6:0);if(d<b){b=d;q=k}}}if(q<0)return null;return[q%GX+X0+.5,Math.floor(q/GX)+Z0+.5]}
- let best=null;for(let n=0;n<6;n++){const i=c%GX,j=(c-i)/GX;let b=f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k]||(a&&o?!schraeg(s,c,o,a):!darf(s,c,k)))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}if(q<0)break;const p=[q%GX+X0+.5,Math.floor(q/GX)+Z0+.5];if(n&&!passt(p[0],p[1]))break;best=p;c=q}return best}
+ let best=null;for(let n=0;n<9;n++){const i=c%GX,j=(c-i)/GX;let b=f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k]||(a&&o?!schraeg(s,c,o,a):!darf(s,c,k)))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}if(q<0)break;const p=[q%GX+X0+.5,Math.floor(q/GX)+Z0+.5];if(n&&!passt(p[0],p[1]))break;best=p;c=q}return best}
 // Richtung zum Ziel entlang des Wegfelds
 export function richtung(s,f,x,z){const c=zelle(x,z),i=c%GX,j=(c-i)/GX,g=s.z.netz;let b=g[c]?9998:f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k])continue;if(a&&o?!schraeg(s,c,o,a):!darf(s,c,k))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}
  if(q<0)return null;const dx=q%GX+X0+.5-x,dz=Math.floor(q/GX)+Z0+.5-z,l=hyp(dx,dz)||1;return[dx/l,dz/l]}

@@ -38,7 +38,13 @@ export function netz(id){const F=FORM[id],P=[],N=[],C=[],Z=[],lin=h=>[1,3,5].map
  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(N,3));G.setAttribute('farbe',new T.Float32BufferAttribute(C,3));G.setAttribute('feld',new T.Float32BufferAttribute(Z,1));return G}
 // Lackierungen. Preis in Marken oder [art, n] zum Freispielen. Die Nummer steht auch im Shader.
 export const SKINS=[['normal','Standard','Standard',0],['tarn','Tarnmuster','Camo',60],['karbon','Karbon','Carbon',90],['chrom','Chrom','Chrome',160],['blut','Blutig','Bloody',['toete',500]],['gold','Gold','Gold',['toete',1500]],['neon','Neon','Neon',300],['plasma','Plasma','Plasma',500],['glut','Glut','Ember',['runde',12]],['strobo','Strobo','Strobe',['boss',5]]];
-export const SKINGLSL=`void lack(float nr,vec3 o,float z,inout vec3 al,inout float sh,inout float gl,inout vec3 em,float t,float be,vec3 eig){
+export const SKINGLSL=`// Oberflaeche der Waffen: gebuerstetes Metall mit Kratzern und blanken Kanten, koerniger Kunststoff, gemasertes Holz
+void stoffW(float z,vec3 o,inout vec3 N,inout vec3 al,inout float sh,inout float gl,vec3 p){if(z>3.5)return;float w=max(length(dFdx(o)),length(dFdy(o))),nah=1.-smoothstep(.0008,.005,w);bool holz=z>1.5&&z<2.5&&al.r>al.b*2.2;
+ if(holz){float r=ns(vec2(o.z*14.,o.y*160.+ns(o.zy*22.)*7.));al*=mix(1.,.55+.85*r,.9);al*=.9+.25*ns(o.zy*vec2(60.,700.));gl=.35;sh=34.;}
+ else if(z>.5&&z<2.5){float k=ns(o.zy*1500.)*.5+ns(o.xz*1400.)*.5;al*=mix(1.,.72+.56*k,nah);float rf=smoothstep(.35,.5,abs(fract(o.z*62.)-.5));if(z>1.5)al*=1.-.35*rf*nah;gl*=.8;}
+ else{float b=ns(vec2(o.z*30.,o.y*900.+o.x*900.)),kr=smoothstep(.80,.86,ns(vec2(o.z*70.+o.y*260.,o.y*420.-o.z*50.)));al*=.82+.32*b;al+=vec3(.05,.052,.058)*kr*nah;gl*=.8+.6*b;}
+ float s=ns(o.zy*38.+o.x*17.);al*=.80+.36*s;gl*=.6+.8*(1.-smoothstep(.35,.75,s));}
+void lack(float nr,vec3 o,float z,inout vec3 al,inout float sh,inout float gl,inout vec3 em,float t,float be,vec3 eig){
  if(nr<.5)return;float m=ns(o.zy*90.+o.x*40.),m2=ns(o.yz*230.+7.);bool gr=z>1.5&&z<2.5;
  if(nr<1.5){float k=ns(o.zy*120.);if(z<3.5)al=k>.56?vec3(.055,.075,.03):k>.46?vec3(.16,.15,.075):vec3(.03,.035,.02);}
  else if(nr<2.5){vec2 q=floor(o.zy*170.);float k=mod(q.x+q.y,2.);if(z<3.5)al=mix(vec3(.012),vec3(.05,.052,.058),k);sh=60.;gl=.8;}

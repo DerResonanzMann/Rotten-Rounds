@@ -1,8 +1,8 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=eb3b294d';
-import*as K from'./karte.js?v=eb3b294d';
-import*as Auf from'./auftrag.js?v=eb3b294d';
-import*as Bots from'./bots.js?v=eb3b294d';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=17dba716';
+import*as K from'./karte.js?v=17dba716';
+import*as Auf from'./auftrag.js?v=17dba716';
+import*as Bots from'./bots.js?v=17dba716';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -32,7 +32,7 @@ export const PERK={tonic:{name:'Bass Tonic',text:'Drei Batterien mehr',preis:250
 export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht','#ff3b52'],doppelt:['Doppelte Punkte','#ffc93f'],bombe:['Kabumm','#ff7a1f'],herz:['Voll geladen','#59e6ff']};
 export const PREIS={kiste:950,verst:5000,turm:1500,minen:800};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=eb3b294d';import{STATION}from'./karte.js?v=eb3b294d';
+export{STATION}from'./karte.js?v=17dba716';import{STATION}from'./karte.js?v=17dba716';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5]];
@@ -119,6 +119,7 @@ export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;if(e.ein==
  return true}
 // Breite Sicht: passt der ganze Koerper durch, nicht nur ein duenner Strahl?
 const breit=(s,a,x,z,r)=>{const d=hyp(x-a.x,z-a.z);if(d<.05)return true;const w=Math.atan2(x-a.x,z-a.z),c=Math.cos(w)*r,i=Math.sin(w)*r;for(const q of[1,-1])if(frei_(s,a.x+c*q,a.z-i*q,w,d,false,true)[0]<d-.05)return false;return true};
+export const wegBreit=(s,m,f)=>K.wegpunkt(s,f,m.x,m.z,(x,z)=>breit(s,m,x,z,.44));
 export function weg(s,e,Z,gx,gz,d){const F=Z.obj?s.z.feldO||s.z.feld:s.z.feld;
  if((e.skT=(e.skT||0)-1)<0){e.skT=8+(e.id%6);e.sieht=d<13&&sicht(s,e,Z);e.frei=e.sieht&&!(e.umweg>s.zeit)&&(d<1.4||breit(s,e,Z.x,Z.z,.36));e.wp=!e.frei&&F?K.wegpunkt(s,F,e.x,e.z,(x,z)=>breit(s,e,x,z,.36)):null}
  if(e.frei||!F)return[gx,gz];if(!e.wp)return e.sieht?[gx,gz]:K.richtung(s,F,e.x,e.z)||[gx,gz];

@@ -1,9 +1,9 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=eb3b294d';
-import*as K from'./karte.js?v=eb3b294d';
-import*as Wa from'./waffen.js?v=eb3b294d';
-import{platzFuer}from'./auftrag.js?v=eb3b294d';
+import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=17dba716';
+import*as K from'./karte.js?v=17dba716';
+import*as Wa from'./waffen.js?v=17dba716';
+import{platzFuer}from'./auftrag.js?v=17dba716';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*4;
@@ -45,18 +45,19 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  m.ruhe=(m.ruhe||0)+dt;if(m.ruhe>4.5&&m.hp<m.max&&(m.rT=(m.rT||0)+dt)>1.3){m.hp++;m.rT=0}
  if(!ZO){const id=Wa.RUNDENWAFFE[Math.min(6,Math.floor(s.zeit/60))];if(m.w.id!==id){m.w=Wa.neueWaffe(id);m.l=[m.w];m.wi_=0;m.mag=m.w.mag}}
  // Bedrohung
- let b=1e9,z=null,fx=0,fz=0,nah=0;for(const e of s.g){if(e.hp<=0||e.alter<.4)continue;const dx=e.x-m.x,dz=e.z-m.z,d=hyp(dx,dz)||1;const w=d-(e.art==='zknall'&&d<6?3:0);if(w<b&&(d<3||Wa.sicht(s,m,e))){b=w;z=e}if(d<5)nah++;if(d<3.4){fx-=dx/d*(3.4-d);fz-=dz/d*(3.4-d)}}const dz_=z?hyp(z.x-m.x,z.z-m.z):99;
+ if((m.siT=(m.siT||0)-dt)<=0){m.siT=.16;m.siehtN=new Set();for(const e of s.g)if(e.hp>0&&hyp(e.x-m.x,e.z-m.z)<18&&Wa.sicht(s,m,e))m.siehtN.add(e.id)}
+ let b=1e9,z=null,fx=0,fz=0,nah=0;for(const e of s.g){if(e.hp<=0||e.alter<.4)continue;const dx=e.x-m.x,dz=e.z-m.z,d=hyp(dx,dz)||1;const w=d-(e.art==='zknall'&&d<6?3:0)-(e===m.zE?1.6:0);if(w<b&&(d<3||m.siehtN?.has(e.id))){b=w;z=e}if(d<5)nah++;if(d<3.4){fx-=dx/d*(3.4-d);fz-=dz/d*(3.4-d)}}const dz_=z?hyp(z.x-m.x,z.z-m.z):99;
  if((m.zT-=dt)<=0){m.zT=.4+s.rnd()*.3;m.ziel=plane(s,m,alle,bots);m.feld=null}
  const Q=m.ziel,q0=Q?.q||Q;let gx=0,gz=0;
- if(Q){const dx=q0.x-m.x,dz=q0.z-m.z,d=hyp(dx,dz),da=Q.art==='hilfe'?1.1:Q.art==='kauf'?1.85:Q.art==='ecke'?1.1:.45;
-  if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=Wa.sicht(s,m,q0)&&d<7?0:K.feld(s,[q0])}const w=m.feld?K.richtung(s,m.feld,m.x,m.z):null;if(w){gx=w[0];gz=w[1]}else{gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
+ if(Q){const dx=q0.x-m.x,dz=q0.z-m.z,d=hyp(dx,dz),da0=Q.art==='hilfe'?1.1:Q.art==='kauf'?1.85:Q.art==='ecke'?1.1:.45,da=da0+(m.dort?(Q.art==='ecke'?1.6:.35):0);m.dort=d<=da;
+  if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=Wa.sicht(s,m,q0)&&d<7?0:K.feld(s,[q0])}if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.45){m.wpT=.22;const w=m.feld?Wa.wegBreit(s,m,m.feld):null;if(!w||!m.wp||hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5||m.feld[K.zelle(...w)]<m.feld[K.zelle(...m.wp)]||(m.wpA=(m.wpA||0)+1)>4){m.wp=w;m.wpA=0}}const w=m.feld?m.wp:null;if(w){const e=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/e;gz=(w[1]-m.z)/e}else{gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
   else if(Q.art==='kauf'){m.rast+=dt;if(m.rast>.45){m.rast=0;kaufe(s,m,Q.st);Q.fertig=1;m.ziel=null;m.zT=.3+s.rnd()*.5}}
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}
   else if(Q.art==='ecke'){// nicht herumstehen wie eine Statue: umsehen, kleine Schritte
-   if((m.trT=(m.trT||0)-dt)<=0){m.trT=.8+s.rnd()*1.8;const w=s.rnd()*TAU;m.tx=s.rnd()<.45?0:Math.sin(w)*.45;m.tz=s.rnd()<.45?0:Math.cos(w)*.45;m.um=s.rnd()*TAU}gx=m.tx||0;gz=m.tz||0}}
+   if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4}gx=m.tx||0;gz=m.tz||0}}
  // Ausweichen: je naeher, desto wichtiger. Bei Missionen und beim Helfen wird mehr riskiert.
- const k_=Q?.fest||Q?.art==='hilfe'?(b<1.4?.55:.1):1.05;gx+=fx*k_;gz+=fz*k_;if(nah>3&&hyp(fx,fz)>.4){const s_=m.mut>.6?1:-1;gx+=fz*.35*s_;gz-=fx*.35*s_}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
- const v=4.7*(m.perk.mate?1.1:1)*(Wa.WAFFE[m.w.id].lahm||1);m.dxs+=(gx-m.dxs)*Math.min(1,dt*11);m.dzs+=(gz-m.dzs)*Math.min(1,dt*11);if(!(m.spr>0)){m.vx=m.dxs*v;m.vz=m.dzs*v}else if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}
+ const k_=Q?.fest||Q?.art==='hilfe'?(b<1.4?.55:.1):1.05;m.fxs=(m.fxs||0)+(fx-(m.fxs||0))*Math.min(1,dt*6);m.fzs=(m.fzs||0)+(fz-(m.fzs||0))*Math.min(1,dt*6);if(hyp(m.fxs,m.fzs)>.12){gx+=m.fxs*k_;gz+=m.fzs*k_}if(nah>3&&hyp(fx,fz)>.4){const s_=m.mut>.6?1:-1;gx+=fz*.35*s_;gz-=fx*.35*s_}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
+ const v=4.7*(m.perk.mate?1.1:1)*(Wa.WAFFE[m.w.id].lahm||1);{const l_=hyp(gx,gz);if(l_<.16){gx=gz=0}m.dxs+=(gx-m.dxs)*Math.min(1,dt*7);m.dzs+=(gz-m.dzs)*Math.min(1,dt*7);if(!gx&&!gz&&hyp(m.dxs,m.dzs)<.07)m.dxs=m.dzs=0}if(!(m.spr>0)){m.vx=m.dxs*v;m.vz=m.dzs*v}else if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}
  // Dash im letzten Moment
  if(dz_<1.35&&m.dash<=0&&nah>2&&s.rnd()<dt*5){m.dash=5+s.rnd()*3;m.spr=.13;const w=Math.atan2(fx,fz)+(s.rnd()-.5)*.8;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=Math.max(m.schutz,.2);E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.5,z1:m.z+Math.cos(w)*2.5,fremd:1})}m.sprung=m.spr>0;
  // Haengen geblieben? Neu planen
@@ -66,7 +67,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  const A=Wa.WAFFE[m.w.id];if(m.mag<1&&m.lad<=0){const j=m.l.findIndex((w,i)=>i!==m.wi_&&(w.id==='pistole'||w.mag+w.res>0));if(m.w.id!=='pistole'&&m.w.res<=0&&ZO)wechsel(m,Math.max(0,j));else if(dz_<3&&m.l[0].mag>0&&m.wi_>0)wechsel(m,0);else{m.lad=A.lade*tempoLade(m);if(nah>4)sag(s,m,'lade')}}
  else if(m.mag<Wa.magGr(m.w)*.4&&dz_>8&&m.lad<=0&&(m.w.res>0||m.w.id==='pistole'))m.lad=A.lade*tempoLade(m);
  if(ZO&&dz_>4&&m.lad<=0&&m.cd<=0){let i=-1,g=wert(m.w);m.l.forEach((w,j)=>{if(j!==m.wi_&&w.mag+w.res>0&&wert(w)>g){g=wert(w);i=j}});if(i>=0)wechsel(m,i)}
- if(z!==m.zE){m.zE=z;m.reak=.14+s.rnd()*.24*(1.4-m.mut)}m.reak-=dt;m.zitt=(m.zitt||0)+dt*(2+m.mut*2);const im=z&&dz_<A.w,soll=im?Math.atan2(z.x+(z.vx||0)*.05-m.x,z.z+(z.vz||0)*.05-m.z)+Math.sin(m.zitt)*.05*(1.3-m.mut):hyp(m.vx,m.vz)>.9?Math.atan2(m.vx,m.vz):Q?.art==='ecke'&&m.um!==undefined?m.um:m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*(im?11:5));
+ if(z!==m.zE){m.zE=z;m.reak=.14+s.rnd()*.24*(1.4-m.mut)}m.reak-=dt;m.zitt=(m.zitt||0)+dt*(2+m.mut*2);const im=z&&dz_<A.w,soll=im?Math.atan2(z.x+(z.vx||0)*.05-m.x,z.z+(z.vz||0)*.05-m.z)+Math.sin(m.zitt)*.05*(1.3-m.mut):hyp(m.vx,m.vz)>.9?Math.atan2(m.vx,m.vz):Q?.art==='ecke'&&m.um!==undefined?m.um:m.blick;{const q=dreh(soll,m.blick),v_=Math.abs(q)<.015?0:clamp(q*(im?9:4),-(im?8:4),im?8:4);m.bv=(m.bv||0)+(v_-(m.bv||0))*Math.min(1,dt*18);m.blick+=m.bv*dt}
  if(ZO&&z&&nah>=5&&m.gran>0&&dz_>2.4&&(m.gT=(m.gT||0)-dt)<=0){m.gT=6+s.rnd()*6;m.gran--;s.wurf.push({x0:m.x,z0:m.z,x:z.x,z:z.z,t:0,von:m})}
  if(im&&m.reak<=0&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.22&&Wa.sicht(s,m,z)){m.cd=A.t*(m.perk.doppel?1/1.45:1)*(1+(A.t<.15&&m.mag%7===0?3:.12));m.mag--;m.n++;m.wi=m.blick;Wa.feuer(s,m.x,m.z,m.blick,m.w,false,.04);
   const l=[z];if(A.durch||A.typ==='flamme')for(const e of s.g)if(e!==z&&e.hp>0&&l.length<=A.durch+m.w.up){const w=Math.atan2(e.x-m.x,e.z-m.z);if(Math.abs(dreh(w,m.blick))<.09&&hyp(e.x-m.x,e.z-m.z)<A.w)l.push(e)}
