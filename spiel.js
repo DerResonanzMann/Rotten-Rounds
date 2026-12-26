@@ -70,7 +70,9 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 al=pow(f.rgb,vec3(2.2)),b=texture2D(objT,t).rgb;float to=fract(e.z);if(art==1.){vec2 q=(abs(N.x)>.6?p.zy:abs(N.y)>.6?p.xz:p.xy)/2.6;vec3 w=texture2D(wanD,q).rgb;al*=w*w*2.6;}
  al*=mix(.62,1.42,b.b)*mix(vec3(1.12,.98,.86),vec3(.88,1.,1.13),to);float g=art==3.?.55:art==0.?.3:art==1.?.03:.14,sh=art==3.?38.:art==0.?60.:20.;vec3 bl=art==0.?vec3(.34,.35,.37):art==1.?al*2.1+.03:art==3.?vec3(.55,.56,.6):al*3.+.045;al=mix(al,bl,b.g*.75);al*=mix(1.,.55,smoothstep(.5,0.,p.y)*b.b);
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
-const OJ=await(await fetch('figuren/objekte.json')).json(),ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;
+// Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
+let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5636500));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
+const[OJ,FJ,FD]=await Promise.all(['objekte','figuren','daten'].map(n=>holJ('figuren/'+n+'.json')));const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const OBJ={};function objekt(n,cap,schatten=true){const g=[objGeo(n,0),objGeo(n,1)],mm=g.map(q=>{const m=new T.InstancedMesh(q,objM,cap);m.frustumCulled=false;m.count=0;m.setColorAt(0,new T.Color());S.add(m);return m});let sch=null;if(schatten){sch=new T.InstancedMesh(g[1],objS,cap);sch.frustumCulled=false;sch.count=0;SS.add(sch)}return OBJ[n]={l:[],mm,sch}}
@@ -89,7 +91,7 @@ const rohr=(r,h,c,x,y,z,gl=0,n=10,rx=0,rz=0,r2=r)=>F(new T.CylinderGeometry(r2,r
 
 
 // ================= Figuren: Menschen mit Skelett. Alle Bewegungen liegen als Knochenmatrizen in einer Textur, so laufen ueber hundert Leute auf einmal.
-const FJ=await(await fetch('figuren/figuren.json')).json(),FB=ent((await(await fetch('figuren/daten.json')).json()).b);
+const FB=ent(FD.b);
 {const[w,h]=FJ.texform,t=new T.DataTexture(new Uint16Array(FB,FJ.tex,w*h*4),w,h,T.RGBAFormat,T.HalfFloatType);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;U.knochen.value=t}
 const KNOCHEN=`uniform sampler2D knochen;attribute vec4 jw,ip,ia,ic;
 void satz(float r,float g,inout vec4 A,inout vec4 B,inout vec4 C){int z=int(r+.5),a=int(jw.x+.5)*3,b=int(jw.y+.5)*3;float w=jw.z/255.*g,x=(1.-jw.z/255.)*g;
@@ -545,4 +547,4 @@ function frame(t){requestAnimationFrame(frame);const roh_=alt?t-alt:0;const dt=a
 const hsh_alt=0,hsh2=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
 Sp.binde({...L,CLUB});groesse();farben();menue();{const v=[];S.traverse(o=>{if(o.isMesh){v.push([o,o.visible]);o.visible=true}});R.compile(S,cam);R.compile(SS,VC);R.compile(LS,VC);for(const[o,x]of v)o.visible=x}Ton.vorladen(wahlTitel[club]);
 window.__spiel={get s(){return s},set s(v){s=v},get modus(){return modus},spielSchritt,zeichne,demo,L,Ton,karten,groesse,U,cam,S,boden,OBJ,profil,menue,R,PUB,figM,objM,HL,KO,Netz,koop,aus,setzStufe,get stufe(){return stufe},get teil(){return teil},leistungstest,get rohrZ(){return rohrZ},setGuete(v){guete=v;if(v>=0)setzStufe(v)},FIG,sichten,setArt(v){art=v},regel,setClub(c){club=c;s=L.neu(c);farben();menue()},neuesSpiel};
-$('play').disabled=false;document.body.classList.add('bereit');if(Netz.linkCode())lobbyAuf();requestAnimationFrame(frame);
+$('play').disabled=false;window.__lade?.(1);document.body.classList.add('bereit');if(Netz.linkCode())lobbyAuf();requestAnimationFrame(frame);
