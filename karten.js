@@ -1,6 +1,6 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=c8051c56';
+import{W}from'./sprache.js?v=eb3b294d';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -9,14 +9,14 @@ const p_=(o,x,z,w,d,ry=0)=>({o,x,z,w,d,ry,r:0});
 const CLUB={id:'club',name:['Der Club','The Club'],text:['8 Bereiche','8 areas'],
  raum:[R('floor','Floor','Dancefloor',-10,-8,10,8,{tex:'techno',lampe:'#ffd2a0'}),R('bar','Bar','Bar',-26,-8,-10,8,{tex:'rap',lampe:'#ffb060'}),R('wc','Toiletten','Restrooms',-26,-20,-12,-8,{tex:'electro',lampe:'#bfe8d8',nass:.6}),R('maschine','Maschinenraum','Machine Room',-12,-22,8,-8,{tex:'dnb',lampe:'#ffe0b0'}),R('lager','Lager','Storage',10,-8,26,8,{tex:'rap',lampe:'#d8e6ff'}),R('backstage','Backstage','Backstage',8,-22,26,-8,{tex:'techno',lampe:'#ff9ad0'}),R('hof','Hinterhof','Backyard',-6,8,26,26,{tex:'rap',aussen:1,lampe:'#9db8ff'}),R('gasse','Gasse','Alley',-26,8,-6,26,{tex:'dnb',aussen:1,lampe:'#9db8ff'})],
  tuer:[{a:0,b:1,x:-10,z:1,v:1,preis:750},{a:0,b:4,x:10,z:-1,v:1,preis:750},{a:0,b:6,x:2,z:8,preis:1000},{a:0,b:3,x:-3,z:-8,preis:1000},{a:1,b:2,x:-19,z:-8,preis:1000},{a:2,b:3,x:-12,z:-14,v:1,preis:1250},{a:3,b:5,x:8,z:-15,v:1,preis:1250},{a:4,b:5,x:18,z:-8,preis:1250},{a:4,b:6,x:17,z:8,preis:1250},{a:1,b:7,x:-18,z:8,preis:1000},{a:6,b:7,x:-6,z:17,v:1,preis:1000}],
- ein:[{r:0,art:'loch',x:-8,z:8,nx:0,nz:-1},{r:0,art:'loch',x:10,z:5,nx:-1,nz:0},{r:0,art:'loch',x:-10,z:-5,nx:1,nz:0},{r:0,art:'decke',x:4.5,z:-3},{r:0,art:'decke',x:-4,z:4},
- {r:1,art:'fenster',x:-26,z:-3.5,nx:1,nz:0},{r:1,art:'fenster',x:-26,z:4,nx:1,nz:0},{r:1,art:'decke',x:-16,z:1},
- {r:2,art:'fenster',x:-20,z:-20,nx:0,nz:1},{r:2,art:'loch',x:-26,z:-13.5,nx:1,nz:0},{r:2,art:'gully',x:-16.5,z:-12.5},
- {r:3,art:'fenster',x:-6.5,z:-22,nx:0,nz:1},{r:3,art:'loch',x:3.5,z:-22,nx:0,nz:1},{r:3,art:'decke',x:-1.5,z:-13.5},
- {r:4,art:'fenster',x:26,z:-4,nx:-1,nz:0},{r:4,art:'fenster',x:26,z:4,nx:-1,nz:0},{r:4,art:'decke',x:17,z:2.5},
- {r:5,art:'fenster',x:20,z:-22,nx:0,nz:1},{r:5,art:'loch',x:26,z:-12,nx:-1,nz:0},{r:5,art:'decke',x:14,z:-13},
- {r:6,art:'gully',x:6,z:16},{r:6,art:'gully',x:18.5,z:13},{r:6,art:'gully',x:10,z:23},{r:6,art:'loch',x:26,z:19,nx:-1,nz:0},{r:6,art:'loch',x:14,z:26,nx:0,nz:-1},
- {r:7,art:'gully',x:-16,z:14},{r:7,art:'gully',x:-11.5,z:22},{r:7,art:'loch',x:-26,z:18,nx:1,nz:0},{r:7,art:'loch',x:-19,z:26,nx:0,nz:-1}],
+ ein:[{r:0,art:'loch',x:-8,z:8,nx:0,nz:-1},{r:0,art:'loch',x:10,z:5,nx:-1,nz:0},{r:0,art:'loch',x:-10,z:-5,nx:1,nz:0},{r:0,art:'decke',x:8.5,z:-6.5},{r:0,art:'decke',x:-8.5,z:4.5},
+ {r:1,art:'fenster',x:-26,z:-3.5,nx:1,nz:0},{r:1,art:'fenster',x:-26,z:4,nx:1,nz:0},{r:1,art:'decke',x:-24.5,z:.5},
+ {r:2,art:'fenster',x:-20,z:-20,nx:0,nz:1},{r:2,art:'loch',x:-26,z:-13.5,nx:1,nz:0},{r:2,art:'gully',x:-13.5,z:-10},
+ {r:3,art:'fenster',x:-6.5,z:-22,nx:0,nz:1},{r:3,art:'loch',x:3.5,z:-22,nx:0,nz:1},{r:3,art:'decke',x:-10.5,z:-18},
+ {r:4,art:'fenster',x:26,z:-4,nx:-1,nz:0},{r:4,art:'fenster',x:26,z:4,nx:-1,nz:0},{r:4,art:'decke',x:24.5,z:.5},
+ {r:5,art:'fenster',x:20,z:-22,nx:0,nz:1},{r:5,art:'loch',x:26,z:-12,nx:-1,nz:0},{r:5,art:'decke',x:9.5,z:-19.5},
+ {r:6,art:'gully',x:-4.5,z:22},{r:6,art:'gully',x:24.5,z:12},{r:6,art:'gully',x:8,z:24.5},{r:6,art:'loch',x:26,z:19,nx:-1,nz:0},{r:6,art:'loch',x:14,z:26,nx:0,nz:-1},
+ {r:7,art:'gully',x:-24.5,z:12},{r:7,art:'gully',x:-9.5,z:24.5},{r:7,art:'loch',x:-26,z:18,nx:1,nz:0},{r:7,art:'loch',x:-19,z:26,nx:0,nz:-1}],
  prop:[['pult',0,-6.7,4.2,1.3,0],['turm',-5.6,-7,2.1,1.1,0],['turm',5.6,-7,2.1,1.1,0],['podest',-6,2.4,2.2,2.2,0],['podest',6,1.6,2.2,2.2,0],['case',8.7,-5,1,1.5,1.57],['kisten',-8.6,-2.4,1.3,1.3,.2],['tisch',2.4,4.4,1.1,1.1,0],['hocker',3.6,4.9,0,0,0],['hocker',1.5,5.2,0,0,0],
  ['theke',-18,-2.6,8,1.1,0],['regal',-23.6,-7.5,4,.7,0],['sofa',-23.4,7.1,3,1.1,3.14],['tisch',-23.2,5,1.1,1.1,0],['tisch',-13.4,4.6,1.1,1.1,0],['hocker',-21,-1.4,0,0,0],['hocker',-19,-1.3,0,0,0],['hocker',-16.4,-1.5,0,0,0],['hocker',-12.3,5.4,0,0,0],['sofa',-13.2,-7,2.6,1.1,0],
  ['kabine',-25,-18.4,1.8,2.6,0],['kabine',-22.9,-18.4,1.8,2.6,0],['kabine',-16.6,-18.4,1.8,2.6,0],['kabine',-14.5,-18.4,1.8,2.6,0],['becken',-23.6,-8.7,3.6,.8,3.14],['becken',-14.6,-8.7,2.6,.8,3.14],
@@ -57,11 +57,12 @@ function baue(P){sd=P.sd;const raum=P.raum,tuer=[],ein=[],prop=[],schon=new Set(
  const tz=(q,m)=>tuer.some(t=>hyp(t.x-q.x,t.z-q.z)<m);
  // Einstiege: an Aussenwaenden Fenster und Loecher, dazu Decke oder Gullys
  raum.forEach((r,i)=>{const l=[];for(const[v,c,a,b,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]])for(let m=a+2;m<=b-2;m+=1){const x=v?c-n*.5:m,z=v?m:c-n*.5;if(raum.some((o,j)=>j!==i&&x>o.x0-1&&x<o.x1+1&&z>o.z0-1&&z<o.z1+1&&(v?(z>o.z0-1&&z<o.z1+1&&x>o.x0&&x<o.x1):(x>o.x0-1&&x<o.x1+1&&z>o.z0&&z<o.z1))))continue;const q=v?{x:c,z:m,nx:n,nz:0}:{x:m,z:c,nx:0,nz:n};if(!tz(q,3))l.push(q)}
-  const F=(r.x1-r.x0)*(r.z1-r.z0),soll=l.length?Math.min(3,1+Math.round(F/170)):0,g=[];for(let v=0;v<60&&g.length<soll&&l.length;v++){const q=aus(l);if(g.every(o=>hyp(o.x-q.x,o.z-q.z)>5))g.push(q)}
+  const F=(r.x1-r.x0)*(r.z1-r.z0),soll=l.length?Math.min(5,2+Math.round(F/130)):0,g=[];for(let v=0;v<60&&g.length<soll&&l.length;v++){const q=aus(l);if(g.every(o=>hyp(o.x-q.x,o.z-q.z)>4.5))g.push(q)}
   for(const q of g)ein.push({r:i,art:r.aussen||rn()<.45?'loch':'fenster',...q});
   // Raeume ohne Aussenwand bekommen ein Loch zum Nachbarn
   if(!l.length)for(let v=0,k=0;v<40&&k<2;v++){const s=rn()<.5,m=s?r.z0+2+Math.floor(rn()*(r.z1-r.z0-3)):r.x0+2+Math.floor(rn()*(r.x1-r.x0-3)),e=rn()<.5,q=s?{x:e?r.x0:r.x1,z:m,nx:e?1:-1,nz:0}:{x:m,z:e?r.z0:r.z1,nx:0,nz:e?1:-1};if(tz(q,3)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4))continue;ein.push({r:i,art:'loch',...q});k++}
-  const n=r.aussen?Math.min(3,Math.round(F/140)):F>200?2:1;for(let k=0,v=0;k<n&&v<40;v++){const q={x:r.x0+3+rn()*(r.x1-r.x0-6),z:r.z0+3+rn()*(r.z1-r.z0-6)};if(tz(q,3)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4)||(r.fest||[]).some(f=>Math.abs(f[1]-q.x)<f[3]/2+1.3&&Math.abs(f[2]-q.z)<f[4]/2+1.3))continue;ein.push({r:i,art:r.aussen||r.id==='gleise'||r.id==='wasch'?'gully':'decke',...q});k++}});
+  // Gullys und Deckenloecher nur am Rand, dicht an einer Wand, nie mitten im Raum
+  const n=r.aussen?Math.min(2,Math.round(F/160)):1;for(let k=0,v=0;k<n&&v<60;v++){const s_=rn()<.5,e_=rn()<.5,u=rn(),q=s_?{x:e_?r.x0+1.5:r.x1-1.5,z:Math.round(r.z0+2+u*(r.z1-r.z0-4))+.5}:{x:Math.round(r.x0+2+u*(r.x1-r.x0-4))+.5,z:e_?r.z0+1.5:r.z1-1.5};if(tz(q,3)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4)||(r.fest||[]).some(f=>Math.abs(f[1]-q.x)<f[3]/2+1.3&&Math.abs(f[2]-q.z)<f[4]/2+1.3))continue;ein.push({r:i,art:r.aussen||r.id==='gleise'||r.id==='wasch'?'gully':'decke',...q});k++}});
  const frei=(p,r,i,ab)=>{const a=[p.x-p.w/2,p.x+p.w/2,p.z-p.d/2,p.z+p.d/2];if(a[0]<r.x0+.1||a[1]>r.x1-.1||a[2]<r.z0+.1||a[3]>r.z1-.1)return false;for(const t of tuer)if(a[1]>t.x-(t.v?2.3:1.9)&&a[0]<t.x+(t.v?2.3:1.9)&&a[3]>t.z-(t.v?1.9:2.3)&&a[2]<t.z+(t.v?1.9:2.3))return false;for(const e of ein)if(e.r===i&&hyp(Math.max(a[0]-e.x,0,e.x-a[1]),Math.max(a[2]-e.z,0,e.z-a[3]))<(e.nx!==undefined?1.7:1.3))return false;
   for(const o of prop)if(o.r===i){const dx=Math.abs(o.x-p.x)-(o.w+p.w)/2,dz=Math.abs(o.z-p.z)-(o.d+p.d)/2;if(Math.max(dx,dz)<ab)return false}return true};
  // Drehung in Vierteln: 0 = Ruecken an der Nordwand

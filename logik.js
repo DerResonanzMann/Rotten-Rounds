@@ -1,4 +1,4 @@
-import*as Wa from'./waffen.js?v=c8051c56';
+import*as Wa from'./waffen.js?v=eb3b294d';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -291,7 +291,7 @@ export function schritt(s,dt){
   // Raster fuer das Gedraenge: jeder schaut nur in seine Nachbarfelder
   const netz=new Map(),NK=(x,z)=>Math.floor(x/1.5+20)*64+Math.floor(z/1.5+20);for(const e of s.g)if(e.hp>0&&e.art!=='boss'){const k=NK(e.x,e.z);let l=netz.get(k);if(!l)netz.set(k,l=[]);l.push(e)}
   for(const e of s.g){
-    e.alter+=dt;e.treff=Math.max(0,e.treff-dt);if(e.hp<=0)continue;if(e.art==='boss'){if(s.warte<=0){bossDenkt(s,e,dt);if(s.art==='zombie')Wa.drueck(s,e,.95)}continue}
+    e.alter+=dt;e.treff=Math.max(0,e.treff-dt);if(e.hp<=0)continue;if(e.art==='boss'){if(s.warte<=0){bossDenkt(s,e,dt);if(s.art==='zombie')Wa.drueck(s,e,.7)}continue}
     const lahm=(s.nebelR&&hyp(h.x-e.x,h.z-e.z)<s.nebelR+.3?.62:1)*(qualmt(s,e)?.68:1);const Z=s.art==='zombie'?Wa.zZiel(s,e,zielHeld(s,e)):zielHeld(s,e),eigen=Z===h,A=ARTEN[e.art],dx=Z.x-e.x,dz=Z.z-e.z,d=hyp(dx,dz)||1,ux=dx/d,uz=dz/d;let gx=0,gz=0;e.t-=dt;
     if(s.art==='zombie'&&Wa.zEin(s,e))continue;if(e.alter<.4&&s.art!=='zombie'){e.blick=Math.atan2(ux,uz);continue}
     if(e.starr>0){e.starr-=dt;e.t+=dt;const q=Math.exp(-dt*7);e.x=clamp(e.x+e.vx*dt,-FELD.x,FELD.x);e.z=clamp(e.z+e.vz*dt,-FELD.z,FELD.z);e.vx*=q;e.vz*=q;e.lauf=0;continue}
@@ -301,7 +301,7 @@ export function schritt(s,dt){
       else if(e.kurier){const w=Math.sin(s.zeit*.9+e.id)*1.1;gx=-(ux*Math.cos(w)-uz*Math.sin(w));gz=-(uz*Math.cos(w)+ux*Math.sin(w));if(Math.abs(e.x)>9.5)gx=-Math.sign(e.x);if(Math.abs(e.z)>13.5)gz=-Math.sign(e.z);const k=d<6?.86:.35;gx*=k;gz*=k}
       else if(e.art==='bombe'){gx=ux;gz=uz;if(d<1.5){e.zust='zuend';e.t=.5;E(s,'zuend',{x:e.x,z:e.z})}}
       else if(e.art==='laser'){const k=d>6.2?1:d<4?-1:0;gx=ux*k-uz*e.dreh*.5;gz=uz*k+ux*e.dreh*.5;if(e.t<=0&&d<8.5&&e.alter>.8){e.zust='zielt';e.t=1.15;e.w=Math.atan2(ux,uz)}}
-      else{const vh=Math.min(1,d/6)*.42;const px=dx+(Z.vx||0)*vh*(e.id%3?0:1),pz=dz+(Z.vz||0)*vh*(e.id%3?0:1),pl=hyp(px,pz)||1;gx=px/pl;gz=pz/pl;if(s.art==='zombie'){[gx,gz]=Wa.weg(s,e,Z,gx,gz,d);if(!e.frei)e.blick=Math.atan2(gx,gz)}if(e.art==='zspuck'&&e.frei&&d<8.5){if(d<5){gx=gz=0}if(e.t<=0&&s.rnd()<dt*1.1){e.zust='ziel';e.t=.6}}const n=dick(e)?2.1:1.05+(Z.obj?.5:0);if(d<n+.05&&(s.art!=='zombie'||e.frei)){e.zust='hol';e.t=dick(e)?.8:e.art==='flitzer'?.2:e.art==='zombie'?.42:.27;if(dick(e))knall(s,e.x+ux*.9,e.z+uz*.9,1.75,.8,{von:e.id})}}}
+      else{const vh=Math.min(1,d/6)*.42;const px=dx+(Z.vx||0)*vh*(e.id%3?0:1),pz=dz+(Z.vz||0)*vh*(e.id%3?0:1),pl=hyp(px,pz)||1;gx=px/pl;gz=pz/pl;if(s.art==='zombie'){[gx,gz]=Wa.weg(s,e,Z,gx,gz,d);if(!e.frei)e.blick=Math.atan2(gx,gz)}if(e.art==='zspuck'&&e.frei&&d<8.5){if(d<5){gx=gz=0}if(e.t<=0&&s.rnd()<dt*1.1){e.zust='ziel';e.t=.6}}const n=dick(e)?2.1:1.05+(Z.obj?.5:0);if(d<n+.05&&(s.art!=='zombie'||e.sieht)){e.zust='hol';e.t=dick(e)?.8:e.art==='flitzer'?.2:e.art==='zombie'?.42:.27;if(dick(e))knall(s,e.x+ux*.9,e.z+uz*.9,1.75,.8,{von:e.id})}}}
     else if(e.zust==='hol'){if(e.t<=0){if(!dick(e)){e.vx+=ux*7;e.vz+=uz*7;if(Z.obj)Wa.zHau(s,Z,e);else if(d<1.18+(s.art==='zombie'?.12:0)){if(eigen)verletzt(s);else if(Z.bot)Wa.botAua(s,Z)}}e.zust='komm';e.t=0;e.pause=dick(e)?.9:.45}}
     else if(e.zust==='zuend'){if(e.t<=0){if(s.koop?.rolle==='gast'){e.zust='komm';e.t=.4;e.alter=0;continue}e.hp=0;E(s,'tod',{x:e.x,z:e.z,g:'bombe',q:'',combo:s.combo,r:e.r,id:e.id});s.linien.push({art:'zuend',x:e.x,z:e.z,t:.01,boese:1});continue}}
     else if(e.zust==='zielt'){if(e.t>.32){const w=Math.atan2(ux,uz);e.w+=Math.atan2(Math.sin(w-e.w),Math.cos(w-e.w))*Math.min(1,dt*5)}e.blick=e.w;if(e.t<=0){const x1=e.x+Math.sin(e.w)*16,z1=e.z+Math.cos(e.w)*16;E(s,'boeslaser',{x0:e.x,z0:e.z,x1,z1});if(linieTrifft({x:h.x,z:h.z,r:.3},e.x,e.z,x1,z1,.12))verletzt(s);e.zust='komm';e.t=1.9+s.rnd()}}
@@ -313,7 +313,7 @@ export function schritt(s,dt){
     if(s.art==='endlos'&&s.koop?.rolle!=='gast'&&d>15&&e.zust==='komm'){[e.x,e.z]=randpunkt(s);e.alter=0;e.versetzt=1;continue}
     for(const a of s.autos){const x=e.x-a.x,z=e.z-a.z,D=hyp(x,z),m=1.05+e.r;if(D<m&&D>1e-3){const sg=(x*uz-z*ux)>0?1:-1;gx+=x/D*(m-D)*5+uz*sg*.7;gz+=z/D*(m-D)*5-ux*sg*.7}}
     const zv=s.art==='zombie'?Wa.zLauf(s,e):A.v;e.x+=(gx*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vx)*dt;e.z+=(gz*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vz)*dt;const q=Math.exp(-dt*7);e.vx*=q;e.vz*=q;e.lauf=hyp(gx,gz);
-    e.x=clamp(e.x,-FELD.x,FELD.x);e.z=clamp(e.z,-FELD.z,FELD.z);if(s.art==='zombie')Wa.drueck(s,e,Math.min(.5,e.r));
+    e.x=clamp(e.x,-FELD.x,FELD.x);e.z=clamp(e.z,-FELD.z,FELD.z);if(s.art==='zombie')Wa.drueck(s,e,Math.min(.33,e.r));
   }
   s.g=s.g.filter(e=>e.hp>0);
   for(const k of s.linien){if((k.t-=dt)<=0){k.weg=1;E(s,'knall',{x:k.x,z:k.z,r:2.1});flaeche(s,k.x,k.z,2.1,5+s.zeit/40,'auto');if((k.boese||1)&&hyp(h.x-k.x,h.z-k.z)<(k.boese?2:1.5))verletzt(s)}}s.linien=s.linien.filter(k=>!k.weg);

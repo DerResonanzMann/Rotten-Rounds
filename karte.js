@@ -1,5 +1,5 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{zombieKarte,arena,ZK,AK_,TB}from'./karten.js?v=c8051c56';
+import{zombieKarte,arena,ZK,AK_,TB}from'./karten.js?v=eb3b294d';
 export{ZK,AK_,TB};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],NR='',GRENZE=60;
@@ -21,13 +21,22 @@ export function boxen(s){s.deckung=[...WAND,...TUER.filter((_,i)=>!offen(s,i)).m
  const da=new Set([0]);for(let n=0;n<RAUM.length;n++)TUER.forEach((t,i)=>{if(offen(s,i)){if(da.has(t.a))da.add(t.b);if(da.has(t.b))da.add(t.a)}});s.z.da=da;
  // Raster fuer das Wegfeld
  const g=s.z.netz=new Uint8Array(GX*GZ);for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i+X0+.5,z=j+Z0+.5;if(raumVon(x,z)<0){g[j*GX+i]=1;continue}for(const k of s.deckung){const m=k.wand?.18:.34;if(Math.abs(x-k.x)<k.w/2+m&&Math.abs(z-k.z)<k.d/2+m){g[j*GX+i]=1;break}}}
+ // Waende liegen genau zwischen zwei Zellen: Uebergaenge nach rechts (1) und unten (2) einzeln sperren
+ const u=s.z.sperr=new Uint8Array(GX*GZ),W_=s.deckung.filter(k=>k.wand),zu=(x,z,ax,az)=>W_.some(k=>Math.abs(x-k.x)<k.w/2+ax&&Math.abs(z-k.z)<k.d/2+az);for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i+X0+.5,z=j+Z0+.5;u[j*GX+i]=(zu(x+.5,z,.02,.12)?1:0)|(zu(x,z+.5,.12,.02)?2:0)}
  s.z.feld=null;s.z.fassung=(s.z.fassung||0)+1}
 export const zelle=(x,z)=>clamp(Math.floor(z-Z0),0,GZ-1)*GX+clamp(Math.floor(x-X0),0,GX-1);
+const darf=(s,a,b)=>{const u=s.z.sperr,d=b-a;return d===1?!(u[a]&1):d===-1?!(u[b]&1):d===GX?!(u[a]&2):!(u[b]&2)};
+// diagonal nur, wenn beide Ecken frei sind
+const schraeg=(s,c,o,a)=>{const g=s.z.netz,x=c+o,z=c+a*GX,q=c+o+a*GX;return!g[x]&&!g[z]&&darf(s,c,x)&&darf(s,c,z)&&darf(s,x,q)&&darf(s,z,q)};
 // Entfernung jeder Zelle zum naechsten Ziel (Breitensuche)
-export function feld(s,ziele){const f=new Int16Array(GX*GZ).fill(9999),g=s.z.netz;let a=0,e=0;for(const p of ziele){let c=zelle(p.x,p.z);if(g[c]){let b=9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]){const d=hyp(i,j);if(d<b){b=d;q=k}}}if(q<0)continue;c=q}f[c]=0;Q[e++]=c}
- while(a<e){const c=Q[a++],d=f[c]+1,i=c%GX;for(const k of[i>0?c-1:-1,i<GX-1?c+1:-1,c-GX,c+GX])if(k>=0&&k<g.length&&!g[k]&&f[k]>d){f[k]=d;Q[e++]=k}}return f}
+export function feld(s,ziele){const f=new Int16Array(GX*GZ).fill(9999),g=s.z.netz;let a=0,e=0;for(const p of ziele){let c=zelle(p.x,p.z);if(g[c]){let b=9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]){const d=hyp(i,j)+(wandDazwischen(s,p,k)?5:0);if(d<b){b=d;q=k}}}if(q<0)continue;c=q}f[c]=0;Q[e++]=c}
+ while(a<e){const c=Q[a++],d=f[c]+1,i=c%GX;for(const k of[i>0?c-1:-1,i<GX-1?c+1:-1,c-GX,c+GX])if(k>=0&&k<g.length&&!g[k]&&f[k]>d&&darf(s,c,k)){f[k]=d;Q[e++]=k}}return f}
+const wandDazwischen=(s,p,c)=>{const x=c%GX+X0+.5,z=Math.floor(c/GX)+Z0+.5;for(let i=1;i<6;i++){const a=p.x+(x-p.x)*i/6,b=p.z+(z-p.z)*i/6;for(const k of s.deckung)if(k.wand&&Math.abs(a-k.x)<k.w/2&&Math.abs(b-k.z)<k.d/2)return true}return false};
+// Wegpunkt ein paar Schritte voraus, der mit Schulterbreite frei erreichbar ist. passt(x,z) prueft die gerade Linie.
+export function wegpunkt(s,f,x,z,passt){const g=s.z.netz;let c=zelle(x,z);if(g[c]){let b=1e9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]&&f[k]<9999){const d=hyp(k%GX+X0+.5-x,Math.floor(k/GX)+Z0+.5-z)+(wandDazwischen(s,{x,z},k)?6:0);if(d<b){b=d;q=k}}}if(q<0)return null;return[q%GX+X0+.5,Math.floor(q/GX)+Z0+.5]}
+ let best=null;for(let n=0;n<6;n++){const i=c%GX,j=(c-i)/GX;let b=f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k]||(a&&o?!schraeg(s,c,o,a):!darf(s,c,k)))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}if(q<0)break;const p=[q%GX+X0+.5,Math.floor(q/GX)+Z0+.5];if(n&&!passt(p[0],p[1]))break;best=p;c=q}return best}
 // Richtung zum Ziel entlang des Wegfelds
-export function richtung(s,f,x,z){const c=zelle(x,z),i=c%GX,j=(c-i)/GX,g=s.z.netz;let b=g[c]?9998:f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k])continue;if(a&&o&&(g[c+o]||g[c+a*GX]))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}
+export function richtung(s,f,x,z){const c=zelle(x,z),i=c%GX,j=(c-i)/GX,g=s.z.netz;let b=g[c]?9998:f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k])continue;if(a&&o?!schraeg(s,c,o,a):!darf(s,c,k))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}
  if(q<0)return null;const dx=q%GX+X0+.5-x,dz=Math.floor(q/GX)+Z0+.5-z,l=hyp(dx,dz)||1;return[dx/l,dz/l]}
 export const frei=(s,x,z,m=0)=>{if(raumVon(x,z)<0)return false;for(const k of s.deckung)if(Math.abs(x-k.x)<k.w/2+.45+m&&Math.abs(z-k.z)<k.d/2+.45+m)return false;for(const a of s.autos)if(hyp(x-a.x,z-a.z)<1.6)return false;return true};
 // Freier Platz in einem offenen Bereich, a bis b Meter entfernt

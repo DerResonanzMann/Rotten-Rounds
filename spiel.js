@@ -1,14 +1,14 @@
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=c8051c56';
-import * as Ton from './ton.js?v=c8051c56';
-import * as Netz from './netz.js?v=c8051c56';
-import * as Sp from './sprache.js?v=c8051c56';
-import * as Wa from './waffen.js?v=c8051c56';
-import * as K_ from './karte.js?v=c8051c56';
-import * as Ra from './raum.js?v=c8051c56';
-import * as Look from './look.js?v=c8051c56';
-import * as Mod from './modelle.js?v=c8051c56';
-import * as Auf from './auftrag.js?v=c8051c56';
+import * as L from './logik.js?v=eb3b294d';
+import * as Ton from './ton.js?v=eb3b294d';
+import * as Netz from './netz.js?v=eb3b294d';
+import * as Sp from './sprache.js?v=eb3b294d';
+import * as Wa from './waffen.js?v=eb3b294d';
+import * as K_ from './karte.js?v=eb3b294d';
+import * as Ra from './raum.js?v=eb3b294d';
+import * as Look from './look.js?v=eb3b294d';
+import * as Mod from './modelle.js?v=eb3b294d';
+import * as Auf from './auftrag.js?v=eb3b294d';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -78,7 +78,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/8560000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ]=await Promise.all(['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=c8051c56')));const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ,ent(GJ.b));GJ.b=null;Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ]=await Promise.all(['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=eb3b294d')));const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ,ent(GJ.b));GJ.b=null;Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -411,10 +411,12 @@ function blitzen(){const g=s.geh,l=Math.hypot(g.x,g.z);sprung(l>.05?g.x:Math.sin
 let zs=null;const maus={x:0,y:0,d:false,t:-9},zk=$('ziel').firstElementChild;
 function zielLos(){zs=null;maus.d=false;if(s?.ziel){s.ziel.x=s.ziel.z=0;s.ziel.an=false}zk.style.transform=''}
 function zielStart(e,frei){if(modus!=='spiel'||s.modus==='wahl')return;Ton.start();try{(frei?c:$('ziel')).setPointerCapture(e.pointerId)}catch{}const q=$('ziel').getBoundingClientRect();zs={id:e.pointerId,x:frei?e.clientX:q.left+q.width/2,y:frei?e.clientY:q.top+q.height/2,r:q.width/2,t:e.timeStamp,zog:0};if(!frei)zielZieh(e)}
-function zielZieh(e){if(!zs||e.pointerId!==zs.id)return;const x=e.clientX-zs.x,y=e.clientY-zs.y,l=Math.hypot(x,y);if(l<9)return;zs.zog=1;s.ziel.x=x/l;s.ziel.z=y/l;s.ziel.an=l>19;s.ziel.hilf=true;const m=Math.min(l,zs.r*.62);zk.style.transform=`translate(${x/l*m}px,${y/l*m}px)`}
-function zielEnde(e){if(!zs||e.pointerId!==zs.id)return;const kurz=!zs.zog;zielLos();if(kurz){let b=1e9,z=null;const l=s.art==='duell'?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g;for(const g of l){const d=Math.hypot(g.x-s.h.x,g.z-s.h.z);if(g.hp>0&&d<b){b=d;z=g}}const w=z&&b<9?Math.atan2(z.x-s.h.x,z.z-s.h.z):s.h.blick;s.ziel.x=Math.sin(w);s.ziel.z=Math.cos(w);s.ziel.an=true;s.ziel.hilf=true;setTimeout(()=>{if(!zs&&s.ziel)zielLos()},170)}}
+function zielZieh(e){if(!zs||e.pointerId!==zs.id)return;const x=e.clientX-zs.x,y=e.clientY-zs.y,l=Math.hypot(x,y);if(l<9)return;zs.zog=1;s.ziel.x=x/l;s.ziel.z=y/l;s.ziel.an=true;s.ziel.hilf=true;const m=Math.min(l,zs.r*.62);zk.style.transform=`translate(${x/l*m}px,${y/l*m}px)`}
+function zielEnde(e){if(!zs||e.pointerId!==zs.id)return;zielLos()}
 {const z=$('ziel');z.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();zielStart(e)});z.addEventListener('pointermove',zielZieh);z.addEventListener('pointerup',zielEnde);z.addEventListener('pointercancel',zielEnde)}
-const taster=(i,f)=>$(i).onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(modus==='spiel'){Ton.start();f()}};taster('waffe',()=>Wa.wechsle(s));taster('laden_',()=>Wa.nachladen(s));taster('kauf',()=>Wa.kaufe(s));taster('granate',()=>{if(s.art==='zombie'&&!Wa.granate(s))K('leer',{laut:.4})});taster('stell',()=>{if(s.art==='zombie')Wa.stelle(s)});
+const taster=(i,f)=>$(i).onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(modus==='spiel'){Ton.start();f()}};taster('waffe',()=>Wa.wechsle(s));taster('laden_',()=>Wa.nachladen(s));// Kaufen erst beim Loslassen und nie im Moment, in dem der Knopf gerade auftaucht
+{const k=$('kauf');let q=null,da=0;new MutationObserver(()=>{if(!k.hidden)da=performance.now()}).observe(k,{attributes:true,attributeFilter:['hidden']});k.onpointerdown=e=>{e.preventDefault();e.stopPropagation();q=performance.now()-da>350?[e.pointerId,e.clientX,e.clientY]:null};k.onpointerup=e=>{e.stopPropagation();if(q&&q[0]===e.pointerId&&Math.hypot(e.clientX-q[1],e.clientY-q[2])<18&&modus==='spiel'){Ton.start();Wa.kaufe(s)}q=null};k.onpointercancel=()=>q=null}
+taster('granate',()=>{if(s.art==='zombie'&&!Wa.granate(s))K('leer',{laut:.4})});taster('stell',()=>{if(s.art==='zombie')Wa.stelle(s)});
 function mausZiel(){if(maus.t<0||zs)return;if(!Wa.NEU(s)&&!maus.d&&zeit-maus.t>1.2){if(s.ziel.maus){s.ziel.x=s.ziel.z=0;s.ziel.an=false}return}const q=boden2(maus.x,maus.y);if(!q)return;s.ziel.x=q.x-s.h.x;s.ziel.z=q.z-s.h.z;s.ziel.an=maus.d;s.ziel.hilf=false;s.ziel.maus=1}
 function ult(){if(Wa.NEU(s))return;if(modus==='spiel'&&s.modus!=='wahl')L.kurzschluss(s)}
 function sprung(x,z){if(modus!=='spiel')return;Ton.start();if(!L.springe(s,x,z,false))puffer={x,z,bis:zeit+.18}}
