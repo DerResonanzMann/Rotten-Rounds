@@ -17,3 +17,5 @@ Poly Haven, CC0 (polyhaven.com): concrete_floor_worn_001, concrete_wall_008, met
 
 ## Technik
 three.js 0.180 (MIT), PeerJS 1.5.5 (MIT), Schrift Exo 2 (SIL Open Font License). Lizenztexte in lib/ und schrift/.
+
+Waffenklänge: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) von Ben Jaszczak, Brian Nelson, Kevin Heras und Matthew Nanney, CC0. Geschnitten, gemischt und verdichtet. Die Waffenmodelle sind selbst gebaut, die Namen erfunden.
