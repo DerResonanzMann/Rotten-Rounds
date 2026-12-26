@@ -1,9 +1,9 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=d48aa41f';
-import*as K from'./karte.js?v=d48aa41f';
-import*as Wa from'./waffen.js?v=d48aa41f';
-import{platzFuer}from'./auftrag.js?v=d48aa41f';
+import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=c8051c56';
+import*as K from'./karte.js?v=c8051c56';
+import*as Wa from'./waffen.js?v=c8051c56';
+import{platzFuer}from'./auftrag.js?v=c8051c56';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*4;
@@ -48,7 +48,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  let b=1e9,z=null,fx=0,fz=0,nah=0;for(const e of s.g){if(e.hp<=0||e.alter<.4)continue;const dx=e.x-m.x,dz=e.z-m.z,d=hyp(dx,dz)||1;const w=d-(e.art==='zknall'&&d<6?3:0);if(w<b&&(d<3||Wa.sicht(s,m,e))){b=w;z=e}if(d<5)nah++;if(d<3.4){fx-=dx/d*(3.4-d);fz-=dz/d*(3.4-d)}}const dz_=z?hyp(z.x-m.x,z.z-m.z):99;
  if((m.zT-=dt)<=0){m.zT=.4+s.rnd()*.3;m.ziel=plane(s,m,alle,bots);m.feld=null}
  const Q=m.ziel,q0=Q?.q||Q;let gx=0,gz=0;
- if(Q){const dx=q0.x-m.x,dz=q0.z-m.z,d=hyp(dx,dz),da=Q.art==='hilfe'?1.1:Q.art==='kauf'?1.2:Q.art==='ecke'?1.1:.45;
+ if(Q){const dx=q0.x-m.x,dz=q0.z-m.z,d=hyp(dx,dz),da=Q.art==='hilfe'?1.1:Q.art==='kauf'?1.85:Q.art==='ecke'?1.1:.45;
   if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=Wa.sicht(s,m,q0)&&d<7?0:K.feld(s,[q0])}const w=m.feld?K.richtung(s,m.feld,m.x,m.z):null;if(w){gx=w[0];gz=w[1]}else{gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
   else if(Q.art==='kauf'){m.rast+=dt;if(m.rast>.45){m.rast=0;kaufe(s,m,Q.st);Q.fertig=1;m.ziel=null;m.zT=.3+s.rnd()*.5}}
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}

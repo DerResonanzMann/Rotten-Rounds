@@ -12,11 +12,10 @@ WAFFE:{pistole:['P9'],smg:['MX5'],schrot:['Pump Gun'],sturm:['AR-4'],magnum:['Ma
 TYP:{pistole:['Pistol'],mp:['Submachine gun'],schrot:['Shotgun'],sturm:['Assault rifle'],sniper:['Marksman rifle'],mg:['Machine gun'],spezial:['Special weapon']},
 PERK:{tonic:['Bass Tonic','Three more batteries'],mate:['Turbo Mate','Reload twice as fast, run faster'],doppel:['Double Drop','Shoot much faster'],wind:['After Hour','Get back up once on your own'],tasche:['Backline','Carry a third long gun']},
 DROP:{muni:['Max Ammo'],insta:['Insta-Kill'],doppelt:['Double Points'],bombe:['Kaboom'],herz:['Full Charge']},
-RAUM:{0:['Dancefloor'],1:['Bar'],2:['Restrooms'],3:['Machine Room'],4:['Storage'],5:['Backstage'],6:['Backyard'],7:['Alley']},
 CLUB:{techno:['Bunker 9','Berlin Techno','The Bouncer'],dnb:['The Cellar','Drum and Bass','The Bass Beast'],electro:['Voltage','Industrial and Electro','The Disco Titan'],rap:['Block 13','Rap and Hip-Hop','Big Boss']}};
 const DE={};let ziel=null;
 // Texte stecken an verschiedenen Stellen der Tabellen: ort liest und schreibt sie
-const ORT={KARTEN:[[0,1,2]],EVO:[[1,2]],LADEN:[[0,1]],HELDEN:[['name','text']],PHASEN:[[0,1]],AUFTRAG:[[0,1]],RAUM:[['name']],WAFFE:[['name']],TYP:[[null]],PERK:[['name','text']],DROP:[[0]],CLUB:[['name','art','boss']]};
+const ORT={KARTEN:[[0,1,2]],EVO:[[1,2]],LADEN:[[0,1]],HELDEN:[['name','text']],PHASEN:[[0,1]],AUFTRAG:[[0,1]],WAFFE:[['name']],TYP:[[null]],PERK:[['name','text']],DROP:[[0]],CLUB:[['name','art','boss']]};
 export function binde(t){ziel=t;for(const n in EN){DE[n]={};for(const k in EN[n])DE[n][k]=ORT[n][0].map(o=>o===null?t[n][k]:t[n][k][o])}setz(lang)}
 export function setz(l){lang=l;try{localStorage.setItem('kurzschluss-sprache',l)}catch{}const Q=l==='de'?DE:EN;for(const n in EN)for(const k in EN[n])ORT[n][0].forEach((o,i)=>{if(o===null)ziel[n][k]=Q[n][k][i];else ziel[n][k][o]=Q[n][k][i]});
  document.documentElement.lang=l;for(const e of document.querySelectorAll('[data-en]')){e.dataset.de??=e.textContent;e.textContent=e.dataset[l]}for(const e of document.querySelectorAll('[data-en-l]')){const a=e.placeholder!==undefined&&e.tagName==='INPUT'?'placeholder':'aria-label';e.dataset.deL??=e.getAttribute(a);e.setAttribute(a,l==='de'?e.dataset.deL:e.dataset.enL);if(a==='placeholder')e.setAttribute('aria-label',e.placeholder)}}

@@ -2,12 +2,12 @@
 
 ![Strobe Riot](vorschau.jpg)
 
-A 3D action game set in a techno club. It runs right in your browser, on phone and PC. No install, no account.
+A 3D action game that starts in a techno club and ends up in hospitals, prisons and army bases. It runs right in your browser, on phone and PC. No install, no account.
 
 ## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
 
 - **Endless and Tour:** survive as long as you can, or fight through six waves to the boss
-- **Zombies:** a run-down club with eight areas, indoors and out. Buy doors open, switch the power on, board up windows, get perks and guns, and take on random missions
+- **Zombies on six maps** from small to very large: the club, a hospital, a military base, a subway station, a supermarket and a prison, indoors and out. Buy doors open, switch the power on, board up windows, get perks and guns, and take on random missions
 - **They come from everywhere:** windows, holes in the walls, manholes and the ceiling, with several zombie types and boss rounds
 - **Gear and kill streaks:** grenades, mines and an auto turret with 100 rounds
 - **Revive your team:** if nobody helps in time you bleed out, spectate until the next round and lose your gear
@@ -17,7 +17,8 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 - **Bots that play for themselves:** they earn points, open doors, buy guns and perks, repair windows, and join in when a mission needs them
 - **19 missions, six of them for teams:** hold two switches at once, push the bass cabinet together, form a chain. Some must be done before the round ends
 - **Harder with every player**, so four friends still sweat
-- **Four clubs, four bosses:** Berlin techno, drum and bass, electro, rap
+- **Six arenas for Endless, Tour and Duel:** the club, an emergency room, a hangar, a Berlin rooftop, a supermarket at night and a scrapyard
+- **Four music styles, four bosses:** Berlin techno, drum and bass, electro, rap
 - **18 abilities, 6 evolutions, 3 fighters** and permanent upgrades
 - **Online for up to four in every mode except Tour:** send a link or pick an open round from the server list. The party stays together between rounds
 - **Smoke breaks:** grab a cigarette to shoot faster and slow enemies with the smoke, then cough
