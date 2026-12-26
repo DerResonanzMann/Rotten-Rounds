@@ -1,6 +1,6 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=17dba716';
+import{W}from'./sprache.js?v=56835a0d';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -26,7 +26,7 @@ const CLUB={id:'club',name:['Der Club','The Club'],text:['8 Bereiche','8 areas']
  ['container',19.5,23.4,6.2,2.6,0],['tonne',10,9.3,2.4,1.3,0],['tonne',23.6,9.4,2.4,1.3,0],['auto',2.4,21.4,2,4.2,.25],['laterne',12.5,15,.4,.4,0],['laterne',-2,11.4,.4,.4,0],['kisten',24.6,14.6,1.5,1.5,.3],['feuer',9.6,18.8,.8,.8,0],['bank',21.5,17.2,2.4,.7,0],
  ['auto',-22.6,12.8,2,4.2,-.12],['tonne',-10,9.3,2.4,1.3,0],['container',-22.4,23.6,6.2,2.6,0],['laterne',-13,18.4,.4,.4,0],['feuer',-19.6,17.4,.8,.8,0],['kisten',-7.6,24.6,1.5,1.5,.7],['auto',-9.2,14,2,4.2,.05]].map(a=>p_(...a)),
  fass:[[8.2,-12.2],[13.6,6.6],[1,24.2],[-24.6,16.6],[-8.6,-12.4],[12.4,-14.6]],kiste:[[-8.7,5.6],[24.3,2.4],[-13.4,-15.6],[22.5,20],[-15,21.6]],
- stat:[['waffe','smg',-8.8,-7.2],['waffe','schrot',8.2,7.2],['perk','tonic',-25.1,.4],['waffe','magnum',-14.6,7.2],['perk','wind',-25.1,-10.4],['strom','strom',-1.6,-21.2],['turm','turm',-10.6,-21],['waffe','sturm',25.1,.1],['perk','mate',21.4,7.2],['verst','verst',16.8,-21.2],['perk','doppel',24.8,-9.1],['waffe','sniper',25.1,22.7],['minen','minen',-5.1,12],['waffe','mg',-25.1,20.6],['waffe','uzi',-20.6,7.2],['waffe','kurz',-12.8,-10.6],['waffe','ak',-4.2,8.8],['waffe','dmr',8.9,-18.6],['perk','tasche',14.4,-7.3]]};
+ stat:[['waffe','smg',-8.8,-7.2],['waffe','schrot',8.2,7.2],['perk','tonic',-25.1,.4],['waffe','magnum',-14.6,7.2],['perk','wind',-25.1,-10.4],['strom','strom',-1.6,-21.2],['turm','turm',-10.6,-21],['ding','automat',-11.8,7.2],['ding','melder',-25.2,-16.2],['ding','radio',.2,-8.8],['ding','melder',13.4,7.2],['ding','automat',23.4,-21.2],['ding','radio',-1.4,25.2],['ding','melder',-13.8,25.2],['waffe','sturm',25.1,.1],['perk','mate',21.4,7.2],['verst','verst',16.8,-21.2],['perk','doppel',24.8,-9.1],['waffe','sniper',25.1,22.7],['minen','minen',-5.1,12],['waffe','mg',-25.1,20.6],['waffe','uzi',-20.6,7.2],['waffe','kurz',-12.8,-10.6],['waffe','ak',-4.2,8.8],['waffe','dmr',8.9,-18.6],['perk','tasche',14.4,-7.3]]};
 // ---------- Bauplaene. Moebel: [Art, Laenge, Tiefe]. Regeln: rand = an der Wand, mitte = frei stehend, reihe = geordnete Reihen
 const KH={tex:'electro',mu:1,fb:[1.25,1.32,1.30],fw:[1.5,1.62,1.58],lampe:'#e6fff6',nass:.5},MI={tex:'dnb',mu:3,fb:[1,1.03,.92],fw:[.95,1.05,.82],lampe:'#ffe9b8'},UB={tex:'techno',mu:1,fb:[1.05,1.0,.9],fw:[1.15,1.05,.75],lampe:'#fff0c8',nass:.6},SM={tex:'electro',mu:2,fb:[1.4,1.36,1.24],fw:[1.45,1.4,1.3],lampe:'#ffffff',nass:.35},JV={tex:'dnb',mu:3,fb:[1.3,1.36,1.46],fw:[1.3,1.42,1.52],lampe:'#dfe9ff'},AU={tex:'rap',aussen:1,mu:4,lampe:'#9db8ff'};
 const BETT=['bett',1.0,2.2],MS=['schrank',1.4,.6],PF=['pflanze',.7,.7],AK=['schrank2',1.2,.6],MUELL=['tonne',2.4,1.3];
@@ -78,6 +78,8 @@ function baue(P){sd=P.sd;const raum=P.raum,tuer=[],ein=[],prop=[],schon=new Set(
  const legeStat=(id,i,art)=>{const r=raum[i];let l=wand(r,i,1.6,.9,.35).map(([x,z,q])=>({x,z,q,p:stell('_',x,z,1.6,.9,q,i)})).filter(o=>frei(o.p,r,i,1.2)&&stat.every(s=>hyp(s.x-o.x,s.z-o.z)>2.7));if(!l.length)l=wand(r,i,1.6,.9,.35).map(([x,z,q])=>({x,z,q,p:stell('_',x,z,1.6,.9,q,i)})).filter(o=>frei(o.p,r,i,.5)&&stat.every(s=>hyp(s.x-o.x,s.z-o.z)>2.2));if(!l.length)return console.warn('kein Platz',P.id,r.id,id);const o=aus(l);stat.push({art,id,x:o.x,z:o.z,r:i,q:o.q});prop.push({...o.p,o:'_'})};
  for(const k in P.stat)for(const id of P.stat[k])legeStat(id,+k,ART[id]||(PERKS.has(id)?'perk':'waffe'));
  const kiste=[];for(const i of P.kiste){const n=stat.length;legeStat('kiste',i,'kiste');if(stat.length>n){const s=stat.pop();kiste.push([s.x,s.z,s.q])}}
+ // Dinge zum Benutzen: Getraenkeautomat, Radio, Feuermelder
+ {let z=0;const l=raum.map((_,i)=>i).filter(i=>i>0);for(let i=l.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[l[i],l[j]]=[l[j],l[i]]}const D=['automat','melder','radio','melder','automat','melder','radio'];for(const i of l){if(z>=D.length)break;const n=stat.length;legeStat(D[z],i,'ding');if(stat.length>n)z++}}
  raum.forEach((r,i)=>{for(const[o,l,d]of r.randL){const L=wand(r,i,l,d,.12).map(([x,z,q])=>stell(o,x,z,l,d,q,i)).filter(p=>frei(p,r,i,.9));if(L.length)prop.push(aus(L))}});
  const fass=[];for(let v=0;v<200&&fass.length<6;v++){const i=Math.floor(rn()*raum.length),r=raum[i],p={x:r.x0+2+rn()*(r.x1-r.x0-4),z:r.z0+2+rn()*(r.z1-r.z0-4),w:1.3,d:1.3};if(frei(p,r,i,1.4)&&fass.every(f=>hyp(f[0]-p.x,f[1]-p.z)>8))fass.push([+p.x.toFixed(1),+p.z.toFixed(1)])}
  return{...P,raum,tuer,ein,prop:prop.filter(p=>p.o!=='_'),fass,kiste,stat:stat.map(s=>[s.art,s.id,s.x,s.z])}}
@@ -100,3 +102,6 @@ export function arena(i,duell){const A=AR[i-1];sd=i*4177+(duell?9:1);const r=R(A
  const seiten=[[0,-15.75,0],[0,15.75,2],[-11.85,0,1],[11.85,0,3]];for(const[x0,z0,q]of seiten){let t=q%2?-14:-10.5;const ende=-t;while(t<ende){const[o,l,d]=aus(A.rand),T=Math.min(d,1.4);if(q%2?d>1.5&&l>3.4:false){t+=.5;continue}if(t+l>ende+.6){t+=.6;if(t>ende-.7)break;continue}if(rn()<.72)steh(o,q%2?x0+(q===1?-.7+T/2:.7-T/2):t+l/2,q%2?t+l/2:z0+(q===0?-.8+T/2:.8-T/2),l,d,q);t+=l+.5+rn()*1.6}}
  let deckung=[],saeulen=[];if(duell){for(const[o,x,z,l,d,q]of A.deck)steh(o,x,z,l,d,q);deckung=prop.slice(-A.deck.length).map(p=>({x:p.x,z:p.z,w:p.w,d:p.d}))}else{saeulen=SP;for(const[x,z]of SP)steh(A.saeule,x,z,1.24,1.24,0)}
  return{id:A.id,raum:[r],tuer:[],ein:[],prop,fass:[],kiste:[],stat:[],deckung,saeulen}}
+
+// Grundriss fuer die Kartenauswahl
+export const grundriss=nr=>{const l=[CLUB,...PLAN][nr].raum,x0=Math.min(...l.map(r=>r.x0)),z0=Math.min(...l.map(r=>r.z0)),x1=Math.max(...l.map(r=>r.x1)),z1=Math.max(...l.map(r=>r.z1));return{b:[x0,z0,x1-x0,z1-z0],l:l.map(r=>[r.x0,r.z0,r.x1-r.x0,r.z1-r.z0,r.aussen?1:0])}};

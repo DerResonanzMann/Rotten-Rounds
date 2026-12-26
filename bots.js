@@ -1,9 +1,9 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=17dba716';
-import*as K from'./karte.js?v=17dba716';
-import*as Wa from'./waffen.js?v=17dba716';
-import{platzFuer}from'./auftrag.js?v=17dba716';
+import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=56835a0d';
+import*as K from'./karte.js?v=56835a0d';
+import*as Wa from'./waffen.js?v=56835a0d';
+import{platzFuer}from'./auftrag.js?v=56835a0d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*4;
@@ -27,12 +27,12 @@ function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m
  if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='verst'){m.w.up++;m.w.res=Wa.WAFFE[m.w.id].res;m.mag=Wa.magGr(m.w)}if(q.art==='kiste'){const l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));nimm(l[Math.floor(s.rnd()*l.length)])}
  E(s,'botKauft',{x:q.x,z:q.z,art_:q.art})}
 function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
-function erholt(s,m,dt,alle){const nah=alle.some(q=>q!==m&&!q.unten&&hyp(q.x-m.x,q.z-m.z)<1.7),ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt/2.6:-dt*.15),0,1);m.vx=m.vz=0;
+function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).length,nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
  if(ZO){if(!nah)m.blut=(m.blut??Wa.BLUT)-dt;if(m.blut<=0&&!m.geist){m.geist=1;m.gr=s.z.runde;E(s,'botGeist',{name:m.name})}if(m.geist){m.hilfe=0;if(s.z.runde!==m.gr){const g=Math.floor(m.geld/20)*10,alt=m.max-(m.perk.tonic?3:0);neu(m,s);m.geld=g;m.max=alt;m.geist=0;m.gr=m.blut=undefined;m.unten=false;m.hp=m.max;m.x=s.h.x+.6;m.z=s.h.z;Wa.drueck(s,m,.42);m.schutz=3}return}}
  if(m.hilfe>=1){m.blut=undefined;m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;m.sagT=0;sag(s,m,'danke');E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}}
 // Aufgabe waehlen, etwa alle halbe Sekunde
 function plane(s,m,alle,bots){const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>0&&hyp(e.x-m.x,e.z-m.z)<5).length;
- const am=alle.filter(q=>q.unten&&q!==m&&!q.geist).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];if(am&&(nahG<7||m.mut>.7)){const besser=bots.some(b=>b!==m&&!b.unten&&hyp(b.x-am.x,b.z-am.z)<hyp(m.x-am.x,m.z-am.z));if(!besser||am.ich){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}}
+ const am=alle.filter(q=>q.unten&&q!==m&&!q.geist).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];if(am&&(nahG<7||m.mut>.7)){const besser=bots.filter(b=>b!==m&&!b.unten&&hyp(b.x-am.x,b.z-am.z)<hyp(m.x-am.x,m.z-am.z)).length>=(nahG>5?2:1);if(!besser){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}}
  if(!ZO){if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const w=s.rnd()*TAU,r=3+s.rnd()*5;for(let i=0;i<6;i++){const q={x:clamp(s.h.x+Math.sin(w+i)*r,-9,9),z:clamp(s.h.z+Math.cos(w+i)*r,-13,13)};if(SAEULEN.every(p=>hyp(p[0]-q.x,p[1]-q.z)>SR+.7))return{art:'ecke',x:q.x,z:q.z,t:2.5+s.rnd()*4}}return null}
  const A=s.auftrag;if(A){const q=platzFuer(s,m,bots);if(q&&(A.pf||A.art[0]==='k'||m.fleiss>.45||A.t<A.d*.75)){if(m.misA!==A.art){m.misA=A.art;m.sagT=0;sag(s,m,'mission')}const w=(q.platz||0)*2.1+m.mut*3;return{art:'mission',x:q.x+(q.nah?Math.sin(w)*q.nah*.75:0),z:q.z+(q.nah?Math.cos(w)*q.nah*.75:0),fest:1}}}else m.misA='';
  for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
