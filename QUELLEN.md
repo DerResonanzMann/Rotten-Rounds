@@ -1,0 +1,19 @@
+# Quellen
+
+## Musik
+Power Station, Fog Room, Substation: eigens für dieses Spiel produziert.
+Glitch Overdrive, Neural Override: Steven (QuantenBeatz), github.com/MacStenk/quantenbeatz, Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0/). Geändert: auf Schleifen gekürzt, Bässe und Lautheit angehoben.
+Acid, Legends, Hard Mode: HoliznaCC0, CC0
+Final Hour: isaiah658, CC0 (opengameart.org/content/final-hour)
+Drum and Bass: bertsz, CC0 (opengameart.org/content/drum-and-bass)
+Night Prowler: section31, CC0 (opengameart.org/content/night-prowler)
+Vengeance Electro: Of Far Different Nature, CC0 (opengameart.org/content/vengeance-electro)
+
+## Figuren und Bewegungen
+Quaternius: Ultimate Modular Men, Ultimate Modular Women, Universal Animation Library, CC0 (quaternius.com). Geändert: vereinfacht, umgefärbt, Tänze, Masken, Kapuzen, Mäntel und Boxenköpfe ergänzt. Requisiten, Effekte und Hallenkarte sind selbst gebaut.
+
+## Texturen
+Poly Haven, CC0 (polyhaven.com): concrete_floor_worn_001, concrete_wall_008, metal_plate, dark_brick_wall, rubber_tiles, hangar_concrete_floor, factory_brick
+
+## Technik
+three.js 0.180 (MIT), PeerJS 1.5.5 (MIT), Schrift Exo 2 (SIL Open Font License). Lizenztexte in lib/ und schrift/.
