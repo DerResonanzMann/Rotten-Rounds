@@ -10,6 +10,8 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 - **Four clubs, four bosses:** Berlin techno, drum and bass, electro, rap
 - **18 abilities, 6 evolutions, 3 fighters** and permanent upgrades
 - **Co-op for up to four:** host a round, send the link, your friends land straight in it
+- **Smoke breaks:** grab a cigarette to shoot faster and slow enemies with the smoke, then cough
+- **Always find your team:** name and icon above every player, with an arrow at the screen edge
 - **A light show driven by the music:** lamps follow the kick, hats, lead and stabs, and really light up the room
 - **English and German**
 
