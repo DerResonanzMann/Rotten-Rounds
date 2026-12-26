@@ -1,4 +1,4 @@
-import{W}from'./sprache.js?v=b58b3b22';
+import{W}from'./sprache.js?v=342fd22d';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;
@@ -34,17 +34,34 @@ function rufAn(){if(!willRein||!peer||peer.destroyed)return;if(peer.disconnected
   l.on('data',m=>{if(!saal||!m||typeof m!=='object')return;if(m.voll){saal=null;sag('geht nicht',W('Die Runde ist schon voll.','This round is already full.'));return}if(typeof m.q!=='number'||m.q<=(l.q_||0)||!m.a||typeof m.a!=='object')return;l.q_=m.q;const da=new Set(Object.keys(m.a).slice(0,4));for(const k of da){const d={...m.a[k]};d.host=k==='host';setze(k,d)}for(const k of[...saal.p.keys()])if(!da.has(k))saal.p.delete(k);melde()});
   const weg=()=>{if(saal&&!saal.host&&saal.leitung.get('host')===l){saal.leitung.delete('host');willRein=true;frist=Date.now()+25000;setTimeout(rufAn,600)}};l.on('close',weg);l.on('error',weg)}
 export async function beitritt(id,name){const c=sauber(id);if(c.length!==5){sag('geht nicht',W('Der Code hat fünf Zeichen.','The code has five characters.'));throw Error('code')}await verlasse();ziel=code=c;mein=name;versuch=0;frist=Date.now()+90000;willRein=true;sag('verbindet',W('Verbinde mit Runde '+c+' …','Connecting to round '+c+' …'));const r=await neuerPeer();if(r!=='ok'){willRein=false;sag('geht nicht',W('Die Vermittlung antwortet nicht. Prüf dein Internet und versuch es nochmal.','The matchmaking server is not answering. Check your internet and try again.'));throw Error('zu')}rufAn();return true}
-export async function verlasse(){willRein=false;clearInterval(takt);for(const l of saal?.leitung.values()||[])try{l.close()}catch{}saal=null;code='';const p=peer;peer=null;p?.destroy();zustand='bereit';meldung=''}
+export async function verlasse(){if(info)zeigAn(null);willRein=false;clearInterval(takt);for(const l of saal?.leitung.values()||[])try{l.close()}catch{}saal=null;code='';const p=peer;peer=null;p?.destroy();zustand='bereit';meldung=''}
 export const imSaal=()=>!!saal;export const wartet=()=>willRein&&!saal;
 const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},wort=(v,l=14)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,l):'';
 export const kollegen=()=>saal?[...saal.p.values()].slice(0,3).map(p=>({peer:p.peer,name:wort(p.presence.name)||'Raver',host:p.presence.host===true,da:p.updatedAt,p:p.presence})):[];
-export const lobbyStand=()=>{};export const schliesse=()=>{};export const meldeStart=o=>saal?.presence({start:o,w:null});
+export const lobbyStand=o=>saal?.presence(o);export const schliesse=()=>{};export const meldeStart=o=>saal?.presence({start:o,w:null});
 let zuletzt=0;
 // Eigene Figur, Schaden an Gegnern und (nur Gastgeber) der Schnappschuss, rund zehnmal je Sekunde
-export function sende(s,extra,schnapp){const t=performance.now();if(!saal||t-zuletzt<(schnapp?95:70))return false;zuletzt=t;const h=s.h,o={h:[+h.x.toFixed(2),+h.z.toFixed(2),+h.vx.toFixed(1),+h.vz.toFixed(1),+h.blick.toFixed(2),Math.max(0,h.hp),h.max,s.unten?1:0,s.sprung?1:0,+(s.hilfe||0).toFixed(2),s.rauch>0?1:0],held:s.held,...extra};if(schnapp)o.w=schnapp();saal.presence(o);return true}
+export function sende(s,extra,schnapp){const t=performance.now();if(!saal||t-zuletzt<(schnapp?95:70))return false;zuletzt=t;const h=s.h,o={h:[+h.x.toFixed(2),+h.z.toFixed(2),+h.vx.toFixed(1),+h.vz.toFixed(1),+h.blick.toFixed(2),Math.max(0,h.hp),h.max,s.geist?2:s.unten?1:0,s.sprung?1:0,+(s.hilfe||0).toFixed(2),s.rauch>0?1:0,Math.ceil(s.blut??0)],held:s.held,...extra};if(schnapp)o.w=schnapp();saal.presence(o);return true}
 // Schaden wird fortlaufend gezaehlt (Summe je Gegner), damit nichts verloren geht, wenn eine Nachricht ausfaellt
-export function lies(s,summen){const mit={};let welt=null;for(const k of kollegen()){const a=Array.isArray(k.p.h)?k.p.h:null;if(a){const alt=s.koop.mit[k.peer],x=zahl(a[0],-12,12),z=zahl(a[1],-16,16);mit[k.peer]={x:alt?alt.x+(x-alt.x)*.45:x,z:alt?alt.z+(z-alt.z)*.45:z,vx:zahl(a[2],-9,9),vz:zahl(a[3],-9,9),blick:zahl(a[4],-7,7),hp:zahl(a[5],0,100),max:zahl(a[6],1,100),unten:a[7]===1,sprung:a[8]===1,hilfe:zahl(a[9],0,1),rauch:a[10]===1,held:wort(k.p.held,8),name:k.name,f:Array.isArray(k.p.f)?[zahl(k.p.f[0],0,1e6),zahl(k.p.f[1],0,20)|0,zahl(k.p.f[2],-7,7),zahl(k.p.f[3],0,3)|0]:null,pd:k.p.pd&&typeof k.p.pd==='object'&&+k.p.pd.s===summen.start?k.p.pd:null}}
+export function lies(s,summen){const mit={};let welt=null;for(const k of kollegen()){const a=Array.isArray(k.p.h)?k.p.h:null;if(a){const alt=s.koop.mit[k.peer],x=zahl(a[0],-60,60),z=zahl(a[1],-60,60),kurz_=(l,n,m)=>Array.isArray(l)?l.slice(0,n).filter(Array.isArray).map(q=>q.slice(0,m).map(v=>zahl(v,-1e6,1e6))):[];mit[k.peer]={x:alt?alt.x+(x-alt.x)*.45:x,z:alt?alt.z+(z-alt.z)*.45:z,vx:zahl(a[2],-9,9),vz:zahl(a[3],-9,9),blick:zahl(a[4],-7,7),hp:zahl(a[5],0,100),max:zahl(a[6],1,100),unten:a[7]>0,geist:a[7]===2,blut:zahl(a[11],0,99),sprung:a[8]===1,hilfe:zahl(a[9],0,1),rauch:a[10]===1,held:wort(k.p.held,8),name:k.name,f:Array.isArray(k.p.f)?[zahl(k.p.f[0],0,1e6),zahl(k.p.f[1],0,20)|0,zahl(k.p.f[2],-7,7),zahl(k.p.f[3],0,3)|0]:null,pd:k.p.pd&&typeof k.p.pd==='object'&&+k.p.pd.s===summen.start?k.p.pd:null,zw:Array.isArray(k.p.zw)?[zahl(k.p.zw[0],0,2047)|0,k.p.zw[1]?1:0]:null,rp:k.p.rp&&typeof k.p.rp==='object'?k.p.rp:null,tu:kurz_(k.p.tu,2,4),mi:kurz_(k.p.mi,8,2),gr:Array.isArray(k.p.gr)?k.p.gr.slice(0,3).map(v=>zahl(v,-60,1e6)):null}}
   if(k.host&&k.p.w)welt=k.p.w;
   if(s.koop.rolle==='host'&&k.p.d&&typeof k.p.d==='object'){const v=summen[k.peer]??={};for(const id in k.p.d){const n=zahl(k.p.d[id],0,1e6),d=n-(v[id]||0);if(d>0){v[id]=n;const e=s.g.find(q=>q.id%46656===+id);if(e)yieldSchaden.push([e,Math.min(d,400)])}}}}
   s.koop.mit=mit;return welt}
 export const yieldSchaden=[];
+
+// ---------- Server-Browser. Einen eigenen Server gibt es nicht: Einer der oeffentlichen Gastgeber fuehrt die Liste unter einem festen Namen.
+// Faellt er weg, uebernimmt ein anderer. Zwei Listen, damit ein eingeschlafenes Handy nicht alles lahmlegt.
+const LISTE=['strobe-riot-liste-1','strobe-riot-liste-2'],MOD=['endlos','zombie','duell'],CL=['techno','dnb','electro','rap'];
+const putz=e=>e&&typeof e==='object'&&sauber(e.c).length===5?{c:sauber(e.c),name:wort(e.name)||'Raver',m:MOD.includes(e.m)?e.m:'endlos',k:CL.includes(e.k)?e.k:'techno',n:zahl(e.n,1,4)|0}:null;
+let info=null,plaetze=[];
+function platz(nr){const o={debug:0,...window.__peerOpt},P={weg:false,l:new Map(),srv:null,cl:null,verb:null,t:0};const zu=()=>{P.verb=null;P.cl?.destroy();P.cl=null};
+ P.liste=()=>{const j=Date.now();for(const[k,e]of P.l)if(j-e.t>22000)P.l.delete(k);return[...P.l.values()].slice(0,40).map(({t,...e})=>{void t;return e})};
+ const werde=()=>{if(P.weg)return;const p=new window.Peer(LISTE[nr],o);p.on('open',()=>{if(P.weg)return p.destroy();P.srv=p});p.on('connection',l=>{l.on('data',m=>{if(!m||typeof m!=='object')return;const e=putz(m.e);if(e&&P.l.size<60)P.l.set(e.c,{...e,t:Date.now()});if(m.f)try{l.send({l:P.liste()})}catch{}if(m.x)P.l.delete(sauber(m.x))})});p.on('error',()=>{if(P.srv!==p){p.destroy()}else{P.srv=null;p.destroy()}});p.on('disconnected',()=>{if(P.srv===p){P.srv=null;p.destroy()}})};
+ const rufe=()=>{const p=P.cl=new window.Peer(o);p.on('open',()=>{const l=p.connect(LISTE[nr],{serialization:'json'});l?.on('open',()=>{P.verb=l;melde_()});l?.on('close',zu)});p.on('error',()=>{zu();if(!P.weg)setTimeout(werde,300+Math.random()*2500)});p.on('disconnected',()=>{if(!P.verb)zu()})};
+ const melde_=()=>{if(P.verb?.open&&info)try{P.verb.send({e:info})}catch{}};
+ P.tick=()=>{if(P.weg)return;if(P.srv){if(info)P.l.set(info.c,{...info,t:Date.now()});return}if(P.verb?.open)return melde_();if(!P.cl||Date.now()-P.t>16000){zu();P.t=Date.now();rufe()}};
+ P.ende=()=>{P.weg=true;try{P.verb?.send({x:info?.c})}catch{}setTimeout(()=>{zu();P.srv?.destroy()},150)};P.tick();return P}
+setInterval(()=>{for(const p of plaetze)p.tick()},5000);
+export const oeffentlich=()=>!!info;
+export function zeigAn(e){if(!e){for(const p of plaetze)p.ende();plaetze=[];info=null;return}info={...e,c:code};if(!plaetze.length)hol().then(()=>{if(info&&!plaetze.length)plaetze=[platz(0),platz(1)]}).catch(()=>{})}
+export async function suche(){await hol();const o={debug:0,...window.__peerOpt},alle=new Map();await Promise.all(LISTE.map(id=>new Promise(ok=>{const p=new window.Peer(o);let f=0;const zu=()=>{if(f++)return;p.destroy();ok()};setTimeout(zu,8000);p.on('error',zu);p.on('open',()=>{const l=p.connect(id,{serialization:'json'});l?.on('open',()=>l.send({f:1}));l?.on('data',m=>{if(Array.isArray(m?.l))for(const x of m.l.slice(0,40)){const e=putz(x);if(e)alle.set(e.c,e)}zu()})})})));return[...alle.values()]}

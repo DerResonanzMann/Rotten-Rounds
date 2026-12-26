@@ -1,5 +1,6 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=b58b3b22';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=342fd22d';
+import*as K from'./karte.js?v=342fd22d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -9,14 +10,14 @@ export const WAFFE={
  sturm:{name:'Sturmgewehr',dmg:5.6,t:.105,mag:30,res:210,lade:1.8,streu:.04,n:1,w:12.5,durch:1,preis:1800,form:1},
  magnum:{name:'Magnum',dmg:16,t:.4,mag:6,res:54,lade:1.6,streu:.012,n:1,w:12.5,durch:2,preis:1400,form:0},
  sniper:{name:'Scharfschützengewehr',dmg:40,t:.95,mag:5,res:40,lade:2.2,streu:0,n:1,w:16,durch:6,preis:1600,form:2},
- mg:{name:'Schweres MG',dmg:5.2,t:.065,mag:100,res:300,lade:3.6,streu:.1,n:1,w:12,durch:1,preis:0,form:2,lahm:.84},
+ mg:{name:'Schweres MG',dmg:5.2,t:.065,mag:100,res:300,lade:3.6,streu:.1,n:1,w:12,durch:1,preis:3500,form:2,lahm:.84},
  tesla:{name:'Tesla-Kanone',dmg:20,t:.42,mag:14,res:70,lade:2,streu:0,n:1,w:10,durch:0,preis:0,form:2,kette:6}};
 export const WL=Object.keys(WAFFE);
 export const PERK={tonic:{name:'Bass Tonic',text:'Drei Batterien mehr',preis:2500,farbe:'#ff3b52'},mate:{name:'Turbo Mate',text:'Lädt doppelt so schnell nach, läuft schneller',preis:2000,farbe:'#3dff8a'},doppel:{name:'Double Drop',text:'Schießt viel schneller',preis:2000,farbe:'#ffc93f'},wind:{name:'After Hour',text:'Steht einmal von selbst wieder auf',preis:1500,farbe:'#59e6ff'}};
 export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht','#ff3b52'],doppelt:['Doppelte Punkte','#ffc93f'],bombe:['Kabumm','#ff7a1f'],herz:['Voll geladen','#59e6ff']};
-export const PREIS={kiste:950,verst:5000};
-// Wo im Zombie-Modus was steht
-export const STATION=[{art:'waffe',id:'schrot',x:-10.7,z:-8.5},{art:'waffe',id:'smg',x:10.7,z:-8.5},{art:'waffe',id:'sturm',x:-10.7,z:8.5},{art:'waffe',id:'magnum',x:10.7,z:8.5},{art:'waffe',id:'sniper',x:-5.5,z:-14.7},{art:'verst',id:'verst',x:5.5,z:-14.7},{art:'perk',id:'tonic',x:-10.7,z:.6},{art:'perk',id:'mate',x:10.7,z:.6},{art:'perk',id:'doppel',x:-5.5,z:14.6},{art:'perk',id:'wind',x:5.5,z:14.6},{art:'kiste',id:'kiste',x:0,z:14.6}];
+export const PREIS={kiste:950,verst:5000,turm:1500,minen:800};
+// Zombie-Modus: was wo steht. e = braucht Strom
+export const STATION=[{art:'waffe',id:'smg',x:-8.8,z:-7.2},{art:'waffe',id:'schrot',x:8.2,z:7.2},{art:'perk',id:'tonic',x:-25.1,z:.4,e:1},{art:'waffe',id:'magnum',x:-14.6,z:7.2},{art:'perk',id:'wind',x:-25.1,z:-10.4,e:1},{art:'strom',id:'strom',x:-1.6,z:-21.2},{art:'turm',id:'turm',x:-10.6,z:-21,e:1},{art:'waffe',id:'sturm',x:25.1,z:.1},{art:'perk',id:'mate',x:21.4,z:7.2,e:1},{art:'verst',id:'verst',x:16.8,z:-21.2,e:1},{art:'perk',id:'doppel',x:24.8,z:-9.1,e:1},{art:'waffe',id:'sniper',x:25.1,z:22.7},{art:'minen',id:'minen',x:-5.1,z:12},{art:'waffe',id:'mg',x:-25.1,z:20.6},...K.KISTENORT.map(([x,z],i)=>({art:'kiste',id:'kiste',x,z,nr:i}))].map(q=>({...q,r:K.raumVon(q.x,q.z)}));
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5]];
@@ -27,14 +28,14 @@ export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.4*w.up));
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
 export function ausruesten(s){s.w={l:[neueWaffe('pistole')],i:0,lad:0,cd:0,n:0,wi:0};s.ziel={x:0,z:0,an:false,hilf:true};s.kisteT=24;s.kisten=[];s.pd={};
- if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:4,spT:0};s.geld=500;s.perk={};s.drops=[];s.macht={insta:0,doppelt:0};s.kiste=null;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
+ if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);s.perk={};s.drops=[];s.macht={insta:0,doppelt:0};s.kiste=null;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
  if(DUELL(s)){s.d={nr:0,pause:0,st:{},ziel:5,aus:0};s.autos=[];s.deckung=DECKUNG;s.h.max=s.h.hp=100;s.truhe=0;s.bl={}}}
 
 // ---------- Strahl gegen Saeulen, Deckung und Autos. Liefert die freie Strecke.
-export function frei_(s,x,z,w,L,autos){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
+export function frei_(s,x,z,w,L,autos,geh){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
  const kreis=(cx,cz,r)=>{const dx=cx-x,dz=cz-z,t=dx*vx+dz*vz;if(t<0)return 1e9;const q=dx*dx+dz*dz-t*t;return q>r*r?1e9:Math.max(0,t-Math.sqrt(r*r-q))};
  for(const p of SAEULEN){const t=kreis(p[0],p[1],SR);if(t<b)b=t}
- for(const k of s.deckung||[]){const hx=k.w/2,hz=k.d/2;let t0=0,t1=b;for(const[o,v,h]of[[x-k.x,vx,hx],[z-k.z,vz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
+ for(const k of s.deckung||[]){if(k.fen&&!geh)continue;const hx=k.w/2,hz=k.d/2;let t0=0,t1=b;for(const[o,v,h]of[[x-k.x,vx,hx],[z-k.z,vz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
  if(autos)for(const k of s.autos)if(k.zust===0){const t=kreis(k.x,k.z,.95);if(t<b){b=t;a=k}}
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
@@ -49,11 +50,14 @@ export function nimm(s,id,voll=true){const W=s.w,da=W.l.findIndex(w=>w.id===id);
 const kraft=s=>ZOMBIE(s)?1/1.15:.4*(1+s.zeit/170);
 export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv(s),A=WAFFE[w.id];
  if(W.lad>0){W.lad-=dt;if(W.lad<=0){const n=Math.min(magGr(w)-w.mag,w.ewig?999:w.res);w.mag+=n;if(!w.ewig)w.res-=n;E(s,'geladen',{})}}
- if(s.unten||!(z.x||z.z)){W.zielt=0;return}
+ if(s.unten||!(z.x||z.z)){W.zielt=0;W.trifft=0;return}
  let wi=Math.atan2(z.x,z.z);
  // Zielhilfe fuer den Daumen: rastet leicht auf den naechsten sichtbaren Gegner ein
  if(z.hilf){let b=DUELL(s)?.13:.24,r=null;const l=DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g;for(const e of l){if(e.hp<=0)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5)continue;const k=Math.abs(dreh(Math.atan2(e.x-h.x,e.z-h.z),wi));if(k<Math.min(b,.1+.9/d)&&sicht(s,h,e)){b=k;r=Math.atan2(e.x-h.x,e.z-h.z)}}if(r!==null)wi+=dreh(r,wi)*.85}
- W.wi=wi;W.zielt=.25;h.blick=wi;if(!z.an||s.sprung||W.cd>0||W.lad>0||DUELL(s)&&s.d.pause>0)return;
+ W.wi=wi;W.zielt=.25;h.blick=wi;
+ // Liegt die Ziellinie auf einem Gegner? Mit dem Daumen wird nur dann geschossen, sonst schaut man sich einfach um.
+ {const vx=Math.sin(wi),vz=Math.cos(wi),L=frei_(s,h.x,h.z,wi,A.w)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&t<b+(e.r||.4)&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+.24+t*.012){b=t;ok=1}}W.trifft=ok;W.weit=b}
+ if(!z.an||z.hilf&&!W.trifft||s.sprung||W.cd>0||W.lad>0||DUELL(s)&&s.d.pause>0)return;
  if(w.mag<1){if(!nachladen(s)){W.cd=.35;E(s,'leer',{});if(!NEU(s)&&W.l.length>1){W.l.splice(W.i,1);W.i=0}}return}
  w.mag--;W.n++;W.cd=A.t/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1));feuer(s,h.x,h.z,wi,w,true)}
 // Ein Schuss, auch fuer Mitspieler und Bot (dann nur Bild und Ton)
@@ -70,33 +74,90 @@ export function feuer(s,x,z,wi,w,echt,streu=0){const A=WAFFE[w.id];E(s,'abzug',{
 export function messer(s){const h=s.h;let b=1.35,z=null;for(const e of s.g)if(e.hp>0&&e.alter>.4){const d=hyp(e.x-h.x,e.z-h.z)-e.r;if(d<b&&(s.w.zielt<=0||Math.abs(dreh(Math.atan2(e.x-h.x,e.z-h.z),h.blick))<1.2)){b=d;z=e}}if(!z)return false;E(s,'messer',{x:h.x,z:h.z,w:Math.atan2(z.x-h.x,z.z-h.z)});schaden(s,z,(s.macht.insta>0?999:9+s.z.runde),'messer');return true}
 // ---------- Zombies
 export const zTempo=(id,r)=>{const k=((id*7919)%100)/100,q=Math.min(1,(r-1)/11);return k<q*.85?(k<q*.45-.12?3.55:2.65)+Math.min(.5,r*.02):1.25+k*.5};
+export const zLauf=(s,e)=>(e.art==='zfett'?1.8:e.art==='zkrabb'?3.3:e.art==='zspuck'?2:e.art==='zknall'?2.7:zTempo(e.id%46656,s.z.runde))*(s.z.wild?1.25:1)*(s.z.rest<1&&s.g.length<5?1.35:1);
 const zHP=r=>r<10?12+(r-1)*7:68*1.11**(r-9);
+export const BOSSRUNDE=r=>r>=8&&(r-8)%7===0;
 export const anzahl=(r,n)=>Math.min(110,Math.round((5+r*3+r*r*.12)*(1+.55*(n-1))));
-function rand_(s){for(let i=0;i<30;i++){const w=s.rnd()*4|0,x=w<2?(w?1:-1)*(FELD.x-.2):(s.rnd()*2-1)*(FELD.x-.5),z=w<2?(s.rnd()*2-1)*(FELD.z-.5):(w-2?1:-1)*(FELD.z-.2);let d=hyp(x-s.h.x,z-s.h.z);if(s.koop)for(const m of Object.values(s.koop.mit))d=Math.min(d,hyp(x-m.x,z-m.z));if(d>5.5&&(d<15||i>20)&&frei(x,z))return[x,z]}return[s.h.x>0?-10:10,s.h.z>0?-14:14]}
+const leute=s=>[...(s.unten?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[])];
+export const ort=K.ort;
 export function geldFuer(s,n){s.geld+=n*(s.macht.doppelt>0?2:1);s.punkte+=n}
-export function zTod(s,e){geldFuer(s,e.art==='zfett'?500:50);if(s.drops.length<2&&s.rnd()<.032){const l=Object.keys(DROP);s.drops.push({art:l[Math.floor(s.rnd()*l.length)],x:e.x,z:e.z,t:0})}}
-export function zombie(s,dt){if(s.z.runde!==s.z.alt){s.z.alt=s.z.runde;const p=s.w.l.find(w=>w.id==='pistole');if(p)p.res=Math.max(p.res,WAFFE.pistole.res)}const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruhe+=dt;
- // Erholung: kurz nicht getroffen, dann laedt eine Batterie nach der anderen auf
+const SERIE={25:'gran',50:'turm',90:'minen',140:'bombe'};
+export function zTod(s,e,q){geldFuer(s,e.art==='boss'?1500:e.art==='zfett'?500:50);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(s.drops.length<2&&s.rnd()<.032){const l=Object.keys(DROP);s.drops.push({art:l[Math.floor(s.rnd()*l.length)],x:e.x,z:e.z,t:0})}
+ if(e.art==='zknall')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.18})}
+function gib(s,p){if(p==='gran')s.eq.gran=Math.min(6,s.eq.gran+2);if(p==='turm')s.eq.turm=Math.min(3,s.eq.turm+1);if(p==='minen')s.eq.mine=Math.min(9,s.eq.mine+3);if(p==='bombe')bombe(s)}
+function bombe(s){for(const e of[...s.g])if(e.hp>0)schaden(s,e,e.art==='zfett'?60:e.art==='boss'?120:9999,'bombe');geldFuer(s,400);E(s,'grosseBombe',{x:s.h.x,z:s.h.z})}
+// Einstieg waehlen: offen, erreichbar und in der Naehe eines Spielers
+function einstieg(s,art){const f=s.z.feld;if(!f)return 0;let sum=0;const l=[];K.EIN.forEach((e,i)=>{if(!s.z.da.has(e.r)||art!=='zkrabb'&&art!=='zombie'&&e.art==='decke'||(art==='zfett')&&e.art!=='loch'&&e.art!=='fenster')return;const d=f[K.zelle(e.x+(e.nx||0),e.z+(e.nz||0))];if(d>34||d<2)return;const g=(art==='zkrabb'&&e.art==='decke'?5:e.art==='decke'?.35:1)/(1+d*.12);l.push([i,g]);sum+=g});let q=s.rnd()*sum;for(const[i,g]of l)if((q-=g)<=0)return i;return l[0]?.[0]??0}
+export function zNeu(s,art){const i=einstieg(s,art),n=K.EIN[i],b=n.art==='fenster'||n.art==='loch',e=spawn(s,art,n.x-(b?n.nx*.8:0),n.z-(b?n.nz*.8:0));e.ein=i;e.hp=e.max=Math.round(zHP(s.z.runde)*(art==='zfett'?8:art==='zkrabb'?.6:art==='zknall'?.8:1)*(s.z.wild?1.2:1));e.zust=b?s.z.bretter[i]>0?'reiss':'klett':n.art==='gully'?'steigt':'faellt';e.t=EINT[e.zust];return e}
+const EINT={reiss:1.2,klett:.9,steigt:1.2,faellt:.75};
+// Hereinkommen: Bretter abreissen, klettern, aus dem Gully steigen, von der Decke fallen
+export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;if(e.ein===undefined){let b=1e9;K.EIN.forEach((n,i)=>{const d=hyp(n.x-e.x,n.z-e.z);if(d<b){b=d;e.ein=i}})}
+ const n=K.EIN[e.ein],gast=s.koop?.rolle==='gast';e.lauf=0;if(n.nx!==undefined)e.blick=Math.atan2(n.nx,n.nz);
+ if(z==='klett'){const k=1-clamp(e.t/EINT.klett,0,1),d=-.8+1.9*k;e.x=n.x+n.nx*d;e.z=n.z+n.nz*d}
+ if(e.t<=0){if(z==='reiss'){if(gast){e.t=.5;return true}s.z.bretter[e.ein]=Math.max(0,s.z.bretter[e.ein]-1);E(s,'brett',{x:n.x,z:n.z});if(s.z.bretter[e.ein]<1){e.zust='klett';e.t=EINT.klett}else e.t=1.1}else{if(z==='faellt')E(s,'plumps',{x:e.x,z:e.z});e.zust='komm';e.t=0}}
+ return true}
+export function weg(s,e,Z,gx,gz,d){if((e.skT=(e.skT||0)-1)<0){e.skT=14+(e.id%9);e.frei=d<13&&sicht(s,e,Z)}if(e.frei||!s.z.feld)return[gx,gz];return K.richtung(s,Z.obj?s.z.feldO||s.z.feld:s.z.feld,e.x,e.z)||[gx,gz]}
+// Schutz-Mission: Zombies in der Naehe gehen auf das Geraet los
+export function zZiel(s,e,Z){const A=s.auftrag;if(A?.art!=='zschutz')return Z;const p=A.p[0],a=hyp(p.x-e.x,p.z-e.z),b=hyp(Z.x-e.x,Z.z-e.z);return(e.id%3&&a<16||a<b)&&b>1.6?Object.assign(p,{obj:1,vx:0,vz:0}):Z}
+export function zHau(s,Z,e){if(!Z.obj||s.koop?.rolle==='gast')return;Z.f=Math.max(0,Z.f-(dickZ(e)?.09:.03));E(s,'objAua',{x:Z.x,z:Z.z})}
+const dickZ=e=>e.art==='zfett'||e.art==='boss';
+function vorrat(w){w.mag=magGr(w);w.res=Math.round(WAFFE[w.id].res*(1+.4*w.up))}
+const kistenNr=s=>(Math.floor(Math.max(0,s.z.runde-1)/3)*2)%5;
+export const da_=(s,q)=>q.art!=='kiste'||q.nr===kistenNr(s);
+export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruhe+=dt;
+ if(Z.runde!==Z.alt){Z.alt=Z.runde;const p=s.w.l.find(w=>w.id==='pistole');if(p)p.res=Math.max(p.res,WAFFE.pistole.res);if(Z.runde>1)s.eq.gran=Math.min(6,s.eq.gran+2);s.repG=0;if(s.geist)zurueck(s)}
+ if((Z.feT=(Z.feT||0)-dt)<=0){Z.feT=.34;const l=leute(s);if(l.length)Z.feld=K.feld(s,l);Z.feldO=s.auftrag?.art==='zschutz'?K.feld(s,s.auftrag.p):null}
  if(s.ruhe>4.5&&h.hp<h.max&&!s.unten){s.reg=(s.reg||0)+dt;if(s.reg>1.3){s.reg=0;h.hp++}}
  for(const k in s.macht)if(s.macht[k]>0)s.macht[k]-=dt;
- if(!gast){if(Z.pause>0){Z.pause-=dt;if(Z.pause<=0){Z.runde++;Z.ges=Z.rest=anzahl(Z.runde,spieler(s));Z.fett=Z.runde%5===0?Math.ceil(Z.runde/5):0;Z.spT=.5;E(s,'runde',{n:Z.runde})}}
-  else{const mx=Math.min(38,16+Z.runde+4*(spieler(s)-1));if(Z.rest>0&&s.g.length<mx&&(Z.spT-=dt)<=0){Z.spT=Math.max(.12,1.25-Z.runde*.09);const[x,z]=rand_(s),fett=Z.fett>0&&Z.rest<Z.ges*.7;const e=spawn(s,fett?'zfett':'zombie',x,z);if(fett)Z.fett--;e.hp=e.max=Math.round(zHP(Z.runde)*(fett?9:1));Z.rest--}
-   for(const e of s.g)if(e.hp>0){const l=[h,...(s.koop?Object.values(s.koop.mit):[])];if(l.every(m=>hyp(m.x-e.x,m.z-e.z)>17)){[e.x,e.z]=rand_(s);e.alter=0}}
-   if(Z.rest<1&&!s.g.length){Z.pause=9;E(s,'rundeEnde',{n:Z.runde})}}}
- // Fallengelassenes
- for(const p of s.drops){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1.1){p.t=99;E(s,'drop',{art_:p.art,x:p.x,z:p.z});if(p.art==='muni')for(const w of s.w.l){w.mag=magGr(w);w.res=Math.round(WAFFE[w.id].res*(1+.4*w.up))}if(p.art==='insta')s.macht.insta=18;if(p.art==='doppelt')s.macht.doppelt=22;if(p.art==='herz')h.hp=h.max;if(p.art==='bombe'){for(const e of [...s.g])if(e.hp>0)schaden(s,e,e.art==='zfett'?60:9999,'bombe');geldFuer(s,400)}}}s.drops=s.drops.filter(p=>p.t<20);
- // Kaufen: welche Station ist in Reichweite?
- s.nah=null;if(!s.unten){let b=1.75;for(const q of STATION){const d=hyp(q.x-h.x,q.z-h.z);if(d<b){b=d;s.nah=q}}}
- if(s.kiste){s.kiste.t+=dt;if(s.kiste.t>12)s.kiste=null}}
-export function preis(s,q){if(!q)return 0;if(q.art==='waffe'){const w=s.w.l.find(w=>w.id===q.id);return w?Math.round(WAFFE[q.id].preis*(w.up?1.5:.5)/50)*50:WAFFE[q.id].preis}if(q.art==='perk')return s.perk[q.id]?0:PERK[q.id].preis;if(q.art==='verst'){const w=aktiv(s);return w.up>2?0:PREIS.verst*(w.up+1)}return s.kiste?0:PREIS.kiste}
-export function kaufe(s){const q=s.nah;if(!q||s.unten)return false;const p=preis(s,q),h=s.h;if(q.art==='perk'&&s.perk[q.id]||q.art==='verst'&&aktiv(s).up>2)return false;
+ if(!gast){if(Z.pause>0){Z.pause-=dt;if(Z.pause<=0){Z.runde++;Z.wild=0;Z.ges=Z.rest=anzahl(Z.runde,spieler(s));Z.fett=Z.runde>5&&Z.runde%3===0?Math.ceil(Z.runde/8):0;Z.boss=BOSSRUNDE(Z.runde)?1:0;Z.spT=.5;E(s,'runde',{n:Z.runde,boss:Z.boss})}}
+  else{const r=Z.runde,mx=Math.min(38,14+r+4*(spieler(s)-1));
+   if(Z.boss&&Z.rest<Z.ges*.7&&Z.feld){Z.boss=0;const[x,z]=K.ort(s,6,14,.9);s.bossArt=['techno','rap','dnb','electro'][Math.floor((r-8)/7)%4];s.warte=1.8;const b=s.boss=spawn(s,'boss',x,z);b.hp=b.max=Math.round(zHP(r)*30*(1+.5*(spieler(s)-1)));E(s,'boss',{x,z})}
+   if(Z.rest>0&&s.g.length<mx&&(Z.spT-=dt)<=0&&Z.feld){Z.spT=Math.max(.14,1.2-r*.085);const q=s.rnd(),art=Z.fett>0&&Z.rest<Z.ges*.7?'zfett':r>2&&q<.13?'zkrabb':r>4&&q<.22?'zknall':r>5&&q<.32?'zspuck':'zombie';if(art==='zfett')Z.fett--;zNeu(s,art);Z.rest--}
+   // Wer festhaengt oder zu weit weg ist, kommt an einer anderen Stelle neu herein
+   for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){e.fT=(e.fT||0)+dt;if(e.fT>5){const w=hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3));e.fT=0;const f=Z.feld?.[K.zelle(e.x,e.z)]??0;if(w<.7&&f>3||f>46){const i=einstieg(s,e.art),n=K.EIN[i];Object.assign(e,{x:n.x,z:n.z,ein:i,alter:0,zust:n.art==='gully'?'steigt':n.art==='decke'?'faellt':'klett',skT:0});e.t=EINT[e.zust]}e.fx=e.x;e.fz=e.z}}
+   if(s.boss&&s.warte<=0){const e=s.boss;e.fT=(e.fT||0)+dt;if(e.fT>5){e.fT=0;if(hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3))<.6&&hyp(e.x-h.x,e.z-h.z)>5){[e.x,e.z]=K.ort(s,4,9,.6);E(s,'plumps',{x:e.x,z:e.z})}e.fx=e.x;e.fz=e.z}}
+   if(Z.rest<1&&!s.g.length&&!Z.boss){Z.pause=10;Z.wild=0;E(s,'rundeEnde',{n:r})}}mission(s,dt)}
+ for(const p of s.drops){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1.1){p.t=99;E(s,'drop',{art_:p.art,x:p.x,z:p.z});if(p.art==='muni')s.w.l.forEach(vorrat);if(p.art==='insta')s.macht.insta=18;if(p.art==='doppelt')s.macht.doppelt=22;if(p.art==='herz')h.hp=h.max;if(p.art==='bombe')bombe(s)}}s.drops=s.drops.filter(p=>p.t<20);
+ // Was ist in Reichweite? Tueren zuerst, dann Stationen
+ s.nah=null;if(!s.unten){let b=2;K.TUER.forEach((t,i)=>{if(K.offen(s,i))return;const d=hyp(t.x-h.x,t.z-h.z);if(d<b){b=d;s.nah={art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis}}});if(!s.nah)for(const q of STATION){if(!da_(s,q))continue;const d=hyp(q.x-h.x,q.z-h.z);if(d<b){b=d;s.nah=q}}}
+ if(s.kiste){s.kiste.t+=dt;if(s.kiste.t>12)s.kiste=null}
+ flicken(s,dt);bauten(s,dt)}
+// Bretter flicken: einfach daneben stehen
+function flicken(s,dt){if(s.unten)return;let k=-1;K.EIN.forEach((n,i)=>{if((n.art==='fenster'||n.art==='loch')&&s.z.bretter[i]<5&&hyp(n.x+n.nx*.8-s.h.x,n.z+n.nz*.8-s.h.z)<1.35&&!s.g.some(e=>e.ein===i&&e.zust==='klett'))k=i});s.flickt=k;if(k<0){s.flT=0;return}if((s.flT=(s.flT||0)+dt)>.75){s.flT=0;s.z.bretter[k]++;s.rep[k]=(s.rep[k]||0)+1;if((s.repG=(s.repG||0)+10)<=150)geldFuer(s,10);E(s,'brettRein',{x:K.EIN[k].x,z:K.EIN[k].z})}}
+// Granaten, Geschuetze, Minen. Jeder rechnet seine eigenen.
+export function granate(s){if(s.unten||s.eq.gran<1||s.wurf.length>2)return false;const h=s.h,w=s.w.zielt>0?s.w.wi:h.blick,L=Math.max(.4,Math.min(6.8,frei_(s,h.x,h.z,w,7.3)[0]-.4));s.eq.gran--;s.gn++;const g={x0:h.x,z0:h.z,x:h.x+Math.sin(w)*L,z:h.z+Math.cos(w)*L,t:0};s.wurf.push(g);s.gLetzt=[s.gn,+g.x.toFixed(1),+g.z.toFixed(1)];E(s,'wurfG',{x:h.x,z:h.z});return true}
+export function stelle(s){if(s.unten)return false;const h=s.h,w=s.w.zielt>0?s.w.wi:h.blick,p={x:h.x+Math.sin(w)*1.1,z:h.z+Math.cos(w)*1.1};drueck(s,p,.45);if(!sicht(s,h,p)){p.x=h.x;p.z=h.z}if(s.eq.turm>0){s.eq.turm--;s.turm.push({x:p.x,z:p.z,w,mun:100,cd:.6,n:0});if(s.turm.length>2)s.turm.shift();E(s,'gestellt',{x:p.x,z:p.z,art_:'turm'});return true}if(s.eq.mine>0){s.eq.mine--;s.minen.push({x:p.x,z:p.z,t:0});if(s.minen.length>8)s.minen.shift();E(s,'gestellt',{x:p.x,z:p.z,art_:'mine'});return true}return false}
+function bumm(s,x,z,r,n){E(s,'explosionG',{x,z,r});for(const e of[...s.g])if(e.hp>0){const d=hyp(e.x-x,e.z-z);if(d<r+e.r)schaden(s,e,n*(1-.45*d/(r+e.r)),'gran')}for(const a of s.autos)if(a.zust===0&&hyp(a.x-x,a.z-z)<r)s.triffAuto=a}
+function bauten(s,dt){const r=s.z.runde;for(const g of s.wurf){g.t+=dt/.75;if(g.t>=1){g.weg=1;bumm(s,g.x,g.z,3.5,55+17*r)}}s.wurf=s.wurf.filter(g=>!g.weg);
+ for(const m of s.minen){m.t+=dt;if(m.t>.7&&s.g.some(e=>e.hp>0&&e.zust==='komm'&&hyp(e.x-m.x,e.z-m.z)<1.25)){m.weg=1;bumm(s,m.x,m.z,3.1,45+16*r)}}s.minen=s.minen.filter(m=>!m.weg);
+ for(const t of s.turm){t.cd-=dt;let b=9.5,z=null;if((t.su=(t.su||0)-dt)<=0||!t.z_||t.z_.hp<=0){t.su=.25;for(const e of s.g)if(e.hp>0&&e.alter>.4){const d=hyp(e.x-t.x,e.z-t.z);if(d<b&&sicht(s,t,e)){b=d;z=e}}t.z_=z}z=t.z_;if(z){const w=Math.atan2(z.x-t.x,z.z-t.z);t.w+=dreh(w,t.w)*Math.min(1,dt*11);if(t.cd<=0&&Math.abs(dreh(w,t.w))<.2){t.cd=.11;t.mun--;t.n++;E(s,'turmSchuss',{x:t.x,z:t.z,w:t.w,x1:z.x,z1:z.z});schaden(s,z,4.5+r*.8,'turm');if(t.mun<1){t.weg=1;E(s,'turmLeer',{x:t.x,z:t.z})}}}}s.turm=s.turm.filter(t=>!t.weg)}
+// ---------- Missionen: tauchen irgendwo in den offenen Bereichen auf. Der Gastgeber rechnet.
+const MIS={zhalten:50,zschutz:42,zrepa:70,zsammel:55,zjagd:45};
+function mission(s,dt){const A=s.auftrag,alle=leute(s);if(!A){if(s.z.runde<2||s.z.pause>0||(s.z.misT-=dt)>0)return;const l=Object.keys(MIS).filter(k=>k!==s.z.misAlt),a=l[Math.floor(s.rnd()*l.length)],n=a==='zrepa'||a==='zsammel'?3:a==='zjagd'?0:1,p=[];for(let i=0;i<n;i++){let q;for(let v=0;v<12;v++){q=K.ort(s,4,30,.7);if(p.every(o=>hyp(o.x-q[0],o.z-q[1])>5))break}p.push({x:q[0],z:q[1],f:a==='zschutz'?1:0})}s.z.misAlt=a;s.auftrag={art:a,t:MIS[a],d:MIS[a],p,id:0};if(a==='zjagd'){const e=zNeu(s,'zfett');e.elite=1;e.hp=e.max=Math.round(e.hp*1.6);s.auftrag.id=e.id}E(s,'auftrag',{name:a});return}
+ A.t-=dt;let ok=false,aus=A.t<=0;if(A.art==='zjagd')ok=!s.g.some(e=>e.id===A.id);else if(A.art==='zschutz'){ok=aus&&A.p[0].f>0;if(A.p[0].f<=0){aus=true;ok=false}}
+ else{for(const q of A.p){const r=A.art==='zhalten'?2.8:1.4,da=alle.some(m=>hyp(m.x-q.x,m.z-q.z)<r),v=q.f;q.f=clamp(q.f+(da?dt/(A.art==='zhalten'?14:A.art==='zrepa'?3:.15):A.art==='zhalten'&&q.f<1?-dt*.04:0),0,1);if(v<1&&q.f>=1)E(s,'punkt',{x:q.x,z:q.z})}ok=A.p.every(q=>q.f>=1)}
+ if(ok){s.auftrag=null;s.z.misT=38+s.rnd()*25;s.lohnNr=(s.lohnNr||0)+1;zLohn(s)}else if(aus){if(A.art==='zjagd'){const e=s.g.find(e=>e.id===A.id);if(e)e.elite=0}s.auftrag=null;s.z.misT=38+s.rnd()*25;s.z.wild=1;E(s,'wild',{})}}
+export function zLohn(s){const r=s.z.runde,l=['muni','gran','turm','minen','doppelt'];if(s.z.strom&&Object.keys(PERK).some(k=>!s.perk[k]))l.push('perk','perk');if(aktiv(s).up<3&&r>4)l.push('verst');const p=l[Math.floor(s.rnd()*l.length)];let text='';geldFuer(s,400+100*r);if(p==='muni')s.w.l.forEach(vorrat);if(p==='doppelt')s.macht.doppelt=30;if(p==='perk'){const k=Object.keys(PERK).filter(k=>!s.perk[k]);text=k[Math.floor(s.rnd()*k.length)];perkAn(s,text)}if(p==='verst'){aktiv(s).up++;vorrat(aktiv(s))}gib(s,p);s.marken+=4;if(!s.unten)s.h.hp=s.h.max;E(s,'zLohn',{art_:p,k:text,x:s.h.x,z:s.h.z})}
+function perkAn(s,k){s.perk[k]=1;if(k==='tonic'){s.h.max+=3;s.h.hp=s.h.max}if(k==='wind')s.zweite++}
+// ---------- Am Boden, ausbluten, zuschauen, zurueckkommen
+export const BLUT=35;
+export function blute(s,dt,hilft){s.blut??=BLUT;if(!hilft)s.blut-=dt;if(s.blut<=0&&!s.geist){s.geist=1;s.blut=undefined;s.hilfe=0;E(s,'geist',{x:s.h.x,z:s.h.z})}}
+function zurueck(s){const h=s.h,l=s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[],q=l[0]||{x:0,z:3};s.geist=s.unten=0;s.blut=undefined;if(s.perk.tonic)h.max-=3;if(s.perk.wind&&s.zweite>0)s.zweite--;s.perk={};s.w.l=[neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.eq={gran:2,turm:0,mine:0};s.geld=Math.floor(s.geld/20)*10;s.serie=0;h.hp=h.max;h.x=q.x+.6;h.z=q.z+.4;drueck(s,h,.42);h.schutz=3;s.hilfe=0;E(s,'zurueck',{x:h.x,z:h.z})}
+// ---------- Kaufen
+export function preis(s,q){if(!q)return 0;if(q.art==='tuer')return q.preis;if(q.art==='strom')return 0;if(q.art==='turm'||q.art==='minen')return PREIS[q.art];if(q.art==='waffe'){const w=s.w.l.find(w=>w.id===q.id);return w?Math.round(WAFFE[q.id].preis*(w.up?1.5:.5)/50)*50:WAFFE[q.id].preis}if(q.art==='perk')return s.perk[q.id]?0:PERK[q.id].preis;if(q.art==='verst'){const w=aktiv(s);return w.up>2?0:PREIS.verst*(w.up+1)}return s.kiste?0:PREIS.kiste}
+// Warum geht der Kauf nicht? '' = geht
+export function sperre(s,q){if(q.e&&!s.z.strom)return'strom';if(q.art==='strom'&&s.z.strom||q.art==='perk'&&s.perk[q.id]||q.art==='verst'&&aktiv(s).up>2||q.art==='turm'&&s.eq.turm>2||q.art==='minen'&&s.eq.mine>6)return'voll';return''}
+export function oeffne(s,i){if(K.offen(s,i))return;s.z.tuer|=1<<i;K.boxen(s);const t=K.TUER[i];E(s,'tuerAuf',{x:t.x,z:t.z,i})}
+export function stromAn(s){if(s.z.strom)return;s.z.strom=1;E(s,'strom',{x:s.h.x,z:s.h.z})}
+export function kaufe(s){const q=s.nah;if(!q||s.unten)return false;const w_=sperre(s,q),p=preis(s,q);if(w_){if(w_==='strom')E(s,'keinStrom',{});return false}
  if(q.art==='kiste'&&s.kiste){if(s.kiste.t<2.4)return false;nimm(s,s.kiste.id);s.kiste=null;E(s,'gekauft',{x:q.x,z:q.z,art_:'nimm'});return true}
  if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;
- if(q.art==='waffe')nimm(s,q.id);
- if(q.art==='perk'){s.perk[q.id]=1;if(q.id==='tonic'){h.max+=3;h.hp=h.max}if(q.id==='wind')s.zweite++}
- if(q.art==='verst'){const w=aktiv(s);w.up++;w.mag=magGr(w);w.res=Math.round(WAFFE[w.id].res*(1+.4*w.up));s.w.lad=0}
- if(q.art==='kiste'){const l=WL.filter(k=>k!=='pistole'&&!s.w.l.some(w=>w.id===k)),g=l.flatMap(k=>k==='tesla'?[k]:[k,k]);s.kiste={t:0,id:g[Math.floor(s.rnd()*g.length)]}}
+ if(q.art==='tuer'){s.wunsch[0]|=1<<q.i;oeffne(s,q.i);return true}if(q.art==='strom'){s.wunsch[1]=1;stromAn(s);return true}
+ if(q.art==='waffe')nimm(s,q.id);if(q.art==='perk')perkAn(s,q.id);if(q.art==='turm'||q.art==='minen')gib(s,q.art);
+ if(q.art==='verst'){const w=aktiv(s);w.up++;vorrat(w);s.w.lad=0}
+ if(q.art==='kiste'){const l=WL.filter(k=>k!=='pistole'&&!s.w.l.some(w=>w.id===k)),g=l.flatMap(k=>k==='tesla'?[k]:[k,k]);s.kiste={t:0,id:g[Math.floor(s.rnd()*g.length)],nr:q.nr}}
  E(s,'gekauft',{x:q.x,z:q.z,art_:q.art,id:q.id});return true}
+export const felder=art=>{const z=art==='zombie';FELD.x=z?60:11;FELD.z=z?60:15;SAEULEN.length=0;if(!z)SAEULEN.push([-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4])};
 
 // ---------- Duell: wer zuletzt steht, holt den Punkt. Der Gastgeber zaehlt.
 export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=START[platz_%4];D.nr=nr;D.pause=2.2;D.aus=0;h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.hp=h.max=100;h.schutz=2.2;h.ladung=2;h.blick=p[1]>0?Math.PI:0;s.unten=0;s.sprung=null;s.rauch=s.husten=0;const id=RUNDENWAFFE[(nr-1)%RUNDENWAFFE.length];s.w.l=id==='pistole'?[neueWaffe('pistole')]:[neueWaffe(id),neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.w.cd=.3;E(s,'duellRunde',{n:nr,w:id,x:h.x,z:h.z})}
@@ -123,12 +184,12 @@ function botFeuer(s,m,w,streu){m.mag--;m.n++;m.wi=w;feuer(s,m.x,m.z,w,m.w,false,
 export function botsSchritt(s,dt){for(const k in s.bots){const m=s.bots[k];m.cd-=dt;m.dash-=dt;m.schutz=Math.max(0,m.schutz-dt);const A=WAFFE[m.w.id];if(m.lad>0&&(m.lad-=dt)<=0)m.mag=A.mag;if(m.mag<1&&m.lad<=0)m.lad=A.lade;if(DUELL(s))bot(s,m,dt,k);else helfer(s,m,dt)}}
 // Mitspieler-Bot: bleibt in deiner Naehe, haelt Abstand zu Gegnern, schiesst und hilft auf
 function helfer(s,m,dt){const alle=[{x:s.h.x,z:s.h.z,unten:s.unten,ich:1},...Object.values(s.koop.mit)];
- if(m.unten){const nah=alle.some(q=>q!==m&&!q.unten&&!q.bot&&hyp(q.x-m.x,q.z-m.z)<1.7)||alle.some(q=>q.bot&&q!==m&&!q.unten&&hyp(q.x-m.x,q.z-m.z)<1.3);m.hilfe=clamp(m.hilfe+(nah?dt/2.6:-dt*.15),0,1);m.vx=m.vz=0;if(m.hilfe>=1){m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}return}
+ if(m.unten){const nah=alle.some(q=>q!==m&&!q.unten&&!q.bot&&hyp(q.x-m.x,q.z-m.z)<1.7)||alle.some(q=>q.bot&&q!==m&&!q.unten&&hyp(q.x-m.x,q.z-m.z)<1.3);m.hilfe=clamp(m.hilfe+(nah?dt/2.6:-dt*.15),0,1);m.vx=m.vz=0;if(ZOMBIE(s)){if(!nah)m.blut=(m.blut??BLUT)-dt;if(m.blut<=0&&!m.geist){m.geist=1;E(s,'botGeist',{name:m.name})}if(m.geist){m.hilfe=0;if(s.z.runde!==m.gr){if(m.gr===undefined)m.gr=s.z.runde;else{m.geist=0;m.gr=m.blut=undefined;m.unten=false;m.hp=m.max;m.x=s.h.x+.6;m.z=s.h.z;drueck(s,m,.42);m.schutz=3}}return}}if(m.hilfe>=1){m.blut=undefined;m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}return}
  m.ruhe=(m.ruhe||0)+dt;if(m.ruhe>6&&m.hp<m.max){m.hp++;m.ruhe=3}
  if(ZOMBIE(s)){const id=['pistole','smg','smg','sturm','sturm','schrot','mg'][Math.min(6,Math.floor(s.z.runde/2))];if(m.w.id!==id){m.w=neueWaffe(id);m.mag=WAFFE[id].mag}m.w.up=s.z.runde>13?2:s.z.runde>8?1:0}
  const A=WAFFE[m.w.id];let b=1e9,z=null,fx=0,fz=0;for(const e of s.g){if(e.hp<=0||e.alter<.4)continue;const dx=e.x-m.x,dz=e.z-m.z,d=hyp(dx,dz)||1;if(d<b){b=d;z=e}if(d<3){fx-=dx/d*(3-d);fz-=dz/d*(3-d)}}
- const hilf=alle.find(q=>q.unten&&q!==m);if((m.gehJ-=dt)<=0){m.gehJ=1.2+s.rnd();const w=s.rnd()*TAU;m.ox=Math.sin(w)*2.6;m.oz=Math.cos(w)*2.6}
- const zx=hilf?hilf.x+.7:s.h.x+(m.ox||0),zz=hilf?hilf.z:s.h.z+(m.oz||0),q=hyp(zx-m.x,zz-m.z);let gx=(zx-m.x)/(q||1)*(q>.5?1:0),gz=(zz-m.z)/(q||1)*(q>.5?1:0);if(!hilf||b<1.3){gx+=fx*.9;gz+=fz*.9}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
+ const hilf=alle.find(q=>q.unten&&q!==m&&!q.geist&&!(q.ich&&s.geist));if((m.gehJ-=dt)<=0){m.gehJ=1.2+s.rnd();const w=s.rnd()*TAU;m.ox=Math.sin(w)*2.6;m.oz=Math.cos(w)*2.6}
+ const zx=hilf?hilf.x+.7:s.h.x+(m.ox||0),zz=hilf?hilf.z:s.h.z+(m.oz||0),q=hyp(zx-m.x,zz-m.z);let gx=(zx-m.x)/(q||1)*(q>.5?1:0),gz=(zz-m.z)/(q||1)*(q>.5?1:0);if(ZOMBIE(s)&&q>1){if((m.fT=(m.fT||0)-dt)<=0){m.fT=.5;m.dir=sicht(s,m,{x:zx,z:zz})?null:K.feld(s,[hilf||s.h])}if(m.dir){const w=K.richtung(s,m.dir,m.x,m.z);if(w){gx=w[0];gz=w[1]}}if(q>24&&!hilf){m.x=s.h.x+.5;m.z=s.h.z+.5;drueck(s,m,.42)}}if(!hilf||b<1.3){gx+=fx*.9;gz+=fz*.9}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
  m.vx+=(gx*4.5-m.vx)*Math.min(1,dt*9);m.vz+=(gz*4.5-m.vz)*Math.min(1,dt*9);koerper(s,m,dt);
  const soll=z&&b<A.w?Math.atan2(z.x-m.x,z.z-m.z):hyp(m.vx,m.vz)>.4?Math.atan2(m.vx,m.vz):m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*9);
  if(z&&b<A.w&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.25&&sicht(s,m,z)){m.cd=A.t*1.7;botFeuer(s,m,m.blick,.06);s.vonBot=1;const l=s.koop.rolle;const g=s.geld,pu=s.punkte;schaden(s,z,A.dmg*(A.n>1?A.n*.6:1)*(1+1.5*(m.w.up||0))*kraft(s)*.7,'koop');if(ZOMBIE(s)){s.geld=g;s.punkte=pu}s.vonBot=0;void l}}

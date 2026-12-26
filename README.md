@@ -7,16 +7,20 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 ## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
 
 - **Endless and Tour:** survive as long as you can, or fight through six waves to the boss
-- **Zombies:** round after round, earn points, buy guns off the wall, four perks, a random gun box and an amplifier for your weapon
+- **Zombies:** a run-down club with eight areas, indoors and out. Buy doors open, switch the power on, board up windows, get perks and guns, and take on random missions
+- **They come from everywhere:** windows, holes in the walls, manholes and the ceiling, with several zombie types and boss rounds
+- **Gear and kill streaks:** grenades, mines and an auto turret with 100 rounds
+- **Revive your team:** if nobody helps in time you bleed out, spectate until the next round and lose your gear
 - **Duel:** 1v1 or free-for-all with cover, last one standing scores, first to five wins
 - **Eight guns you aim yourself**, from pistol to Tesla Cannon
 - **Bots:** add one to three bots in any mode, solo or online
 - **Four clubs, four bosses:** Berlin techno, drum and bass, electro, rap
 - **18 abilities, 6 evolutions, 3 fighters** and permanent upgrades
-- **Online for up to four in every mode except Tour:** host a round, send the link, your friends land straight in it
+- **Online for up to four in every mode except Tour:** send a link or pick an open round from the server list. The party stays together between rounds
 - **Smoke breaks:** grab a cigarette to shoot faster and slow enemies with the smoke, then cough
 - **Always find your team:** name and icon above every player, with an arrow at the screen edge
 - **A light show driven by the music:** lamps follow the kick, hats, lead and stabs, and really light up the room
+- **Portrait or landscape:** just turn your phone
 - **English and German**
 
 > ⚠️ Contains flashing lights. You can turn off the strobe in the settings.
@@ -26,17 +30,19 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 | | Phone | PC |
 |---|---|---|
 | Move | drag on the left | WASD |
-| Aim and shoot | drag the crosshair | mouse, left click |
+| Aim and shoot | drag the crosshair, fires when the line is on an enemy | mouse, left click |
 | Dash | lightning button | space |
 | Reload / switch gun | buttons | R / Q |
-| Buy (Zombies) | white button | E |
+| Buy, repair (Zombies) | white button | E |
+| Grenade | grenade button | G |
+| Place turret or mine | button | T |
 | Overload (Endless, Tour) | yellow button | E or right click |
 
 **Tip for iPhone:** Share → Add to Home Screen, and it opens in full screen like an app.
 
 ## Play online
 
-*Online → Host a round → pick a mode and bots → Send invite.* Devices find each other through the free [PeerJS](https://peerjs.com) service and then play directly with each other. The host needs to keep the game open. Some mobile networks block direct connections; the same Wi-Fi usually works best.
+*Online → Host a round → pick a mode and bots → Send invite.* Devices find each other through the free [PeerJS](https://peerjs.com) service and then play directly with each other. Set the round to *Public* and it shows up in the list of open rounds, with your name and code visible to everyone. The host needs to keep the game open. Some mobile networks block direct connections; the same Wi-Fi usually works best.
 
 ## Run it locally
 
