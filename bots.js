@@ -1,9 +1,9 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=56835a0d';
-import*as K from'./karte.js?v=56835a0d';
-import*as Wa from'./waffen.js?v=56835a0d';
-import{platzFuer}from'./auftrag.js?v=56835a0d';
+import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=cb4eb327';
+import*as K from'./karte.js?v=cb4eb327';
+import*as Wa from'./waffen.js?v=cb4eb327';
+import{platzFuer}from'./auftrag.js?v=cb4eb327';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*4;
