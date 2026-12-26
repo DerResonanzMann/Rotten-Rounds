@@ -1,9 +1,9 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=d48aa41e';
-import*as K from'./karte.js?v=d48aa41e';
-import*as Wa from'./waffen.js?v=d48aa41e';
-import{platzFuer}from'./auftrag.js?v=d48aa41e';
+import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=d48aa41f';
+import*as K from'./karte.js?v=d48aa41f';
+import*as Wa from'./waffen.js?v=d48aa41f';
+import{platzFuer}from'./auftrag.js?v=d48aa41f';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*4;
@@ -35,7 +35,7 @@ function plane(s,m,alle,bots){const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>
  const am=alle.filter(q=>q.unten&&q!==m&&!q.geist).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];if(am&&(nahG<7||m.mut>.7)){const besser=bots.some(b=>b!==m&&!b.unten&&hyp(b.x-am.x,b.z-am.z)<hyp(m.x-am.x,m.z-am.z));if(!besser||am.ich){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}}
  if(!ZO){if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const w=s.rnd()*TAU,r=3+s.rnd()*5;for(let i=0;i<6;i++){const q={x:clamp(s.h.x+Math.sin(w+i)*r,-9,9),z:clamp(s.h.z+Math.cos(w+i)*r,-13,13)};if(SAEULEN.every(p=>hyp(p[0]-q.x,p[1]-q.z)>SR+.7))return{art:'ecke',x:q.x,z:q.z,t:2.5+s.rnd()*4}}return null}
  const A=s.auftrag;if(A){const q=platzFuer(s,m,bots);if(q&&(A.pf||A.art[0]==='k'||m.fleiss>.45||A.t<A.d*.75)){if(m.misA!==A.art){m.misA=A.art;m.sagT=0;sag(s,m,'mission')}const w=(q.platz||0)*2.1+m.mut*3;return{art:'mission',x:q.x+(q.nah?Math.sin(w)*q.nah*.75:0),z:q.z+(q.nah?Math.cos(w)*q.nah*.75:0),fest:1}}}else m.misA='';
- for(const p of s.drops)if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
+ for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
  const ruhig=s.z.pause>0||nahG<(m.geld>7000?14:m.geld>3500?8:m.geld>1800?6:4);if(ruhig){if(m.ziel?.art==='kauf'&&!m.ziel.fertig&&m.geld>=(m.ziel.p||0))return m.ziel;const q=einkauf(s,m);if(q&&!bots.some(b=>b!==m&&b.ziel?.art==='kauf'&&b.ziel.st.id===q.id&&(q.art==='tuer'||q.art==='strom')))return{art:'kauf',st:q,x:q.x,z:q.z}}
  if(ruhig){let b=null,g=13;K.EIN.forEach((e,i)=>{if(e.art!=='fenster'&&e.art!=='loch'||s.z.bretter[i]>3||!s.z.da.has(e.r))return;const x=e.x+e.nx*.9,z=e.z+e.nz*.9,w=hyp(x-m.x,z-m.z)*(1.4-m.fleiss*.6)+(bots.some(b=>b!==m&&b.ziel?.i===i)?9:0);if(w<g){g=w;b={art:'brett',i,x,z,fest:1}}});if(b)return b}
  // Eigene Stellung in einem offenen Bereich, nicht am Rockzipfel. Spaet im Spiel rueckt man zusammen.
@@ -61,7 +61,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  if(dz_<1.35&&m.dash<=0&&nah>2&&s.rnd()<dt*5){m.dash=5+s.rnd()*3;m.spr=.13;const w=Math.atan2(fx,fz)+(s.rnd()-.5)*.8;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=Math.max(m.schutz,.2);E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.5,z1:m.z+Math.cos(w)*2.5,fremd:1})}m.sprung=m.spr>0;
  // Haengen geblieben? Neu planen
  if(l>.3&&hyp(m.x-(m.ax??1e3),m.z-(m.az??1e3))<.25){if((m.hT=(m.hT||0)+dt)>1.6){m.hT=0;m.ziel=null;m.zT=0;if(ZO&&hyp(m.x-s.h.x,m.z-s.h.z)>8&&!Wa.sicht(s,m,s.h)){const[x,y]=K.ort(s,3,9,.4);if((m.fest_=(m.fest_||0)+1)>3){m.x=x;m.z=y;m.fest_=0}}}}else{m.hT=0;m.ax=m.x;m.az=m.z}
- koerper(s,m,dt);for(const p of s.drops)if(hyp(p.x-m.x,p.z-m.z)<1&&p.t<90){Wa.sammle?.(s,p,m)}
+ koerper(s,m,dt);for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<1&&p.t<90){Wa.sammle?.(s,p,m)}
  // Waffe waehlen und zielen wie ein Mensch: Reaktionszeit, leichtes Zittern, Feuerstoesse
  const A=Wa.WAFFE[m.w.id];if(m.mag<1&&m.lad<=0){const j=m.l.findIndex((w,i)=>i!==m.wi_&&(w.id==='pistole'||w.mag+w.res>0));if(m.w.id!=='pistole'&&m.w.res<=0&&ZO)wechsel(m,Math.max(0,j));else if(dz_<3&&m.l[0].mag>0&&m.wi_>0)wechsel(m,0);else{m.lad=A.lade*tempoLade(m);if(nah>4)sag(s,m,'lade')}}
  else if(m.mag<Wa.magGr(m.w)*.4&&dz_>8&&m.lad<=0&&(m.w.res>0||m.w.id==='pistole'))m.lad=A.lade*tempoLade(m);
