@@ -7,9 +7,13 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 ## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
 
 - **Endless and Tour:** survive as long as you can, or fight through six waves to the boss
+- **Zombies:** round after round, earn points, buy guns off the wall, four perks, a random gun box and an amplifier for your weapon
+- **Duel:** 1v1 or free-for-all with cover, last one standing scores, first to five wins
+- **Eight guns you aim yourself**, from pistol to Tesla Cannon
+- **Bots:** add one to three bots in any mode, solo or online
 - **Four clubs, four bosses:** Berlin techno, drum and bass, electro, rap
 - **18 abilities, 6 evolutions, 3 fighters** and permanent upgrades
-- **Co-op for up to four:** host a round, send the link, your friends land straight in it
+- **Online for up to four in every mode except Tour:** host a round, send the link, your friends land straight in it
 - **Smoke breaks:** grab a cigarette to shoot faster and slow enemies with the smoke, then cough
 - **Always find your team:** name and icon above every player, with an arrow at the screen edge
 - **A light show driven by the music:** lamps follow the kick, hats, lead and stabs, and really light up the room
@@ -21,17 +25,18 @@ A 3D action game set in a techno club. It runs right in your browser, on phone a
 
 | | Phone | PC |
 |---|---|---|
-| Move | touch and drag | WASD |
-| Dash | lightning button | space or click |
-| Overload | yellow button | E or right click |
-
-You shoot automatically. Running smoothly builds focus, dashing at the last moment gives you a counter.
+| Move | drag on the left | WASD |
+| Aim and shoot | drag the crosshair | mouse, left click |
+| Dash | lightning button | space |
+| Reload / switch gun | buttons | R / Q |
+| Buy (Zombies) | white button | E |
+| Overload (Endless, Tour) | yellow button | E or right click |
 
 **Tip for iPhone:** Share → Add to Home Screen, and it opens in full screen like an app.
 
-## Co-op
+## Play online
 
-*Co-op → Host a round → Send invite.* Devices find each other through the free [PeerJS](https://peerjs.com) service and then play directly with each other. The host needs to keep the game open. Some mobile networks block direct connections; the same Wi-Fi usually works best.
+*Online → Host a round → pick a mode and bots → Send invite.* Devices find each other through the free [PeerJS](https://peerjs.com) service and then play directly with each other. The host needs to keep the game open. Some mobile networks block direct connections; the same Wi-Fi usually works best.
 
 ## Run it locally
 
@@ -43,7 +48,7 @@ Then open http://localhost:8000. No build step: plain JavaScript, [three.js](htt
 
 ## Deutsch
 
-3D-Actionspiel im Technoclub, direkt im Browser, fürs Handy und den PC. Allein oder zu viert: *Co-op → Runde eröffnen → Einladung schicken*, und deine Freunde landen direkt in deiner Runde. Die Sprache stellst du in den Einstellungen um. Achtung: Das Spiel enthält flackerndes Licht, Strobo lässt sich abschalten.
+3D-Actionspiel im Technoclub, direkt im Browser, fürs Handy und den PC. Allein oder zu viert: *Online → Runde eröffnen → Einladung schicken*, und deine Freunde landen direkt in deiner Runde. Die Sprache stellst du in den Einstellungen um. Achtung: Das Spiel enthält flackerndes Licht, Strobo lässt sich abschalten.
 
 ## Credits
 

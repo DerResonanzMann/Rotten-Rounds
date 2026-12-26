@@ -8,10 +8,13 @@ LADEN:{leben:['Extra Battery','+1 battery at the start'],schaden:['Overvoltage',
 HELDEN:{blitz:['Bolt','Balanced. Starts with Laser Eyes.'],klinge:['Blade','Dash hits twice as hard, one battery less.'],nova:['Nova','Two more batteries and the Bass Cannon, but slower.']},
 PHASEN:{blackout:['Blackout','Lights out. Watch for their eyes.'],tanzboden:['Hot Floor','Glowing tiles are about to blow.'],gitter:['Laser Grid','Dash through the lasers.'],strobo:['Slow Motion','They only move on the beat.']},
 AUFTRAG:{amps:['Power the Amps!','Stand at each of the three light pillars.'],kurier:['Catch the Courier!','He carries tokens and is about to run.'],halten:['Hold the Zone!','Stay in the circle until it is full.']},
+WAFFE:{pistole:['Pistol'],smg:['SMG'],schrot:['Shotgun'],sturm:['Assault Rifle'],magnum:['Magnum'],sniper:['Sniper Rifle'],mg:['Heavy MG'],tesla:['Tesla Cannon']},
+PERK:{tonic:['Bass Tonic','Three more batteries'],mate:['Turbo Mate','Reload twice as fast, run faster'],doppel:['Double Drop','Shoot much faster'],wind:['After Hour','Get back up once on your own']},
+DROP:{muni:['Max Ammo'],insta:['Insta-Kill'],doppelt:['Double Points'],bombe:['Kaboom'],herz:['Full Charge']},
 CLUB:{techno:['Bunker 9','Berlin Techno','The Bouncer'],dnb:['The Cellar','Drum and Bass','The Bass Beast'],electro:['Voltage','Industrial and Electro','The Disco Titan'],rap:['Block 13','Rap and Hip-Hop','Big Boss']}};
 const DE={};let ziel=null;
 // Texte stecken an verschiedenen Stellen der Tabellen: ort liest und schreibt sie
-const ORT={KARTEN:[[0,1,2]],EVO:[[1,2]],LADEN:[[0,1]],HELDEN:[['name','text']],PHASEN:[[0,1]],AUFTRAG:[[0,1]],CLUB:[['name','art','boss']]};
+const ORT={KARTEN:[[0,1,2]],EVO:[[1,2]],LADEN:[[0,1]],HELDEN:[['name','text']],PHASEN:[[0,1]],AUFTRAG:[[0,1]],WAFFE:[['name']],PERK:[['name','text']],DROP:[[0]],CLUB:[['name','art','boss']]};
 export function binde(t){ziel=t;for(const n in EN){DE[n]={};for(const k in EN[n])DE[n][k]=ORT[n][0].map(o=>t[n][k][o])}setz(lang)}
 export function setz(l){lang=l;try{localStorage.setItem('kurzschluss-sprache',l)}catch{}const Q=l==='de'?DE:EN;for(const n in EN)for(const k in EN[n])ORT[n][0].forEach((o,i)=>{ziel[n][k][o]=Q[n][k][i]});
  document.documentElement.lang=l;for(const e of document.querySelectorAll('[data-en]')){e.dataset.de??=e.textContent;e.textContent=e.dataset[l]}for(const e of document.querySelectorAll('[data-en-l]')){const a=e.placeholder!==undefined&&e.tagName==='INPUT'?'placeholder':'aria-label';e.dataset.deL??=e.getAttribute(a);e.setAttribute(a,l==='de'?e.dataset.deL:e.dataset.enL);if(a==='placeholder')e.setAttribute('aria-label',e.placeholder)}}
