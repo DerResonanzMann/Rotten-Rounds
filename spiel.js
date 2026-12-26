@@ -1,9 +1,9 @@
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js';
-import * as Ton from './ton.js';
-import * as Netz from './netz.js';
-import * as Sp from './sprache.js';
-import * as Wa from './waffen.js';
+import * as L from './logik.js?v=b58b3b22';
+import * as Ton from './ton.js?v=b58b3b22';
+import * as Netz from './netz.js?v=b58b3b22';
+import * as Sp from './sprache.js?v=b58b3b22';
+import * as Wa from './waffen.js?v=b58b3b22';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;

@@ -6,12 +6,12 @@ let studio=null;const LEER='0'.repeat(16);
 const FX={"klick":[0.0,0.059],"zu":[0.0793,0.09],"tab":[0.1893,0.05],"nein":[0.2593,0.27],"kauf":[0.5493,0.703],"los":[1.2725,1.493],"stufe":[2.7856,1.614],"wahl":[4.4198,0.647],"evo":[5.0869,2.71],"bereit":[7.8168,1.139],"herz":[8.9758,0.716],"sieg":[9.7118,2.175],"ende":[11.9073,1.921],"kippe":[13.848,1.161],"husten":[15.0291,0.857],"laser":[15.906,0.11],"zap0":[16.036,0.15],"zap1":[16.206,0.15],"zap2":[16.376,0.15],"dash":[16.546,0.26],"tod":[16.826,0.13],"tod1":[16.976,0.13],"tod2":[17.126,0.13],"note":[17.276,0.803],"treff":[18.0992,0.06],"welle":[18.1792,0.768],"explosion":[18.9675,1.584],"kurzschluss":[20.5711,2.077],"schlag":[22.6682,0.823],"aua":[23.5107,0.34],"schuss":[23.8707,0.17],"bruell":[24.0607,2.458],"alarm":[26.5384,1.085],"licht":[27.6439,1.108],"perle":[28.7722,0.06],"s_pistole":[28.8522,0.503],"s_smg":[29.3755,0.343],"s_schrot":[29.7386,0.966],"s_sturm":[30.7247,0.457],"s_magnum":[31.2019,1.059],"s_sniper":[32.2804,1.59],"s_mg":[33.8909,0.396],"s_tesla":[34.3068,0.856],"laden":[35.1828,0.25],"geladen":[35.4528,0.19],"leer":[35.6628,0.04],"messer":[35.7228,0.17],"zombie":[35.9128,0.26],"stoehn":[36.1928,2.296],"runde":[38.5089,2.518],"kiste_":[41.0471,2.579]},VOR=.5;
 let ac,aus,musik,sieb,bauch,fx,an=true,sprite=null,lied=null,puffer={},quelle=null,start0=0,stufe=0,dumpf=false,letzte={},stimmen=0;const roh={};
 const hol=(k,u)=>roh[k]??=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete roh[k];return null});
-export function vorladen(id){hol('fx','ton/effekte.wav');if(!id)return;if(TITEL[id].spuren)for(const k of SP)hol(id+'_'+k,`musik/${id}_${k}.mp3`);else hol(id,`musik/${id}.mp3`)}
+export function vorladen(id){hol('fx','ton/effekte.wav?v=b58b3b22');if(!id)return;if(TITEL[id].spuren)for(const k of SP)hol(id+'_'+k,`musik/${id}_${k}.mp3`);else hol(id,`musik/${id}.mp3`)}
 export function start(){
   if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
     ac=new A({latencyHint:'interactive'});aus=ac.createGain();aus.gain.value=an?.9:0;const k=ac.createDynamicsCompressor();k.threshold.value=-6;k.ratio.value=8;k.attack.value=.004;k.release.value=.15;aus.connect(k);k.connect(ac.destination);
     sieb=ac.createBiquadFilter();sieb.type='lowpass';sieb.frequency.value=20000;sieb.Q.value=.7;bauch=ac.createBiquadFilter();bauch.type='lowshelf';bauch.frequency.value=150;musik=ac.createGain();musik.gain.value=.95;musik.connect(bauch);bauch.connect(sieb);sieb.connect(aus);fx=ac.createGain();fx.gain.value=.5;fx.connect(aus);
-    hol('fx','ton/effekte.wav').then(a=>a&&ac.decodeAudioData(a.slice(0))).then(b=>sprite=b).catch(()=>{})}
+    hol('fx','ton/effekte.wav?v=b58b3b22').then(a=>a&&ac.decodeAudioData(a.slice(0))).then(b=>sprite=b).catch(()=>{})}
   if(ac.state!=='running')ac.resume?.();
 }
 export async function spiele(id){
