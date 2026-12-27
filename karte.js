@@ -1,6 +1,6 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{lokal,drin,weg,umriss}from'./form.js?v=08424a3a';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=08424a3a';
+import{lokal,drin,weg,umriss}from'./form.js?v=20f3df30';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=20f3df30';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -11,7 +11,9 @@ export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saa
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;Q=new Int32Array(GX*GZ);
  // Waende: Kanten aller Raeume in Ein-Meter-Stuecken sammeln, damit gemeinsame Waende nur einmal vorkommen
  const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}
- WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}if(art!=='arena')for(const r of RAUM)if(r.eigen)WAND.push(...r.eigen);KANTE=K.kante||[]}
+ WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}if(art!=='arena')for(const r of RAUM)if(r.eigen)WAND.push(...r.eigen);KANTE=K.kante||[];MISO=K.miso||[]}
+// Hebel, Sicherungskaesten und Druckplatten der Karte. sx/sz = wo man davor steht
+export let MISO=[];export const misoBei=(x,z)=>MISO.find(o=>Math.abs(o.sx-x)<.2&&Math.abs(o.sz-z)<.2);
 // Schraege Raender einer Arena: [nx,nz,d], alles mit x*nx+z*nz>d liegt draussen
 export let KANTE=[];export const klemm=(p,m=0)=>{for(const[a,b,d]of KANTE){const q=p.x*a+p.z*b-d+m;if(q>0){p.x-=a*q;p.z-=b*q}}return p}
 // Duell: jede Runde andere Deckung, auf allen Geraeten gleich (Saat vom Start der Party und Rundennummer)

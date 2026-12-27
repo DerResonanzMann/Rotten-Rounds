@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=08424a3a';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=08424a3a';
+import{W}from'./sprache.js?v=20f3df30';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=20f3df30';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -102,9 +102,16 @@ function baue(P){sd=P.sd;const raum=P.raum,tuer=[],ein=[],prop=[],schon=new Set(
  const fass=[];for(let v=0;v<200&&fass.length<6;v++){const i=Math.floor(rn()*raum.length),r=raum[i],p={x:r.x0+2+rn()*(r.x1-r.x0-4),z:r.z0+2+rn()*(r.z1-r.z0-4),w:1.3,d:1.3};if(frei(p,r,i,1.4)&&fass.every(f=>hyp(f[0]-p.x,f[1]-p.z)>8))fass.push([+p.x.toFixed(1),+p.z.toFixed(1)])}
  return{...P,raum,tuer,ein,prop:prop.filter(p=>p.o!=='_'),fass,kiste,stat:stat.map(s=>[s.art,s.id,s.x,s.z])}}
 {const T=CLUB.tuer.map(t=>[t.a,t.b]),d=tiefe(CLUB.raum.length,T),wo=(x,z)=>CLUB.raum.findIndex(r=>x>=r.x0-.6&&x<=r.x1+.6&&z>=r.z0-.6&&z<=r.z1+.6),l=CLUB.stat.filter(q=>q[0]==='waffe').sort((a,b)=>d[wo(a[2],a[3])]-d[wo(b[2],b[3])]);const im0=l.filter(q=>d[wo(q[2],q[3])]===0);im0[0][1]='wueste';im0.slice(1).forEach(q=>{q[0]=q[1]='platte'});l.filter(q=>q[0]==='waffe').slice(1).forEach((q,i)=>q[1]=STARK[1+i])}
-const fertig=[CLUB];
+// ---------- Feste Missionsorte: Hebel und Sicherungskaesten an den Waenden, Druckplatten im Boden. Jede Karte hat sie immer an derselben Stelle.
+function missOrte(k){const l=[];sd=(k.sd||4711)*7+13;for(let i=0;i<4;i++)rn();const nah_=(L,x,z,g)=>L.some(o=>hyp((Array.isArray(o)?o[0]:o.x)-x,(Array.isArray(o)?o[1]:o.z)-z)<g),stat=k.stat.map(s=>[s[2],s[3]]),bel=(a,m)=>k.prop.some(p=>p.w&&a[1]>p.x-p.w/2-m&&a[0]<p.x+p.w/2+m&&a[3]>p.z-p.d/2-m&&a[2]<p.z+p.d/2+m);
+ k.raum.forEach((r,i)=>{const gr=(r.x1-r.x0)*(r.z1-r.z0),W_=[];for(const[v,c,a,b,n,q]of[[1,r.x0,r.z0,r.z1,1,1],[1,r.x1,r.z0,r.z1,-1,3],[0,r.z0,r.x0,r.x1,1,0],[0,r.z1,r.x0,r.x1,-1,2]])for(let m=a+1.2;m<=b-1.2;m+=.5)W_.push(v?[c,m,n,0,q]:[m,c,0,n,q]);
+  const setz=(art,zahl)=>{let n=0;for(const[sued,eng]of[[0,1],[0,.72],[1,.72]]){if(n>=zahl)break;const f=[];for(const[x,z,nx,nz,q]of W_){if(q===2&&!sued)continue;const sx=x+nx*1.05,sz=z+nz*1.05,a=[Math.min(x+nx*.25,x+nx*1.5)-(nx?0:.55),Math.max(x+nx*.25,x+nx*1.5)+(nx?0:.55),Math.min(z+nz*.25,z+nz*1.5)-(nz?0:.55),Math.max(z+nz*.25,z+nz*1.5)+(nz?0:.55)];if(nah_(k.tuer,x,z,2.6*eng)||k.ein.some(e=>hyp(e.x-x,e.z-z)<2*eng)||nah_(stat,x,z,2.1*eng)||nah_(k.kiste||[],x,z,2.1*eng)||nah_(k.fass||[],x,z,1.6)||bel(a,.12)||!formFrei(r,a,.25))continue;f.push({art,x:x+nx*.34,z:z+nz*.34,q,sx,sz,r:i})}for(let v=0;n<zahl&&v<80&&f.length;v++){const fN=f.filter(o=>o.q===0),o=aus(fN.length&&rn()<.7?fN:f);if(l.some(p=>hyp(p.sx-o.sx,p.sz-o.sz)<3.4*eng))continue;l.push(o);n++}}},n=i===0?3:gr>220?2:1;
+  setz('hebel',i===0?2:n);setz('sicher',n);
+  for(let n_=0,v=0;n_<(i===0?4:gr>150?2:1)&&v<260;v++){const x=Math.round((r.x0+1.8+rn()*(r.x1-r.x0-3.6))*2)/2,z=Math.round((r.z0+1.8+rn()*(r.z1-r.z0-3.6))*2)/2,a=[x-.85,x+.85,z-.85,z+.85];if(nah_(k.tuer,x,z,2.4)||k.ein.some(e=>hyp(e.x-x,e.z-z)<1.9)||nah_(stat,x,z,1.9)||nah_(k.kiste||[],x,z,1.9)||nah_(k.fass||[],x,z,1.7)||bel(a,.35)||!formFrei(r,a,.4)||l.some(p=>hyp(p.sx-x,p.sz-z)<2.9))continue;l.push({art:'druck',x,z,q:0,sx:x,sz:z,r:i});n_++}});
+ k.miso=l;return k}
+const fertig=[missOrte(CLUB)];
 export const ZK=[CLUB,...PLAN].map(k=>({id:k.id,get name(){return W(...k.name)},get text(){return W(...k.text)}}));
-export const zombieKarte=i=>fertig[i]??=baue(PLAN[i-1]);
+export const zombieKarte=i=>fertig[i]??=missOrte(baue(PLAN[i-1]));
 
 // ---------- Arenen fuer Endlos, Tour und Duell: ein grosser Platz mit Saeulen (Endlos) oder Deckung (Duell)
 const spiegel=l=>[...l,...l.map(([o,x,z,l_,d,q])=>[o,-x,-z,l_,d,q])];

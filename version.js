@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.63.0';
-export const NEU=[{v:'0.63.0',d:'27.12.2026',neu:[
+export const VERSION='0.64.0';
+export const NEU=[{v:'0.64.0',d:'27.12.2026',neu:[
+ ['Feste Hebel, Sicherungskästen und Druckplatten in allen Zombie-Karten, immer an derselben Stelle','Fixed levers, fuse boxes and pressure plates on every zombie map, always in the same place'],
+ ['Hebel legst du per Knopf um, Sicherungen reparierst du mit mehreren Drückern. Druckplatten sinken unter dir ein','Flip levers with the button, repair fuses with several presses. Pressure plates sink beneath you'],
+ ['„Zwei Schalter“: Nach dem ersten Hebel bleiben fünf Sekunden für den zweiten','"Two Switches": after the first lever you have five seconds for the second']],
+besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erledigt','Lamps on levers and boxes: yellow means use it, green means done']],fix:[['Missionen ohne sichtbare Schalter oder Platten gibt es nicht mehr','No more missions with invisible switches or plates']]},
+{v:'0.63.0',d:'27.12.2026',neu:[
  ['Kaufstellen in der Nähe zeigen Namen und Preis. Gelb heißt: Dein Geld reicht. Unter dem, was du bezahlen kannst, pulsiert ein Ring','Shops nearby show name and price. Yellow means you can afford it, and a ring pulses beneath it'],
  ['Missionsbereiche leuchten am Boden, mit Rand rundherum. Grün heißt: Du stehst drin','Mission areas glow on the floor with a visible edge. Green means you are inside'],
  ['Wird die App mitten in der Runde geschlossen, zählen EXP, Kills und Bestwerte trotzdem','If the app is closed mid-round, your EXP, kills and bests still count']],

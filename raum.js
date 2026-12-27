@@ -1,8 +1,8 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=08424a3a';
-import{umriss,kurz,wandK,weg}from'./form.js?v=08424a3a';
-import{PERK}from'./waffen.js?v=08424a3a';
+import*as K from'./karte.js?v=20f3df30';
+import{umriss,kurz,wandK,weg}from'./form.js?v=20f3df30';
+import{PERK}from'./waffen.js?v=20f3df30';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -134,6 +134,11 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
   teil(s,ende,0,H)}
  // Moebel und Stationen
  for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz);MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
+ // Missionsorte: fester Teil. Hebel, Lampen und die Platte selbst bewegen sich und kommen aus spiel.js
+ for(const o of K.MISO)if(o.r===i){const w=o.q*1.5708,co=Math.cos(w),si=Math.sin(w),q=(a,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(a,h,d,f,o.x+x*co+z*si,y,o.z+z*co-x*si,art,ry+w,rz);
+  if(o.art==='hebel'){q(.86,1.5,.26,'#3a3f49',0,.95,-.12);q(.94,.12,.34,'#ffc93f',0,1.74,-.1);q(.94,.12,.34,'#ffc93f',0,.18,-.1);q(.5,.72,.05,'#15161b',0,.92,.03);q(.10,.6,.04,'#8d959c',0,.92,.06);for(const x of[-.34,.34])for(let n=0;n<4;n++)q(.1,.12,.03,n%2?'#15161b':'#ffc93f',x,.62+n*.2,.03)}
+  else if(o.art==='sicher'){q(.96,1.35,.28,'#5a4a22',0,1.05,-.12);q(.86,1.2,.05,'#d8a01c',0,1.05,.04);q(.66,.8,.04,'#1b1c22',0,1.12,.07);for(let n=0;n<6;n++)q(.12,.24,.05,n%2?'#c9cfd6':'#8a5a28',-.2+(n%3)*.2,.98+(n>2?.34:0),.1);q(.16,.9,.16,'#6b7079',.3,2.1,-.14);q(.3,.26,.03,'#ff5140',0,.6,.075)}
+  else{q(1.86,.05,1.86,'#23262d',0,.025,0);for(const[x,z,l,d]of[[0,.86,1.86,.14],[0,-.86,1.86,.14],[.86,0,.14,1.86],[-.86,0,.14,1.86]])q(l,.09,d,'#ffc93f',x,.045,z);for(const x of[-.86,.86])for(const z of[-.86,.86])q(.2,.11,.2,'#15161b',x,.055,z)}}
  for(const s of K.STATION)if(s.r===i&&STAT[s.art]){const seite=s.q!==undefined?s.q*1.5708:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>cz?3.14:0,co=Math.cos(seite),si=Math.sin(seite);STAT[s.art]((w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,s.x+x*co+z*si,y,s.z+z*co-x*si,art,ry+seite,rz),s)}
  void D;void cx;return b.geo()}
 // Flecken und Muell je Raum: x, z, Groesse, Drehung, Feld, Deckkraft
