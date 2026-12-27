@@ -1,11 +1,11 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{lokal,welt}from'./form.js?v=7636847f';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=7636847f';
-import*as K from'./karte.js?v=7636847f';
-import*as Auf from'./auftrag.js?v=7636847f';
-import*as Bots from'./bots.js?v=7636847f';
-import*as Mo from'./mods.js?v=7636847f';
-import*as Du from'./duell.js?v=7636847f';
+import{lokal,welt}from'./form.js?v=08424a3a';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=08424a3a';
+import*as K from'./karte.js?v=08424a3a';
+import*as Auf from'./auftrag.js?v=08424a3a';
+import*as Bots from'./bots.js?v=08424a3a';
+import*as Mo from'./mods.js?v=08424a3a';
+import*as Du from'./duell.js?v=08424a3a';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -36,7 +36,7 @@ export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht'
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=7636847f';import{STATION}from'./karte.js?v=7636847f';
+export{STATION}from'./karte.js?v=08424a3a';import{STATION}from'./karte.js?v=08424a3a';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];

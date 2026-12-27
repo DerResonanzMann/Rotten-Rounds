@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=7636847f';
-import*as K from'./karte.js?v=7636847f';
-import*as Wa from'./waffen.js?v=7636847f';
+import{E,spieler}from'./logik.js?v=08424a3a';
+import*as K from'./karte.js?v=08424a3a';
+import*as Wa from'./waffen.js?v=08424a3a';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:50},zschutz:{t:42},zrepa:{t:70,pf:1},zsammel:{t:55,pf:1},zjagd:{t:45},zliefer:{t:80,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -27,7 +27,9 @@ function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.
 export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(!A){if(Z.pause>0||Z.runde<2)return;const n=spieler(s);if(pflichtRunde(Z.runde)&&Z.pfR!==Z.runde&&Z.rest<Z.ges*.4){Z.pfR=Z.runde;const l=Object.keys(MIS).filter(k=>MIS[k].pf&&k!==Z.misAlt&&(MIS[k].team||1)<=alle.length);const t=l.filter(k=>MIS[k].team),w=t.length&&s.rnd()<.7?t:l;starte(s,w[Math.floor(s.rnd()*w.length)],1);return}
   if((Z.misT-=dt)>0)return;const l=Object.keys(MIS).filter(k=>k!==Z.misAlt&&(MIS[k].team||1)<=alle.length&&(k!=='zbrett'||Z.bretter.reduce((a,b)=>a+b,0)<Z.bretter.length*3)),t=l.filter(k=>MIS[k].team),w=t.length&&s.rnd()<.55?t:l;void n;starte(s,w[Math.floor(s.rnd()*w.length)]);return}
- if(!A.pf)A.t-=dt;let ok=false,aus=!A.pf&&A.t<=0;const da=(q,r)=>alle.filter(m=>hyp(m.x-q.x,m.z-q.z)<r),fuell=(q,b,dauer,weg=0)=>{const v=q.f;q.f=clamp(q.f+(b?dt/dauer:-dt*weg),0,1);if(v<1&&q.f>=1)E(s,'punkt',{x:q.x,z:q.z})};
+ if(!A.pf)A.t-=dt;let ok=false,aus=!A.pf&&A.t<=0;// Bots helfen erst, wenn ein Mensch angefangen hat oder die Zeit knapp wird. Vorher zaehlen sie nicht mit
+ A.seit=(A.seit||0)+dt;if(!A.los&&(!A.p.length||alle.every(m=>m.bot)||alle.some(m=>!m.bot&&A.p.some(q=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.4))||(A.pf?A.seit>30:A.t<A.d*.4)))A.los=1;
+ const da=(q,r)=>alle.filter(m=>(A.los||!m.bot)&&hyp(m.x-q.x,m.z-q.z)<r),fuell=(q,b,dauer,weg=0)=>{const v=q.f;q.f=clamp(q.f+(b?dt/dauer:-dt*weg),0,1);if(v<1&&q.f>=1)E(s,'punkt',{x:q.x,z:q.z})};
  switch(A.art){
  case'zjagd':ok=!s.g.some(e=>e.id===A.id);break;
  case'zschutz':ok=aus&&A.p[0].f>0;if(A.p[0].f<=0){aus=true;ok=false}break;
@@ -35,7 +37,7 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  case'zrepa':case'zsammel':for(const q of A.p)fuell(q,da(q,1.4).length,A.art==='zrepa'?3:.15);ok=A.p.every(q=>q.f>=1);break;
  case'zlauf':{const q=A.p[A.n];if(q&&da(q,1.8).length){q.f=1;A.n++;E(s,'punkt',{x:q.x,z:q.z})}ok=A.n>=A.z;break}
  case'zliefer':{const q=A.p[0],z=A.p[1],m=da(q,1.25)[0];if(m){q.x+=(m.x-q.x)*Math.min(1,dt*14);q.z+=(m.z-q.z)*Math.min(1,dt*14);q.f=1}else q.f=0;ok=hyp(q.x-z.x,q.z-z.z)<1.7;break}
- case'zkarre':ok=fahre(s,A,dt,alle,1);break;
+ case'zkarre':ok=fahre(s,A,dt,A.los?alle:alle.filter(m=>!m.bot),1);break;
  case'kschwer':ok=fahre(s,A,dt,alle,2);break;
  case'zsperr':A.p[0].f=clamp(A.n/A.z,0,1);ok=A.n>=A.z;break;
  case'zmesser':case'zboeller':case'zbrett':A.n=summe(s,{zmesser:0,zboeller:1,zbrett:2}[A.art])-A.b[{zmesser:0,zboeller:1,zbrett:2}[A.art]];ok=A.n>=A.z;break;
@@ -50,7 +52,7 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(ok){s.auftrag=null;Z.misT=26+s.rnd()*22;if(A.pf)Z.rest=Math.min(Z.rest,4);s.lohnNr=(s.lohnNr||0)+1;s.lohnGut=A.pf||MIS[A.art].team?1:0;Wa.zLohn(s,s.lohnGut)}
  else if(aus){if(A.art==='zjagd'){const e=s.g.find(e=>e.id===A.id);if(e)e.elite=0}s.auftrag=null;Z.misT=26+s.rnd()*22;Z.wild=1;E(s,'wild',{})}}
 // Wohin sollte ein Bot laufen? Menschen gehen vor: Er nimmt den Platz, der noch frei ist.
-export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten)return null;const men=[...(s.unten?[]:[s.h]),...Object.values(s.koop.mit).filter(m=>!m.unten&&!m.bot)],d=(a,b)=>hyp(a.x-b.x,a.z-b.z),bots=mitBots.filter(m=>!m.unten),nr=bots.indexOf(ich);
+export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten||!A.los)return null;const men=[...(s.unten?[]:[s.h]),...Object.values(s.koop.mit).filter(m=>!m.unten&&!m.bot)],d=(a,b)=>hyp(a.x-b.x,a.z-b.z),bots=mitBots.filter(m=>!m.unten),nr=bots.indexOf(ich);
  const verteil=(p,r)=>{const frei=p.filter(q=>q.f<1||A.art==='kalle'||A.art==='kdoppel').filter(q=>!men.some(m=>d(m,q)<r+.6));if(!frei.length)return null;
   // Einen Platz bekommt der naechste Mensch, wenn die Bots allein nicht reichen
   let l=[...frei];if(l.length>bots.length&&men.length){const nah=l.slice().sort((a,b)=>Math.min(...men.map(m=>d(m,a)))-Math.min(...men.map(m=>d(m,b))))[0];l=l.filter(q=>q!==nah)}

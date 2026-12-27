@@ -1,6 +1,15 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.62.6';
-export const NEU=[{v:'0.62.6',d:'27.12.2026',neu:[],besser:[['Menü nutzt mehr vom Bildschirm: Titel weiter oben, Leiste weiter unten','The menu uses more of the screen: title higher up, bar further down'],['FPS stehen im Menü neben den Knöpfen statt darüber','In the menu, FPS sits next to the buttons instead of above']],fix:[['iPhone: Unten blieb ein leerer Streifen','iPhone: an empty strip stayed at the bottom']]},
+export const VERSION='0.63.0';
+export const NEU=[{v:'0.63.0',d:'27.12.2026',neu:[
+ ['Kaufstellen in der Nähe zeigen Namen und Preis. Gelb heißt: Dein Geld reicht. Unter dem, was du bezahlen kannst, pulsiert ein Ring','Shops nearby show name and price. Yellow means you can afford it, and a ring pulses beneath it'],
+ ['Missionsbereiche leuchten am Boden, mit Rand rundherum. Grün heißt: Du stehst drin','Mission areas glow on the floor with a visible edge. Green means you are inside'],
+ ['Wird die App mitten in der Runde geschlossen, zählen EXP, Kills und Bestwerte trotzdem','If the app is closed mid-round, your EXP, kills and bests still count']],
+ besser:[['Bestenliste: Runde, Kills, Punkte und Zeit stehen zusammen im Feld jedes Spielers, ohne extra Reiter','Leaderboard: round, kills, points and time are shown together for each player, no extra tabs'],
+ ['Bots warten bei Missionen, bis du angefangen hast. Erst wenn die Zeit knapp wird, helfen sie von selbst','Bots wait for you to start a mission. They only step in on their own when time is running out'],
+ ['Die Missionskarte sagt dir immer, was gerade zu tun ist und wie weit es ist','The mission card always tells you what to do now and how far it is'],
+ ['Der Kaufknopf zeigt, wie viel dir noch fehlt','The buy button shows how much you still need']],
+ fix:[['Spielernamen flackern und springen nicht mehr','Player names no longer flicker or jump'],['Der Kaufknopf war rund und schnitt Text ab, die FPS lagen darüber','The buy button was round and cut off text, with FPS on top of it']]},
+{v:'0.62.6',d:'27.12.2026',neu:[],besser:[['Menü nutzt mehr vom Bildschirm: Titel weiter oben, Leiste weiter unten','The menu uses more of the screen: title higher up, bar further down'],['FPS stehen im Menü neben den Knöpfen statt darüber','In the menu, FPS sits next to the buttons instead of above']],fix:[['iPhone: Unten blieb ein leerer Streifen','iPhone: an empty strip stayed at the bottom']]},
 {v:'0.62.5',d:'27.12.2026',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit farbigen Symbolen und Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
 {v:'0.62.3',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
 {v:'0.62.2',d:'27.12.2026',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
