@@ -1,11 +1,11 @@
 // Spielerkarte, Prestige, Freunde, Bestenliste und Einladungen. spiel.js reicht alles herein, was hier gebraucht wird.
-import*as On from'./online.js?v=94df2dfb';import*as Ra from'./rang.js?v=94df2dfb';import*as Erf from'./erfolge.js?v=94df2dfb';import*as Tag from'./tag.js?v=94df2dfb';import*as Kt from'./konto.js?v=94df2dfb';import{W,lang}from'./sprache.js?v=94df2dfb';
+import*as On from'./online.js?v=c8b731be';import*as Ra from'./rang.js?v=c8b731be';import*as Erf from'./erfolge.js?v=c8b731be';import*as Tag from'./tag.js?v=c8b731be';import*as Kt from'./konto.js?v=c8b731be';import{W,lang}from'./sprache.js?v=c8b731be';
 const $=i=>document.getElementById(i);let nach_='wert',O,P,von='start',modus_='zombie',offen='',wer=null,einl=[],takt=0,frisch={},zuletzt=[],gesehen=new Map(),lst={},meld='',anfr=[],ges=[],fweg_='';const weggelegt=new Set();
 const MO=()=>({zombie:'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:W('Duell','Duel')});
 const uhr=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h?h+' h '+m+' min':m+' min'},mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
 export const wertT=(m,w)=>m==='zombie'?W('Runde ','Round ')+w:m==='endlos'?mmss(w):m==='duell'?O.zahl(w)+W(w===1?' Sieg':' Siege',w===1?' win':' wins'):O.zahl(w);
 const neben=(m,z)=>z?m==='tour'?W('Welle ','Wave ')+z:O.zahl(z)+' Kills':'';
-export const fragt=()=>On.bereit()&&(window.__halt?P.online===undefined:!Kt.da()&&navigator.onLine!==false);export const anmelden=v=>{if(v){einschalten();if(P.wunsch)setTimeout(()=>freundeAuf('start'),900)}else{P.online=0;O.sichern()}};
+export const fragt=()=>On.bereit()&&(window.__halt?P.online===undefined:!Kt.da()&&P.online!==0&&navigator.onLine!==false);export const anmelden=v=>{if(v){einschalten();if(P.wunsch)setTimeout(()=>freundeAuf('start'),900)}else{P.online=0;O.sichern()}};
 const oder=(v,f=O.zahl)=>v>0?f(v):'–',spalten=(m,e)=>({zombie:[[W('Runde','Round'),oder(e.wert)],['Kills',oder(e.kills)],[W('Punkte','Points'),oder(e.punkte)],[W('Zeit','Time'),oder(e.sek,mmss)]],endlos:[[W('Zeit','Time'),oder(e.wert,mmss)],['Kills',oder(e.kills)],[W('Punkte','Points'),oder(e.punkte)]],tour:[[W('Punkte','Points'),oder(e.wert)],[W('Welle','Wave'),oder(e.zusatz)],['Kills',oder(e.kills)],[W('Zeit','Time'),oder(e.sek,mmss)]],duell:[[W('Siege','Wins'),oder(e.wert)],['Kills',oder(e.kills)],[W('Punkte','Points'),oder(e.punkte)],[W('Zeit','Time'),oder(e.sek,mmss)]]}[m]||[]).map(([n,v])=>`<em><small>${n}</small>${v}</em>`).join('');
 export const an=()=>On.bereit()&&P.online===1;
 export function init(o){O=o;P=o.profil;

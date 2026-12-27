@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=94df2dfb';import*as Mo from'./mods.js?v=94df2dfb';import*as Bots_ from'./bots.js?v=94df2dfb';import*as Pr from'./prof.js?v=94df2dfb';
-import*as Du from'./duell.js?v=94df2dfb';import*as Soz from'./sozial.js?v=94df2dfb';import*as Rang from'./rang.js?v=94df2dfb';import*as Erf from'./erfolge.js?v=94df2dfb';import*as Tag from'./tag.js?v=94df2dfb';import*as Geh from'./geheim.js?v=94df2dfb';import*as Off from './offline.js?v=94df2dfb';import*as Kt from'./konto.js?v=94df2dfb';
-import*as Pad from'./pad.js?v=94df2dfb';
-import{VERSION,NEU}from'./version.js?v=94df2dfb';import*as Me from'./messung.js?v=94df2dfb';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=c8b731be';import*as Mo from'./mods.js?v=c8b731be';import*as Bots_ from'./bots.js?v=c8b731be';import*as Pr from'./prof.js?v=c8b731be';
+import*as Du from'./duell.js?v=c8b731be';import*as Soz from'./sozial.js?v=c8b731be';import*as Rang from'./rang.js?v=c8b731be';import*as Erf from'./erfolge.js?v=c8b731be';import*as Tag from'./tag.js?v=c8b731be';import*as Geh from'./geheim.js?v=c8b731be';import*as Off from './offline.js?v=c8b731be';import*as Kt from'./konto.js?v=c8b731be';
+import*as Pad from'./pad.js?v=c8b731be';
+import{VERSION,NEU}from'./version.js?v=c8b731be';import*as Me from'./messung.js?v=c8b731be';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=94df2dfb';
-import * as Ton from './ton.js?v=94df2dfb';
-import * as Netz from './netz.js?v=94df2dfb';
-import * as Sp from './sprache.js?v=94df2dfb';
-import * as Wa from './waffen.js?v=94df2dfb';
-import * as K_ from './karte.js?v=94df2dfb';
-import * as Ra from './raum.js?v=94df2dfb';
-import * as Look from './look.js?v=94df2dfb';
-import * as Mod from './modelle.js?v=94df2dfb';
-import * as Auf from './auftrag.js?v=94df2dfb';
+import * as L from './logik.js?v=c8b731be';
+import * as Ton from './ton.js?v=c8b731be';
+import * as Netz from './netz.js?v=c8b731be';
+import * as Sp from './sprache.js?v=c8b731be';
+import * as Wa from './waffen.js?v=c8b731be';
+import * as K_ from './karte.js?v=c8b731be';
+import * as Ra from './raum.js?v=c8b731be';
+import * as Look from './look.js?v=c8b731be';
+import * as Mod from './modelle.js?v=c8b731be';
+import * as Auf from './auftrag.js?v=c8b731be';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -91,7 +91,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=94df2dfb')),fetch('figuren/spieler.bin?v=94df2dfb').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=c8b731be')),fetch('figuren/spieler.bin?v=c8b731be').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -1360,14 +1360,14 @@ let kA='neu',kZu='',kFrage=false,kNetz=false;const kSag=t=>{$('hfe').hidden=!t;$
 function kontoB(){const neu=kA==='neu',an=kA==='an',f=!!kFrage;$('hti').textContent=neu?f?W('Sichere dein Profil','Secure your profile'):W('Leg dein Profil an','Create your profile'):an?W('Anmelden','Sign in'):W('Neues Passwort','New password');
  $('htx').textContent=neu?W('Warum? So liegt dein Fortschritt online. Löschst du das Spiel, wechselst das Gerät oder spielst mal im Browser und mal in der App, meldest du dich an und alles ist da. Name, Level, Look und Statistik sehen auch andere.','Why? Your progress is stored online. If you delete the game, switch devices or play in the browser one day and in the app the next, just sign in and everything is there. Others can also see your name, level, look and statistics.'):an?W('Dein Fortschritt kommt zurück. Hast du auf diesem Gerät schon gespielt, wird beides zusammengelegt.','Your progress comes back. If you have already played on this device, both are combined.'):W('Alle anderen Geräte werden dabei abgemeldet.','All other devices will be signed out.');
  $('hname').hidden=kA==='pass';$('hname').placeholder=W('Name','Name');$('hname').setAttribute('aria-label',W('Name','Name'));$('hpass').placeholder=neu?W('Passwort (ab 6 Zeichen)','Password (6 or more)'):kA==='pass'?W('Neues Passwort','New password'):W('Passwort','Password');$('hpass').setAttribute('aria-label',W('Passwort','Password'));$('hpass').autocomplete=an?'current-password':'new-password';
- $('hja').disabled=false;$('hja').textContent=neu?W('Registrieren','Register'):an?W('Anmelden','Sign in'):W('Speichern','Save');$('hum').hidden=kA==='pass';$('hum').textContent=neu?W('Ich habe schon ein Profil','I already have a profile'):W('Neues Profil anlegen','Create a new profile');$('hnein').textContent=kZu||kA==='pass'?W('Zurück','Back'):W('Erst mal ohne Anmeldung spielen','Play without signing in for now');$('hnein').hidden=!(kZu||kA==='pass'||kNetz||window.__halt)}
+ $('hja').disabled=false;$('hja').textContent=neu?W('Registrieren','Register'):an?W('Anmelden','Sign in'):W('Speichern','Save');$('hum').hidden=kA==='pass';$('hum').textContent=neu?W('Ich habe schon ein Profil','I already have a profile'):W('Neues Profil anlegen','Create a new profile');$('hnein').textContent=kZu||kA==='pass'?W('Zurück','Back'):W('Ohne Profil spielen','Play without a profile');$('hoh').hidden=!!kZu||kA==='pass'}
 function kontoAuf(w,zu=''){kA=w;kZu=zu;kSag('');$('hpass').value='';$('hpass').type='password';$('hzeig').checked=false;try{$('hname').value=(w==='an'&&Kt.letzte())||localStorage.getItem('kurzschluss-name')||''}catch{}if(zu)$(zu).hidden=true;kontoB();$('hallo').hidden=false}
 const kontoZu=()=>{$('hallo').hidden=true;$('hpass').value='';if(kZu){$(kZu).hidden=false;Soz.profilNeu()}else{menue();neuAuto()}};
-// Ohne Konto fragt das Spiel bei jedem Start. Nur wenn der Online-Dienst nicht antwortet, geht es ohne weiter
+// Fragt beim Start nach dem Profil: registrieren, anmelden oder ohne. Wer ohne spielt, wird nicht mehr gefragt
 function hallo(){if(!Soz.fragt())return false;kNetz=false;kFrage=!!(profil.stufe>0||profil.st?.spiele>0);kontoAuf(Kt.raus()?'an':'neu');return true}
 const KFE={kurz:()=>W('Der Name braucht mindestens 3 Zeichen.','The name needs at least 3 characters.'),passkurz:()=>W('Das Passwort braucht mindestens 6 Zeichen.','The password needs at least 6 characters.'),vergeben:()=>W('Den Namen gibt es schon. Nimm einen anderen oder melde dich an.','That name is taken. Pick another one or sign in.'),falsch:()=>W('Name oder Passwort stimmt nicht.','Name or password is wrong.'),pause:()=>W('Zu viele falsche Versuche. Warte fünf Minuten.','Too many wrong attempts. Wait five minutes.'),schon:()=>W('Dieses Profil hat schon ein Passwort. Melde dich damit an.','This profile already has a password. Sign in with it.'),form:()=>W('Der Name darf nur Buchstaben, Zahlen, Leerzeichen, - und _ enthalten.','The name may only contain letters, numbers, spaces, - and _.')};
 $('hbox').onsubmit=async e=>{e.preventDefault();if($('hja').disabled)return;Ton.start();const n=$('hname').value,p=$('hpass').value;$('hja').disabled=true;kSag('');$('hja').textContent=W('Moment …','One moment …');const war=profil.online;const r=kA==='neu'?await Kt.registriere(n,p):kA==='an'?await Kt.melde(n,p):await Kt.neuPass(p);if(r==='ok'){if(kA==='an')return;if(kA==='neu')Soz.anmelden(1);K('sieg',{laut:.5});kontoZu();return}if(war===undefined)delete profil.online;else profil.online=war;if(!KFE[r])kNetz=true;kontoB();kSag((KFE[r]||(()=>W('Keine Verbindung zum Online-Dienst. Versuch es gleich noch einmal.','No connection to the online service. Try again in a moment.')))())};
 $('hum').onclick=()=>{kA=kA==='neu'?'an':'neu';kSag('');kontoB()};$('hzeig').onchange=()=>{$('hpass').type=$('hzeig').checked?'text':'password'};
-$('hnein').onclick=()=>{if(!kZu){nameNimm($('hname').value);if(window.__halt)Soz.anmelden(0)}kontoZu()};
+$('hnein').onclick=()=>{if(!kZu){nameNimm($('hname').value);if(!kNetz)Soz.anmelden(0)}kontoZu()};
 Kt.init({profil,sichern,rek:()=>({rekord,bestZeit,zRek}),setzRek:o=>{if(o.rekord>=0)rekord=+o.rekord||0;for(const[z,q]of[[bestZeit,o.bestZeit],[zRek,o.zRek]])if(q&&typeof q==='object'){for(const k in z)delete z[k];Object.assign(z,q)}try{localStorage.setItem('kurzschluss-rekord',rekord);localStorage.setItem('kurzschluss-zeit4',JSON.stringify(bestZeit));localStorage.setItem('sr-runden',JSON.stringify(zRek))}catch{}},name:()=>{try{return localStorage.getItem('kurzschluss-name')||''}catch{return''}},setzName:n=>nameNimm(n),imSpiel:()=>modus!=='start',neu:()=>{menue();Soz.profilNeu()},weg:()=>{Soz.profilNeu();if(modus==='start'&&!$('start').hidden&&$('hallo').hidden)hallo()}});
 $('play').disabled=false;window.__lade?.(1);document.body.classList.add('bereit');const los1=()=>{if(Netz.linkCode())lobbyAuf();if(!hallo())neuAuto()};if(window.__halt||!$('ladeb'))los1();else window.__tipp=()=>{titelStart();K('los',{laut:.5});los1();clearInterval(pi)};const pi=setInterval(()=>{if([...(navigator.getGamepads?.()||[])].some(g=>g?.buttons.some(b=>b.pressed)))window.__los?.()},120);requestAnimationFrame(frame);
