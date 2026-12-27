@@ -1,5 +1,5 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{zombieKarte,arena,ZK,AK_,TB,grundriss}from'./karten.js?v=b8df86e5';
+import{zombieKarte,arena,ZK,AK_,TB,grundriss}from'./karten.js?v=7dc86a97';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],NR='',GRENZE=60;

@@ -160,6 +160,8 @@ body:has(#hud:not([hidden])) #mess{right:calc(66px + env(safe-area-inset-right))
 @media(orientation:landscape) and (max-height:560px){#tafel{width:min(80vw,640px);max-height:94%}#tfm{grid-template-columns:repeat(6,1fr)}#tfw svg{width:70px;height:38px}#hud.zombie #panzer:not([hidden]){right:calc(var(--r) + 224px);bottom:calc(var(--b) + 24px)}}
 #hud #kauf{z-index:3;bottom:calc(var(--b) + 214px)}#hud #waffe,#hud #waffe[class]{color:#fff}#hud #ziel,#hud #waffe,#hud #blitz,#hud #laden_,#hud #granate,#hud #stell,#hud #panzer,#hud #ult{z-index:3}#hud:has(#tafel:not([hidden])) #kauf{display:none}
 @media(orientation:landscape) and (max-height:560px){#hud #kauf{right:calc(var(--r) + 214px);bottom:calc(var(--b) + 160px)}}
+body:has(#hud:not([hidden])) #mess{top:calc(124px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+canvas#c{height:var(--ganz,100%)!important}
 </style></head><body>
 <canvas id="c" aria-label="Strobe Riot"></canvas>
 <div id="mess" aria-hidden="true"></div>
@@ -224,9 +226,9 @@ body:has(#hud:not([hidden])) #mess{right:calc(66px + env(safe-area-inset-right))
 (function(){var q;try{q=localStorage.getItem('kurzschluss-sprache')}catch(e){}var de=(q||navigator.language||'en').toLowerCase().indexOf('de')===0,b=document.getElementById('play').firstElementChild,k=document.getElementById('best'),fertig=false;
 window.__lade=function(p){if(fertig)return;document.querySelector('#ladeb u').style.transform='scaleX('+p+')';if(p>=1){fertig=true;var l=document.getElementById('ladeb');l.className='weg';setTimeout(function(){l.remove()},500);document.body.classList.add('bereit');b.textContent=de?'SPIELEN':'PLAY';return}b.textContent=(de?'LÄDT ':'LOADING ')+Math.round(p*100)+' %';document.getElementById('play').style.setProperty('--l',p)};
 function aus(t){if(fertig)return;fertig=true;document.getElementById('ladeb').remove();b.textContent=de?'NOCHMAL':'RETRY';k.textContent=t;var p=document.getElementById('play');p.disabled=false;p.onclick=function(){location.reload()}}
-var lt=de?['Kauf zuerst eine Tür, dann eine Waffe.','Steh neben einem Fenster, dann nagelst du es zu.','Wer am Boden liegt, braucht dich in der Nähe.','Das Auge oben rechts schaltet in die Ego-Ansicht.','Granaten reißen Stücke aus Säulen.']:['Buy a door first, then a gun.','Stand next to a window to board it up.','Downed teammates need you close by.','The eye at the top right switches to first person.','Grenades tear chunks out of pillars.'];document.getElementById('ladet').textContent=lt[Math.floor(Math.random()*lt.length)];document.getElementById('ladev').textContent='Version 0.3.0';
+var lt=de?['Kauf zuerst eine Tür, dann eine Waffe.','Steh neben einem Fenster, dann nagelst du es zu.','Wer am Boden liegt, braucht dich in der Nähe.','Das Auge oben rechts schaltet in die Ego-Ansicht.','Granaten reißen Stücke aus Säulen.']:['Buy a door first, then a gun.','Stand next to a window to board it up.','Downed teammates need you close by.','The eye at the top right switches to first person.','Grenades tear chunks out of pillars.'];document.getElementById('ladet').textContent=lt[Math.floor(Math.random()*lt.length)];document.getElementById('ladev').textContent='Version 0.3.1';
 var c=document.createElement('canvas');if(!c.getContext('webgl2')){aus(de?'Dieser Browser zeigt keine 3D-Grafik.':'This browser has no 3D graphics.');return}
 window.__lade(0);var f=function(){aus(de?'Laden fehlgeschlagen. Prüf dein Internet.':'Loading failed. Check your internet.')};addEventListener('unhandledrejection',f);addEventListener('error',f,true)})();
 </script>
-<script type="module" src="spiel.js?v=b8df86e5"></script>
+<script type="module" src="spiel.js?v=7dc86a97"></script>
 </body></html>
