@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.77.0';
-export const NEU=[{v:'0.77.0',d:'27.12.2026',neu:[
+export const VERSION='0.77.1';
+export const NEU=[{v:'0.77.1',d:'27.12.2026',neu:[],
+besser:[['Die FPS-Anzeige ist jetzt überall an und sitzt ganz oben rechts. Sie und die Leistungsmessung stehen in den Einstellungen ganz oben','The FPS display is now on everywhere and sits in the top right corner. It and the performance test are at the very top of the settings']],fix:[]},
+{v:'0.77.0',d:'27.12.2026',neu:[
  ['Isometrische Kamera: schräg von der Ecke auf den Raum. Umstellen in den Einstellungen unter Kamera','Isometric camera: look into the room from its corner. Switch it in the settings under Camera'],
  ['Auflösung per Regler von 0 bis 200 Prozent, für jede Qualitätsstufe einzeln gespeichert','Resolution slider from 0 to 200 percent, saved separately for each quality level'],
  ['Farbiger Kreis unter jedem Spieler und Bot','A coloured circle under every player and bot'],

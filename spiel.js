@@ -1,17 +1,17 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=4eaa80e1';import*as Mo from'./mods.js?v=4eaa80e1';import*as Bots_ from'./bots.js?v=4eaa80e1';import*as Pr from'./prof.js?v=4eaa80e1';
-import*as Du from'./duell.js?v=4eaa80e1';import*as Soz from'./sozial.js?v=4eaa80e1';import*as Rang from'./rang.js?v=4eaa80e1';import*as Erf from'./erfolge.js';import*as Tag from'./tag.js';import*as Geh from'./geheim.js';import*as Pad from'./pad.js?v=4eaa80e1';
-import{VERSION,NEU}from'./version.js?v=4eaa80e1';import*as Me from'./messung.js?v=4eaa80e1';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=9ed14b82';import*as Mo from'./mods.js?v=9ed14b82';import*as Bots_ from'./bots.js?v=9ed14b82';import*as Pr from'./prof.js?v=9ed14b82';
+import*as Du from'./duell.js?v=9ed14b82';import*as Soz from'./sozial.js?v=9ed14b82';import*as Rang from'./rang.js?v=9ed14b82';import*as Erf from'./erfolge.js';import*as Tag from'./tag.js';import*as Geh from'./geheim.js';import*as Pad from'./pad.js?v=9ed14b82';
+import{VERSION,NEU}from'./version.js?v=9ed14b82';import*as Me from'./messung.js?v=9ed14b82';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=4eaa80e1';
-import * as Ton from './ton.js?v=4eaa80e1';
-import * as Netz from './netz.js?v=4eaa80e1';
-import * as Sp from './sprache.js?v=4eaa80e1';
-import * as Wa from './waffen.js?v=4eaa80e1';
-import * as K_ from './karte.js?v=4eaa80e1';
-import * as Ra from './raum.js?v=4eaa80e1';
-import * as Look from './look.js?v=4eaa80e1';
-import * as Mod from './modelle.js?v=4eaa80e1';
-import * as Auf from './auftrag.js?v=4eaa80e1';
+import * as L from './logik.js?v=9ed14b82';
+import * as Ton from './ton.js?v=9ed14b82';
+import * as Netz from './netz.js?v=9ed14b82';
+import * as Sp from './sprache.js?v=9ed14b82';
+import * as Wa from './waffen.js?v=9ed14b82';
+import * as K_ from './karte.js?v=9ed14b82';
+import * as Ra from './raum.js?v=9ed14b82';
+import * as Look from './look.js?v=9ed14b82';
+import * as Mod from './modelle.js?v=9ed14b82';
+import * as Auf from './auftrag.js?v=9ed14b82';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -90,7 +90,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=4eaa80e1')),fetch('figuren/spieler.bin?v=4eaa80e1').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=9ed14b82')),fetch('figuren/spieler.bin?v=9ed14b82').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -228,7 +228,7 @@ const SG=paket(64,['a','b','c']),sgM=new T.Mesh(SG.g,new T.ShaderMaterial({unifo
 fragmentShader:'uniform sampler2D rausch;uniform float zeit;varying vec2 u;varying vec4 f;varying vec3 w;void main(){float x=abs(u.x),d=exp(-x*x*4.2)*(1.-x*x),n=.45+1.1*texture2D(rausch,(w.xz*.7+vec2(w.y*.9-zeit*.5,zeit*.25)+u.x)/22.).r;gl_FragColor=vec4(f.rgb*f.a*d*n*(1.15/(1.+7.*u.y)+.05)*smoothstep(0.,.02,u.y)*smoothstep(1.,.62,u.y),1.);}'}));sgM.frustumCulled=false;sgM.renderOrder=6;S.add(sgM);
 function strahl(x,y,z,X,Y,Z,w0,w1,f,i){if(SG.n>=SG.cap||i<.01||aus.strahl||!imBild((x+X)/2,(z+Z)/2,Math.hypot(X-x,Z-z)/2+3))return;const k=SG.n++*12,a=SG.a;a[k]=x;a[k+1]=y;a[k+2]=z;a[k+3]=w0;a[k+4]=X;a[k+5]=Y;a[k+6]=Z;a[k+7]=w1;a[k+8]=f.x??f.r??f[0];a[k+9]=f.y??f.g??f[1];a[k+10]=f.z??f.b??f[2];a[k+11]=i}
 // Grafikwuensche aus den Einstellungen
-const gr_={zerl:1,aufl:1,scharf:1,schatten:1,leucht:1,wetter:1,fps:1,zahlen:1};try{Object.assign(gr_,JSON.parse(localStorage.getItem('sr-grafik')||'{}'))}catch{}
+const gr_={zerl:1,aufl:1,scharf:1,schatten:1,leucht:1,wetter:1,fps:1,zahlen:1};try{Object.assign(gr_,JSON.parse(localStorage.getItem('sr-grafik')||'{}'))}catch{}if(!gr_.fps1){gr_.fps1=1;gr_.fps=1}/* einmal fuer alle einschalten */
 // Aufloesung in Prozent, je Grafikstufe eigener Wert. 100 % ist auf die Stufe abgestimmt, auf dem Handy startet Maximal mit 75 %
 const RES0=[100,100,100,(devicePixelRatio||1)>1.4?75:100],res_=()=>clamp(gr_.res?.[stufe]??RES0[stufe],0,200),resF=()=>Math.max(.2,res_()/100);
 const aus={bloom:0,schatten:0,figuren:0,boden:0,strahl:0,teilchen:0,kanten:0};
@@ -1289,7 +1289,7 @@ function regel(){if(ruhe_>0){ruhe_--;gem.length=0;return}if(gem.length<30)return
  if(m>19.5&&feinA>uB+.02&&(stufe<2||feinA>.85)){feinA=Math.max(uB,feinA*(m>26?.80:.90));gutZ=0;groesse();ruhe_=14}else if(m>20&&stufe>0){gesperrt=stufe;setzStufe(stufe-1)}else if(m<17.4&&feinA<1){if(++gutZ>5){gutZ=0;feinA=Math.min(1,feinA*1.06);groesse();ruhe_=14}}else if(m<17.6&&++gutZ>9&&stufe+1<gesperrt&&stufe<3)setzStufe(stufe+1)}
 // Kleine Anzeige oben rechts: Bilder je Sekunde, Dauer eines Bildes, im Netz auch der Ping
 const mz_={f:[],t:0,cpu:0,log:0};const messZ=()=>{$('mess').hidden=!gr_.fps};messZ();
-function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');{const me=modus==='start',bl=me&&$('start').hidden;e.className=me?bl?'b':'m':B>H?'q':'';e.textContent=fps+' FPS'+(me?'\n':'  ')+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'')}e.dataset.g=fps>=50?0:fps>=33?1:2}
+function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');{e.className='';e.textContent=fps+' FPS  '+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'')}e.dataset.g=fps>=50?0:fps>=33?1:2}
 // Messung: laeuft von selbst durch alle Stufen und zeigt danach eine Seite zum Abfotografieren
 // ---------- Overdrive-Tafel
 let tafelAn=0;const MZ_={eis:'M11 1h2v6l4-3 1.500 1.700L14 9.500l0 1 5-2.800 1 1.700-5 2.800 5 2.800-1 1.700-5-2.800v1l4.500 3.800L17 20.400l-4-3V23h-2v-5.600l-4 3L5.500 18.700 10 14.900v-1l-5 2.800-1-1.700 5-2.800-5-2.800 1-1.700 5 2.800v-1L5.500 5.700 7 4l4 3z',feuer:'M12 1c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 2.500 2.500 2.500C11 7 10 4 12 1z',napalm:'M12 2c1 3 4 4 4 8 2-1 2-3 2-4 2 2 4 5 4 8H2c0-4 3-6 4-9 1 2 1 3 2 4 1-3 4-4 4-7zM2 16h20l-2 5H4z',blitz:'M14 1 4 14h7l-2 9 11-14h-7z',hirn:'M9 3a4 4 0 0 1 3 1.500A4 4 0 0 1 19 7a4 4 0 0 1 1 7 4 4 0 0 1-5 5 3 3 0 0 1-3 2 3 3 0 0 1-3-2 4 4 0 0 1-5-5 4 4 0 0 1 1-7 4 4 0 0 1 4-4zM11 7v11h2V7z',chemie:'M9 2h6v2h-1v5l6 10a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3l6-10V4H9zM8.500 15h7L13 11h-2z'};
