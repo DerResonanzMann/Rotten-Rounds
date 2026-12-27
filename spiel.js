@@ -1,16 +1,16 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=3277f5a3';import*as Mo from'./mods.js?v=3277f5a3';import*as Du from'./duell.js?v=3277f5a3';import*as Soz from'./sozial.js?v=3277f5a3';import*as Rang from'./rang.js?v=3277f5a3';import*as Pad from'./pad.js?v=3277f5a3';
-import{VERSION,NEU}from'./version.js?v=3277f5a3';import*as Me from'./messung.js?v=3277f5a3';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=b01f7f26';import*as Mo from'./mods.js?v=b01f7f26';import*as Du from'./duell.js?v=b01f7f26';import*as Soz from'./sozial.js?v=b01f7f26';import*as Rang from'./rang.js?v=b01f7f26';import*as Pad from'./pad.js?v=b01f7f26';
+import{VERSION,NEU}from'./version.js?v=b01f7f26';import*as Me from'./messung.js?v=b01f7f26';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=3277f5a3';
-import * as Ton from './ton.js?v=3277f5a3';
-import * as Netz from './netz.js?v=3277f5a3';
-import * as Sp from './sprache.js?v=3277f5a3';
-import * as Wa from './waffen.js?v=3277f5a3';
-import * as K_ from './karte.js?v=3277f5a3';
-import * as Ra from './raum.js?v=3277f5a3';
-import * as Look from './look.js?v=3277f5a3';
-import * as Mod from './modelle.js?v=3277f5a3';
-import * as Auf from './auftrag.js?v=3277f5a3';
+import * as L from './logik.js?v=b01f7f26';
+import * as Ton from './ton.js?v=b01f7f26';
+import * as Netz from './netz.js?v=b01f7f26';
+import * as Sp from './sprache.js?v=b01f7f26';
+import * as Wa from './waffen.js?v=b01f7f26';
+import * as K_ from './karte.js?v=b01f7f26';
+import * as Ra from './raum.js?v=b01f7f26';
+import * as Look from './look.js?v=b01f7f26';
+import * as Mod from './modelle.js?v=b01f7f26';
+import * as Auf from './auftrag.js?v=b01f7f26';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -84,7 +84,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=3277f5a3')),fetch('figuren/spieler.bin?v=3277f5a3').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=b01f7f26')),fetch('figuren/spieler.bin?v=b01f7f26').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
