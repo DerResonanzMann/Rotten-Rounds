@@ -1,6 +1,22 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.5.1';
-export const NEU=[{v:'0.5.1',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Auf Kleidung, Gesicht und Augen lag das Bild eines anderen Teils','iPhone: clothing, face and eyes showed the image of a different item']]},
+export const VERSION='0.6.0';
+export const NEU=[{v:'0.6.0',d:'27.12.2026',neu:[
+ ['Neue Lobby: erst privat oder öffentlich, dann Plätze, Modus und Karte in einer Ansicht. Jede Karte hat jetzt ein Bild','New lobby: choose private or public first, then size, mode and map in one place. Every map now has a picture'],
+ ['Du legst fest, ob 2, 3 oder 4 Spieler mitmachen, und tippst Bots einfach rein oder raus','Choose 2, 3 or 4 players and tap bots in or out'],
+ ['Tritt jemand einer vollen Lobby bei, macht ein Bot Platz, auch mitten in der Runde. In Zombies übernimmst du sein Geld, seine Waffen und Perks','When someone joins a full lobby a bot makes room, even mid-round. In zombies you take over its money, guns and perks'],
+ ['Controller: Xbox, PlayStation und andere über Bluetooth, im Spiel und in allen Menüs. Die Belegung steht in den Einstellungen','Controllers: Xbox, PlayStation and others via Bluetooth, in game and in every menu. See the button layout in settings'],
+ ['Bis zu vier Ketten gleichzeitig und drei neue: Kreuz, Blitz und Panzerkette','Up to four chains at once and three new ones: cross, bolt and Cuban link'],
+ ['Sieben Zusatzteile für den Rücken, alle kombinierbar: Baseballschläger, Skateboard, Isomatte, Spraydosen, Leuchtstäbe, Fahne und Teddy','Seven back add-ons you can combine: baseball bat, skateboard, bedroll, spray cans, glow sticks, flag and teddy bear'],
+ ['Bestenliste mit Kills, Punkten und Überlebenszeit, nach allem sortierbar','Leaderboard with kills, points and survival time, sortable by each']],
+ besser:[['Online-Profil beim ersten Start: Name eintragen, fertig','Online profile on first start: enter a name, done'],
+ ['Beim Zielen schaut die Kamera weiter in die Richtung voraus','The camera looks further ahead in the direction you aim'],
+ ['Duell-Bots reagieren langsamer, zielen ungenauer und schießen nicht mehr von außerhalb deines Bildschirms','Duel bots react slower, aim less precisely and no longer shoot from outside your screen'],
+ ['Punkte im Duell in der Farbe der Spieler','Duel scores in player colors'],
+ ['Knöpfe neu geordnet: Kreise unten in einer Reihe, darüber die Waffe, links daneben Nachladen, mit mehr Abstand','Buttons rearranged: circles in a row at the bottom, weapon above, reload to its left, with more space'],
+ ['Die drei Techno-Titel klingen deutlich verschiedener','The three techno tracks sound clearly different'],
+ ['Hände, Augen und Mund der Figuren neu gemacht, mit weniger Polygonen','Reworked hands, eyes and mouths, with fewer polygons']],
+ fix:[['Hände waren verdreht','Hands were twisted'],['Titelwechsel: Auf dem iPhone konnte der alte Titel weiterlaufen','Changing tracks: the old track could keep playing on iPhone'],['Musik startet beim ersten Tippen, das Publikum im Menü tanzt immer','Music starts with the first tap, the crowd in the menu always dances'],['Die Kippe steckt im Mund statt im Hals','The cigarette is in the mouth, not the neck'],['Winterstiefel gehen über die Hose','Winter boots go over the trousers'],['Dunkler Streifen am unteren Rand','Dark strip at the bottom edge'],['Nach dem Verlassen konnte man keiner neuen Lobby beitreten','After leaving you could not join another lobby']]},
+{v:'0.5.1',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Auf Kleidung, Gesicht und Augen lag das Bild eines anderen Teils','iPhone: clothing, face and eyes showed the image of a different item']]},
 {v:'0.5.0',d:'27.12.2026',neu:[
  ['Spielerlevel bis 1000: Jede Runde in jedem Modus bringt Erfahrung, jedes Level Marken','Player level up to 1000: every run in every mode earns XP, every level gives tokens'],
  ['Prestige ab Level 50, wann du willst: neues Abzeichen, Marken, exklusive Kleidung und Lackierungen und ein Vorteilspunkt','Prestige from level 50, whenever you like: new badge, tokens, exclusive clothing and skins, and a perk point'],

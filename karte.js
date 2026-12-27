@@ -1,5 +1,5 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=8e807735';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=d2f3fd3d';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -46,3 +46,6 @@ export function ort(s,a=3,b=9,rand=.2,nur){const h=s.h,l=[...s.z.da];for(let i=0
 
 // Naechste freie Stelle im selben Raum wie der Bezugspunkt
 export function nahe(s,x,z,bei){const r=RAUM[bei?raumVon(bei.x,bei.z):0]||RAUM[0];let b=1e9,o=bei?[bei.x,bei.z]:[x,z];for(let a=r.x0+1;a<=r.x1-1;a+=.5)for(let c=r.z0+1;c<=r.z1-1;c+=.5){const d=hyp(a-x,c-z);if(d<b&&frei(s,a,c,.1)&&(!bei||hyp(a-bei.x,c-bei.z)>.9)){b=d;o=[a,c]}}return o}
+
+// Aufsicht einer Arena fuer das Kartenbild in der Lobby, ohne die laufende Karte anzufassen
+export const aufsicht=i=>{if(!i)return{k:clubDeck(5),s:[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]]};const a=arena(i,true,5);return{k:a.deckung||[],s:a.saeulen||[]}};

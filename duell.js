@@ -1,7 +1,7 @@
 // Duell: Schaden, Deckung nehmen, Sicht (Fog of War, Taschenlampe), Bots mit Wegfindung. Wer zuletzt steht, holt den Punkt.
-import{E,FELD,SAEULEN,SR}from'./logik.js?v=8e807735';
-import*as K from'./karte.js?v=8e807735';
-import*as Wa from'./waffen.js?v=8e807735';
+import{E,FELD,SAEULEN,SR}from'./logik.js?v=d2f3fd3d';
+import*as K from'./karte.js?v=d2f3fd3d';
+import*as Wa from'./waffen.js?v=d2f3fd3d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // Schaden je Kugel bei 100 Leben. Jede Waffe braucht rund eine Sekunde Treffer, niemand faellt durch einen einzigen Schuss.
 export const PV={pistole:16,magnum:36,wueste:26,smg:8,uzi:6.5,pdw:7,schrot:9,kurz:7,auto:6,sturm:11,ak:12.5,stakk:11,dmr:28,sniper:72,mg:8,rotor:5.5,tesla:30,rohr:60,flamme:4},HOECHST={kurz:58,schrot:62,auto:34};
@@ -26,6 +26,8 @@ const nahe=(g,c)=>{if(!g[c])return c;let b=99,q=c;const i=c%BX,j=Math.floor(c/BX
 const Q=new Int32Array(BX*BZ);export function feld(s,x,z){const g=netz(s),F=new Int16Array(BX*BZ).fill(-1),st=nahe(g,zelle(x,z));let a=0,e=1;Q[0]=st;F[st]=0;while(a<e){const c=Q[a++],i=c%BX;for(const n of[i?c-1:-1,i<BX-1?c+1:-1,c-BX,c+BX])if(n>=0&&n<F.length&&!g[n]&&F[n]<0){F[n]=F[c]+1;Q[e++]=n}}return F}
 const gerade=(s,a,x,z)=>{const d=hyp(x-a.x,z-a.z);if(d<.05)return true;const w=Math.atan2(x-a.x,z-a.z),c=Math.cos(w)*.36,i=Math.sin(w)*.36;return Wa.frei_(s,a.x+c,a.z-i,w,d)[0]>=d-.03&&Wa.frei_(s,a.x-c,a.z+i,w,d)[0]>=d-.03};
 function richtung(s,m){let c=nahe(netz(s),zelle(m.x,m.z)),b=c;const F=m.F;if(!F||F[c]<0)return null;for(let n=0;n<14&&F[c]>0;n++){let q=c;const i=c%BX;for(const o of[i?c-1:-1,i<BX-1?c+1:-1,c-BX,c+BX])if(o>=0&&o<F.length&&F[o]>=0&&F[o]<F[q])q=o;if(q===c)break;c=q;const[x,z]=ort(c);if(gerade(s,m,x,z))b=c;else if(n>2)break}return ort(b)}
+// Kein Beschuss von ausserhalb: Bots feuern nur, wenn der Mensch sie auf einem Handybildschirm auch sehen koennte
+const imBild=(s,m,h)=>{if(h.bot)return true;const b=h===s.h&&s.bild?s.bild:[4.6,7.6];return Math.abs(h.x-m.x)<b[0]&&Math.abs(h.z-m.z)<b[1]};
 // ---------- Bots
 export function bot(s,m,dt,ich){if(m.unten)return;const D=s.d;m.laut=Math.max(0,(m.laut||0)-dt);if(D.pause>0||D.nr===0){m.vx=m.vz=0;return}
  const alle=[[s.ichId,Object.assign(s.h,{unten:s.unten})],...Object.entries(s.koop.mit)].filter(([k,q])=>k!==ich&&!q.unten);if(!alle.length){m.vx=m.vz=0;return}
@@ -42,6 +44,6 @@ export function bot(s,m,dt,ich){if(m.unten)return;const D=s.d;m.laut=Math.max(0,
   const z=m.ziel,e=hyp(z.x-m.x,z.z-m.z);if(z.i>=0&&e<.55&&deckNah(s,m,.8)?.i===z.i){m.dk=z.i;m.dT=.35+s.rnd()*.5;m.dN=0;m.auf=0;m.vx=m.vz=0}else{const r=e<.7?[z.x,z.z]:richtung(s,m);if(!r||e<.35){m.vx*=.8;m.vz*=.8;if(!(z.i>=0))m.denk=Math.min(m.denk,.2)}else{const x=r[0]-m.x,q=r[1]-m.z,l=hyp(x,q)||1,v=los&&!(z.i>=0)?3.4:4.3;m.vx+=(x/l*v-m.vx)*Math.min(1,dt*10);m.vz+=(q/l*v-m.vz)*Math.min(1,dt*10)}}}
  if(m.sauer>0){m.sauer-=dt;if(!(m.dk>=0)&&m.dash<=0&&s.rnd()<k*.12){m.dash=4.5-k*1.5;const w=Math.atan2(m.vz,-m.vx);m.spr=.13;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=.2}}if(m.spr>0){m.spr-=dt;if(m.spr<=0){m.vx*=.15;m.vz*=.15}}m.sprung=m.spr>0;
  Wa.koerper(s,m,dt);
- const f=h||m.letzt,soll=f&&(h||m.letzt.t<1.5)?Math.atan2(f.x+(f.vx||0)*.05-m.x,f.z+(f.vz||0)*.05-m.z):hyp(m.vx,m.vz)>.8?Math.atan2(m.vx,m.vz)+Math.sin(s.zeit*1.7+m.x)*.5:m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*(5+k*6));
- if(los&&!geduckt(m)&&m.sieht>.55-.3*k&&d<A.w&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.25){m.cd=A.t*(1.45-.35*k)+(A.t<.15&&m.mag%5===0?.38:0);m.laut=.7;const w=m.blick+(s.rnd()+s.rnd()-1)*(.24-.15*k);m.mag--;m.n++;m.wi=w;Wa.feuer(s,m.x,m.z,w,m.w,false,0,0,frei2(m));let n=0;for(let i=0;i<A.n;i++){const a=w+(s.rnd()+s.rnd()-1)*A.streu,vx=Math.sin(a),vz=Math.cos(a),dx=h.x-m.x,dz=h.z-m.z;if(dx*vx+dz*vz>0&&Math.abs(dx*vz-dz*vx)<.45)n++}
+ const f=h||m.letzt,soll=f&&(h||m.letzt.t<1.5)?Math.atan2(f.x+(f.vx||0)*.05-m.x,f.z+(f.vz||0)*.05-m.z):hyp(m.vx,m.vz)>.8?Math.atan2(m.vx,m.vz)+Math.sin(s.zeit*1.7+m.x)*.5:m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*(3.6+k*4.4));
+ if(los&&!geduckt(m)&&m.sieht>.72-.3*k&&d<A.w&&imBild(s,m,h)&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.25){m.cd=A.t*(1.45-.35*k)+(A.t<.15&&m.mag%5===0?.38:0);m.laut=.7;const w=m.blick+(s.rnd()+s.rnd()-1)*(.31-.17*k+Math.max(0,d-5)*.012);m.mag--;m.n++;m.wi=w;Wa.feuer(s,m.x,m.z,w,m.w,false,0,0,frei2(m));let n=0;for(let i=0;i<A.n;i++){const a=w+(s.rnd()+s.rnd()-1)*A.streu,vx=Math.sin(a),vz=Math.cos(a),dx=h.x-m.x,dz=h.z-m.z;if(dx*vx+dz*vz>0&&Math.abs(dx*vz-dz*vx)<.45)n++}
   if(n){const v=treffer(m.w.id,n);if(hk===s.ichId)Wa.pvpSchaden(s,v,ich);else if(h.bot)Wa.botTreffer(s,h,v,ich);else m.pd[hk]=Math.round(((m.pd[hk]||0)+v)*10)/10}}}

@@ -14,8 +14,8 @@ const m=()=>({p_code:ich.code,p_geheim:ich.geheim});
 const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.floor(v))):0},wort=(v,l=14)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,l):'';
 const leute=e=>({code:putz(e.code),name:wort(e.name)||'Raver',lv:zahl(e.lv,0,1000),pr:zahl(e.pr,0,999)}),feld=l=>Array.isArray(l)?l.filter(e=>e&&typeof e==='object'):[];
 export async function melden(p){const r=await ruf('sr_melden',{...m(),p_name:p.name,p_lv:p.lv,p_pr:p.pr,p_ou:p.ou,p_st:p.st,p_raum:p.raum||''});if(!r?.ok)throw Error('nein');return feld(r.post).map(e=>({von:putz(e.von),name:wort(e.name)||'Raver',raum:String(e.raum||'').replace(/[^A-Z0-9]/g,'').slice(0,5)})).filter(e=>e.raum.length===5)}
-export const wert=(modus,w,z)=>ruf('sr_wert',{...m(),p_modus:modus,p_wert:Math.floor(w),p_zusatz:Math.floor(z||0)});
-export const liste=async modus=>feld(await ruf('sr_liste',{p_modus:modus,p_code:ich.code})).map(e=>({...leute(e),platz:zahl(e.platz,1,1e9),wert:zahl(e.wert,0,1e9),zusatz:zahl(e.zusatz,0,1e9)}));
+export const wert=(modus,[w,z,k,p,s])=>ruf('sr_wert2',{...m(),p_modus:modus,p_wert:Math.floor(w),p_zusatz:Math.floor(z||0),p_kills:Math.floor(k||0),p_punkte:Math.floor(p||0),p_sek:Math.floor(s||0)});
+export const liste=async(modus,nach)=>feld(await ruf('sr_liste2',{p_modus:modus,p_nach:nach,p_code:ich.code})).map(e=>({kills:zahl(e.kills,0,1e9),punkte:zahl(e.punkte,0,2e9),sek:zahl(e.sek,0,1e9),...leute(e),platz:zahl(e.platz,1,1e9),wert:zahl(e.wert,0,1e9),zusatz:zahl(e.zusatz,0,1e9)}));
 export const freunde=async codes=>codes.length?feld(await ruf('sr_freunde',{p_codes:codes.slice(0,60)})).map(e=>{const st={},best={};for(const k in e.st||{})st[k.slice(0,10)]=zahl(e.st[k],0,2e9);for(const k in e.best||{})if(Array.isArray(e.best[k]))best[k.slice(0,8)]=[zahl(e.best[k][0],0,1e9),zahl(e.best[k][1],0,1e9)];return{...leute(e),st,best,raum:!!e.raum,vor:zahl(e.vor,0,1e9)}}):[];
 export const einladen=(an,raum)=>ruf('sr_einladen',{...m(),p_an:an,p_raum:raum});
 export const loeschen=()=>ruf('sr_loeschen',m());

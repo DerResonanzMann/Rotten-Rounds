@@ -1,10 +1,10 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=8e807735';
-import*as K from'./karte.js?v=8e807735';
-import*as Auf from'./auftrag.js?v=8e807735';
-import*as Bots from'./bots.js?v=8e807735';
-import*as Mo from'./mods.js?v=8e807735';
-import*as Du from'./duell.js?v=8e807735';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=d2f3fd3d';
+import*as K from'./karte.js?v=d2f3fd3d';
+import*as Auf from'./auftrag.js?v=d2f3fd3d';
+import*as Bots from'./bots.js?v=d2f3fd3d';
+import*as Mo from'./mods.js?v=d2f3fd3d';
+import*as Du from'./duell.js?v=d2f3fd3d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -35,7 +35,7 @@ export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht'
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=8e807735';import{STATION}from'./karte.js?v=8e807735';
+export{STATION}from'./karte.js?v=d2f3fd3d';import{STATION}from'./karte.js?v=d2f3fd3d';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5]],STARTI=[[0,12.9],[0,-12.9],[-8.8,-4.3],[8.8,4.3]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -81,7 +81,7 @@ export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv
  W.wi=wi;W.zielt=.25;h.blick=wi;
  // Liegt die Ziellinie auf einem Gegner? Mit dem Daumen wird nur dann geschossen, sonst schaut man sich einfach um.
  {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,z.weit+.5):A.w;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+.24+t*.012){b=t;ok=1}}W.trifft=ok;W.weit=b}
- if(!z.an||z.hilf&&!W.trifft||s.sprung||W.cd>0||W.lad>0||s.plT>0||DUELL(s)&&s.d.pause>0)return;
+ if(!z.an||z.hilf&&!z.frei&&!W.trifft||s.sprung||W.cd>0||W.lad>0||s.plT>0||DUELL(s)&&s.d.pause>0)return;
  if(w.mag<1){if(!nachladen(s)){W.cd=.35;E(s,'leer',{});if(!NEU(s)&&W.l.length>1){W.l.splice(W.i,1);W.i=0}}return}
  w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1)}
 // Ein Schuss, auch fuer Mitspieler und Bot (dann nur Bild und Ton)
@@ -216,7 +216,10 @@ export function duell(s,dt){const D=s.d,h=s.h,K=s.koop;Du.deckSchritt(s,dt);if(h
 // ---------- Bots. Sie liegen wie echte Mitspieler in s.koop.mit und werden vom Gastgeber gerechnet.
 const BN=['Bassti','Rita','Keule','Momo','Jule','Olli','Kalle','Nele','Tarek','Pauli'],BH=['klinge','nova','blitz'];
 export let aussehen=()=>'';export const setzAussehen=f=>{aussehen=f};
-export function botsNeu(s,n,netz){s.netz=!!netz;s.bots={};const na=[...BN].sort(()=>s.rnd()-.5);for(let i=0;i<n;i++){const w=i/n*TAU,e=DUELL(s);s.bots['bot'+(i+1)]={bot:1,name:na[i],ou:aussehen(s.rnd),skin:s.rnd()<.55?0:1+Math.floor(s.rnd()*9),held:BH[i],x:s.h.x+Math.sin(w)*1.6,z:s.h.z+Math.cos(w)*1.6,vx:0,vz:0,blick:0,hp:e?100:5,max:e?100:5,unten:false,sprung:false,hilfe:0,rauch:false,ziel:null,denk:0,cd:.8,sieht:0,schutz:1,dash:3,w:neueWaffe('pistole'),mag:12,lad:0,n:0,wi:0,pd:{},gehJ:0};if(ZOMBIE(s)){const m=s.bots['bot'+(i+1)];[m.x,m.z]=K.nahe(s,m.x,m.z,s.h)}if(!e)Bots.neu(s.bots['bot'+(i+1)],s)}}
+function botBau(s,i,n,name){const w=i/n*TAU,e=DUELL(s),m=s.bots['bot'+(i+1)]={bot:1,name,ou:aussehen(s.rnd),skin:s.rnd()<.55?0:1+Math.floor(s.rnd()*14),held:BH[i],x:s.h.x+Math.sin(w)*1.6,z:s.h.z+Math.cos(w)*1.6,vx:0,vz:0,blick:0,hp:e?100:5,max:e?100:5,unten:false,sprung:false,hilfe:0,rauch:false,ziel:null,denk:0,cd:.8,sieht:0,schutz:1,dash:3,w:neueWaffe('pistole'),mag:12,lad:0,n:0,wi:0,pd:{},gehJ:0};if(ZOMBIE(s))[m.x,m.z]=K.nahe(s,m.x,m.z,s.h);if(!e)Bots.neu(m,s);return m}
+export function botsNeu(s,n,netz){s.netz=!!netz;s.bots={};const na=[...BN].sort(()=>s.rnd()-.5);for(let i=0;i<n;i++)botBau(s,i,n,na[i])}
+// Mitten in der Runde: ein Bot springt fuer jemanden ein, der gegangen ist
+export function botDazu(s){s.bots??={};const i=[0,1,2].find(i=>!s.bots['bot'+(i+1)]);if(i===undefined)return'';const weg=new Set(Object.values(s.koop?.mit||{}).map(m=>m.name)),k='bot'+(i+1),m=botBau(s,i,3,BN.filter(n=>!weg.has(n))[Math.floor(s.rnd()*(BN.length-weg.size))]||BN[0]);m.schutz=3;if(ZOMBIE(s)){m.geld=500+Math.max(0,s.z.runde-1)*350}if(DUELL(s)){botRunde(s,m,i+1);if(s.d.nr>0&&!(s.d.pause>0)){m.unten=true;m.hp=0}}return k}
 function botRunde(s,m,i){const p=start(s,i),id=RUNDENWAFFE[(s.d.nr-1)%RUNDENWAFFE.length];Object.assign(m,{x:p[0],z:p[1],vx:0,vz:0,hp:100,max:100,unten:false,sprung:false,blick:p[1]>0?Math.PI:0,ziel:null,denk:0,cd:2.8,sieht:0,schutz:2.2,dash:4,dk:-1,auf:0,dT:0,dN:0,letzt:null,F:null,laut:0,sauer:0,w:neueWaffe(id),mag:WAFFE[id].mag,lad:0})}
 export function botTreffer(s,m,n,von){if(m.unten||m.schutz>0||s.d.pause>0)return;m.hp-=n;m.sauer=1.2;m.auf=0;if(m.dk>=0)m.dT=.5;if(m.hp<=0){m.hp=0;m.unten=true;m.vx=m.vz=0;m.dk=-1;E(s,'raus',{x:m.x,z:m.z,bot:1,name:m.name,von})}}
 export function botAua(s,m){if(m.unten||m.schutz>0)return;if(m.pz>0){m.pz--;m.schutz=1;m.ruhe=0;return}m.hp--;m.schutz=1.5;if(m.mz)m.mz[3]++;m.ruhe=0;if(m.hp<=0){m.hp=0;m.unten=true;m.hilfe=0;m.vx=m.vz=0;E(s,'botUnten',{x:m.x,z:m.z,name:m.name})}}
