@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=31038b2f';
-import{drin}from'./form.js?v=31038b2f';import*as K_ from'./karte.js?v=31038b2f';
-import*as Wa from'./waffen.js?v=31038b2f';import*as Geh from'./geheim.js';
+import*as Pr from'./prof.js?v=034727ad';
+import{drin}from'./form.js?v=034727ad';import*as K_ from'./karte.js?v=034727ad';
+import*as Wa from'./waffen.js?v=034727ad';import*as Geh from'./geheim.js';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -142,9 +142,11 @@ function buehne(s,dt){const h=s.h,T=s.zeit;
   if(A.p.length&&A.p.every(q=>q.f>=1))fertig=true;
   if(fertig){s.auftrag=null;s.aufT=30;lohn(s)}else if(A.t<=0){s.g=s.g.filter(e=>e.id!==A.id);s.auftrag=null;s.aufT=24;E(s,'verpasst',{})}}
 export function lohn(s,gut){if(s.art==='zombie')return Wa.zLohn(s,gut);if(s.koop?.rolle==='host')s.lohnNr=(s.lohnNr||0)+1;s.truhe++;s.marken+=8;s.h.hp=Math.min(s.h.max,s.h.hp+1);E(s,'geschafftA',{x:s.h.x,z:s.h.z})}
+// So lange bleibt die Auswahl online offen, danach entscheidet der Zufall
+export const WAHLT=8;
 // Koop: am Boden liegende Mitspieler aufhelfen
-function helfen(s,dt){const h=s.h;if(s.karten){h.schutz=Math.max(h.schutz,.15);if((s.wahlT-=dt)<=0)waehle(s,s.karten[0])}
-  if(s.unten){const nh=helfer(s,h),nah=nh>0;s.hilfe=s.geist?0:clamp((s.hilfe||0)+(nah?dt*hilfTempo(nh):-dt*.15),0,1);if(s.art==='zombie'&&!s.geist)Wa.blute(s,dt,nah);if(s.hilfe>=1){s.blut=undefined;s.unten=0;s.hilfe=0;h.hp=Math.min(h.max,3);h.schutz=2;E(s,'auf',{x:h.x,z:h.z})}else if(!Object.values(s.koop.mit).some(m=>!m.unten)){s.modus='tot';s.warte=1.3;E(s,'ende',{x:h.x,z:h.z})}}}
+function helfen(s,dt){const h=s.h;if(s.karten){h.schutz=Math.max(h.schutz,.5);if((s.wahlT-=dt)<=0)waehle(s,s.karten[Math.floor(Math.random()*s.karten.length)])}
+  if(s.unten){const nh=helfer(s,h),nah=nh>0;s.hilfe=s.geist?0:clamp((s.hilfe||0)+(nah?dt*hilfTempo(nh):-dt*.15),0,1);if(s.art==='zombie'&&!s.geist)Wa.blute(s,dt,nah);if(s.hilfe>=1){s.blut=undefined;s.unten=0;s.hilfe=0;h.hp=Math.min(h.max,3);h.schutz=2;E(s,'auf',{x:h.x,z:h.z})}else if(s.koop.rolle!=='gast'&&!Object.values(s.koop.mit).some(m=>!m.unten)){s.modus='tot';s.warte=1.3;E(s,'ende',{x:h.x,z:h.z})}}}
 // Schnappschuss fuer Mitspieler: kurz genug fuer 10 Sendungen pro Sekunde
 const Z36=(n,l)=>Math.max(0,Math.min(36**l-1,Math.round(n))).toString(36).padStart(l,'0'),AL=Object.keys(ARTEN),ZL=['komm','hol','ziel','pump','zuend','zielt','schlag','sturm','salve','bass','ruf','benommen','reiss','klett','steigt','faellt','spring'];
 export function packe(s){const g=s.g.filter(e=>e.hp>0).map(e=>Z36(e.id%46656,3)+Z36(AL.indexOf(e.art)+(e.elite?18:0),1)+Z36((e.x+60)*50,3)+Z36((e.z+60)*50,3)+Z36(Math.ceil(e.hp*10),4)+Z36(Math.max(0,ZL.indexOf(e.zust)),1)+Z36(Math.max(0,e.t)*20,2)).join('');
@@ -205,8 +207,8 @@ export function verletzt(s,x,z){
   E(s,'aua',{x:h.x,z:h.z});for(const e of s.g)if(e.art!=='boss'){const d=hyp(e.x-h.x,e.z-h.z);if(d<3){const a=Math.atan2(e.x-h.x,e.z-h.z);e.vx+=Math.sin(a)*9;e.vz+=Math.cos(a)*9;e.zust='komm';e.t=0}}
   s.schuss=s.schuss.filter(b=>hyp(b.x-h.x,b.z-h.z)>2.5);
   if(h.hp<=0&&s.zweite>0){s.zweite--;h.hp=Math.ceil(h.max/2);h.schutz=3;E(s,'zweite',{x:h.x,z:h.z});flaeche(s,h.x,h.z,6,20,'ult');return}
-  if(h.hp<=0&&s.koop&&Object.values(s.koop.mit).some(m=>!m.unten)){h.hp=0;s.unten=1;s.hilfe=0;s.karten=null;E(s,'unten',{x:h.x,z:h.z});return}
-  if(h.hp<=0){s.modus='tot';s.warte=1.3;E(s,'ende',{x:h.x,z:h.z})}
+  if(h.hp<=0&&s.koop&&(s.koop.rolle==='gast'||Object.values(s.koop.mit).some(m=>!m.unten))){h.hp=0;s.unten=1;s.hilfe=0;s.karten=null;E(s,'unten',{x:h.x,z:h.z});return}
+  if(h.hp<=0){if(s.koop)s.unten=1;s.modus='tot';s.warte=1.3;E(s,'ende',{x:h.x,z:h.z})}
 }
 const knall=(s,x,z,r,t,o={})=>s.gefahr.push({x,z,r,t,d:t,...o});
 export function gibKarten(s){const k=mische(s,Object.keys(KARTEN).filter(k=>stufe(s,k)<MAXSTUFE)),nk=3+(s.extra.karte||0),r=k.slice(0,nk),ev=Object.keys(EVO).find(w=>!s.evo[w]&&stufe(s,w)>=MAXSTUFE&&stufe(s,EVO[w][0])>0);if(s.rnd()<.75){const alt=k.filter(x=>stufe(s,x)>0&&!r.includes(x)&&(WAFFEN.includes(x)||EVO.kette&&x==='kette'||Object.values(EVO).some(e=>e[0]===x)));if(alt.length&&r.filter(x=>stufe(s,x)>0).length<2)r[1]=alt[0]}if(ev)r[0]='evo:'+ev;
@@ -355,5 +357,5 @@ export function schritt(s,dt){
   // Waffenkiste in Endlos und Tour: ein Magazin zum Austoben, danach wieder die Pistole
   if(!NM){Wa.aktiv(s).ewig??=s.w.i===0;if(!s.kisten.length&&(s.kisteT-=dt)<=0){const[x,z]=platz(s,3,6.5),l=['smg','schrot','sturm','magnum','mg','sniper','tesla','brecher','fal','werfer','vektor'];s.kisten.push({x,z,t:0,id:l[Math.floor(s.rnd()*l.length)]});s.kisteT=34;E(s,'kisteDa',{x,z})}
    for(const p of s.kisten){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1.05){p.t=99;Wa.nimm(s,p.id,false);const w=Wa.aktiv(s);w.res=Math.round(Wa.WAFFE[p.id].mag*2);E(s,'waffeDa',{x:p.x,z:p.z,id:p.id})}}s.kisten=s.kisten.filter(p=>p.t<18)}
-  if((!NM||s.spl)&&(s.xp>=s.xpZiel||s.truhe>0)&&(s.modus==='welle'||s.modus==='boss'||s.modus==='pause')&&!s.sprung&&!s.karten){if(s.truhe>0)s.truhe--;else{s.xp-=s.xpZiel;s.stufen++;if(s.art==='endlos'&&s.stufen%5===0)s.h.hp=Math.min(s.h.max,s.h.hp+1);s.xpZiel=s.art==='endlos'||s.spl?Math.round(6+s.stufen*5+s.stufen**1.75*.75):Math.round(11+s.stufen*5.2)}const k=gibKarten(s);if(k.length){s.vorher=s.modus;s.karten=k;if(s.koop&&!s.koop.lokal&&!s.solo)s.wahlT=15;else s.modus='wahl';E(s,'wahl')}}
+  if((!NM||s.spl)&&(s.xp>=s.xpZiel||s.truhe>0)&&(s.modus==='welle'||s.modus==='boss'||s.modus==='pause')&&!s.sprung&&!s.karten){if(s.truhe>0)s.truhe--;else{s.xp-=s.xpZiel;s.stufen++;if(s.art==='endlos'&&s.stufen%5===0)s.h.hp=Math.min(s.h.max,s.h.hp+1);s.xpZiel=s.art==='endlos'||s.spl?Math.round(6+s.stufen*5+s.stufen**1.75*.75):Math.round(11+s.stufen*5.2)}const k=gibKarten(s);if(k.length){s.vorher=s.modus;s.karten=k;if(s.koop&&!s.koop.lokal&&!s.solo)s.wahlT=WAHLT;else s.modus='wahl';E(s,'wahl')}}
 }

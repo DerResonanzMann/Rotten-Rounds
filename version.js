@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.74.0';
-export const NEU=[{v:'0.74.0',d:'27.12.2026',neu:[
+export const VERSION='0.74.1';
+export const NEU=[{v:'0.74.1',d:'27.12.2026',neu:[],
+besser:[['Upgrade-Auswahl online: Du bist unverwundbar, solange sie offen ist. Wählst du 8 Sekunden lang nichts, entscheidet der Zufall','Picking an upgrade online: you are invincible while it is open. After 8 seconds without a pick, chance decides']],
+fix:[['Online war die Runde für Mitspieler manchmal vorbei, während sie beim Gastgeber weiterlief. Jetzt endet sie für alle gleichzeitig','Online, a run could be over for teammates while it kept going for the host. Now it ends for everyone at once'],
+ ['Bots standen beim Mitspieler als farbige Spieler in der Lobby und blieben dort, auch wenn der Gastgeber sie entfernt hatte','In a teammate\'s lobby, bots showed up as coloured players and stayed there even after the host removed them'],
+ ['Leistung messen: Die FPS-Anzeige lag über der Tabelle','Performance test: the FPS display covered the table']]},
+{v:'0.74.0',d:'27.12.2026',neu:[
  ['Jede Zombie-Karte hat jetzt ein großes Geheimnis: Nach dem Strom flackert irgendwo blaues Licht. Fünf Schritte führen zu einem eigenen Endboss','Every zombie map now has a big secret: once the power is on, blue light flickers somewhere. Five steps lead to its own final boss'],
  ['Belohnung für alle im Team: alle Perks, jede Waffe eine Stufe höher, 5.000 Punkte und bis zu 150 Marken','Reward for the whole team: all perks, every gun one level up, 5,000 points and up to 150 tokens'],
  ['Zwei neue Lackierungen, die es nur für Geheimnisse gibt, dazu acht neue Erfolge','Two new skins you can only get from secrets, plus eight new achievements']],
