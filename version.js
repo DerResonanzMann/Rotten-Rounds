@@ -1,6 +1,20 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.6.0';
-export const NEU=[{v:'0.6.0',d:'27.12.2026',neu:[
+export const VERSION='0.61.0';
+export const NEU=[{v:'0.61.0',d:'27.12.2026',neu:[
+ ['Neue Kartenformen: Räume mit Schrägen, Rundungen, Nischen und Trennwänden statt nur Vierecken. Der Club bleibt, wie er war','New map shapes: rooms with slants, curves, alcoves and dividers instead of plain rectangles. The club stays as it was'],
+ ['Viel mehr draußen: Landeplatz, Besucherwiese, Übungswald, Stadtpark, Baustelle, Tankstelle, Spielplatz, Sportplatz und Vorplatz','Much more outdoors: helipad, visitor lawn, training woods, city park, building site, gas station, playground, sports field and forecourt'],
+ ['Zwei neue Karten für Endlos, Tour und Duell: Open Air und Hafen','Two new maps for endless, tour and duel: Open Air and Harbour'],
+ ['Scoreboard nach jeder Runde und am Ende: Kills, Punkte, Hilfen, Siege und EXP aller Spieler. Tippen auf die Rundenanzeige oder Tab öffnet es jederzeit','Scoreboard after every round and at the end: kills, points, revives, wins and EXP of all players. Tap the round display or press Tab to open it any time'],
+ ['Schadenszahlen an jedem Treffer, abschaltbar in den Einstellungen','Damage numbers on every hit, can be turned off in settings'],
+ ['Kritische Treffer: Jede zehnte Kugel macht 75 % mehr Schaden, außer im Duell','Critical hits: one in ten bullets deals 75% more damage, except in duels'],
+ ['Deckung an hohen Wänden: Beim Zielen lehnst du dich um die Ecke und gehst danach zurück','Cover at tall walls: aim to lean around the corner, then slip back']],
+ besser:[['Missionen haben eine eigene Karte mit Ziel, Fortschritt und Zeit. Die Orte sind mit Symbol und Entfernung markiert, auch am Bildrand','Missions have their own card with goal, progress and time. Locations are marked with icon and distance, even off-screen'],
+ ['Weniger Text in der Bildmitte','Less text in the middle of the screen'],
+ ['Duell-Bots: stehen kaum noch herum, umgehen dich, wechseln die Deckung, reagieren auf Schüsse und kommen näher, statt aus der Ferne zu warten','Duel bots: hardly stand around, flank you, switch cover, react to gunfire and close in instead of waiting far away'],
+ ['Autos, Bänke und Deckung stehen auch mal schräg','Cars, benches and cover can stand at an angle'],
+ ['Versionen zählen ab jetzt feiner: 0.61, 0.62 und so weiter','Finer version numbers from now on: 0.61, 0.62 and so on']],
+ fix:[]},
+{v:'0.6.0',d:'27.12.2026',neu:[
  ['Neue Lobby: erst privat oder öffentlich, dann Plätze, Modus und Karte in einer Ansicht. Jede Karte hat jetzt ein Bild','New lobby: choose private or public first, then size, mode and map in one place. Every map now has a picture'],
  ['Du legst fest, ob 2, 3 oder 4 Spieler mitmachen, und tippst Bots einfach rein oder raus','Choose 2, 3 or 4 players and tap bots in or out'],
  ['Tritt jemand einer vollen Lobby bei, macht ein Bot Platz, auch mitten in der Runde. In Zombies übernimmst du sein Geld, seine Waffen und Perks','When someone joins a full lobby a bot makes room, even mid-round. In zombies you take over its money, guns and perks'],

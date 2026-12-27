@@ -1,7 +1,8 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=d2f3fd3d';
-import{PERK}from'./waffen.js?v=d2f3fd3d';
+import*as K from'./karte.js?v=72234a45';
+import{umriss,kurz,wandK,weg}from'./form.js?v=72234a45';
+import{PERK}from'./waffen.js?v=72234a45';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -56,6 +57,17 @@ Object.assign(MOB,{
  stockbett:q=>{for(const y of[.45,1.45]){q(.95,.1,2.05,'#4a5240',0,y,0);q(.88,.14,1.95,'#5c6650',0,y+.12,0);q(.6,.1,.34,W_,0,y+.22,-.75)}q(.9,.05,1.1,'#3f4a35',0,1.66,.4);for(const a of[-1,1])for(const b of[-1,1])q(.07,1.85,.07,DU,a*.46,.92,b*1.0)},
  spind:(q,w)=>{for(let i=0;i<3;i++){const x=-w/2+w/6+i*w/3;q(w/3-.03,1.85,.55,GN,x,.93,0);q(.3,.03,.02,DU,x,1.55,.285);q(.3,.03,.02,DU,x,1.47,.285);q(.04,.14,.04,MG,x+.16,1,.29)}},
  mast:q=>{q(1.2,.3,1.2,'#8a8f94',0,.15,0);q(.12,6,.12,W_,0,3,0);q(1.7,1,.04,'#7d1420',.9,5.2,0)},
+ zelt:(q,w,d)=>{const c=aus(['#4a5a34','#5a5236']);for(const a of[-1,1])q(w*.62,.06,d,c,a*w*.24,1.0,0,2,0,-a*.86);q(.08,.08,d+.2,'#2a2d2a',0,1.72,0);q(w*.5,.03,d*.7,'#3a3a2c',0,.02,0)},
+ bagger:(q,w,d)=>{const c='#d8a01c';for(const a of[-1,1])q(.5,.6,d*.72,'#1a1a1e',a*(w/2-.25),.3,-.3);q(w-.5,.7,d*.5,c,0,.95,-.6);q(1,1,1.1,'#23303a',-.45,1.7,-.2);q(1.1,.08,1.2,c,-.45,2.24,-.2);q(.34,.34,2,c,.5,1.8,1.0,2,0);q(.3,1.4,.3,c,.5,1.2,1.95);q(1,.5,.6,'#4a4f58',.5,.4,1.95)},
+ rohrst:(q,w,d)=>{for(const[y,n]of[[.4,3],[1.08,2]])for(let i=0;i<n;i++){const z=(i-(n-1)/2)*.72;for(let j=0;j<4;j++)q(w,.3,.62,aus(['#8a8d90','#7d8084']),0,y,z,2,0,0);q(w+.02,.36,.36,'#141416',0,y,z)}},
+ zapf:q=>{const c=aus(['#c02a30','#2458c8']);q(.7,1.5,.7,'#e8e8e8',0,.85,0);q(.72,.3,.72,c,0,1.62,0);q(.5,.3,.03,'#8fffb0',0,1.25,.37,4);q(1.0,.16,1.7,'#6b727d',0,.08,0);q(.05,1,.05,'#15151a',.4,.9,.1,2,0,.15)},
+ schaukel:(q,w)=>{for(const a of[-1,1])for(const b of[-1,1])q(.09,2.3,.09,'#c23b2c',a*(w/2-.1),1.1,b*.45,2,0,0);q(w,.1,.1,'#2c6ac2',0,2.25,0);for(const a of[-.7,.7]){q(.5,.06,.26,'#15151a',a,.55,0);for(const b of[-.22,.22])q(.03,1.7,.03,'#8d959c',a+b,1.4,0)}},
+ rutsche:(q,w,d)=>{for(let i=0;i<8;i++)q(.7,.08,d/8+.12,'#e0b020',0,1.6-i*.2,-d*.2+i*d*.09);q(.9,.1,.8,'#2c6ac2',0,1.62,-d*.34);for(const a of[-1,1])q(.08,1.7,.08,'#c23b2c',a*.4,.85,-d*.45);for(let i=0;i<4;i++)q(.7,.06,.06,'#c23b2c',0,.35+i*.35,-d*.47)},
+ tor:(q,w,d)=>{for(const a of[-1,1])q(.12,1.9,.12,'#f0f2f4',-.3,.95,a*(d/2-.06));q(.12,.12,d,'#f0f2f4',-.3,1.9,0);q(.04,1.6,d-.2,'#9aa2a8',.4,.8,0,2,0,.2)},
+ truss:(q,w,d)=>{for(const a of[-1,1])q(.3,3,.3,'#6b727d',a*(w/2-.2),1.5,0);q(w,.3,.3,'#8d959c',0,3,0);for(let i=0;i<4;i++)q(.3,.26,.36,['#ff3f9a','#59e6ff','#ffc93f','#8a5cff'][i],-w/2+w/4*(i+.5),2.75,.1,4);q(w,1.1,d,'#1b1c22',0,.55,0);q(w,.05,.04,'#ff3f9a',0,1.0,d/2+.01,4)},
+ boxen:(q,w,d)=>{for(let y=0;y<3;y++){q(w-.1,.78,d-.1,'#15161b',0,.4+y*.8,0);for(const a of[-1,1])q(.42,.42,.05,'#3a3d46',a*w*.24,.4+y*.8,d/2-.04)}},
+ bude:(q,w,d)=>{const c=aus(['#c23b2c','#2c6ac2','#2c8a4a']);q(w,1.05,d,'#d8d2c4',0,.53,0);q(w-.3,1,.06,'#2a2420',0,1.6,-d/2+.1);for(let i=0;i<6;i++)q(w/6,.08,d+.6,i%2?'#f2efe6':c,-w/2+w/6*(i+.5),2.2,.1);q(w*.8,.05,.05,'#ffd890',0,2.05,d/2,4)},
+ boller:q=>{q(.7,.55,.7,'#3a3f47',0,.28,0);q(.9,.2,.9,'#c8a01c',0,.62,0)},
  mauer:(q,w,d)=>q(w,3.0,d,'#ffffff',0,1.5,0,1),
  sandsack:(q,w)=>{for(let y=0;y<3;y++)for(let i=0;i<Math.round(w/.5)-(y%2);i++)q(.52,.26,zu(.62,.74),aus(['#8a7a55','#7d6f4e','#948462']),-w/2+.25+i*.5+(y%2)*.25,.13+y*.25,0,2,zu(-.12,.12))},
  laster:(q,w,d)=>{q(w-.3,.2,d,'#1d1f1c',0,.62,0);q(w-.1,1.1,d*.27,GN,0,1.25,-d*.34);q(w-.3,.5,.05,'#1a2530',0,1.55,-d*.475);q(w-.02,1.5,d*.62,'#4d5a3e',0,1.5,d*.17);for(let i=0;i<5;i++)q(w+.02,1.52,.07,'#3a4530',0,1.51,-d*.1+i*d*.135);for(const a of[-1,1])for(const b of[-.33,.16,.36])rad(q,a*(w/2-.14),b*d,.46);for(const a of[-1,1])q(.3,.2,.05,'#fff2c8',a*.8,.95,-d*.478,4)},
@@ -110,19 +122,22 @@ const STAT={platte:q=>{q(1.3,.8,.7,'#2c3b52',0,.4,0);q(1.36,.06,.74,'#4da3ff',0,
 export const lampen=i=>{const r=K.RAUM[i],l=[],nx=Math.max(1,Math.round((r.x1-r.x0)/9)),nz=Math.max(1,Math.round((r.z1-r.z0)/9));for(let a=0;a<nx;a++)for(let b=0;b<nz;b++)l.push([r.x0+(r.x1-r.x0)*(a+.5)/nx,r.z0+(r.z1-r.z0)*(b+.5)/nz]);return l};
 export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D=r.z1-r.z0,cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,H=r.aussen?2.5:3.1,c='#ffffff';
  // Boden
- {const m=b.P.length/3;for(const[x,z]of[[r.x0,r.z0],[r.x0,r.z1],[r.x1,r.z1],[r.x1,r.z0]]){b.P.push(x,0,z);b.N.push(0,1,0);b.F.push(1,1,1);b.A.push(0)}b.I.push(m,m+1,m+2,m,m+2,m+3)}
+ {const m=b.P.length/3;const u=umriss(r);for(const[x,z]of[[cx,cz],...u]){b.P.push(x,0,z);b.N.push(0,1,0);b.F.push(1,1,1);b.A.push(0)}for(let k=0;k<u.length;k++)b.I.push(m,m+1+k,m+1+(k+1)%u.length)}
+ // Schraege, runde und eingezogene Waende, Trennwaende mit Pfosten am Ende
+ for(const w of r.kant||[]){const k=wandK(...w),l=k.l,nx=-(w[3]-w[1])/l,nz=(w[2]-w[0])/l,v=(cx-k.x)*nx+(cz-k.z)*nz>0?1:-1;b.q(l+.1,H,.22,c,k.x+nx*v*.11,H/2,k.z+nz*v*.11,1,k.ry)}
+ for(const w of r.innen||[]){const k=wandK(...w);b.q(k.l,H,.44,c,k.x,H/2,k.z,1,k.ry);b.q(.56,H+.05,.56,'#6b727d',w[2],H/2,w[3],2,k.ry)}
  // Waende innen am Rand, mit Luecken fuer Tueren, Fenster und Loecher
  for(const[v,k,a,e,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]]){const l=[];const teil=(p,q,y0,y1,f=c,art=1)=>{if(q-p<.02)return;const h=y1-y0,m=(p+q)/2,o=k+n*.11;v?b.q(.22,h,q-p,f,o,y0+h/2,m,art):b.q(q-p,h,.22,f,m,y0+h/2,o,art)};
   for(const t of K.TUER)if(!!t.v===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,K.TB/2,'t']);
   for(const t of K.EIN)if(t.nx!==undefined&&(!!t.nx)===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,t.art==='fenster'?.95:.85,t.art,t]);
-  l.sort((p,q)=>p[0]-q[0]);let s=a;for(const[m,w,t]of l){teil(s,m-w,0,H);s=m+w;if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2)}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}
-  teil(s,e,0,H)}
+  l.sort((p,q)=>p[0]-q[0]);const kz_=kurz(r,v?(n>0?0:1):(n>0?2:3)),ende=e-kz_[1];let s=a+kz_[0];for(const[m,w,t]of l){teil(s,m-w,0,H);s=m+w;if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2)}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}
+  teil(s,ende,0,H)}
  // Moebel und Stationen
  for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz);MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
- for(const s of K.STATION)if(s.r===i&&STAT[s.art]){const seite=s.q!==undefined?[0,1.5708,3.1416,-1.5708][s.q]:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>cz?3.14:0,co=Math.cos(seite),si=Math.sin(seite);STAT[s.art]((w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,s.x+x*co+z*si,y,s.z+z*co-x*si,art,ry+seite,rz),s)}
+ for(const s of K.STATION)if(s.r===i&&STAT[s.art]){const seite=s.q!==undefined?s.q*1.5708:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>cz?3.14:0,co=Math.cos(seite),si=Math.sin(seite);STAT[s.art]((w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,s.x+x*co+z*si,y,s.z+z*co-x*si,art,ry+seite,rz),s)}
  void D;void cx;return b.geo()}
 // Flecken und Muell je Raum: x, z, Groesse, Drehung, Feld, Deckkraft
 export function flecken(i){sd=i*104729+13;const r=K.RAUM[i],l=[],W=r.x1-r.x0,D=r.z1-r.z0,n=W*D/256,p=(z,a,s0,s1,al=1)=>{for(let k=0;k<Math.round(a*n);k++)l.push([zu(r.x0+.8,r.x1-.8),zu(r.z0+.8,r.z1-.8),zu(s0,s1),rn()*6.28,Array.isArray(z)?aus(z):z,al*zu(.7,1)])};
  p(6,9,1.4,3.4,.9);p(7,3,1,2.2);p(8,r.aussen?3:5,.8,1.3);p(9,r.aussen?4:6,.8,1.2);p(10,i===1||i===2?5:2,.7,1.2);p(15,2.5,.7,1.4);p([0,1,2,3],6,.7,1.7,.95);p(4,1.4,1.2,2);p(5,1.2,.5,.8);p(11,r.aussen?4:i===2?3:1,1,2,.45);if(r.aussen){p(14,7,1,1.8);p(13,2.5,1.4,2)}
- for(const e of K.EIN)if(e.r===i){if(e.art==='gully')l.push([e.x,e.z,.95,0,12,1]);if(e.art==='decke')l.push([e.x,e.z,1.3,1,15,1],[e.x,e.z,1.6,2,6,1]);if(e.nx!==undefined)l.push([e.x+e.nx*1.1,e.z+e.nz*1.1,1.1,rn()*6,aus([0,1,3]),1])}return l}
-export function leichen(i){sd=i*7331+5;const r=K.RAUM[i],l=[];for(let k=0;k<(r.arena?0:Math.min(5,1+Math.round((r.x1-r.x0)*(r.z1-r.z0)/75)));k++){let x,z,v=0;do{x=zu(r.x0+1.2,r.x1-1.2);z=zu(r.z0+1.2,r.z1-1.2)}while(v++<20&&K.PROP.some(p=>Math.abs(p.x-x)<p.w/2+.8&&Math.abs(p.z-z)<p.d/2+.8));l.push({x,z,dr:rn()*6.28,m:aus(['punk','raver','werferin','anzug','punkin'])})}return l}
+ for(const e of K.EIN)if(e.r===i){if(e.art==='gully')l.push([e.x,e.z,.95,0,12,1]);if(e.art==='decke')l.push([e.x,e.z,1.3,1,15,1],[e.x,e.z,1.6,2,6,1]);if(e.nx!==undefined)l.push([e.x+e.nx*1.1,e.z+e.nz*1.1,1.1,rn()*6,aus([0,1,3]),1])}return r.weg?l.filter(q=>{const g=q[2]*.42;return![[0,0],[g,0],[-g,0],[0,g],[0,-g]].some(([a,b])=>weg(r,q[0]+a,q[1]+b))}):l}
+export function leichen(i){sd=i*7331+5;const r=K.RAUM[i],l=[];for(let k=0;k<(r.arena?0:Math.min(5,1+Math.round((r.x1-r.x0)*(r.z1-r.z0)/75)));k++){let x,z,v=0;do{x=zu(r.x0+1.2,r.x1-1.2);z=zu(r.z0+1.2,r.z1-1.2)}while(v++<20&&(weg(r,x,z)||r.weg&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>weg(r,x+a,z+b))||K.PROP.some(p=>Math.abs(p.x-x)<p.w/2+.8&&Math.abs(p.z-z)<p.d/2+.8)));l.push({x,z,dr:rn()*6.28,m:aus(['punk','raver','werferin','anzug','punkin'])})}return l}

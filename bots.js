@@ -1,15 +1,15 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=d2f3fd3d';
-import*as K from'./karte.js?v=d2f3fd3d';
-import*as Wa from'./waffen.js?v=d2f3fd3d';
-import*as Mo from'./mods.js?v=d2f3fd3d';
-import{platzFuer}from'./auftrag.js?v=d2f3fd3d';
+import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=72234a45';
+import*as K from'./karte.js?v=72234a45';
+import*as Wa from'./waffen.js?v=72234a45';
+import*as Mo from'./mods.js?v=72234a45';
+import{platzFuer}from'./auftrag.js?v=72234a45';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
 export function neu(m,s){Object.assign(m,{geld:500,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:2,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
-export const verdiene=(s,m,n)=>{m.geld+=n*(s.macht.doppelt>0?2:1)};
+export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.verd=(m.verd||0)+v};
 const sag=(s,m,k)=>{if(m.sagT>0)return;m.sagT=9+s.rnd()*12;E(s,'botSagt',{x:m.x,z:m.z,k})};
 const tempoLade=m=>m.perk.mate?.5:1;
 function wechsel(m,i){if(m.wi_===i)return;m.l[m.wi_].mag=m.mag;m.wi_=i;m.w=m.l[i];m.mag=m.w.mag;m.lad=0;m.cd=.35}
@@ -72,7 +72,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  if(ZO&&z&&nah>=5&&m.gran>0&&dz_>2.4&&(m.gT=(m.gT||0)-dt)<=0){m.gT=6+s.rnd()*6;m.gran--;s.wurf.push({x0:m.x,z0:m.z,x:z.x,z:z.z,t:0,von:m})}
  if(im&&m.reak<=0&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.22&&Wa.sicht(s,m,z)){m.cd=A.t*(m.perk.doppel?1/1.45:1)*(1+(A.t<.15&&m.mag%7===0?3:.12));m.mag--;m.n++;m.wi=m.blick;Wa.feuer(s,m.x,m.z,m.blick,m.w,false,.04);
   const l=[z];if(A.durch||A.typ==='flamme')for(const e of s.g)if(e!==z&&e.hp>0&&l.length<=A.durch+Math.min(3,m.w.up)){const w=Math.atan2(e.x-m.x,e.z-m.z);if(Math.abs(dreh(w,m.blick))<.09&&hyp(e.x-m.x,e.z-m.z)<A.w)l.push(e)}
-  if(ZO)Mo.treff(s,m.w,z,m);const g=s.geld,pu=s.punkte;for(const e of l){const hp=e.hp;schaden(s,e,(A.dmg*(A.n>1?A.n*.62:1)+(A.expl||0)*.6)*Mo.VF[m.w.up||0]*Wa.kraft(s)*.82*(s.macht?.insta>0&&e.art!=='zfett'&&e.art!=='boss'?99:1),'koop');if(ZO){verdiene(s,m,10+(e.hp<=0&&hp>0?50:0));if(e.hp<=0)m.kills++}}if(ZO){s.geld=g;s.punkte=pu}}
+  if(ZO)Mo.treff(s,m.w,z,m);const g=s.geld,pu=s.punkte;for(const e of l){const hp=e.hp;schaden(s,e,(A.dmg*(A.n>1?A.n*.62:1)+(A.expl||0)*.6)*Mo.VF[m.w.up||0]*Wa.kraft(s)*.82*(s.macht?.insta>0&&e.art!=='zfett'&&e.art!=='boss'?99:1),'koop');if(ZO){verdiene(s,m,10+(e.hp<=0&&hp>0?50:0));if(e.hp<=0)m.kills++}else if(e.hp<=0&&hp>0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}if(ZO){s.geld=g;s.punkte=pu}}
  // Messer, wenn es eng wird
  if(ZO&&z&&dz_<1.35&&(m.meT=(m.meT||0)-dt)<=0){m.meT=.7;const hp=z.hp,g=s.geld,pu=s.punkte;E(s,'messer',{x:m.x,z:m.z,w:Math.atan2(z.x-m.x,z.z-m.z)});schaden(s,z,9+s.z.runde,'koop');s.geld=g;s.punkte=pu;m.mz[0]++;verdiene(s,m,10+(z.hp<=0&&hp>0?100:0))}
  if(ZO&&m.plI>0&&m.pz<3&&nah<2&&(m.plT+=dt)>1.6){m.plT=0;m.plI--;m.pz++}

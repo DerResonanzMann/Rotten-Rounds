@@ -1,10 +1,11 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=d2f3fd3d';
-import*as K from'./karte.js?v=d2f3fd3d';
-import*as Auf from'./auftrag.js?v=d2f3fd3d';
-import*as Bots from'./bots.js?v=d2f3fd3d';
-import*as Mo from'./mods.js?v=d2f3fd3d';
-import*as Du from'./duell.js?v=d2f3fd3d';
+import{lokal,welt}from'./form.js?v=72234a45';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=72234a45';
+import*as K from'./karte.js?v=72234a45';
+import*as Auf from'./auftrag.js?v=72234a45';
+import*as Bots from'./bots.js?v=72234a45';
+import*as Mo from'./mods.js?v=72234a45';
+import*as Du from'./duell.js?v=72234a45';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -35,7 +36,7 @@ export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht'
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=d2f3fd3d';import{STATION}from'./karte.js?v=d2f3fd3d';
+export{STATION}from'./karte.js?v=72234a45';import{STATION}from'./karte.js?v=72234a45';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5]],STARTI=[[0,12.9],[0,-12.9],[-8.8,-4.3],[8.8,4.3]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -53,12 +54,13 @@ export function ausruesten(s){s.mw=[];s.h.pz=0;s.plT=0;s.w={l:[neueWaffe('pistol
 export function frei_(s,x,z,w,L,autos,geh,o1=-1,o2=-1,nurHoch=0){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
  const kreis=(cx,cz,r)=>{const dx=cx-x,dz=cz-z,t=dx*vx+dz*vz;if(t<0)return 1e9;const q=dx*dx+dz*dz-t*t;return q>r*r?1e9:Math.max(0,t-Math.sqrt(r*r-q))};
  for(const p of SAEULEN){const t=kreis(p[0],p[1],SR);if(t<b)b=t}
- const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i];if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||k.fen&&!geh)continue;const hx=k.w/2,hz=k.d/2;let t0=0,t1=b;for(const[o,v,h]of[[x-k.x,vx,hx],[z-k.z,vz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
+ const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i];if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||k.fen&&!geh)continue;const hx=k.w/2,hz=k.d/2;let t0=0,t1=b,ox=x-k.x,oz=z-k.z,ux=vx,uz=vz;if(k.s!==undefined){[ox,oz]=lokal(k,x,z);ux=vx*k.c-vz*k.s;uz=vx*k.s+vz*k.c}for(const[o,v,h]of[[ox,ux,hx],[oz,uz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
+ if(s.arena)for(const[a_,b_,d]of K.KANTE){const v=vx*a_+vz*b_;if(v>1e-4){const t=(d+.9-x*a_-z*b_)/v;if(t>=0&&t<b)b=t}}
  if(autos)for(const k of s.autos)if(k.zust===0){const t=kreis(k.x,k.z,.95);if(t<b){b=t;a=k}}
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
 // Schiebt eine Figur aus der Deckung heraus
-export function drueck(s,p,r){for(const k of s.deckung||[]){const dx=p.x-k.x,dz=p.z-k.z,ox=k.w/2+r-Math.abs(dx),oz=k.d/2+r-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p.x+=ox*(dx<0?-1:1);else p.z+=oz*(dz<0?-1:1)}}}
+export function drueck(s,p,r){if(s.arena)K.klemm(p);for(const k of s.deckung||[]){if(k.s!==undefined){const[X,Z]=lokal(k,p.x,p.z),ox=k.w/2+r-Math.abs(X),oz=k.d/2+r-Math.abs(Z);if(ox>0&&oz>0){const q=ox<oz?welt(k,X+ox*(X<0?-1:1),Z):welt(k,X,Z+oz*(Z<0?-1:1));p.x=q[0];p.z=q[1]}continue}const dx=p.x-k.x,dz=p.z-k.z,ox=k.w/2+r-Math.abs(dx),oz=k.d/2+r-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p.x+=ox*(dx<0?-1:1);else p.z+=oz*(dz<0?-1:1)}}}
 
 export function nachladen(s){const w=aktiv(s);if(s.w.lad>0||w.mag>=magGr(w)||!(w.res>0||w.ewig))return false;s.w.lad=WAFFE[w.id].lade*(s.perk?.mate?.5:1);s.w.ladG=s.w.lad;E(s,'laden',{});return true}
 export function wechsle(s,i){const n=s.w.l.length;if(n<2)return false;s.w.i=i===undefined?(s.w.i+1)%n:Math.min(i,n-1);s.w.lad=0;s.w.cd=.22;E(s,'wechsel',{});return true}
@@ -201,7 +203,7 @@ export const deckung_=s=>s.arena?K.DECKUNG:K.CLUBDECK||DECKUNG;
 export const felder=(art,karte=0)=>{const z=art==='zombie';if(z)K.lade('z',karte);else if(karte>0)K.lade('arena',karte,art==='duell');FELD.x=z?60:11;FELD.z=z?60:15;SAEULEN.length=0;if(!z&&karte>0)SAEULEN.push(...K.SAEULE);else if(!z)SAEULEN.push([-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4])};
 
 // ---------- Duell: wer zuletzt steht, holt den Punkt. Der Gastgeber zaehlt.
-export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=start(s,platz_);D.nr=nr;D.zeit=0;K.wuerfle(s,nr);D.pause=2.2;D.aus=0;h.dk=-1;h.auf=0;h.laut=0;s.tk='';h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.hp=h.max=100;h.schutz=2.2;h.ladung=2;h.blick=p[1]>0?Math.PI:0;s.unten=0;s.sprung=null;s.rauch=s.husten=0;const id=RUNDENWAFFE[(nr-1)%RUNDENWAFFE.length];s.w.l=id==='pistole'?[neueWaffe('pistole')]:[neueWaffe(id),neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.w.cd=.3;E(s,'duellRunde',{n:nr,w:id,x:h.x,z:h.z})}
+export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=start(s,platz_);D.nr=nr;D.zeit=0;K.wuerfle(s,nr);D.pause=2.2;D.aus=0;h.dk=-1;h.ek=null;h.auf=0;h.laut=0;s.tk='';h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.hp=h.max=100;h.schutz=2.2;h.ladung=2;h.blick=p[1]>0?Math.PI:0;s.unten=0;s.sprung=null;s.rauch=s.husten=0;const id=RUNDENWAFFE[(nr-1)%RUNDENWAFFE.length];s.w.l=id==='pistole'?[neueWaffe('pistole')]:[neueWaffe(id),neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.w.cd=.3;E(s,'duellRunde',{n:nr,w:id,x:h.x,z:h.z})}
 export function pvpSchaden(s,n,von){const h=s.h;if(s.unten||h.schutz>0||s.sprung||s.d.pause>0)return;h.hp=Math.max(0,Math.round((h.hp-n)*10)/10);s.ruhe=0;E(s,'getroffen',{x:h.x,z:h.z,n,von});if(h.hp<=0){s.unten=1;s.durch=von;h.dk=-1;E(s,'raus',{x:h.x,z:h.z,von})}}
 // Bei zweien immer gegenueber, sonst reihum
 export const platzNr=(ids,id,nr)=>{const l=[...ids].sort(),i=Math.max(0,l.indexOf(id));return l.length===2?(i+nr)%2:(i+nr)%4};
@@ -220,8 +222,8 @@ function botBau(s,i,n,name){const w=i/n*TAU,e=DUELL(s),m=s.bots['bot'+(i+1)]={bo
 export function botsNeu(s,n,netz){s.netz=!!netz;s.bots={};const na=[...BN].sort(()=>s.rnd()-.5);for(let i=0;i<n;i++)botBau(s,i,n,na[i])}
 // Mitten in der Runde: ein Bot springt fuer jemanden ein, der gegangen ist
 export function botDazu(s){s.bots??={};const i=[0,1,2].find(i=>!s.bots['bot'+(i+1)]);if(i===undefined)return'';const weg=new Set(Object.values(s.koop?.mit||{}).map(m=>m.name)),k='bot'+(i+1),m=botBau(s,i,3,BN.filter(n=>!weg.has(n))[Math.floor(s.rnd()*(BN.length-weg.size))]||BN[0]);m.schutz=3;if(ZOMBIE(s)){m.geld=500+Math.max(0,s.z.runde-1)*350}if(DUELL(s)){botRunde(s,m,i+1);if(s.d.nr>0&&!(s.d.pause>0)){m.unten=true;m.hp=0}}return k}
-function botRunde(s,m,i){const p=start(s,i),id=RUNDENWAFFE[(s.d.nr-1)%RUNDENWAFFE.length];Object.assign(m,{x:p[0],z:p[1],vx:0,vz:0,hp:100,max:100,unten:false,sprung:false,blick:p[1]>0?Math.PI:0,ziel:null,denk:0,cd:2.8,sieht:0,schutz:2.2,dash:4,dk:-1,auf:0,dT:0,dN:0,letzt:null,F:null,laut:0,sauer:0,w:neueWaffe(id),mag:WAFFE[id].mag,lad:0})}
-export function botTreffer(s,m,n,von){if(m.unten||m.schutz>0||s.d.pause>0)return;m.hp-=n;m.sauer=1.2;m.auf=0;if(m.dk>=0)m.dT=.5;if(m.hp<=0){m.hp=0;m.unten=true;m.vx=m.vz=0;m.dk=-1;E(s,'raus',{x:m.x,z:m.z,bot:1,name:m.name,von})}}
+function botRunde(s,m,i){const p=start(s,i),id=RUNDENWAFFE[(s.d.nr-1)%RUNDENWAFFE.length];Object.assign(m,{x:p[0],z:p[1],vx:0,vz:0,hp:100,max:100,unten:false,sprung:false,blick:p[1]>0?Math.PI:0,ziel:null,denk:0,cd:2.8,sieht:0,schutz:2.2,dash:4,dk:-1,ek:null,auf:0,steh:0,dT:0,dN:0,letzt:null,F:null,laut:0,sauer:0,w:neueWaffe(id),mag:WAFFE[id].mag,lad:0})}
+export function botTreffer(s,m,n,von){if(m.unten||m.schutz>0||s.d.pause>0)return;m.hp-=n;m.sauer=1.2;m.auf=0;if(m.dk>=0)m.dT=.5;if(m.hp<=0){m.hp=0;m.unten=true;m.vx=m.vz=0;m.dk=-1;m.ek=null;E(s,'raus',{x:m.x,z:m.z,bot:1,name:m.name,von})}}
 export function botAua(s,m){if(m.unten||m.schutz>0)return;if(m.pz>0){m.pz--;m.schutz=1;m.ruhe=0;return}m.hp--;m.schutz=1.5;if(m.mz)m.mz[3]++;m.ruhe=0;if(m.hp<=0){m.hp=0;m.unten=true;m.hilfe=0;m.vx=m.vz=0;E(s,'botUnten',{x:m.x,z:m.z,name:m.name})}}
 export function gehe(s,m,x,z,v,dt){const dx=x-m.x,dz=z-m.z,q=hyp(dx,dz)||1,k=Math.min(1,q/.6);m.vx+=(dx/q*v*k-m.vx)*Math.min(1,dt*9);m.vz+=(dz/q*v*k-m.vz)*Math.min(1,dt*9)}
 export function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
