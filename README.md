@@ -2,7 +2,7 @@
 
 ![Strobe Riot: four players in a techno club with zombies closing in](titelbild.jpg)
 
-**Free 3D co-op zombie shooter in your browser.** Fight hordes, bosses and secrets through techno clubs, hospitals, subway stations, supermarkets, prisons and army bases. Solo, with bots, or with up to four players online. On phone and PC, no install, no account.
+**Free 3D co-op zombie shooter in your browser.** Fight hordes, bosses and secrets through techno clubs, hospitals, subway stations, supermarkets, prisons and army bases. Solo, with bots, or with up to four players online. On phone and PC, no install.
 
 ## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
 
@@ -34,6 +34,7 @@ Buy doors open, switch the power on, board up windows and survive round after ro
 - **Your own character** with clothes, hair, hats and backpacks
 - **Smart bots** that buy guns, open doors and revive you
 - **Lights that react to the music:** techno, drum and bass, electro and rap
+- **Your progress on every device:** register with a name and password, sign in anywhere
 - **Playable offline** once you have downloaded it in the settings
 - **English and German**
 

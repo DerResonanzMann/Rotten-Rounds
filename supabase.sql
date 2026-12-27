@@ -118,3 +118,160 @@ revoke all on function public.sr_melden(text, text, text, int, int, text, jsonb,
 grant execute on function public.sr_melden(text, text, text, int, int, text, jsonb, text), public.sr_wert(text, text, text, int, int), public.sr_liste(text, text), public.sr_freunde(text[]), public.sr_einladen(text, text, text, text), public.sr_loeschen(text, text) to anon, authenticated;
 
 select 'Strobe Riot ist bereit' as ergebnis;
+
+-- Konten: Anmelden mit Name und Passwort, Fortschritt online. Das Passwort kommt schon im Browser gehasht an (PBKDF2)
+-- und wird hier noch einmal mit bcrypt gespeichert. Tabellen sind nur ueber die Funktionen erreichbar.
+create table if not exists public.sr_konto (
+  name text primary key check (name = lower(name) and length(name) between 3 and 25),
+  code text not null unique references public.sr_spieler(code) on delete cascade,
+  salz text not null,
+  pass text not null,
+  stand jsonb not null default '{}',
+  ver int not null default 1,
+  fehl int not null default 0,
+  sperre timestamptz,
+  seit timestamptz not null default now(),
+  zeit timestamptz not null default now()
+);
+create table if not exists public.sr_geraet (
+  code text not null references public.sr_spieler(code) on delete cascade,
+  geheim text not null,
+  zeit timestamptz not null default now(),
+  primary key (code, geheim)
+);
+alter table public.sr_konto enable row level security;
+alter table public.sr_geraet enable row level security;
+revoke all on public.sr_konto, public.sr_geraet from public, anon, authenticated;
+
+-- Wie bisher, zusaetzlich gelten angemeldete Geraete
+create or replace function public.sr_pruefe(p_code text, p_geheim text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare h text := encode(sha256(convert_to(p_geheim, 'UTF8')), 'hex'); g text;
+begin
+  if p_code !~ '^[A-Z2-9]{8}$' or length(coalesce(p_geheim, '')) not between 20 and 80 then return false; end if;
+  insert into public.sr_spieler (code, geheim) values (p_code, h) on conflict (code) do nothing;
+  select geheim into g from public.sr_spieler where code = p_code;
+  return g = h or exists (select 1 from public.sr_geraet d where d.code = p_code and d.geheim = h);
+end $$;
+
+create or replace function public.sr_konto_neu(p_code text, p_geheim text, p_name text, p_salz text, p_pass text, p_stand jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v text := trim(coalesce(p_name, '')); n text := lower(v);
+begin
+  if n !~ '^[[:alnum:] _-]{3,25}$' or coalesce(p_salz, '') !~ '^[0-9a-f]{32}$' or coalesce(p_pass, '') !~ '^[0-9a-f]{64}$' or jsonb_typeof(p_stand) is distinct from 'object' or length(p_stand::text) > 60000 then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false, 'grund', 'geraet'); end if;
+  if exists (select 1 from public.sr_konto where code = p_code) then return jsonb_build_object('ok', false, 'grund', 'schon'); end if;
+  perform pg_advisory_xact_lock(4711);
+  insert into public.sr_konto (name, code, salz, pass, stand) values (n, p_code, p_salz, extensions.crypt(p_pass, extensions.gen_salt('bf', 9)), p_stand) on conflict do nothing;
+  if not found then return jsonb_build_object('ok', false, 'grund', 'vergeben'); end if;
+  -- Der Name gehoert jetzt diesem Konto. Wer ihn ohne Konto benutzt hat, bekommt einen Ersatznamen
+  update public.sr_spieler set name = 'Raver-' || left(code, 4) where lower(name) = n and code <> p_code;
+  update public.sr_spieler set name = v where code = p_code;
+  return jsonb_build_object('ok', true, 'name', v, 'ver', 1);
+end $$;
+
+create or replace function public.sr_konto_salz(p_name text) returns text
+language sql stable security definer set search_path = '' as $$ select salz from public.sr_konto where name = lower(trim(p_name)) $$;
+
+-- Umbenennen: Anmeldename und sichtbarer Name sind derselbe
+create or replace function public.sr_konto_name(p_code text, p_geheim text, p_name text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v text := trim(coalesce(p_name, '')); n text := lower(v);
+begin
+  if n !~ '^[[:alnum:] _-]{3,25}$' then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false, 'grund', 'geraet'); end if;
+  perform pg_advisory_xact_lock(4711);
+  if exists (select 1 from public.sr_konto where name = n and code <> p_code) then return jsonb_build_object('ok', false, 'grund', 'vergeben'); end if;
+  update public.sr_konto set name = n where code = p_code;
+  if not found then return jsonb_build_object('ok', false, 'grund', 'keins'); end if;
+  update public.sr_spieler set name = 'Raver-' || left(code, 4) where lower(name) = n and code <> p_code;
+  update public.sr_spieler set name = v where code = p_code;
+  return jsonb_build_object('ok', true, 'name', v);
+end $$;
+
+-- Anmelden: Das Geraet schickt ein neues eigenes Geheimnis mit, das ab dann gilt. Nach acht falschen Versuchen fuenf Minuten Pause.
+create or replace function public.sr_konto_an(p_name text, p_pass text, p_geheim text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare k public.sr_konto; n text := lower(trim(coalesce(p_name, '')));
+begin
+  if coalesce(p_pass, '') !~ '^[0-9a-f]{64}$' or length(coalesce(p_geheim, '')) not between 40 and 80 then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+  select * into k from public.sr_konto where name = n for update;
+  if not found then perform extensions.crypt(p_pass, extensions.gen_salt('bf', 9)); return jsonb_build_object('ok', false, 'grund', 'falsch'); end if;
+  if k.sperre > now() then return jsonb_build_object('ok', false, 'grund', 'pause'); end if;
+  if extensions.crypt(p_pass, k.pass) <> k.pass then
+    update public.sr_konto set fehl = case when fehl >= 7 then 0 else fehl + 1 end, sperre = case when fehl >= 7 then now() + interval '5 minutes' end where name = n;
+    return jsonb_build_object('ok', false, 'grund', 'falsch');
+  end if;
+  update public.sr_konto set fehl = 0, sperre = null where name = n;
+  insert into public.sr_geraet (code, geheim) values (k.code, encode(sha256(convert_to(p_geheim, 'UTF8')), 'hex')) on conflict do nothing;
+  delete from public.sr_geraet where code = k.code and geheim in (select d.geheim from public.sr_geraet d where d.code = k.code order by d.zeit desc offset 12);
+  return jsonb_build_object('ok', true, 'name', (select q.name from public.sr_spieler q where q.code = k.code), 'code', k.code, 'ver', k.ver, 'stand', k.stand);
+end $$;
+
+-- Fortschritt abgleichen: passt die Fassung, wird gespeichert, sonst kommt der Stand vom Server zurueck und das Spiel legt beide zusammen
+create or replace function public.sr_konto_stand(p_code text, p_geheim text, p_ver int, p_stand jsonb default null) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare k public.sr_konto;
+begin
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false, 'grund', 'geraet'); end if;
+  select * into k from public.sr_konto where code = p_code for update;
+  if not found then return jsonb_build_object('ok', false, 'grund', 'keins'); end if;
+  if k.ver is distinct from p_ver then return jsonb_build_object('ok', true, 'ver', k.ver, 'stand', k.stand); end if;
+  if p_stand is not null then
+    if jsonb_typeof(p_stand) <> 'object' or length(p_stand::text) > 60000 then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+    update public.sr_konto set stand = p_stand, ver = ver + 1, zeit = now() where code = p_code;
+    return jsonb_build_object('ok', true, 'ver', k.ver + 1);
+  end if;
+  return jsonb_build_object('ok', true, 'ver', k.ver);
+end $$;
+
+-- Neues Passwort setzen, von einem angemeldeten Geraet aus. Alle anderen Geraete werden dabei abgemeldet.
+create or replace function public.sr_konto_pass(p_code text, p_geheim text, p_neu text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  if coalesce(p_neu, '') !~ '^[0-9a-f]{64}$' or not public.sr_pruefe(p_code, p_geheim) then return false; end if;
+  update public.sr_konto set pass = extensions.crypt(p_neu, extensions.gen_salt('bf', 9)), fehl = 0, sperre = null where code = p_code;
+  if not found then return false; end if;
+  delete from public.sr_geraet where code = p_code;
+  update public.sr_spieler set geheim = encode(sha256(convert_to(p_geheim, 'UTF8')), 'hex') where code = p_code;
+  return true;
+end $$;
+
+-- Nur dieses Geraet abmelden
+create or replace function public.sr_konto_ab(p_code text, p_geheim text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare h text := encode(sha256(convert_to(p_geheim, 'UTF8')), 'hex');
+begin
+  if not public.sr_pruefe(p_code, p_geheim) or not exists (select 1 from public.sr_konto where code = p_code) then return false; end if;
+  delete from public.sr_geraet where code = p_code and geheim = h;
+  update public.sr_spieler set geheim = encode(sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')), 'hex') where code = p_code and geheim = h;
+  return true;
+end $$;
+
+revoke all on function public.sr_pruefe(text,text) from public, anon, authenticated;
+revoke all on function public.sr_konto_neu(text,text,text,text,text,jsonb), public.sr_konto_salz(text), public.sr_konto_name(text,text,text), public.sr_konto_an(text,text,text), public.sr_konto_stand(text,text,int,jsonb), public.sr_konto_pass(text,text,text), public.sr_konto_ab(text,text) from public;
+grant execute on function public.sr_konto_neu(text,text,text,text,text,jsonb), public.sr_konto_salz(text), public.sr_konto_name(text,text,text), public.sr_konto_an(text,text,text), public.sr_konto_stand(text,text,int,jsonb), public.sr_konto_pass(text,text,text), public.sr_konto_ab(text,text) to anon, authenticated;
+
+-- Lebenszeichen und Profil, jetzt mit eindeutigen Namen bis 25 Zeichen
+create or replace function public.sr_melden(p_code text, p_geheim text, p_name text, p_lv int, p_pr int, p_ou text, p_st jsonb, p_raum text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare s jsonb := '{}'; k text; r jsonb; v text := trim(left(regexp_replace(coalesce(p_name, ''), '[^[:alnum:] _-]', '', 'g'), 25));
+begin
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false); end if;
+  foreach k in array array['spiele','toete','boss','mission','runde','punkte','sek','duell','duells','treffer'] loop
+    if jsonb_typeof(p_st -> k) = 'number' then s := s || jsonb_build_object(k, least(greatest(floor((p_st ->> k)::numeric), 0), 2000000000)); end if;
+  end loop;
+  -- Jeder Name nur einmal: Mit Konto gilt der Kontoname, sonst ein freier Name oder ein Ersatz
+  if exists (select 1 from public.sr_konto where code = p_code) then select name into v from public.sr_spieler where code = p_code;
+  elsif lower(v) in ('', 'raver') or exists (select 1 from public.sr_konto where name = lower(v)) or exists (select 1 from public.sr_spieler where lower(name) = lower(v) and code <> p_code) then v := 'Raver-' || left(p_code, 4); end if;
+  update public.sr_spieler set
+    name = v,
+    lv = least(greatest(coalesce(p_lv, 0), 0), 1000), pr = least(greatest(coalesce(p_pr, 0), 0), 999),
+    ou = left(regexp_replace(coalesce(p_ou, ''), '[^0-9a-z]', '', 'g'), 24), st = s,
+    raum = left(regexp_replace(coalesce(p_raum, ''), '[^A-Z0-9]', '', 'g'), 5), gesehen = now()
+  where code = p_code;
+  delete from public.sr_post where zeit < now() - interval '5 minutes';
+  with weg as (delete from public.sr_post where an = p_code returning von, raum)
+  select coalesce(jsonb_agg(jsonb_build_object('von', w.von, 'name', q.name, 'raum', w.raum)), '[]') into r from weg w join public.sr_spieler q on q.code = w.von;
+  return jsonb_build_object('ok', true, 'post', r, 'name', v);
+end $$;

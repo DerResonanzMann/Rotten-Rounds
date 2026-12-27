@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.79.0';
-export const NEU=[{v:'0.79.0',d:'27.12.2026',neu:[
+export const VERSION='0.80.0';
+export const NEU=[{v:'0.80.0',d:'27.12.2026',neu:[
+ ['Online-Profil mit Name und Passwort: Dein Fortschritt wird online gesichert. Spiel gelöscht oder neues Gerät? Einfach anmelden, und alles ist wieder da','Online profile with name and password: your progress is stored online. Deleted the game or got a new device? Just sign in and everything is back'],
+ ['Jeden Namen gibt es nur noch einmal, und er darf bis zu 25 Zeichen lang sein. Änderst du ihn, gilt das überall','Every name now exists only once and can be up to 25 characters long. If you change it, it changes everywhere']],
+besser:[],fix:[]},
+{v:'0.79.0',d:'27.12.2026',neu:[
  ['Du triffst genau den Punkt unter dem Fadenkreuz. Zielst du auf den Boden, schlägt die Kugel dort ein','You hit exactly the spot under the crosshair. Aim at the floor and the bullet lands there'],
  ['Maus und Tastatur: W läuft zum Mauszeiger, S zurück, A und D zur Seite. In den Einstellungen unter Steuerung umstellbar','Mouse and keyboard: W runs towards the pointer, S back, A and D sideways. Can be changed in the settings under Controls']],
 besser:[['Die isometrische Kamera und die Grafik „Gut“ sind jetzt Standard. Schafft ein Gerät das nicht, schaltet das Spiel selbst herunter','The isometric camera and “High” graphics are now the default. If a device cannot keep up, the game lowers the setting itself'],
