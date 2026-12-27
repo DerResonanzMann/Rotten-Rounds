@@ -1,5 +1,5 @@
 // Konto: Name und Passwort, Fortschritt liegt online und kommt auf jedem Geraet wieder. Das Passwort verlaesst den Browser nur gehasht.
-import*as On from'./online.js?v=33e88688';
+import*as On from'./online.js?v=94df2dfb';
 const LS='sr-konto';let K=null,O,P,laeuft=null,T=0;try{K=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 export const da=()=>K&&!K.raus?K.name:'',raus=()=>!!K?.raus,letzte=()=>K?.name||'';export let lage='';
 const merkK=()=>{try{K?localStorage.setItem(LS,JSON.stringify(K)):localStorage.removeItem(LS)}catch{}};
@@ -19,7 +19,7 @@ const zusammen=(l,s,vor)=>({profil:mischeP(l.profil,s.profil||{},vor),rek:mische
 function setze(s){for(const k in P)delete P[k];Object.assign(P,s.profil);P.online=1;O.setzRek(s.rek||{});O.sichern()}
 // ---------- Abgleich
 export function sync(){return laeuft??=(async()=>{if(!K||K.raus||!P)return false;try{for(let v=0;v<3;v++){const l=stand(),t=JSON.stringify(l),neu=hash(t)!==K.h,r=await On.konto('stand',{p_ver:K.ver,p_stand:neu?l:null});
-  if(!r?.ok){if(r?.grund==='geraet'||r?.grund==='keins'){K.raus=1;merkK();lage='raus'}else lage='fehler';return false}
+  if(!r?.ok){if(r?.grund==='keins'){K=null;merkK();lage='';O.weg()}else if(r?.grund==='geraet'){K.raus=1;merkK();lage='raus';O.weg()}else lage='fehler';return false}
   if(r.stand){if(O.imSpiel())return false;const jetzt=stand(),neu=hash(JSON.stringify(jetzt))!==K.h,z=neu?zusammen(jetzt,r.stand,'a'):r.stand;setze(z);K.ver=r.ver;K.h=neu?'':hash(JSON.stringify(stand()));merkK();O.neu();if(!neu){lage='gut';return true}continue}
   K.ver=r.ver;if(neu)K.h=hash(t);merkK();lage='gut';return true}return true}catch{lage='fehler';return false}})().finally(()=>{laeuft=null})}
 export function bald(){T||=setTimeout(()=>{T=0;sync()},O?.imSpiel()?45000:4000)}

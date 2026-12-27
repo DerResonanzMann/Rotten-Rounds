@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.80.0';
-export const NEU=[{v:'0.80.0',d:'27.12.2026',neu:[
+export const VERSION='0.81.0';
+export const NEU=[{v:'0.81.0',d:'27.12.2026',neu:[
+ ['Im Browser auf dem Handy erklärt eine Startseite jetzt beide Wege: als App auf dem Home-Bildschirm oder direkt im Browser. Mit deinem Profil hast du überall denselben Fortschritt','In the phone browser a start page now explains both ways: as an app on the Home Screen or right in the browser. With your profile you have the same progress everywhere']],
+besser:[['Das Spiel fragt beim Start nach deinem Profil und sagt, wofür es gut ist. Ohne Internet spielst du trotzdem weiter','The game asks for your profile at the start and says what it is for. Without internet you can still play']],fix:[]},
+{v:'0.80.0',d:'27.12.2026',neu:[
  ['Online-Profil mit Name und Passwort: Dein Fortschritt wird online gesichert. Spiel gelöscht oder neues Gerät? Einfach anmelden, und alles ist wieder da','Online profile with name and password: your progress is stored online. Deleted the game or got a new device? Just sign in and everything is back'],
  ['Jeden Namen gibt es nur noch einmal, und er darf bis zu 25 Zeichen lang sein. Änderst du ihn, gilt das überall','Every name now exists only once and can be up to 25 characters long. If you change it, it changes everywhere']],
 besser:[],fix:[]},
