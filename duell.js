@@ -1,11 +1,11 @@
 // Duell: Schaden, Deckung nehmen, Sicht (Fog of War, Taschenlampe), Bots mit Wegfindung. Wer zuletzt steht, holt den Punkt.
-import{E,FELD,SAEULEN,SR}from'./logik.js?v=2a269efe';
-import*as K from'./karte.js?v=2a269efe';
-import{lokal,welt,amRand,drin}from'./form.js?v=2a269efe';
-import*as Wa from'./waffen.js?v=2a269efe';
+import{E,FELD,SAEULEN,SR}from'./logik.js?v=83482ff9';
+import*as K from'./karte.js?v=83482ff9';
+import{lokal,welt,amRand,drin}from'./form.js?v=83482ff9';
+import*as Wa from'./waffen.js?v=83482ff9';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // Schaden je Kugel bei 100 Leben. Jede Waffe braucht rund eine Sekunde Treffer, niemand faellt durch einen einzigen Schuss.
-export const PV={pistole:16,magnum:36,wueste:26,smg:8,uzi:6.5,pdw:7,schrot:9,kurz:7,auto:6,sturm:11,ak:12.5,stakk:11,dmr:28,sniper:72,mg:8,rotor:5.5,tesla:30,rohr:60,flamme:4},HOECHST={kurz:58,schrot:62,auto:34};
+export const PV={pistole:16,magnum:36,wueste:26,smg:8,uzi:6.5,pdw:7,schrot:9,kurz:7,auto:6,sturm:11,ak:12.5,stakk:11,dmr:28,sniper:72,mg:8,rotor:5.5,tesla:30,rohr:60,flamme:4,reihe:7,kanone:50,keller:9.5,vektor:6,hebel:34,brecher:8,fal:19,bull:9,riegel:10,donner:75,schiene:60,werfer:45},HOECHST={kurz:58,schrot:62,auto:34,brecher:50};
 export const treffer=(id,n)=>Math.min(HOECHST[id]||75,(PV[id]||8)*n);
 // ---------- Deckung: niedrige Stuecke lassen sich nehmen. Geduckt faengt das Stueck alles von der anderen Seite ab, beim Zielen schaut man drueber und ist zu treffen.
 // An hohen Stuecken und Waenden steht man im Schutz der Kante und lehnt sich beim Zielen um die Ecke. Dabei bewegt sich die Figur wirklich hinaus.

@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=2a269efe';
-import{drin}from'./form.js?v=2a269efe';import*as K_ from'./karte.js?v=2a269efe';
-import*as Wa from'./waffen.js?v=2a269efe';
+import*as Pr from'./prof.js?v=83482ff9';
+import{drin}from'./form.js?v=83482ff9';import*as K_ from'./karte.js?v=83482ff9';
+import*as Wa from'./waffen.js?v=83482ff9';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -87,10 +87,10 @@ export function schaden(s,e,n,q=''){
   if(e.hp<=0||e.alter<.25&&e.art!=='boss')return false;if(e.art==='boss'){if(s.warte>0)return false}let kr=0;if(!s.roh&&n<9e3&&q!=='tod'){const f=schwach(s,e);n*=f;if(f>1.5)kr=1}if(!s.roh)n*=s.dmg*1.15;if(q==='kugelw'&&!s.stumm&&!s.roh&&s.rnd()<.1){n*=1.75;kr=1}
   if(e.art==='swat'&&q!=='sprung'&&q!=='ult'&&Math.cos(Math.atan2(s.h.x-e.x,s.h.z-e.z)-e.blick)>.35)n*=.35;
   if(s.szl&&!s.roh&&!s.intern&&q!=='koop'&&q!=='tod'&&n<9e3&&s.szl.length<60)s.szl.push([e.id,e.x,e.z,n,kr,e.art==='boss'?2.6:1.9]);(s.letzt??={});
-  if(s.koop?.rolle==='gast'&&!s.intern){if(q!=='tod')s.dmgOut[e.id]=(s.dmgOut[e.id]||0)+n;if(s.art==='zombie'){if(!s.stumm)Wa.geldFuer(s,10);}s.letzt[e.id]=s.zeit;e.treff=.14;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z);if(!dick(e)&&e.art!=='boss'){e.vx+=Math.sin(a)*2;e.vz+=Math.cos(a)*2}s.energie=Math.min(100,s.energie+.12);E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
-  e.hp-=n;e.treff=.14;if(e.hp<.05)e.hp=0;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z),k=e.art==='boss'?0:q==='kugelw'?(dick(e)?.15:.8):e.art==='brocken'||e.art==='swat'?1.2:3.4;if(s.art==='zombie'&&!s.intern&&!s.stumm&&q!=='koop')Wa.geldFuer(s,10);e.vx+=Math.sin(a)*k;e.vz+=Math.cos(a)*k;
+  if(s.koop?.rolle==='gast'&&!s.intern){if(q!=='tod')s.lqT=q;if(q!=='tod')s.dmgOut[e.id]=(s.dmgOut[e.id]||0)+n;if(s.art==='zombie'){if(!s.stumm)Wa.treffGeld(s,e);}s.letzt[e.id]=s.zeit;e.treff=.14;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z);if(!dick(e)&&e.art!=='boss'){e.vx+=Math.sin(a)*2;e.vz+=Math.cos(a)*2}s.energie=Math.min(100,s.energie+.12);E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
+  e.hp-=n;e.treff=.14;if(e.hp<.05)e.hp=0;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z),k=e.art==='boss'?0:q==='kugelw'?(dick(e)?.15:.8):e.art==='brocken'||e.art==='swat'?1.2:3.4;if(s.art==='zombie'&&!s.intern&&!s.stumm&&q!=='koop')Wa.treffGeld(s,e);e.vx+=Math.sin(a)*k;e.vz+=Math.cos(a)*k;
   if(e.hp>0){E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
-  const A=ARTEN[e.art],meins=s.intern?s.zeit-(s.letzt[e.id]??-9)<1.2:q!=='koop';if(meins)s.ek=(s.ek||0)+1;if(s.art==='zombie'){Wa.gefallen(s,e);const mein=s.intern?s.zeit-(s.letzt[e.id]??-9)<1.2:q!=='koop';if(e.art==='boss'){s.boss=null;s.schuss=[];s.gefahr=[];s.ringe=[];s.marken+=20;E(s,'bossTot',{x:e.x,z:e.z,weiter:1})}if(mein){s.kills++;Wa.zTod(s,e,q);s.mk+=1;if(s.mk>=20){s.mk=0;s.marken++}}s.combo++;s.comboT=comboDauer(s);s.best=Math.max(s.best,s.combo);E(s,'tod',{x:e.x,z:e.z,g:e.art,q,combo:0,r:e.r,id:e.id});return true}
+  const A=ARTEN[e.art],meins=s.intern?s.zeit-(s.letzt[e.id]??-9)<1.2:q!=='koop';if(meins)s.ek=(s.ek||0)+1;if(s.art==='zombie'){Wa.gefallen(s,e);const mein=s.intern?s.zeit-(s.letzt[e.id]??-9)<1.2:q!=='koop';if(e.art==='boss'){s.boss=null;s.schuss=[];s.gefahr=[];s.ringe=[];s.marken+=20;E(s,'bossTot',{x:e.x,z:e.z,weiter:1})}if(mein){s.kills++;Wa.zTod(s,e,q);E(s,'erf',{k:'tot',g:e.art,q:q||s.lqT||'',w:Wa.aktiv(s).id});s.mk+=1;if(s.mk>=20){s.mk=0;s.marken++}}s.combo++;s.comboT=comboDauer(s);s.best=Math.max(s.best,s.combo);E(s,'tod',{x:e.x,z:e.z,g:e.art,q,combo:0,r:e.r,id:e.id});return true}
   s.kills++;perle(s,e.x,e.z,e.art==='brocken'||e.art==='swat'?4:(e.elite?12:0)+1.6*(e.art==='box'||e.art==='werfer'||e.art==='laser'||e.art==='bombe'?2:1));if(e.elite){s.marken+=3;E(s,'marke',{x:e.x,z:e.z,n:3})}if(e.art==='bombe')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.16});s.mk+=1;if(s.mk>=45){s.mk=0;s.marken++}s.combo++;s.comboT=comboDauer(s);s.best=Math.max(s.best,s.combo);s.punkte+=A.p*mal(s);if(meins)s.ep=(s.ep||0)+A.p*mal(s);s.energie=Math.min(100,s.energie+(e.art==='brocken'||e.art==='swat'?5:1.6)*(s.art==='endlos'?.9:1)*(s.imLicht?1.8:1));if(s.energie>=100&&!s.voll){s.voll=1;E(s,'bereit')}
   E(s,'tod',{x:e.x,z:e.z,g:e.art,q,combo:s.combo,r:e.r,id:e.id});
   if(e.art!=='boss'&&s.rnd()<(e.art==='brocken'?.3:s.art==='endlos'?.0035:.018)&&s.h.hp<s.h.max&&s.herzen.length<2)s.herzen.push({x:e.x,z:e.z,t:0});
@@ -346,7 +346,7 @@ export function schritt(s,dt){
   else if(s.art!=='duell'&&!s.kippen.length&&s.modus!=='tot'&&(s.kippT-=dt)<=0){const[x,z]=platz(s,3,6.5);s.kippen.push({x,z,t:0});s.kippT=26+s.rnd()*12;E(s,'kippeDa',{x,z})}
   for(const p of s.kippen){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1){p.t=99;s.rauch=RAUCH;s.husten=0;E(s,'kippe',{x:p.x,z:p.z})}}s.kippen=s.kippen.filter(p=>p.t<16);
   // Waffenkiste in Endlos und Tour: ein Magazin zum Austoben, danach wieder die Pistole
-  if(!NM){Wa.aktiv(s).ewig??=s.w.i===0;if(!s.kisten.length&&(s.kisteT-=dt)<=0){const[x,z]=platz(s,3,6.5),l=['smg','schrot','sturm','magnum','mg','sniper','tesla'];s.kisten.push({x,z,t:0,id:l[Math.floor(s.rnd()*l.length)]});s.kisteT=34;E(s,'kisteDa',{x,z})}
+  if(!NM){Wa.aktiv(s).ewig??=s.w.i===0;if(!s.kisten.length&&(s.kisteT-=dt)<=0){const[x,z]=platz(s,3,6.5),l=['smg','schrot','sturm','magnum','mg','sniper','tesla','brecher','fal','werfer','vektor'];s.kisten.push({x,z,t:0,id:l[Math.floor(s.rnd()*l.length)]});s.kisteT=34;E(s,'kisteDa',{x,z})}
    for(const p of s.kisten){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1.05){p.t=99;Wa.nimm(s,p.id,false);const w=Wa.aktiv(s);w.res=Math.round(Wa.WAFFE[p.id].mag*2);E(s,'waffeDa',{x:p.x,z:p.z,id:p.id})}}s.kisten=s.kisten.filter(p=>p.t<18)}
   if(!NM&&(s.xp>=s.xpZiel||s.truhe>0)&&(s.modus==='welle'||s.modus==='boss'||s.modus==='pause')&&!s.sprung&&!s.karten){if(s.truhe>0)s.truhe--;else{s.xp-=s.xpZiel;s.stufen++;if(s.art==='endlos'&&s.stufen%5===0)s.h.hp=Math.min(s.h.max,s.h.hp+1);s.xpZiel=s.art==='endlos'?Math.round(6+s.stufen*5+s.stufen**1.75*.75):Math.round(11+s.stufen*5.2)}const k=gibKarten(s);if(k.length){s.vorher=s.modus;s.karten=k;if(s.koop&&!s.koop.lokal)s.wahlT=9;else s.modus='wahl';E(s,'wahl')}}
 }

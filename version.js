@@ -1,6 +1,22 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.69.0';
-export const NEU=[{v:'0.69.0',d:'27.12.2026',neu:[
+export const VERSION='0.70.0';
+export const NEU=[{v:'0.70.0',d:'27.12.2026',neu:[
+ ['51 Erfolge mit 259 Stufen, von 100 bis 25.000 Zombies oder 100 Runden nur mit Pistole. Jede Stufe gibt Marken und Erfahrung, was du schon geschafft hast, zählt mit','51 achievements with 259 tiers, from 100 to 25,000 zombies or 100 rounds with pistols only. Every tier pays tokens and XP, and past progress counts'],
+ ['12 neue Waffen, und jede Karte hat ihre eigene Auswahl an den Wänden','12 new guns, and every map has its own selection on the walls'],
+ ['Nach der Runde siehst du jeden Level-Aufstieg und was du wodurch freigeschaltet hast','After a run you see every level-up and what you unlocked and how'],
+ ['Spielerprofil: alle Level-Belohnungen und Prestige-Abzeichen zum Durchwischen','Player profile: swipe through all level rewards and prestige badges'],
+ ['Killfeed im Duell','Kill feed in duels']],
+besser:[['Waffen und Preise neu abgestimmt: Gute Waffen kosten mehr und hängen weiter hinten, am Start gibt es keine Schrotflinte mehr','Guns and prices rebalanced: good guns cost more and hang further in, no more shotgun at the start'],
+ ['Wandwaffen hängen als echte Waffe an der Wand statt als Symbol in der Luft','Wall guns are real guns on the wall instead of floating icons'],
+ ['Liegt jemand am Boden, hilft ein Bot auf und die anderen decken ihn','When someone is down, one bot revives and the others cover'],
+ ['Im Duell zielst du nach oben und unten viel weiter, auch hinter Deckungen','In duels you can aim much further up and down, even behind cover'],
+ ['Look: von links nach rechts wischen, deine Sachen stehen vorne','Look: swipe left to right, your items come first'],
+ ['Fehlt der Strom, zeigt das Zeichen auf die Türen, durch die du musst','Without power, the marker points to the doors you have to go through'],
+ ['Kleinere Team-Anzeige, durchsichtigere Knöpfe','Smaller team display, more transparent buttons'],
+ ['Jeden Perk- und Plattenautomaten gibt es nur noch einmal pro Karte','Every perk and armor machine exists only once per map']],
+fix:[['Bots blieben nach deinem Ja manchmal vor der Tür stehen, statt sie zu öffnen','Bots sometimes stood in front of a door after your yes instead of opening it'],
+ ['FPS-Anzeige lag im Look über den Marken','FPS display covered your tokens in Look']]},
+{v:'0.69.0',d:'27.12.2026',neu:[
  ['Freundesanfragen: Der andere muss erst zustimmen. Du kannst Anfragen annehmen, ablehnen oder zurückziehen und Freunde wieder entfernen','Friend requests: the other player has to accept first. You can accept, decline or withdraw requests and remove friends again']],
 besser:[['Einladen können dich nur noch bestätigte Freunde. Deine bisherige Liste wird einmal als Anfragen verschickt','Only confirmed friends can invite you. Your previous list is sent out once as requests']],fix:[]},
 {v:'0.68.0',d:'27.12.2026',neu:[
