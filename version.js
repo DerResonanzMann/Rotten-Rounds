@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.68.0';
-export const NEU=[{v:'0.68.0',d:'27.12.2026',neu:[
+export const VERSION='0.69.0';
+export const NEU=[{v:'0.69.0',d:'27.12.2026',neu:[
+ ['Freundesanfragen: Der andere muss erst zustimmen. Du kannst Anfragen annehmen, ablehnen oder zurückziehen und Freunde wieder entfernen','Friend requests: the other player has to accept first. You can accept, decline or withdraw requests and remove friends again']],
+besser:[['Einladen können dich nur noch bestätigte Freunde. Deine bisherige Liste wird einmal als Anfragen verschickt','Only confirmed friends can invite you. Your previous list is sent out once as requests']],fix:[]},
+{v:'0.68.0',d:'27.12.2026',neu:[
  ['Lobby im Querformat: Spieler, Modus und Karte stehen nebeneinander in einem Block, alles auf einen Blick','Lobby in landscape: players, mode and map sit side by side in one block, all at a glance'],
  ['„Ton testen“ in den Einstellungen sagt dir, warum du nichts hörst','“Test sound” in the settings tells you why you hear nothing']],
 besser:[['Der Lobby-Code steht oben neben dem Titel, Freunde und Link direkt unter Privat und Öffentlich','The lobby code sits next to the title, friends and link right below private and public']],
