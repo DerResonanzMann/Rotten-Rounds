@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=2b24a2f0';import*as Mo from'./mods.js?v=2b24a2f0';import*as Bots_ from'./bots.js?v=2b24a2f0';import*as Pr from'./prof.js?v=2b24a2f0';
-import*as Du from'./duell.js?v=2b24a2f0';import*as Soz from'./sozial.js?v=2b24a2f0';import*as Rang from'./rang.js?v=2b24a2f0';import*as Erf from'./erfolge.js?v=2b24a2f0';import*as Tag from'./tag.js?v=2b24a2f0';import*as Geh from'./geheim.js?v=2b24a2f0';import*as Off from './offline.js?v=2b24a2f0';import*as Kt from'./konto.js?v=2b24a2f0';
-import*as Pad from'./pad.js?v=2b24a2f0';
-import{VERSION,NEU}from'./version.js?v=2b24a2f0';import*as Me from'./messung.js?v=2b24a2f0';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=254cfb39';import*as Mo from'./mods.js?v=254cfb39';import*as Bots_ from'./bots.js?v=254cfb39';import*as Pr from'./prof.js?v=254cfb39';
+import*as Du from'./duell.js?v=254cfb39';import*as Soz from'./sozial.js?v=254cfb39';import*as Rang from'./rang.js?v=254cfb39';import*as Erf from'./erfolge.js?v=254cfb39';import*as Tag from'./tag.js?v=254cfb39';import*as Geh from'./geheim.js?v=254cfb39';import*as Off from './offline.js?v=254cfb39';import*as Kt from'./konto.js?v=254cfb39';
+import*as Pad from'./pad.js?v=254cfb39';
+import{VERSION,NEU}from'./version.js?v=254cfb39';import*as Me from'./messung.js?v=254cfb39';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=2b24a2f0';
-import * as Ton from './ton.js?v=2b24a2f0';
-import * as Netz from './netz.js?v=2b24a2f0';
-import * as Sp from './sprache.js?v=2b24a2f0';
-import * as Wa from './waffen.js?v=2b24a2f0';
-import * as K_ from './karte.js?v=2b24a2f0';
-import * as Ra from './raum.js?v=2b24a2f0';
-import * as Look from './look.js?v=2b24a2f0';
-import * as Mod from './modelle.js?v=2b24a2f0';
-import * as Auf from './auftrag.js?v=2b24a2f0';
+import * as L from './logik.js?v=254cfb39';
+import * as Ton from './ton.js?v=254cfb39';
+import * as Netz from './netz.js?v=254cfb39';
+import * as Sp from './sprache.js?v=254cfb39';
+import * as Wa from './waffen.js?v=254cfb39';
+import * as K_ from './karte.js?v=254cfb39';
+import * as Ra from './raum.js?v=254cfb39';
+import * as Look from './look.js?v=254cfb39';
+import * as Mod from './modelle.js?v=254cfb39';
+import * as Auf from './auftrag.js?v=254cfb39';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -91,7 +91,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=2b24a2f0')),fetch('figuren/spieler.bin?v=2b24a2f0').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=254cfb39')),fetch('figuren/spieler.bin?v=254cfb39').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -1350,7 +1350,7 @@ function frame(t){requestAnimationFrame(frame);const roh_=alt?t-alt:0;const dt=a
 const hsh_alt=0,hsh2=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
 Sp.binde({...L,CLUB,...Wa,RAUM:K_.RAUM});groesse();farben();menue();{const v=[];S.traverse(o=>{if(o.isMesh){v.push([o,o.visible]);o.visible=true}});R.compile(S,cam);R.compile(SS,VC);R.compile(LS,VC);for(const[o,x]of v)o.visible=x}Ton.vorladen(wahlTitel[club]);
 // Liegt auf dem Server schon eine neuere Fassung? Dann im Hauptmenue einmal frisch laden, damit nie eine alte aus dem Speicher laeuft.
-{const ich=new URL(import.meta.url).searchParams.get('v');let zul=0;const schau=async()=>{if(!ich||performance.now()-zul<60000&&zul)return;zul=performance.now();try{const v=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==ich&&modus==='start'&&!koop.rolle&&sessionStorage.getItem('sr-neu')!==v){sessionStorage.setItem('sr-neu',v);const u=new URL(location.href);u.searchParams.set('f',v);location.replace(u)}}catch{}};setTimeout(schau,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)schau()})}
+{const ich=new URL(import.meta.url).searchParams.get('v');let zul=0;const schau=async()=>{if(!ich||performance.now()-zul<60000&&zul)return;zul=performance.now();try{const v=(await(await fetch('stand.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{8}$/.test(v)&&v!==ich&&modus==='start'&&!koop.rolle&&sessionStorage.getItem('sr-neu')!==v){sessionStorage.setItem('sr-neu',v);sessionStorage.setItem('sr-direkt','1');const u=new URL(location.href);u.searchParams.set('n',v);location.replace(u)}}catch{}};document.addEventListener('visibilitychange',()=>{if(!document.hidden)schau()})}
 window.__spiel={Kt,Geh,tuerWeg:q=>tuerWeg(q),lernA:()=>lernA,pauseNetz,halt,AUTOS,hallo,Pad,padO,padTick,Netz,koop,lobbyB,botTausch,setPlatz:n=>{platz_=n},Soz,bilanz,schluss,Mo,tafelAuf,held,SPF,Look,Mod,Auf,profil_:()=>profil,look(t,o){if(o)profil.ou=lookAlt=o;lookTab=t;zeige('look');lookMenue()},setLookW(i){lookW=i;lookMenue()},setDr(v){lookDr=v},kam(v){vonOben=v},blick(w,p){egoW=w;egoP=p},egoAn,K_,RB,zurLobby,suche,Wa,tafel,setBots(n){nBots=n},setKarte(n){karten_={z:n,a:n}},get s(){return s},set s(v){s=v},get modus(){return modus},spielSchritt,zeichne,demo,L,Ton,karten,groesse,U,cam,S,boden,OBJ,profil,menue,R,PUB,figM,objM,HL,KO,Netz,koop,aus,setzStufe,get stufe(){return stufe},get teil(){return teil},leistungstest,get rohrZ(){return rohrZ},setGuete(v){guete=v;if(v>=0)setzStufe(v)},FIG,sichten,setFow(v){fow_=v},Du,setArt(v){art=v},regel,setClub(c){club=c;s=L.neu(c);farben();menue()},neuesSpiel};
 Soz.init({konto:w=>kontoAuf(w,'profil_'),profil,sichern,zeige,menue,zahl,K,zRek,bestZeit,modus:()=>modus,ou:()=>lookAlt||profil.ou,name:roh=>{if(!roh)return name0();try{return localStorage.getItem('kurzschluss-name')||''}catch{return''}},setzName:n=>nameAendern(n),nameDa:(n,war)=>{let jetzt='';try{jetzt=localStorage.getItem('kurzschluss-name')||''}catch{}if(!n||n===jetzt||war!==(jetzt||'Raver'))return;if(Kt.da()){if(Kt.nameVom(n))nameNimm(n);return}nameNimm(n);if(war!=='Raver')nameMeld(W(`Den Namen „${war}“ gibt es schon. Du heißt jetzt ${n}. Mit einem Passwort gehört dir ein Name fest.`,`The name “${war}” is taken. You are now ${n}. With a password you keep a name for good.`))},
  raum:async_=>{if(!async_)return Netz.imSaal()?Netz.code:'';return(async()=>{if(Netz.imSaal())return Netz.code;$('lname').value=name0();await $('lauf').onclick();menue();return Netz.imSaal()?Netz.code:''})()},
@@ -1372,4 +1372,4 @@ $('hbox').onsubmit=async e=>{e.preventDefault();if($('hja').disabled)return;Ton.
 $('hum').onclick=()=>{kA=kA==='neu'?'an':'neu';kSag('');kontoB()};$('hzeig').onchange=()=>{$('hpass').type=$('hzeig').checked?'text':'password'};
 $('hnein').onclick=()=>{if(!kZu){nameNimm($('hname').value);if(!kNetz)Soz.anmelden(0)}kontoZu()};
 Kt.init({profil,sichern,rek:()=>({rekord,bestZeit,zRek}),setzRek:o=>{if(o.rekord>=0)rekord=+o.rekord||0;for(const[z,q]of[[bestZeit,o.bestZeit],[zRek,o.zRek]])if(q&&typeof q==='object'){for(const k in z)delete z[k];Object.assign(z,q)}try{localStorage.setItem('kurzschluss-rekord',rekord);localStorage.setItem('kurzschluss-zeit4',JSON.stringify(bestZeit));localStorage.setItem('sr-runden',JSON.stringify(zRek))}catch{}},name:()=>{try{return localStorage.getItem('kurzschluss-name')||''}catch{return''}},setzName:n=>nameNimm(n),imSpiel:()=>modus!=='start',neu:()=>{menue();Soz.profilNeu()},weg:()=>{Soz.profilNeu();if(modus==='start'&&!$('start').hidden&&$('hallo').hidden)hallo()}});
-$('play').disabled=false;window.__lade?.(1);document.body.classList.add('bereit');const los1=()=>{if(Netz.linkCode())lobbyAuf();if(!hallo())neuAuto()};if(window.__halt||!$('ladeb'))los1();else window.__tipp=()=>{titelStart();K('los',{laut:.5});los1();clearInterval(pi)};const pi=setInterval(()=>{if([...(navigator.getGamepads?.()||[])].some(g=>g?.buttons.some(b=>b.pressed)))window.__los?.()},120);requestAnimationFrame(frame);
+$('play').disabled=false;window.__lade?.(1);document.body.classList.add('bereit');const los1=()=>{if(Netz.linkCode())lobbyAuf();if(!hallo())neuAuto()};if(window.__halt||!$('ladeb'))los1();else window.__tipp=()=>{if(window.__direkt)addEventListener('pointerup',()=>titelStart(),{once:true});else titelStart();K('los',{laut:.5});los1();clearInterval(pi)};const pi=setInterval(()=>{if([...(navigator.getGamepads?.()||[])].some(g=>g?.buttons.some(b=>b.pressed)))window.__los?.()},120);requestAnimationFrame(frame);
