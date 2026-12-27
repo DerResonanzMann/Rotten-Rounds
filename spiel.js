@@ -1,17 +1,17 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=bba24e77';import*as Mo from'./mods.js?v=bba24e77';import*as Bots_ from'./bots.js?v=bba24e77';import*as Pr from'./prof.js?v=bba24e77';
-import*as Du from'./duell.js?v=bba24e77';import*as Soz from'./sozial.js?v=bba24e77';import*as Rang from'./rang.js?v=bba24e77';import*as Erf from'./erfolge.js';import*as Pad from'./pad.js?v=bba24e77';
-import{VERSION,NEU}from'./version.js?v=bba24e77';import*as Me from'./messung.js?v=bba24e77';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=549e9e43';import*as Mo from'./mods.js?v=549e9e43';import*as Bots_ from'./bots.js?v=549e9e43';import*as Pr from'./prof.js?v=549e9e43';
+import*as Du from'./duell.js?v=549e9e43';import*as Soz from'./sozial.js?v=549e9e43';import*as Rang from'./rang.js?v=549e9e43';import*as Erf from'./erfolge.js';import*as Pad from'./pad.js?v=549e9e43';
+import{VERSION,NEU}from'./version.js?v=549e9e43';import*as Me from'./messung.js?v=549e9e43';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=bba24e77';
-import * as Ton from './ton.js?v=bba24e77';
-import * as Netz from './netz.js?v=bba24e77';
-import * as Sp from './sprache.js?v=bba24e77';
-import * as Wa from './waffen.js?v=bba24e77';
-import * as K_ from './karte.js?v=bba24e77';
-import * as Ra from './raum.js?v=bba24e77';
-import * as Look from './look.js?v=bba24e77';
-import * as Mod from './modelle.js?v=bba24e77';
-import * as Auf from './auftrag.js?v=bba24e77';
+import * as L from './logik.js?v=549e9e43';
+import * as Ton from './ton.js?v=549e9e43';
+import * as Netz from './netz.js?v=549e9e43';
+import * as Sp from './sprache.js?v=549e9e43';
+import * as Wa from './waffen.js?v=549e9e43';
+import * as K_ from './karte.js?v=549e9e43';
+import * as Ra from './raum.js?v=549e9e43';
+import * as Look from './look.js?v=549e9e43';
+import * as Mod from './modelle.js?v=549e9e43';
+import * as Auf from './auftrag.js?v=549e9e43';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -88,7 +88,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=bba24e77')),fetch('figuren/spieler.bin?v=bba24e77').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=549e9e43')),fetch('figuren/spieler.bin?v=549e9e43').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -683,7 +683,7 @@ function stimmen(dt){if(s.art!=='zombie'||modus==='start')return;stT-=dt;let n=0
 function schritte(dt){if(modus!=='spiel'||s.unten)return;const v=Math.hypot(s.h.vx||0,s.h.vz||0);if(v<1.2){schrT=.12;return}schrT-=dt*Math.min(1.25,v/4.6);if(schrT<0){schrT=.34;const na=we.regen>.4&&K_.RAUM[raumJetzt]?.aussen||s.art==='zombie'&&(K_.RAUM[raumJetzt]?.nass||0)>.55;K(na?'nass':'schritt',{laut:na?.10:.13,rate:zuf(.9,1.1),var:na?3:4})}}
 // Zerlegen: Teile reissen ab, fliegen weg, bluten nach und bleiben liegen
 // So weit reicht das Bild in Richtung w: dort sitzt das Kreuz bei fast voller Auslenkung
-const zielSicht=(w,mx)=>{const a=Math.abs(Math.sin(w)),b=Math.abs(Math.cos(w)),bx=cam.aspect<1?3.5:3.5*cam.aspect/.52,D_=s.art==='duell',bz=Math.cos(w)<0?D_?9.5:8:D_?8.6:6;return Math.max(2.4,Math.min(mx,bx/Math.max(.05,a),bz/Math.max(.05,b)))};
+const zielSicht=(w,mx)=>{const a=Math.abs(Math.sin(w)),b=Math.abs(Math.cos(w)),bx=cam.aspect<1?5.4:3.5*cam.aspect/.52,bz=Math.cos(w)<0?9.5:8.6;return Math.max(2.4,Math.min(mx,bx/Math.max(.05,a),bz/Math.max(.05,b)))};
 const zpx=(x,z)=>{mp.set(x,1.15,z).applyMatrix4(cam.matrixWorldInverse).applyMatrix4(cam.projectionMatrix);return[(mp.x+1)/2*B,(1-mp.y)/2*H]};
 // Killfeed im Duell: jeder Rechner sieht selbst, wer umfaellt. Von wem, steht im Paket des Getroffenen
 const KFD={};const UNT={};function helfer_(){if(s.art==='duell')return;for(const k in s.koop?.mit||{}){const m=s.koop.mit[k],u=m.geist?2:m.unten?1:0;if(UNT[k]===1&&!u&&!s.unten&&Math.hypot(m.x-s.h.x,m.z-s.h.z)<2.6)er_('rett');UNT[k]=u}}
@@ -931,9 +931,9 @@ function zeichne(dt){
  const h=s.h,TK=Ton.takt(),beat=Math.exp(-TK.p*3.8)*(.35+.65*TK.bass),tot=s.modus==='tot';zeit+=dt;U.zeit.value=zeit;U.beat.value=beat;U.bass.value=TK.bass;U.hoehe.value=(TK.n+TK.p)%256;const HF3=U.heldF.value;
  ko=lerp(ko,modus==='start'?.8:Math.min(1,s.combo/40),Math.min(1,dt*3));
  // Kamera sitzt starr am Helden
- {const zi_=modus==='spiel'&&!s.unten&&(s.ziel?.x||s.ziel?.z||s.w?.zielt>0),hoch_=cam.aspect<1;zoom=lerp(zoom,(s.boss?1.1:s.modus==='wahl'?.95:1)*(modus==='start'?1:s.art==='duell'?1.12:1.04)*(zi_?hoch_?1.2:1.13:1),Math.min(1,dt*(zi_?2.6:1.5)))}{const t=schauM(),q=t||h;fxz.x=t?lerp(fxz.x,q.x,Math.min(1,dt*7)):q.x;fxz.z=t?lerp(fxz.z,q.z,Math.min(1,dt*7)):q.z;s.schau=t?.name}
- const NM=modus!=='start',ZM=s.art==='zombie'&&modus!=='start';{const zi=NM&&!s.unten&&(s.ziel?.x||s.ziel?.z||s.w.zielt>0),l=zi?Math.hypot(s.ziel.x,s.ziel.z):0,w=l>.01?Math.atan2(s.ziel.x,s.ziel.z):s.w.wi,hoch_=cam.aspect<1,we=zi?Math.min(1,(Wa.WAFFE[Wa.aktiv(s).id].w||8)/11)*(s.ziel?.maus?Math.min(1,l/6):1):0,k=Math.min(1,dt*(zi?3.4:2.4));lax=lerp(lax,we*Math.sin(w)*(hoch_?2.5:2.3),k);const D_=s.art==='duell';laz=lerp(laz,we*Math.cos(w)*(Math.cos(w)<0?hoch_?D_?2.6:1.9:D_?3.2:2.5:hoch_?D_?5.6:3.7:D_?5:3.3),k)}
- let zx=ZM?fxz.x+lax:clamp(h.x+lax,-9.4,9.4),zz=ZM?fxz.z-(vonOben?.2:.9)+laz:clamp(h.z-(vonOben?.3:1.4)+laz,-13.4,s.art==='duell'?15.5:13.4);if(modus==='start'){zx=0;zz=MZ}const fz=s.zeit-s.letzterSprung<.25&&modus==='spiel'?Math.min(1,dt*24):1;kx=lerp(kx,zx,fz);kz=lerp(kz,zz,fz);wackel=Math.max(0,wackel-dt);const wk=still?0:Math.min(.5,wackel)**1.3*.8,x=kx+Math.sin(zeit*71)*wk,z=kz+Math.cos(zeit*59)*wk,ob_=vonOben&&modus!=='start',q=dist*zoom*(modus==='start'?.8:ob_?1.04:1),W=(modus==='start'?34:ob_?66:59)*Math.PI/180;NEIG.value.set(Math.cos(W),Math.sin(W));
+ {const zi_=modus==='spiel'&&!s.unten&&(s.ziel?.x||s.ziel?.z||s.w?.zielt>0),hoch_=cam.aspect<1;zoom=lerp(zoom,(s.boss?1.1:s.modus==='wahl'?.95:1)*(modus==='start'?1:s.art==='duell'||zi_?1.12:1.04)*(zi_?hoch_?1.2:1.13:1),Math.min(1,dt*(zi_?2.6:1.5)))}{const t=schauM(),q=t||h;fxz.x=t?lerp(fxz.x,q.x,Math.min(1,dt*7)):q.x;fxz.z=t?lerp(fxz.z,q.z,Math.min(1,dt*7)):q.z;s.schau=t?.name}
+ const NM=modus!=='start',ZM=s.art==='zombie'&&modus!=='start';{const zi=NM&&!s.unten&&(s.ziel?.x||s.ziel?.z||s.w.zielt>0),l=zi?Math.hypot(s.ziel.x,s.ziel.z):0,w=l>.01?Math.atan2(s.ziel.x,s.ziel.z):s.w.wi,hoch_=cam.aspect<1,we=zi?Math.min(1,(Wa.WAFFE[Wa.aktiv(s).id].w||8)/11)*(s.ziel?.maus?Math.min(1,l/6):1):0,k=Math.min(1,dt*(zi?3.4:2.4));lax=lerp(lax,we*Math.sin(w)*(hoch_?3.2:2.3),k);laz=lerp(laz,we*Math.cos(w)*(Math.cos(w)<0?hoch_?2.6:3.2:hoch_?5.6:5),k)}
+ let zx=ZM?fxz.x+lax:clamp(h.x+lax,-9.4,9.4),zz=ZM?fxz.z-(vonOben?.2:.9)+laz:clamp(h.z-(vonOben?.3:1.4)+laz,-13.4,15.5);if(modus==='start'){zx=0;zz=MZ}const fz=s.zeit-s.letzterSprung<.25&&modus==='spiel'?Math.min(1,dt*24):1;kx=lerp(kx,zx,fz);kz=lerp(kz,zz,fz);wackel=Math.max(0,wackel-dt);const wk=still?0:Math.min(.5,wackel)**1.3*.8,x=kx+Math.sin(zeit*71)*wk,z=kz+Math.cos(zeit*59)*wk,ob_=vonOben&&modus!=='start',q=dist*zoom*(modus==='start'?.8:ob_?1.04:1),W=(modus==='start'?34:ob_?66:59)*Math.PI/180;NEIG.value.set(Math.cos(W),Math.sin(W));
  if(s.d){const H_=q*Math.tan(cam.fov*Math.PI/360);s.bild=[Math.min(9,H_*cam.aspect*.92),Math.min(12,H_*.86)]}const vz=ob_?(cam.aspect<1?1.5:.7):modus!=='start'&&cam.aspect<1?.7:0;cam.position.set(x,Math.sin(W)*q,z-vz+Math.cos(W)*q);cam.lookAt(x,modus==='start'?1.8:.4,z-vz);if(modus==='start'){const b=$('kaempfer').hidden&&$('look').hidden?0:1;mk_=lerp(mk_,b,Math.min(1,dt*7));const a=Math.sin(zeit*.22)*.55,D0=Math.max(6.3,3.4/cam.aspect)-mk_*1.5;const lk=$('look').hidden?0:1,a_=lk?0:a;if(lk){const z=ZOOM[lookTab]||[1.02,1,0],q=cam.aspect>1;zo_[0]=lerp(zo_[0],z[0],Math.min(1,dt*6));zo_[1]=lerp(zo_[1],z[1],Math.min(1,dt*6));const D=Math.max(4.4,2.6/cam.aspect)*zo_[1],y=zo_[0]*1.14,h=Math.tan(cam.fov*Math.PI/360)*D;cam.position.set(q?h*cam.aspect*.42:0,y+.12,MZ+D);cam.lookAt(q?h*cam.aspect*.42:0,y-(q?0:h*.42),MZ)}else{const qx=cam.aspect>1.2?Math.tan(cam.fov*Math.PI/360)*D0*cam.aspect*.45:0;cam.position.set(a_*1.6+qx,1.75+mk_*.1,MZ+D0);cam.lookAt(a_*.3+qx,1.22-mk_*.6,MZ)}}{const E=EGO(),f=E?(cam.aspect<.8?86:cam.aspect<1.3?74:62):46;if(cam.fov!==f||cam.near!==(E?.06:1)){cam.fov=f;cam.near=E?.06:1;cam.updateProjectionMatrix()}EU.egoA.value=E?1:0;SPF[0].um.visible=!E;
  if(E){egoK*=Math.exp(-dt*11);const v=Math.hypot(h.vx,h.vz),bo=still?0:Math.sin((held.ph||0)*12.6)*.022*Math.min(1,v/4),a=egoP+egoK,X=Math.sin(egoW),Z=Math.cos(egoW),y=s.sprung?1.45:1.83+bo+wk*.12;cam.position.set(h.x+X*.10,y,h.z+Z*.10);cam.lookAt(cam.position.x+X*Math.cos(a),y+Math.sin(a),cam.position.z+Z*Math.cos(a));EU.egoO.value.set(h.x,1.83,h.z);EU.egoR.value.set(X,a,Z);U.lampeP.value.set(h.x+X*.3,1.7,h.z+Z*.3);U.lampe.value.set(X*Math.cos(a),Math.sin(a),Z*Math.cos(a),1.5)}else U.lampe.value.w=0}
  cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
