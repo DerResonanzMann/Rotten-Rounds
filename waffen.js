@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=2a2184df';
-import{lokal,welt}from'./form.js?v=2a2184df';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=2a2184df';
-import*as K from'./karte.js?v=2a2184df';
-import*as Geh from'./geheim.js';import*as Auf from'./auftrag.js?v=2a2184df';
-import*as Bots from'./bots.js?v=2a2184df';
-import*as Mo from'./mods.js?v=2a2184df';
-import*as Du from'./duell.js?v=2a2184df';
+import*as Pr from'./prof.js?v=6dc9595a';
+import{lokal,welt}from'./form.js?v=6dc9595a';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=6dc9595a';
+import*as K from'./karte.js?v=6dc9595a';
+import*as Geh from'./geheim.js';import*as Auf from'./auftrag.js?v=6dc9595a';
+import*as Bots from'./bots.js?v=6dc9595a';
+import*as Mo from'./mods.js?v=6dc9595a';
+import*as Du from'./duell.js?v=6dc9595a';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=2a2184df';import{STATION}from'./karte.js?v=2a2184df';
+export{STATION}from'./karte.js?v=6dc9595a';import{STATION}from'./karte.js?v=6dc9595a';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -96,7 +96,9 @@ export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv
  if(s.unten||!(z.x||z.z)){h.blick0=h.blick;W.dreht=0;W.zielt=0;W.trifft=0;return}
  let wi=Math.atan2(z.x,z.z);
  // Zielhilfe fuer den Daumen: zieht nur sanft mit. Der Zug waechst weich, bleibt klein und wechselt nie sprunghaft das Ziel.
- {const roh=wi;let soll=0,brw=0;if(z.hilf){const l=DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g,B=DUELL(s)?.27:0;let b=9,ze=null;for(const e of l){if(e.hp<=0||e.alter<.25)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5||d<.5)continue;const w=dreh(Math.atan2(e.x-h.x,e.z-h.z),roh),Bw=B||clamp(Math.atan2(1.8+(e.r||.4),d),.30,.66),k=(Math.abs(w)-(W.hz===e?.08:0))/Bw+(B?0:d*.02);if(Math.abs(w)<Bw&&k<b&&(DUELL(s)?Du.sichtD(s,h,e)&&Du.sieht(s,h,W.wi??h.blick,e):sicht(s,h,e))){b=k;soll=w;ze=e;brw=Bw}}W.hz=ze;const q=Math.abs(soll)/(brw||1);soll*=B?.88*(1-q*q*q*q):q<.88?1:(1-q)*8.3;W.hd=ze?hyp(ze.x-h.x,ze.z-h.z):0}
+ {const roh=wi;let soll=0,brw=0;if(z.hilf){const l=DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g,B=DUELL(s)?.27:0;let b=9,ze=null;for(const e of l){if(e.hp<=0||e.alter<.25)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5||d<.5)continue;const w=dreh(Math.atan2(e.x-h.x,e.z-h.z),roh),Bw=B||clamp(Math.atan2(1.8+(e.r||.4),d),.30,.66),k=(Math.abs(w)-(W.hz===e?.08:0))/Bw+(B?0:d*.02);if(Math.abs(w)<Bw&&k<b&&(DUELL(s)?Du.sichtD(s,h,e)&&Du.sieht(s,h,W.wi??h.blick,e):sicht(s,h,e))){b=k;soll=w;ze=e;brw=Bw}}W.hz=ze;const q=Math.abs(soll)/(brw||1);soll*=B?.88*(1-q*q*q*q):q<.88?1:(1-q)*8.3;W.hd=ze?hyp(ze.x-h.x,ze.z-h.z):0;
+   // Kein Gegner mehr da: Die Waffe bleibt auf der Stelle und springt nicht zum Daumen zurueck. Erst wenn der Daumen sich dreht, gleicht sie sich an
+   const rd=W.zielt>0&&W.roh0!==undefined?Math.abs(dreh(roh,W.roh0)):9;W.roh0=roh;if(!ze&&W.zielt>0&&W.zug){W.zug-=Math.sign(W.zug)*Math.min(Math.abs(W.zug),rd*.7);soll=W.zug}}
   // Zittern des Daumens glaetten, schnelle Drehungen gehen sofort durch
   const v=W.zielt>0&&W.gl!==undefined?dreh(roh,W.gl):0,f=z.hilf&&W.zielt>0&&W.gl!==undefined?1-Math.exp(-dt*(22+Math.abs(v)*110)):1;
   // Die Figur dreht sich zum Ziel, statt umzuspringen. Schwere Waffen drehen traeger. In der Ego-Ansicht dreht die Kamera selbst.

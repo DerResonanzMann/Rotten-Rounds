@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.76.0';
-export const NEU=[{v:'0.76.0',d:'27.12.2026',neu:[
+export const VERSION='0.76.1';
+export const NEU=[{v:'0.76.1',d:'27.12.2026',neu:[],
+besser:[['Zielzeichen haben das passende Symbol: Waffe, Tür, Perk, Verstärker, Bretter. Der Blitz steht nur noch für Strom','Goal markers have matching icons: gun, door, perk, upgrade, boards. The bolt now only means power'],
+ ['Automaten vibrieren die ganze Zeit leicht, so siehst du sie sofort','Machines vibrate slightly all the time, so you spot them right away'],
+ ['Übungsrunde: Der richtige Knopf bekommt einen großen leuchtenden Rahmen mit Pfeil','Training: the right button gets a big glowing frame with an arrow']],
+fix:[['Zielhilfe: Ist kein Gegner mehr da, bleibt das Fadenkreuz an seiner Stelle und springt nicht zurück','Aim assist: when no enemy is left, the crosshair stays where it is instead of snapping back'],
+ ['Der rote Ring unter der eigenen Figur ist weg. Rote Kreise heißen jetzt immer Gefahr','The red ring under your own character is gone. Red circles now always mean danger']]},
+{v:'0.76.0',d:'27.12.2026',neu:[
  ['Übungsrunde neu: zehn Schritte, vor jedem hält das Spiel an und erklärt, was du tust und warum. Der passende Knopf leuchtet. Neu dabei sind Ausweichen, Granaten und Fenster zunageln','New training: ten steps, and before each one the game stops and explains what you do and why. The matching button glows. Now includes dashing, grenades and boarding up windows'],
  ['Vor jedem Kauf steht jetzt, was es ist: Waffe, Munition, Perk, Schutz, Falle, Automat. Bei Waffen auch die Art, zum Beispiel Schrotflinte','Every purchase now says what it is: gun, ammo, perk, armor, trap, machine. Guns also show their type, for example shotgun']],
 besser:[['Zielzeichen führen dich Tür für Tür: Liegt das Ziel in einem anderen Raum, zeigen sie erst auf die nächste Tür und nennen den Raum dahinter','Goal markers guide you door by door: if the goal is in another room they first point to the next door and name the room behind it'],
