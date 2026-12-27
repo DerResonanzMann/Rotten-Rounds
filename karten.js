@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=042f9a80';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=042f9a80';
+import{W}from'./sprache.js?v=5dc68297';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=5dc68297';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -108,6 +108,12 @@ function missOrte(k){const l=[];sd=(k.sd||4711)*7+13;for(let i=0;i<4;i++)rn();co
   const setz=(art,zahl)=>{let n=0;for(const[sued,eng]of[[0,1],[0,.72],[1,.72]]){if(n>=zahl)break;const f=[];for(const[x,z,nx,nz,q]of W_){if(q===2&&!sued)continue;const sx=x+nx*1.05,sz=z+nz*1.05,a=[Math.min(x+nx*.25,x+nx*1.5)-(nx?0:.55),Math.max(x+nx*.25,x+nx*1.5)+(nx?0:.55),Math.min(z+nz*.25,z+nz*1.5)-(nz?0:.55),Math.max(z+nz*.25,z+nz*1.5)+(nz?0:.55)];if(nah_(k.tuer,x,z,2.6*eng)||k.ein.some(e=>hyp(e.x-x,e.z-z)<2*eng)||nah_(stat,x,z,2.1*eng)||nah_(k.kiste||[],x,z,2.1*eng)||nah_(k.fass||[],x,z,1.6)||bel(a,.12)||!formFrei(r,a,.25))continue;f.push({art,x:x+nx*.34,z:z+nz*.34,q,sx,sz,r:i})}for(let v=0;n<zahl&&v<80&&f.length;v++){const fN=f.filter(o=>o.q===0),o=aus(fN.length&&rn()<.7?fN:f);if(l.some(p=>hyp(p.sx-o.sx,p.sz-o.sz)<3.4*eng))continue;l.push(o);n++}}},n=i===0?3:gr>220?2:1;
   setz('hebel',i===0?2:n);setz('sicher',n);
   for(let n_=0,v=0;n_<(i===0?4:gr>150?2:1)&&v<260;v++){const x=Math.round((r.x0+1.8+rn()*(r.x1-r.x0-3.6))*2)/2,z=Math.round((r.z0+1.8+rn()*(r.z1-r.z0-3.6))*2)/2,a=[x-.85,x+.85,z-.85,z+.85];if(nah_(k.tuer,x,z,2.4)||k.ein.some(e=>hyp(e.x-x,e.z-z)<1.9)||nah_(stat,x,z,1.9)||nah_(k.kiste||[],x,z,1.9)||nah_(k.fass||[],x,z,1.7)||bel(a,.35)||!formFrei(r,a,.4)||l.some(p=>hyp(p.sx-x,p.sz-z)<2.9))continue;l.push({art:'druck',x,z,q:0,sx:x,sz:z,r:i});n_++}});
+ // Druckplatten gehoeren zu den Tueren: immer ein Paar, links und rechts vom Durchgang, mit Kabel zum Rahmen
+ for(let i=l.length;i--;)if(l[i].art==='druck')l.splice(i,1);
+ k.raum.forEach((r,i)=>{const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,ok=(x,z,g)=>x>r.x0+.8&&x<r.x1-.8&&z>r.z0+.8&&z<r.z1-.8&&!nah_(stat,x,z,1.6)&&!nah_(k.kiste||[],x,z,1.7)&&!nah_(k.fass||[],x,z,1.45)&&!k.ein.some(e=>hyp(e.x-x,e.z-z)<1.4)&&!bel([x-.68,x+.68,z-.68,z+.68],.1)&&formFrei(r,[x-.68,x+.68,z-.68,z+.68],.12)&&!l.some(p=>hyp(p.sx-x,p.sz-z)<g),max=i===0?2:1;let n=0;
+  for(const t of k.tuer.filter(t=>t.a===i||t.b===i)){if(n>=max)break;const nx=t.v?Math.sign(cx-t.x):0,nz=t.v?0:Math.sign(cz-t.z);let da=0;for(const tief of[1.15,1.6,2.1]){for(const ab of[2.1,2.5,1.7]){const p=[-1,1].map(s=>[t.x+nx*tief+(t.v?0:s*ab),t.z+nz*tief+(t.v?s*ab:0),s]);if(p.every(([x,z])=>ok(x,z,1.5))){for(const[x,z,s]of p)l.push({art:'druck',x,z,q:0,sx:x,sz:z,r:i,k:[t.x+(t.v?nx*.2:s*1.36),t.z+(t.v?s*1.36:nz*.2),t.v?1:0]});da=1;break}}if(da)break}n+=da}
+  // Kein Platz an einer Tuer: ein Paar mitten im Raum, auf einer Linie
+  for(const[a,b]of[[2.2,0],[0,2.2],[3.2,0],[0,3.2]])if(n<(i===0?2:1)){for(const[ox,oz]of[[0,0],[0,2],[0,-2],[2,0],[-2,0],[0,4],[0,-4]]){const p=[-1,1].map(s=>[cx+ox+s*a,cz+oz+s*b]);if(p.every(([x,z])=>ok(x,z,1.5))){for(const[x,z]of p)l.push({art:'druck',x,z,q:0,sx:x,sz:z,r:i});n++;break}}}});
  k.miso=l;return stromTueren(k)}
 // Stromtueren gehen erst auf, wenn der Strom an ist. Nie so viele, dass der Schalterraum oder zu viel der Karte unerreichbar wird
 function stromTueren(k){const q=k.stat.find(q=>q[0]==='strom');if(!q)return k;const S_=k.raum.findIndex(r=>q[2]>r.x0&&q[2]<r.x1&&q[3]>r.z0&&q[3]<r.z1),n=k.raum.length,weit=()=>{const d=new Set([0]);for(let v=0;v<n;v++)for(const t of k.tuer)if(!t.e){if(d.has(t.a))d.add(t.b);if(d.has(t.b))d.add(t.a)}return d},nr=[...k.raum.keys()].filter(r=>r&&r!==S_&&!k.tuer.some(t=>t.a===0&&t.b===r||t.b===0&&t.a===r)).map(r=>[rn(),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);let m=0;for(const r of nr){if(m>=Math.round(n*.28))break;const l=k.tuer.filter(t=>!t.e&&(t.a===r||t.b===r));l.forEach(t=>t.e=1);const d=weit();if(!d.has(S_)||d.size<Math.floor(n*.65))l.forEach(t=>delete t.e);else m++}return k}

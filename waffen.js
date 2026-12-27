@@ -1,11 +1,11 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{lokal,welt}from'./form.js?v=042f9a80';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=042f9a80';
-import*as K from'./karte.js?v=042f9a80';
-import*as Auf from'./auftrag.js?v=042f9a80';
-import*as Bots from'./bots.js?v=042f9a80';
-import*as Mo from'./mods.js?v=042f9a80';
-import*as Du from'./duell.js?v=042f9a80';
+import{lokal,welt}from'./form.js?v=5dc68297';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=5dc68297';
+import*as K from'./karte.js?v=5dc68297';
+import*as Auf from'./auftrag.js?v=5dc68297';
+import*as Bots from'./bots.js?v=5dc68297';
+import*as Mo from'./mods.js?v=5dc68297';
+import*as Du from'./duell.js?v=5dc68297';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -32,11 +32,13 @@ export const TYP={pistole:'Pistole',mp:'Maschinenpistole',schrot:'Schrotflinte',
 export const istPistole=id=>WAFFE[id].typ==='pistole';
 export const WL=Object.keys(WAFFE);
 export const PERK={tonic:{name:'Bass Tonic',text:'Drei Batterien mehr',preis:2500,farbe:'#ff3b52'},mate:{name:'Turbo Mate',text:'Lädt doppelt so schnell nach, läuft schneller',preis:2000,farbe:'#3dff8a'},doppel:{name:'Double Drop',text:'Schießt viel schneller',preis:2000,farbe:'#ffc93f'},wind:{name:'After Hour',text:'Steht einmal von selbst wieder auf',preis:1500,farbe:'#59e6ff'},tasche:{name:'Backline',text:'Trägt eine dritte Langwaffe',preis:3000,farbe:'#ff7a1f'}};
-export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht','#ff3b52'],doppelt:['Doppelte Punkte','#ffc93f'],bombe:['Kabumm','#ff7a1f'],herz:['Voll geladen','#59e6ff']};
+export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Instakill','#ff3b52'],doppelt:['Doppelte Punkte','#ffc93f'],bombe:['Nuke','#ff7a1f'],herz:['Voll geladen','#59e6ff'],tempo:['Double Tap','#ff9d3c'],zimmer:['Zimmermann','#d9a05a'],verkauf:['Ausverkauf','#d18bff'],endlos:['Endlos-Magazin','#7dff9e']};
+// Wie lange die Powerups wirken, in Sekunden. Alle anderen wirken sofort.
+export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Object.keys(DROP);
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=042f9a80';import{STATION}from'./karte.js?v=042f9a80';
+export{STATION}from'./karte.js?v=5dc68297';import{STATION}from'./karte.js?v=5dc68297';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -47,7 +49,7 @@ export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
 export function ausruesten(s){s.mw=[];s.h.pz=0;s.plT=0;s.w={l:[neueWaffe('pistole')],i:0,lad:0,cd:0,n:0,wi:0};s.ziel={x:0,z:0,an:false,hilf:true};s.kisteT=24;s.kisten=[];s.pd={};
- if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0};s.kiste=null;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
+ if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0,tempo:0,verkauf:0,endlos:0};s.puS=0;s.puB=[];s.pu=[0,0];s.kiste=null;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
  if(DUELL(s)){s.d={nr:0,pause:0,st:{},ziel:5,aus:0};s.autos=[];s.deckung=deckung_(s);s.h.max=s.h.hp=100;s.truhe=0;s.bl={}}}
 
 // ---------- Strahl gegen Saeulen, Deckung und Autos. Liefert die freie Strecke.
@@ -87,7 +89,7 @@ export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv
  {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,Math.max(z.weit+.5,z.hilf&&W.hd?W.hd+.6:0)):A.w;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+(z.hilf?.34:.24)+t*.014){b=t;ok=1}}W.trifft=ok;W.weit=b}
  if(!z.an||W.dreht>.45||z.hilf&&!z.frei&&!W.trifft||s.sprung||W.cd>0||W.lad>0||s.plT>0||DUELL(s)&&s.d.pause>0)return;
  if(w.mag<1){if(!nachladen(s)){W.cd=.35;E(s,'leer',{});if(!NEU(s)&&W.l.length>1){W.l.splice(W.i,1);W.i=0}}return}
- w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1)}
+ if(s.macht?.endlos>0)w.mag=Math.max(w.mag,2);else w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1)*(s.macht?.tempo>0?1.6:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1)}
 // Ein Schuss, auch fuer Mitspieler und Bot (dann nur Bild und Ton)
 export function feuer(s,x,z,wi,w,echt,streu=0,rw=0,eig=-1){const A=WAFFE[w.id];rw||=A.w;let ende_=rw;E(s,'abzug',{x,z,w:w.id,wi,up:w.up,fremd:!echt});const st=s.unten?0:1,treff=[];
  for(let i=0;i<A.n;i++){const a=wi+(s.rnd()+s.rnd()-1)*(A.streu+streu)*(w.up?.7:1),[L,auto]=frei_(s,x,z,a,rw,echt&&!DUELL(s),false,eig);let ende=L;const vx=Math.sin(a),vz=Math.cos(a),l=[];
@@ -112,7 +114,8 @@ const leute=s=>[...(s.unten?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filte
 export const ort=K.ort,tuerZahl=()=>K.TUER.length;
 export function geldFuer(s,n){s.geld+=n*(s.macht.doppelt>0?2:1);s.punkte+=n}
 const SERIE={25:'gran',50:'turm',90:'minen',140:'bombe'};
-export function zTod(s,e,q){geldFuer(s,e.art==='boss'?1500:e.art==='zfett'?500:50);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(s.drops.length<2&&s.rnd()<.032){const l=Object.keys(DROP);s.drops.push({art:l[Math.floor(s.rnd()*l.length)],x:e.x,z:e.z,t:0})}
+export function zTod(s,e,q){geldFuer(s,e.art==='boss'?1500:e.art==='zfett'?500:50);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(s.drops.length<2&&(s.rnd()<.034||(s.puS=(s.puS||0)+1)>34)){// Aus einem gemischten Beutel, damit nicht dreimal dasselbe kommt
+  s.puS=0;if(!s.puB?.length){s.puB=PU.map(k=>[s.rnd(),k]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])}let i=s.puB.findIndex(k=>k!=='zimmer'||s.z.bretter.some((b,j)=>b<4&&(K.EIN[j].art==='fenster'||K.EIN[j].art==='loch')));if(i<0)i=0;s.drops.push({art:s.puB.splice(i,1)[0],x:e.x,z:e.z,t:0})}
  if(e.art==='zknall')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.18})}
 function gib(s,p){if(p==='gran')s.eq.gran=Math.min(6,s.eq.gran+2);if(p==='turm')s.eq.turm=Math.min(3,s.eq.turm+1);if(p==='minen')s.eq.mine=Math.min(9,s.eq.mine+3);if(p==='bombe')bombe(s)}
 function bombe(s){for(const e of[...s.g])if(e.hp>0)schaden(s,e,e.art==='zfett'?60:e.art==='boss'?120:9999,'bombe');geldFuer(s,400);E(s,'grosseBombe',{x:s.h.x,z:s.h.z})}
@@ -163,7 +166,9 @@ export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruh
  flicken(s,dt);bauten(s,dt)}
 // Panzerplatten: bis zu fuenf im Gepaeck, drei am Koerper. Anlegen dauert, solange schiesst man nicht.
 export const PLZEIT=1.1;export function platte(s){if(s.unten||s.plT>0||!(s.eq.pl>0)||s.h.pz>=3)return false;s.plT=PLZEIT;s.w.lad=0;E(s,'platteZu',{x:s.h.x,z:s.h.z});return true}
-export function sammle(s,p){p.t=99;const h=s.h;E(s,'drop',{art_:p.art,x:p.x,z:p.z});const b=Object.values(s.bots||{}).filter(m=>m.l&&!m.unten);if(p.art==='muni'){s.w.l.forEach(vorrat);for(const m of b){m.l.forEach(vorrat);m.mag=m.w.mag}}if(p.art==='insta')s.macht.insta=18;if(p.art==='doppelt')s.macht.doppelt=22;if(p.art==='herz'){h.hp=h.max;for(const m of b)m.hp=m.max}if(p.art==='bombe')bombe(s)}
+export function sammle(s,p){p.t=99;s.pu=[(s.pu?.[0]||0)+1,PU.indexOf(p.art),...(s.pu||[]).slice(1,3)];wirkung(s,p.art,p.x,p.z)}
+// Powerups gelten fuer das ganze Team. fremd = ein Mitspieler hat es eingesammelt
+export function wirkung(s,art,x,z,fremd){const h=s.h,p={art},gast=s.koop?.rolle==='gast';E(s,'drop',{art_:art,x,z,fremd});if(DAUER_[art])s.macht[art]=DAUER_[art];if(art==='zimmer'){K.EIN.forEach((n,i)=>{if(n.art==='fenster'||n.art==='loch')s.z.bretter[i]=5});geldFuer(s,200)}const b=Object.values(s.bots||{}).filter(m=>m.l&&!m.unten);if(p.art==='muni'){s.w.l.forEach(vorrat);for(const m of b){m.l.forEach(vorrat);m.mag=m.w.mag}}if(p.art==='herz'){h.hp=h.max;for(const m of b)m.hp=m.max}if(p.art==='bombe'){if(gast&&fremd){geldFuer(s,400);E(s,'grosseBombe',{x:h.x,z:h.z})}else bombe(s)}}
 // Bretter flicken: einfach daneben stehen
 function flicken(s,dt){if(s.unten)return;let k=-1;K.EIN.forEach((n,i)=>{if((n.art==='fenster'||n.art==='loch')&&s.z.bretter[i]<5&&hyp(n.x+n.nx*.8-s.h.x,n.z+n.nz*.8-s.h.z)<1.35&&!s.g.some(e=>e.ein===i&&e.zust==='klett'))k=i});s.flickt=k;if(k<0){s.flT=0;return}if((s.flT=(s.flT||0)+dt)>.75){s.flT=0;s.z.bretter[k]++;s.mz[2]++;s.rep[k]=(s.rep[k]||0)+1;if((s.repG=(s.repG||0)+10)<=150)geldFuer(s,10);E(s,'brettRein',{x:K.EIN[k].x,z:K.EIN[k].z})}}
 // Granaten, Geschuetze, Minen. Jeder rechnet seine eigenen.
@@ -174,7 +179,7 @@ function bauten(s,dt){const r=s.z.runde;for(const g of s.wurf){g.t+=dt/.75;if(g.
  for(const m of s.minen){m.t+=dt;if(m.t>.7&&s.g.some(e=>e.hp>0&&e.zust==='komm'&&hyp(e.x-m.x,e.z-m.z)<1.25)){m.weg=1;bumm(s,m.x,m.z,3.1,45+16*r)}}s.minen=s.minen.filter(m=>!m.weg);
  for(const t of s.turm){t.cd-=dt;let b=9.5,z=null;if((t.su=(t.su||0)-dt)<=0||!t.z_||t.z_.hp<=0){t.su=.25;for(const e of s.g)if(e.hp>0&&e.alter>.4){const d=hyp(e.x-t.x,e.z-t.z);if(d<b&&sicht(s,t,e)){b=d;z=e}}t.z_=z}z=t.z_;if(z){const w=Math.atan2(z.x-t.x,z.z-t.z);t.w+=dreh(w,t.w)*Math.min(1,dt*11);if(t.cd<=0&&Math.abs(dreh(w,t.w))<.2){t.cd=.11;t.mun--;t.n++;E(s,'turmSchuss',{x:t.x,z:t.z,w:t.w,x1:z.x,z1:z.z});schaden(s,z,4.5+r*.8,'turm');if(t.mun<1){t.weg=1;E(s,'turmLeer',{x:t.x,z:t.z})}}}}s.turm=s.turm.filter(t=>!t.weg)}
 export const gefallen=(s,e)=>{if(s.koop?.rolle!=='gast')Auf.tot(s,e)};
-export function zLohn(s,gut){const r=s.z.runde,l=['muni','gran','turm','minen','doppelt'],frei=Object.keys(PERK).filter(k=>!s.perk[k]);if(s.z.strom&&frei.length)l.push('perk','perk');if(aktiv(s).up<5&&r>4)l.push('verst');let p=l[Math.floor(s.rnd()*l.length)];if(gut&&s.z.strom&&frei.length&&s.rnd()<.6)p='perk';let text='';geldFuer(s,(400+100*r)*(gut?1.5:1));if(p==='muni')s.w.l.forEach(vorrat);if(p==='doppelt')s.macht.doppelt=30;if(p==='perk'){text=frei[Math.floor(s.rnd()*frei.length)];perkAn(s,text)}if(p==='verst'){aktiv(s).up++;vorrat(aktiv(s))}gib(s,p);s.marken+=gut?8:4;if(!s.unten)s.h.hp=s.h.max;
+export function zLohn(s,gut){const r=s.z.runde,l=['muni','gran','turm','minen','doppelt'],frei=Object.keys(PERK).filter(k=>!s.perk[k]);if(s.z.strom&&frei.length)l.push('perk','perk');if(aktiv(s).up<5&&r>4)l.push('verst');let p=l[Math.floor(s.rnd()*l.length)];if(gut&&s.z.strom&&frei.length&&s.rnd()<.6)p='perk';let text='';geldFuer(s,(400+100*r)*(gut?1.5:1));if(p==='muni')s.w.l.forEach(vorrat);if(p==='doppelt')s.macht.doppelt=DAUER_.doppelt;if(p==='perk'){text=frei[Math.floor(s.rnd()*frei.length)];perkAn(s,text)}if(p==='verst'){aktiv(s).up++;vorrat(aktiv(s))}gib(s,p);s.marken+=gut?8:4;if(!s.unten)s.h.hp=s.h.max;
  for(const k in s.bots||{}){const m=s.bots[k];if(m.unten||!m.perk)continue;Bots.verdiene(s,m,400+100*r);m.hp=m.max;const f=Object.keys(PERK).filter(q=>!m.perk[q]&&q!=='tasche');if(p==='perk'&&f.length){const q=f[Math.floor(s.rnd()*f.length)];m.perk[q]=1;if(q==='tonic'){m.max+=3;m.hp=m.max}}}
  E(s,'zLohn',{art_:p,k:text,x:s.h.x,z:s.h.z})}
 function perkAn(s,k){s.perk[k]=1;if(k==='tonic'){s.h.max+=3;s.h.hp=s.h.max}if(k==='wind')s.zweite++}
@@ -183,7 +188,7 @@ export const BLUT=35;
 export function blute(s,dt,hilft){s.blut??=BLUT;if(!hilft)s.blut-=dt;if(s.blut<=0&&!s.geist){s.geist=1;s.blut=undefined;s.hilfe=0;E(s,'geist',{x:s.h.x,z:s.h.z})}}
 function zurueck(s){const h=s.h,l=s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[],q=l[0]||{x:0,z:3};s.geist=s.unten=0;s.blut=undefined;if(s.perk.tonic)h.max-=3;if(s.perk.wind&&s.zweite>0)s.zweite--;s.perk={};s.w.l=[neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.eq={gran:2,turm:0,mine:0,pl:0};h.pz=0;s.geld=Math.floor(s.geld/20)*10;s.serie=0;h.hp=h.max;h.x=q.x+.6;h.z=q.z+.4;drueck(s,h,.42);h.schutz=3;s.hilfe=0;E(s,'zurueck',{x:h.x,z:h.z})}
 // ---------- Kaufen
-export function preis(s,q){if(!q||q.art==='mis')return 0;if(q.art==='tuer')return q.preis;if(q.art==='strom')return 0;if(q.art==='ding')return DING[q.id].preis;if(q.art==='turm'||q.art==='minen'||q.art==='platte')return PREIS[q.art];if(q.art==='verst')return 0;if(q.art==='waffe'){const w=s.w.l.find(w=>w.id===q.id);return w?Math.round(WAFFE[q.id].preis*(w.up?1.5:.5)/50)*50:WAFFE[q.id].preis}if(q.art==='perk')return s.perk[q.id]?0:PERK[q.id].preis;if(q.art==='verst'){const w=aktiv(s);return w.up>2?0:PREIS.verst*(w.up+1)}return s.kiste?0:PREIS.kiste}
+export function preis(s,q){if(!q||q.art==='mis')return 0;if(q.art==='tuer')return q.preis;if(q.art==='strom')return 0;if(q.art==='ding')return DING[q.id].preis;if(q.art==='turm'||q.art==='minen'||q.art==='platte')return PREIS[q.art];if(q.art==='verst')return 0;if(q.art==='waffe'){const w=s.w.l.find(w=>w.id===q.id);return w?Math.round(WAFFE[q.id].preis*(w.up?1.5:.5)/50)*50:WAFFE[q.id].preis}if(q.art==='perk')return s.perk[q.id]?0:PERK[q.id].preis;if(q.art==='verst'){const w=aktiv(s);return w.up>2?0:PREIS.verst*(w.up+1)}return s.kiste?0:s.macht?.verkauf>0?10:PREIS.kiste}
 // Warum geht der Kauf nicht? '' = geht
 export const dingNr=q=>STATION.indexOf(q),dingZu=(s,q)=>Math.max(0,(s.z.dc?.[dingNr(q)]||0)-s.zeit);
 // Wirkung der Dinge. Radio und Feuermelder rechnet nur, wer die Zombies fuehrt; alle anderen sehen und hoeren es.

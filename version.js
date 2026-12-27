@@ -1,6 +1,14 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.65.0';
-export const NEU=[{v:'0.65.0',d:'27.12.2026',neu:[
+export const VERSION='0.66.0';
+export const NEU=[{v:'0.66.0',d:'27.12.2026',neu:[
+ ['Neun Powerups: Instakill, Nuke, Volle Munition, Doppelte Punkte, Voll geladen und neu Double Tap, Zimmermann, Ausverkauf und Endlos-Magazin. Sie gelten für das ganze Team','Nine power-ups: Insta-Kill, Nuke, Max Ammo, Double Points, Full Charge and new Double Tap, Carpenter, Fire Sale and Bottomless Mag. They count for the whole team'],
+ ['Laufende Powerups stehen unten in der Mitte, mit eigenem Zeichen und einem Ring für die Restzeit','Active power-ups sit at the bottom centre with their own icon and a ring for the time left'],
+ ['Automaten leuchten, sobald der Strom an ist, und ruckeln ab und zu. Ihr Zeichen sitzt jetzt auf dem Automaten statt als Symbol davor','Machines light up once the power is on and rattle now and then. Their sign is on the machine itself instead of a floating icon']],
+besser:[['Anzeige, Knöpfe und Texte sind kleiner, die Mission steht links am Rand','Display, buttons and texts are smaller, the mission is on the left edge'],
+ ['Zombies haben eine dünne helle Kante, Spezialzombies eine grüne oder orange','Zombies have a thin bright edge, special zombies a green or orange one'],
+ ['Druckplatten liegen als Paar links und rechts von Türen, mit Kabel zum Rahmen. Sie leuchten nur, wenn eine Mission sie braucht','Pressure plates lie in pairs left and right of doors, wired to the frame. They only light up when a mission needs them']],
+fix:[['Pause: Sind nur Bots in der Lobby, bleibt das Spiel stehen, bis ein echter Spieler dazukommt','Pause: with only bots in the lobby the game stops until a real player joins'],['„Du verblutest“ lag unter den Knöpfen','The bleed-out display was hidden behind the buttons']]},
+{v:'0.65.0',d:'27.12.2026',neu:[
  ['Missionen mit mehreren Schritten: neue Sicherungen suchen, hintragen und einbauen, Batterien sammeln und einsetzen, Funkspruch per Hebel starten und verteidigen','Missions with several steps: find, carry and fit new fuses, collect and insert batteries, start a radio call and defend it'],
  ['Neue Mission: Kanister suchen, Generator betanken, anwerfen und die Stellung halten','New mission: find fuel cans, fill the generator, start it and hold your ground'],
  ['Stromtüren auf jeder Zombie-Karte. Ganze Bereiche öffnen sich erst, wenn der Strom an ist. Auch Getränkeautomat und Radio brauchen jetzt Strom','Power doors on every zombie map. Whole areas only open once the power is on. Drink machine and radio need power too'],
