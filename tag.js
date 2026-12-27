@@ -1,5 +1,5 @@
 // Tagesaufgaben: jeden Tag drei, fuer alle dieselben. Gezaehlt wird der Zuwachs von profil.st seit Tagesbeginn (P.tag.b)
-import{W,zahl}from'./sprache.js?v=d5a380b4';
+import{W,zahl}from'./sprache.js?v=26bc3f27';
 const A=(k,n,de,en)=>({k,n,de,en});
 // Leicht, mittel, schwer. Aus jeder Liste kommt taeglich eine Aufgabe
 const POOL=[
@@ -17,5 +17,8 @@ const bonus=P=>ALLE+Math.min(6,P.tag.s||0)*10;
 export function pruefe(P){stelleEin(P);const neu=[],l=liste(P.tag.d);l.forEach((q,i)=>{if(P.tag.f[i]||stand(P,i)<q.n)return;P.tag.f[i]=1;P.marken+=LOHN[i];neu.push({t:W('Tagesaufgabe','Daily task'),n:W(q.de,q.en),x:'',m:LOHN[i],xp:LOHN[i]*10})});
  if(!P.tag.a&&P.tag.f.every(Boolean)){P.tag.a=1;const m=bonus(P);P.tag.s=(P.tag.s||0)+1;P.marken+=m;neu.push({t:W('Tagesaufgabe','Daily task'),n:W('Alle drei geschafft!','All three done!'),x:P.tag.s>1?W(`${P.tag.s} Tage in Folge`,`${P.tag.s} days in a row`):'',m,xp:m*10})}return neu}
 export const fertig=P=>P.tag?.f.filter(Boolean).length||0;
+// Kleine Anzeige im Hauptmenue
+export function kurz(P){stelleEin(P);const j=new Date(),r=Math.max(1,Math.ceil((new Date(j.getFullYear(),j.getMonth(),j.getDate()+1)-j)/6e4)),l=liste(P.tag.d),alle=P.tag.f.every(Boolean);
+ return`<span class="tk"><b>${alle?W('Alle Aufgaben geschafft!','All tasks done!'):W('Aufgaben für heute','Today’s tasks')}</b><small>${alle?W('Neue in ','New in '):W('noch ','')}${r>60?Math.floor(r/60)+' h':r+' min'}${alle?'':W('',' left')}</small></span>${l.map((q,i)=>{const v=stand(P,i),f=P.tag.f[i];return`<span class="tz${f?' ok':''}"><b>${W(q.de,q.en)}</b><em>${f?'✓':zahl(v)+'/'+zahl(q.n)}</em><u>+${LOHN[i]} ◆</u><i style="--w:${(v/q.n*100).toFixed(1)}%"></i></span>`}).join('')}`}
 export function html(P){stelleEin(P);const j=new Date(),e=new Date(j.getFullYear(),j.getMonth(),j.getDate()+1),r=Math.max(1,Math.ceil((e-j)/6e4)),l=liste(P.tag.d);
  return`<h3>${W('Aufgaben für heute','Today’s tasks')} <em>${W('noch ','')}${r>60?Math.floor(r/60)+' h':r+' min'}${W('',' left')}</em></h3><div class="tagl">${l.map((q,i)=>{const v=stand(P,i),f=P.tag.f[i];return`<div class="erz${f?' fertig':''}"><b>${W(q.de,q.en)}</b><u>${f?W('Geschafft','Done'):`+${LOHN[i]} ◆`}</u><span class="xpz"><i style="width:${(v/q.n*100).toFixed(1)}%"></i></span><em>${zahl(v)} / ${zahl(q.n)}</em></div>`}).join('')}<p class="fein">${P.tag.a?W(`Alle drei geschafft. Serie: ${P.tag.s} ${P.tag.s===1?'Tag':'Tage'}. Morgen gibt es neue.`,`All three done. Streak: ${P.tag.s} ${P.tag.s===1?'day':'days'}. New ones tomorrow.`):W(`Alle drei: +${bonus(P)} ◆ extra${P.tag.s?`, Serie ${P.tag.s} ${P.tag.s===1?'Tag':'Tage'}`:''}`,`All three: +${bonus(P)} ◆ extra${P.tag.s?`, streak ${P.tag.s} ${P.tag.s===1?'day':'days'}`:''}`)}</p></div>`}

@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=d5a380b4';import*as Mo from'./mods.js?v=d5a380b4';import*as Bots_ from'./bots.js?v=d5a380b4';import*as Pr from'./prof.js?v=d5a380b4';
-import*as Du from'./duell.js?v=d5a380b4';import*as Soz from'./sozial.js?v=d5a380b4';import*as Rang from'./rang.js?v=d5a380b4';import*as Erf from'./erfolge.js?v=d5a380b4';import*as Tag from'./tag.js?v=d5a380b4';import*as Geh from'./geheim.js?v=d5a380b4';import*as Off from './offline.js?v=d5a380b4';import*as Kt from'./konto.js?v=d5a380b4';
-import*as Pad from'./pad.js?v=d5a380b4';
-import{VERSION,NEU}from'./version.js?v=d5a380b4';import*as Me from'./messung.js?v=d5a380b4';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=26bc3f27';import*as Mo from'./mods.js?v=26bc3f27';import*as Bots_ from'./bots.js?v=26bc3f27';import*as Pr from'./prof.js?v=26bc3f27';
+import*as Du from'./duell.js?v=26bc3f27';import*as Soz from'./sozial.js?v=26bc3f27';import*as Rang from'./rang.js?v=26bc3f27';import*as Erf from'./erfolge.js?v=26bc3f27';import*as Tag from'./tag.js?v=26bc3f27';import*as Geh from'./geheim.js?v=26bc3f27';import*as Off from './offline.js?v=26bc3f27';import*as Kt from'./konto.js?v=26bc3f27';
+import*as Pad from'./pad.js?v=26bc3f27';
+import{VERSION,NEU}from'./version.js?v=26bc3f27';import*as Me from'./messung.js?v=26bc3f27';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=d5a380b4';
-import * as Ton from './ton.js?v=d5a380b4';
-import * as Netz from './netz.js?v=d5a380b4';
-import * as Sp from './sprache.js?v=d5a380b4';
-import * as Wa from './waffen.js?v=d5a380b4';
-import * as K_ from './karte.js?v=d5a380b4';
-import * as Ra from './raum.js?v=d5a380b4';
-import * as Look from './look.js?v=d5a380b4';
-import * as Mod from './modelle.js?v=d5a380b4';
-import * as Auf from './auftrag.js?v=d5a380b4';
+import * as L from './logik.js?v=26bc3f27';
+import * as Ton from './ton.js?v=26bc3f27';
+import * as Netz from './netz.js?v=26bc3f27';
+import * as Sp from './sprache.js?v=26bc3f27';
+import * as Wa from './waffen.js?v=26bc3f27';
+import * as K_ from './karte.js?v=26bc3f27';
+import * as Ra from './raum.js?v=26bc3f27';
+import * as Look from './look.js?v=26bc3f27';
+import * as Mod from './modelle.js?v=26bc3f27';
+import * as Auf from './auftrag.js?v=26bc3f27';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -91,7 +91,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=d5a380b4')),fetch('figuren/spieler.bin?v=d5a380b4').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=26bc3f27')),fetch('figuren/spieler.bin?v=26bc3f27').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -996,7 +996,7 @@ function zeichne(dt){
  if(s.d){const H_=q*Math.tan(cam.fov*Math.PI/360);s.bild=[Math.min(9,H_*cam.aspect*.92),Math.min(12,H_*.86)]}const vz=ob_?(cam.aspect<1?1.5:.7):modus!=='start'&&cam.aspect<1?.7:0;cam.position.set(x,Math.sin(W)*q,z-vz+Math.cos(W)*q);cam.lookAt(x,modus==='start'?1.8:.4,z-vz);if(IS){cam.position.set(x+Math.sin(IY)*Math.cos(W)*q,Math.sin(W)*q,z+Math.cos(IY)*Math.cos(W)*q);cam.lookAt(x,.4,z)}
  // An einer Seitenwand rueckt die Kamera zur Raummitte, ohne sich zu drehen: So sieht man, was an der Wand haengt. Der Boden bleibt dabei stehen
  {const R0=ZM&&modus!=='start'&&!IS&&!EGO()&&s.art==='zombie'?K_.RAUM[raumJetzt]:null,n=d=>clamp((7.5-d)/4.5,0,1),so=R0?clamp(n(fxz.x-R0.x0)-n(R0.x1-fxz.x),-1,1)*6.5:0;linsX=modus==='start'||EGO()||IS?0:lerp(linsX,so,Math.min(1,dt*2.2));if(Math.abs(linsX)>.01)cam.position.x+=linsX}
- if(modus==='start'){const b=$('kaempfer').hidden&&$('look').hidden?0:1;mk_=lerp(mk_,b,Math.min(1,dt*7));const a=Math.sin(zeit*.22)*.55,D0=Math.max(6.3,3.4/cam.aspect)-mk_*1.5;const lk=$('look').hidden?0:1,a_=lk?0:a;if(lk){const z=ZOOM[lookTab]||[1.02,1,0],q=cam.aspect>1;zo_[0]=lerp(zo_[0],z[0],Math.min(1,dt*6));zo_[1]=lerp(zo_[1],z[1],Math.min(1,dt*6));const D=Math.max(4.4,2.6/cam.aspect)*zo_[1],y=zo_[0]*1.14,h=Math.tan(cam.fov*Math.PI/360)*D;cam.position.set(q?h*cam.aspect*.42:0,y+.12,MZ+D);cam.lookAt(q?h*cam.aspect*.42:0,y-(q?0:h*.42),MZ)}else{const qx=cam.aspect>1.2?Math.tan(cam.fov*Math.PI/360)*D0*cam.aspect*.45:0;cam.position.set(a_*1.6+qx,1.75+mk_*.1,MZ+D0);cam.lookAt(a_*.3+qx,1.22-mk_*.6,MZ)}}{const E=EGO(),f=E?(cam.aspect<.8?86:cam.aspect<1.3?74:62):IS?20:46;if(cam.fov!==f||cam.near!==(E?.06:1)){cam.fov=f;cam.near=E?.06:1;cam.updateProjectionMatrix()}EU.egoA.value=E?1:0;SPF[0].um.visible=!E;
+ if(modus==='start'){const b=$('kaempfer').hidden&&$('look').hidden?0:1;mk_=lerp(mk_,b,Math.min(1,dt*7));const a=Math.sin(zeit*.22)*.55,D0=Math.max(6.3,3.4/cam.aspect)-mk_*1.5;const lk=$('look').hidden?0:1,a_=lk?0:a;if(lk){const z=ZOOM[lookTab]||[1.02,1,0],q=cam.aspect>1;zo_[0]=lerp(zo_[0],z[0],Math.min(1,dt*6));zo_[1]=lerp(zo_[1],z[1],Math.min(1,dt*6));const D=Math.max(4.4,2.6/cam.aspect)*zo_[1],y=zo_[0]*1.14,h=Math.tan(cam.fov*Math.PI/360)*D;cam.position.set(q?h*cam.aspect*.42:0,y+.12,MZ+D);cam.lookAt(q?h*cam.aspect*.42:0,y-(q?0:h*.42),MZ)}else{const qx=cam.aspect>1.2?Math.tan(cam.fov*Math.PI/360)*D0*cam.aspect*.45:0;const hy=cam.aspect<.8?(1-mk_)*.85:0;cam.position.set(a_*1.6+qx,1.75+mk_*.1-hy*.35,MZ+D0);cam.lookAt(a_*.3+qx,1.22-mk_*.6-hy,MZ)}}{const E=EGO(),f=E?(cam.aspect<.8?86:cam.aspect<1.3?74:62):IS?20:46;if(cam.fov!==f||cam.near!==(E?.06:1)){cam.fov=f;cam.near=E?.06:1;cam.updateProjectionMatrix()}EU.egoA.value=E?1:0;SPF[0].um.visible=!E;
  if(E){egoK*=Math.exp(-dt*11);const v=Math.hypot(h.vx,h.vz),bo=still?0:Math.sin((held.ph||0)*12.6)*.022*Math.min(1,v/4),a=egoP+egoK,X=Math.sin(egoW),Z=Math.cos(egoW),y=s.sprung?1.45:1.83+bo+wk*.12;cam.position.set(h.x+X*.10,y,h.z+Z*.10);cam.lookAt(cam.position.x+X*Math.cos(a),y+Math.sin(a),cam.position.z+Z*Math.cos(a));EU.egoO.value.set(h.x,1.83,h.z);EU.egoR.value.set(X,a,Z);U.lampeP.value.set(h.x+X*.3,1.7,h.z+Z*.3);U.lampe.value.set(X*Math.cos(a),Math.sin(a),Z*Math.cos(a),1.5)}else U.lampe.value.w=0}
  cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();{const e=cam.projectionMatrix.elements,v=Math.abs(linsX)>.01?-e[0]*linsX/q:0;if(e[8]!==v){e[8]=v;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}bPV.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)}
 U.lmo.value.set(ZM?Math.round(kx/.1875)*.1875:0,ZM?Math.round(kz/.1875)*.1875-2:-2,1/LK);raeume(fxz.x,fxz.z);wetter(dt);truemmer(dt);
