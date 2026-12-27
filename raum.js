@@ -1,8 +1,8 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=20f3df30';
-import{umriss,kurz,wandK,weg}from'./form.js?v=20f3df30';
-import{PERK}from'./waffen.js?v=20f3df30';
+import*as K from'./karte.js?v=042f9a80';
+import{umriss,kurz,wandK,weg}from'./form.js?v=042f9a80';
+import{PERK}from'./waffen.js?v=042f9a80';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -128,9 +128,9 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
  for(const w of r.innen||[]){const k=wandK(...w);b.q(k.l,H,.44,c,k.x,H/2,k.z,1,k.ry);b.q(.56,H+.05,.56,'#6b727d',w[2],H/2,w[3],2,k.ry)}
  // Waende innen am Rand, mit Luecken fuer Tueren, Fenster und Loecher
  for(const[v,k,a,e,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]]){const l=[];const teil=(p,q,y0,y1,f=c,art=1)=>{if(q-p<.02)return;const h=y1-y0,m=(p+q)/2,o=k+n*.11;v?b.q(.22,h,q-p,f,o,y0+h/2,m,art):b.q(q-p,h,.22,f,m,y0+h/2,o,art)};
-  for(const t of K.TUER)if(!!t.v===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,K.TB/2,'t']);
+  for(const t of K.TUER)if(!!t.v===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,K.TB/2,'t',t]);
   for(const t of K.EIN)if(t.nx!==undefined&&(!!t.nx)===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,t.art==='fenster'?.95:.85,t.art,t]);
-  l.sort((p,q)=>p[0]-q[0]);const kz_=kurz(r,v?(n>0?0:1):(n>0?2:3)),ende=e-kz_[1];let s=a+kz_[0];for(const[m,w,t]of l){teil(s,m-w,0,H);s=m+w;if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2)}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}
+  l.sort((p,q)=>p[0]-q[0]);const kz_=kurz(r,v?(n>0?0:1):(n>0?2:3)),ende=e-kz_[1];let s=a+kz_[0];for(const[m,w,t,e_]of l){teil(s,m-w,0,H);s=m+w;if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2);if(e_?.e){const q=(a,y,h,d,f,art)=>v?b.q(.34,h,d,f,k+n*.16,y,m+a,art):b.q(d,h,.34,f,m+a,y,k+n*.16,art);for(let j=0;j<10;j++)q(-w+.13+j*(2*w-.26)/9,2.44,.16,(2*w-.2)/10,j%2?'#15161b':'#ffc93f',2);for(const g of[-1,1]){q(g*(w+.02),1.95,.2,.2,'#ff2a1a',5);q(g*(w+.02),1.68,.2,.2,'#3dff8a',4);q(g*(w+.02),1.05,1.0,.08,'#2f6f8f',2)}}}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}
   teil(s,ende,0,H)}
  // Moebel und Stationen
  for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz);MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
@@ -138,11 +138,28 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
  for(const o of K.MISO)if(o.r===i){const w=o.q*1.5708,co=Math.cos(w),si=Math.sin(w),q=(a,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(a,h,d,f,o.x+x*co+z*si,y,o.z+z*co-x*si,art,ry+w,rz);
   if(o.art==='hebel'){q(.86,1.5,.26,'#3a3f49',0,.95,-.12);q(.94,.12,.34,'#ffc93f',0,1.74,-.1);q(.94,.12,.34,'#ffc93f',0,.18,-.1);q(.5,.72,.05,'#15161b',0,.92,.03);q(.10,.6,.04,'#8d959c',0,.92,.06);for(const x of[-.34,.34])for(let n=0;n<4;n++)q(.1,.12,.03,n%2?'#15161b':'#ffc93f',x,.62+n*.2,.03)}
   else if(o.art==='sicher'){q(.96,1.35,.28,'#5a4a22',0,1.05,-.12);q(.86,1.2,.05,'#d8a01c',0,1.05,.04);q(.66,.8,.04,'#1b1c22',0,1.12,.07);for(let n=0;n<6;n++)q(.12,.24,.05,n%2?'#c9cfd6':'#8a5a28',-.2+(n%3)*.2,.98+(n>2?.34:0),.1);q(.16,.9,.16,'#6b7079',.3,2.1,-.14);q(.3,.26,.03,'#ff5140',0,.6,.075)}
-  else{q(1.86,.05,1.86,'#23262d',0,.025,0);for(const[x,z,l,d]of[[0,.86,1.86,.14],[0,-.86,1.86,.14],[.86,0,.14,1.86],[-.86,0,.14,1.86]])q(l,.09,d,'#ffc93f',x,.045,z);for(const x of[-.86,.86])for(const z of[-.86,.86])q(.2,.11,.2,'#15161b',x,.055,z)}}
+  else{q(1.86,.05,1.86,'#23262d',0,.025,0);for(const[x,z,l,d]of[[0,.86,1.86,.14],[0,-.86,1.86,.14],[.86,0,.14,1.86],[-.86,0,.14,1.86]])q(l,.09,d,'#8d6a1c',x,.045,z);for(const x of[-.86,.86])for(const z of[-.86,.86])q(.2,.11,.2,'#15161b',x,.055,z)}}
  for(const s of K.STATION)if(s.r===i&&STAT[s.art]){const seite=s.q!==undefined?s.q*1.5708:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>cz?3.14:0,co=Math.cos(seite),si=Math.sin(seite);STAT[s.art]((w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,s.x+x*co+z*si,y,s.z+z*co-x*si,art,ry+seite,rz),s)}
- void D;void cx;return b.geo()}
+ if(K.TUER.length)truemmer(b,r,i);void D;void cx;return b.geo()}
+// Schutt und Muell: an den Waenden hoeher, in der Mitte nur flach. Man laeuft darueber, nichts davon versperrt den Weg.
+function frei_(r,x,z,m){if(x<r.x0+m||x>r.x1-m||z<r.z0+m||z>r.z1-m||weg(r,x,z)||r.weg&&[[.5,0],[-.5,0],[0,.5],[0,-.5]].some(([a,c])=>weg(r,x+a,z+c)))return false;const nah=(l,g)=>l.some(o=>Math.hypot(o.x-x,o.z-z)<g);return!nah(K.TUER,2)&&!nah(K.STATION,1.7)&&!nah(K.MISO,1.5)&&!nah(K.EIN,1.1)}
+function truemmer(b,r,i){sd=i*6151+421;const W=r.x1-r.x0,D=r.z1-r.z0,n=Math.round(W*D/(r.aussen?15:9)),BT=r.aussen?['#55534e','#6b675f','#47433c']:['#7a766d','#8d887d','#5f5b54','#9a9488'];
+ for(let k=0;k<n;k++){const rand=rn()<.72,s=Math.floor(rn()*4),t=rn(),a=zu(.45,1.1),x=!rand?zu(r.x0+1,r.x1-1):s===0?r.x0+a:s===1?r.x1-a:r.x0+1+t*(W-2),z=!rand?zu(r.z0+1,r.z1-1):s===2?r.z0+a:s===3?r.z1-a:r.z0+1+t*(D-2);if(!frei_(r,x,z,.35))continue;const q=(w,h,d,c,X,y,Z,ry=0,rz=0)=>b.q(w,h,d,c,x+X,y,z+Z,2,ry,rz),art=rn();
+  if(!rand){// flache Sachen: Deckenplatten, Bretter, Papier
+   if(art<.35){q(zu(.5,.8),.04,zu(.5,.8),'#a8a496',0,.03,0,rn()*3,zu(-.05,.05));q(.3,.04,.22,'#8d887d',zu(-.5,.5),.03,zu(-.5,.5),rn()*3)}else if(art<.6)for(let j=0;j<2;j++)q(zu(.8,1.5),.05,.14,aus(['#4a3320','#5a4028','#3a2818']),zu(-.3,.3),.04+j*.05,zu(-.3,.3),rn()*3);else for(let j=0;j<5;j++)q(zu(.08,.22),zu(.05,.12),zu(.08,.2),aus(BT),zu(-.6,.6),.05,zu(-.6,.6),rn()*3);continue}
+  if(art<.42){// Schutthaufen mit Moniereisen
+   for(let j=0;j<8;j++){const g=zu(.14,.42)*(1-j*.05);q(g,g*zu(.5,.9),g*zu(.7,1.1),aus(BT),zu(-.45,.45),g*.3+(j>5?.18:0),zu(-.45,.45),rn()*3,zu(-.4,.4))}if(rn()<.6)for(let j=0;j<2;j++)q(.035,zu(.5,.9),.035,'#6b3a22',zu(-.2,.2),.35,zu(-.2,.2),0,zu(-.8,.8))}
+  else if(art<.56){for(let j=0;j<7;j++)q(.24,.11,.12,aus(['#7a3a28','#6b3324','#84452f']),zu(-.4,.4),.07+(j>4?.11:0),zu(-.35,.35),rn()*3)}
+  else if(art<.70){const c=aus(['#0f1014','#16171d','#1a1d18']);for(let j=0;j<3;j++){const g=zu(.36,.55);q(g,g*.7,g*.9,c,zu(-.4,.4),g*.33,zu(-.3,.3),rn()*3,zu(-.15,.15))}q(.16,.05,.2,'#c9c2a8',.5,.03,.2,rn()*3)}
+  else if(art<.84){for(let j=0;j<4;j++)q(zu(1,1.7),.07,.17,aus(['#4a3320','#5a4028','#6b4a2c']),zu(-.2,.2),.05+j*.08,zu(-.3,.3),zu(-.7,.7)+(s<2?1.57:0),zu(-.08,.08))}
+  else{const c=aus(['#5a4a3a','#4b5058','#6b2a22']);q(.42,.4,.4,c,0,.2,0,rn()*3,zu(-.5,.5));q(.36,.05,.3,c,.45,.04,.1,rn()*3);q(.1,.22,.1,aus(FL),-.4,.05,.2,rn()*3,1.5)}}
+ // Herabgestuerzte Balken und haengende Kabel an der Nordwand
+ for(const[x,z]of kabel(i)){for(let j=0;j<4;j++)b.q(.045,.52,.045,'#0c0c10',x+Math.sin(j*1.3)*.09,2.75-j*.5,z,2,0,Math.cos(j*1.3)*.28);b.q(.07,.10,.07,'#c9883a',x+.1,1.0,z,2)}
+ if(!r.aussen)for(let k=0;k<Math.round(W/9);k++){const x=zu(r.x0+2,r.x1-2),z=r.z0+.75;if(!frei_(r,x,z,.6)||!frei_(r,x+1.4,z,.6))continue;b.q(.2,zu(2.3,2.9),.24,aus(['#3a2818','#4a4e55']),x+.6,1.12,z,2,0,zu(.5,.8))}}
+// Lose Kabel an der Nordwand: x, z. Mit Strom spruehen dort Funken (spiel.js)
+export function kabel(i){const r=K.RAUM[i];if(r.aussen||r.arena)return[];const alt=sd;sd=i*911+57;const l=[];for(let v=0;v<12&&l.length<2;v++){const x=zu(r.x0+1.5,r.x1-1.5),z=r.z0+.36;if(!weg(r,x,z+.4)&&!K.TUER.some(o=>Math.hypot(o.x-x,o.z-z)<2)&&!K.STATION.some(o=>Math.hypot(o.x-x,o.z-z)<1.8)&&!K.EIN.some(o=>Math.hypot(o.x-x,o.z-z)<1.6)&&!K.MISO.some(o=>Math.hypot(o.x-x,o.z-z)<1.2)&&l.every(o=>Math.abs(o[0]-x)>4))l.push([x,z])}sd=alt;return l}
 // Flecken und Muell je Raum: x, z, Groesse, Drehung, Feld, Deckkraft
 export function flecken(i){sd=i*104729+13;const r=K.RAUM[i],l=[],W=r.x1-r.x0,D=r.z1-r.z0,n=W*D/256,p=(z,a,s0,s1,al=1)=>{for(let k=0;k<Math.round(a*n);k++)l.push([zu(r.x0+.8,r.x1-.8),zu(r.z0+.8,r.z1-.8),zu(s0,s1),rn()*6.28,Array.isArray(z)?aus(z):z,al*zu(.7,1)])};
- p(6,9,1.4,3.4,.9);p(7,3,1,2.2);p(8,r.aussen?3:5,.8,1.3);p(9,r.aussen?4:6,.8,1.2);p(10,i===1||i===2?5:2,.7,1.2);p(15,2.5,.7,1.4);p([0,1,2,3],6,.7,1.7,.95);p(4,1.4,1.2,2);p(5,1.2,.5,.8);p(11,r.aussen?4:i===2?3:1,1,2,.45);if(r.aussen){p(14,7,1,1.8);p(13,2.5,1.4,2)}
+ p(6,12,1.4,3.6,.95);p(7,4.5,1,2.4);p(8,r.aussen?5:8,.8,1.4);p(9,r.aussen?6:9,.8,1.3);p(10,i===1||i===2?5:2,.7,1.2);p(15,5,.7,1.7);p([0,1,2,3],8,.7,1.9,.95);p(4,1.4,1.2,2);p(5,1.2,.5,.8);p(11,r.aussen?4:i===2?3:1,1,2,.45);if(r.aussen){p(14,7,1,1.8);p(13,2.5,1.4,2)}
  for(const e of K.EIN)if(e.r===i){if(e.art==='gully')l.push([e.x,e.z,.95,0,12,1]);if(e.art==='decke')l.push([e.x,e.z,1.3,1,15,1],[e.x,e.z,1.6,2,6,1]);if(e.nx!==undefined)l.push([e.x+e.nx*1.1,e.z+e.nz*1.1,1.1,rn()*6,aus([0,1,3]),1])}return r.weg?l.filter(q=>{const g=q[2]*.42;return![[0,0],[g,0],[-g,0],[0,g],[0,-g]].some(([a,b])=>weg(r,q[0]+a,q[1]+b))}):l}
 export function leichen(i){sd=i*7331+5;const r=K.RAUM[i],l=[];for(let k=0;k<(r.arena?0:Math.min(5,1+Math.round((r.x1-r.x0)*(r.z1-r.z0)/75)));k++){let x,z,v=0;do{x=zu(r.x0+1.2,r.x1-1.2);z=zu(r.z0+1.2,r.z1-1.2)}while(v++<20&&(weg(r,x,z)||r.weg&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>weg(r,x+a,z+b))||K.PROP.some(p=>Math.abs(p.x-x)<p.w/2+.8&&Math.abs(p.z-z)<p.d/2+.8)));l.push({x,z,dr:rn()*6.28,m:aus(['punk','raver','werferin','anzug','punkin'])})}return l}

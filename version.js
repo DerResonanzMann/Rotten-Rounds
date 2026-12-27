@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.64.0';
-export const NEU=[{v:'0.64.0',d:'27.12.2026',neu:[
+export const VERSION='0.65.0';
+export const NEU=[{v:'0.65.0',d:'27.12.2026',neu:[
+ ['Missionen mit mehreren Schritten: neue Sicherungen suchen, hintragen und einbauen, Batterien sammeln und einsetzen, Funkspruch per Hebel starten und verteidigen','Missions with several steps: find, carry and fit new fuses, collect and insert batteries, start a radio call and defend it'],
+ ['Neue Mission: Kanister suchen, Generator betanken, anwerfen und die Stellung halten','New mission: find fuel cans, fill the generator, start it and hold your ground'],
+ ['Stromtüren auf jeder Zombie-Karte. Ganze Bereiche öffnen sich erst, wenn der Strom an ist. Auch Getränkeautomat und Radio brauchen jetzt Strom','Power doors on every zombie map. Whole areas only open once the power is on. Drink machine and radio need power too'],
+ ['Mit Strom erwachen die Karten: Lampen flackern, manche bleiben kaputt, lose Kabel sprühen Funken','With power the maps come alive: lamps flicker, some stay broken, loose cables spark']],
+besser:[['Zombie-Karten sind düsterer: Risse, bröckelnder Putz, Schutt, Müll, umgestürzte Balken und ferne Geräusche','Zombie maps are grimmer: cracks, crumbling plaster, rubble, trash, fallen beams and distant noises'],
+ ['Die Figur dreht sich beim Zielen, statt sofort nach hinten zu springen. Schwere Waffen drehen langsamer','Your character turns while aiming instead of snapping around. Heavy guns turn slower']],fix:[['Bots blieben oft an Wänden hängen. Jetzt laufen sie zügig zum Ziel','Bots often got stuck on walls. Now they walk straight to their goal']]},
+{v:'0.64.0',d:'27.12.2026',neu:[
  ['Feste Hebel, Sicherungskästen und Druckplatten in allen Zombie-Karten, immer an derselben Stelle','Fixed levers, fuse boxes and pressure plates on every zombie map, always in the same place'],
  ['Hebel legst du per Knopf um, Sicherungen reparierst du mit mehreren Drückern. Druckplatten sinken unter dir ein','Flip levers with the button, repair fuses with several presses. Pressure plates sink beneath you'],
  ['„Zwei Schalter“: Nach dem ersten Hebel bleiben fünf Sekunden für den zweiten','"Two Switches": after the first lever you have five seconds for the second']],

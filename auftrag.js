@@ -1,18 +1,30 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=20f3df30';
-import*as K from'./karte.js?v=20f3df30';
-import*as Wa from'./waffen.js?v=20f3df30';
+import{E,spieler}from'./logik.js?v=042f9a80';
+import*as K from'./karte.js?v=042f9a80';
+import*as Wa from'./waffen.js?v=042f9a80';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
-export const MIS={zhalten:{t:50},zschutz:{t:42},zrepa:{t:70,pf:1},zsammel:{t:55,pf:1},zjagd:{t:45},zliefer:{t:80,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
+export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:80,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
  kdoppel:{t:60,team:2,pf:1},kalle:{t:60,team:2,pf:1},kteil:{t:75,team:2},kschwer:{t:95,team:2,pf:1},kkreis:{t:70,team:2},kkette:{t:60,team:2}};
 // Diese Missionen bedient man: davorstellen und druecken
-export const DRUCK=new Set(['zrepa','kdoppel','zlauf']);
+export const DRUCK=new Set(['zrepa','kdoppel','zlauf','zgen','zsammel','zhalten']);
+// Missionen mit Teilen zum Suchen und Tragen. In A.p stehen erst die Ziele, dann die Teile: k=1 Teil, w = wer es traegt
+export const TRAG=new Set(['zrepa','zgen']);
+export const traegt=(A,id)=>A&&TRAG.has(A.art)?A.p.findIndex(q=>q.k&&q.w===id&&q.f<1):-1;
+// Was kann diese Person an Punkt i tun? '' = nichts, 'leer' = ihr fehlt das Teil dafuer
+export function verb(A,i,id){const q=A?.p[i];if(!q)return'';const t=traegt(A,id)>=0;
+ switch(A.art){case'zrepa':case'zgen':if(q.k)return q.f<1&&!q.w&&!t?'nimm':'';if(A.art==='zrepa')return q.f>=1?'':t?'einbau':'leer';return A.n<A.z-1?t?'tank':'leer':A.n===A.z-1?'start':'';
+ case'zsammel':return q.k||q.f>=1?'':A.p.every(o=>!o.k||o.f>=1)?'einbau':'leer';
+ case'zhalten':return A.n<1?'hebel':'';case'zlauf':return i===A.n&&q.f<1?'hebel':'';case'kdoppel':return'hebel'}return''}
+// Welche Punkte sind fuer diese Person gerade dran?
+export function punkte(A,id){if(TRAG.has(A.art)){if(A.art==='zgen'&&A.n>=A.z-1)return[A.p[0]];const t=traegt(A,id)>=0;return A.p.filter(q=>t?!q.k&&(q.f<1||A.art==='zgen'):q.k&&q.f<1&&!q.w)}
+ if(A.art==='zsammel'){const l=A.p.filter(q=>q.k&&q.f<1);return l.length?l:A.p.filter(q=>!q.k&&q.f<1)}return null}
 const fest=(s,arten,n,ab,min=0,max=60)=>{const da=K.MISO.filter(o=>arten.includes(o.art)&&s.z.da.has(o.r)),l=da.map(o=>[s.rnd(),o]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]).filter(o=>{const d=hyp(o.sx-s.h.x,o.sz-s.h.z);return d>=min&&d<=max});for(const k of[1,.7,.45]){const p=[];for(const o of l)if(p.length<n&&p.every(q=>hyp(q.x-o.sx,q.z-o.sz)>ab*k))p.push({x:o.sx,z:o.sz,f:0});if(p.length>=n)return p}return null};
-export function druecke(s,i){const A=s.auftrag,q=A?.p[i];if(!q||!DRUCK.has(A.art)||q.f>=1&&A.art!=='kdoppel')return false;
- if(A.art==='zrepa')q.f=Math.min(1,q.f+.25);else if(A.art==='kdoppel')q.t=5;else if(i===A.n){q.f=1;A.n++}else return false;
- A.los=1;E(s,'drueck',{x:q.x,z:q.z,a:A.art,f:q.f});if(q.f>=1)E(s,'punkt',{x:q.x,z:q.z});return true}
-const RAD={zhalten:2.8,kteil:2.8,zsperr:3.6,kkreis:3.2,zkarre:2.3,kschwer:2.3};
+export function druecke(s,i,id=s.ichId||'host'){const A=s.auftrag,q=A?.p[i],v=verb(A,i,id);if(!v||v==='leer')return false;
+ if(v==='nimm')q.w=id;else if(v==='einbau'||v==='tank'){const t=A.p[traegt(A,id)];if(t){t.f=1;t.w='';t.x=q.x;t.z=q.z}if(v==='einbau')q.f=1;if(A.art!=='zsammel')A.n++}else if(v==='start'){A.n=A.z;A.t=Math.max(A.t,26)}
+ else if(A.art==='kdoppel')q.t=5;else if(A.art==='zhalten'){A.n=1;A.t=Math.max(A.t,30)}else{q.f=1;A.n++}
+ A.los=1;E(s,'drueck',{x:q.x,z:q.z,a:A.art,f:q.f,v});if(q.f>=1&&!q.k)E(s,'punkt',{x:q.x,z:q.z});return true}
+const RAD={zgen:3.4,zhalten:2.8,kteil:2.8,zsperr:3.6,kkreis:3.2,zkarre:2.3,kschwer:2.3};
 export const radius=a=>RAD[a]||1.4;
 export const pflichtRunde=r=>r>=4&&r%5===4;
 const leute=s=>[...(s.unten?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[])];
@@ -20,8 +32,11 @@ const orte=(s,n,ab,min=4,max=30)=>{const p=[];for(let i=0;i<n;i++){let q,b=null,
 // Eigene Zaehler (Messer, Sprengstoff, Bretter, Treffer): jeder meldet seine Summe, der Gastgeber addiert
 const summe=(s,i)=>(s.mz?.[i]||0)+Object.values(s.koop?.mit||{}).reduce((a,m)=>a+(m.mz?.[i]||0),0);
 export function starte(s,art,pf=0){const M=MIS[art],n=leute(s).length,A={art,t:M.t,d:M.t,p:[],id:0,n:0,z:0,pf:pf?1:0};
- if(art==='zhalten'||art==='zsperr'||art==='kkreis')A.p=orte(s,1,0);if(art==='zschutz'){A.p=orte(s,1,0);A.p[0].f=1}
- if(art==='zsammel')A.p=orte(s,3,5);if(art==='zrepa'||art==='zlauf'){const L=art==='zrepa',p=L?fest(s,['sicher'],3,4):fest(s,['hebel','sicher'],6,4)||fest(s,['hebel','sicher'],4,3.4);if(!p)return starte(s,'zsammel',pf);A.p=p;if(!L)A.z=p.length}
+ if(art==='zhalten'){const p=fest(s,['hebel'],1,0,4,40)||fest(s,['hebel'],1,0);A.p=p||orte(s,1,0);if(!p)A.n=1}if(art==='zsperr'||art==='kkreis')A.p=orte(s,1,0);if(art==='zschutz'){A.p=orte(s,1,0);A.p[0].f=1}
+ if(art==='zsammel'){A.p=orte(s,3,6).map(q=>({...q,k:1}));const b=fest(s,['sicher'],1,0);if(b)A.p.push(b[0])}
+ if(art==='zgen'){const g=orte(s,1,0,3,20)[0],m=n>1?3:2;A.z=m+1;A.p=[g,...orte(s,m,7,6,60).map(q=>({...q,k:1,w:''}))]}
+ if(art==='zrepa'){const p=fest(s,['sicher'],n>1?3:2,4)||fest(s,['sicher'],1,0);if(!p)return starte(s,'zgen',pf);A.z=p.length;A.p=[...p,...orte(s,p.length,7,6,60).map(q=>({...q,k:1,w:''}))]}
+ if(art==='zlauf'){const L=0,p=L?null:fest(s,['hebel','sicher'],6,4)||fest(s,['hebel','sicher'],4,3.4);if(!p)return starte(s,'zsammel',pf);A.p=p;A.z=p.length}
  if(art==='zliefer'||art==='zkarre'||art==='kschwer'){const l=orte(s,1,0,4,18),z=orte(s,1,0,8,24);for(let v=0;v<20;v++){const f=K.feld(s,[l[0]])[K.zelle(z[0].x,z[0].z)];if(f>9&&f<26)break;z[0]=orte(s,1,0,5,24)[0]};A.p=[l[0],z[0]]}
  if(art==='zsperr')A.z=8+3*n;if(art==='zboeller'){A.z=5+2*n;s.eq.gran=Math.min(6,s.eq.gran+3);for(const k in s.bots||{})s.bots[k].gran=3}if(art==='zmesser')A.z=4+2*n;if(art==='zbrett')A.z=6+4*n;if(art==='zsauber')A.z=20;if(art==='kkreis')A.z=24;
  if(art==='kdoppel'){const p=fest(s,['hebel'],2,6,0,22)||fest(s,['hebel'],2,5);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}if(art==='kteil')A.p=orte(s,2,7,3,17);if(art==='kalle'){const p=fest(s,['druck'],Math.max(2,n),3,0,20)||fest(s,['druck'],Math.max(2,n),3);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}
@@ -36,12 +51,14 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(!A.pf)A.t-=dt;let ok=false,aus=!A.pf&&A.t<=0;// Bots helfen erst, wenn ein Mensch angefangen hat oder die Zeit knapp wird. Vorher zaehlen sie nicht mit
  A.seit=(A.seit||0)+dt;if(!A.los&&(!A.p.length||alle.every(m=>m.bot)||alle.some(m=>!m.bot&&A.p.some(q=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.4))||(A.pf?A.seit>30:A.t<A.d*.4)))A.los=1;
  const da=(q,r)=>alle.filter(m=>(A.los||!m.bot)&&hyp(m.x-q.x,m.z-q.z)<r),fuell=(q,b,dauer,weg=0)=>{const v=q.f;q.f=clamp(q.f+(b?dt/dauer:-dt*weg),0,1);if(v<1&&q.f>=1)E(s,'punkt',{x:q.x,z:q.z})};
+ if(TRAG.has(A.art))for(const q of A.p)if(q.k&&q.w){const m=q.w===(s.ichId||'host')?(s.unten?null:s.h):s.koop?.mit[q.w];if(!m||m.unten){const[x,z]=K.frei(s,q.x,q.z)?[q.x,q.z]:K.nahe(s,q.x,q.z,q);q.x=x;q.z=z;q.w=''}else{q.x=m.x;q.z=m.z}}
  switch(A.art){
  case'zjagd':ok=!s.g.some(e=>e.id===A.id);break;
  case'zschutz':ok=aus&&A.p[0].f>0;if(A.p[0].f<=0){aus=true;ok=false}break;
- case'zhalten':fuell(A.p[0],da(A.p[0],2.8).length,14,A.p[0].f<1?.04:0);ok=A.p[0].f>=1;break;
- case'zrepa':ok=A.p.every(q=>q.f>=1);break;
- case'zsammel':for(const q of A.p)fuell(q,da(q,1.4).length,.15);ok=A.p.every(q=>q.f>=1);break;
+ case'zhalten':if(A.n>0)fuell(A.p[0],da(A.p[0],2.8).length,14,A.p[0].f<1?.04:0);ok=A.p[0].f>=1;break;
+ case'zrepa':ok=A.p.every(q=>q.k||q.f>=1);break;
+ case'zgen':if(A.n>=A.z)fuell(A.p[0],da(A.p[0],3.4).length,15,.03);ok=A.p[0].f>=1;break;
+ case'zsammel':for(const q of A.p)if(q.k)fuell(q,da(q,1.4).length,.15);ok=A.p.every(q=>q.f>=1);break;
  case'zlauf':ok=A.n>=A.z;break;
  case'zliefer':{const q=A.p[0],z=A.p[1],m=da(q,1.25)[0];if(m){q.x+=(m.x-q.x)*Math.min(1,dt*14);q.z+=(m.z-q.z)*Math.min(1,dt*14);q.f=1}else q.f=0;ok=hyp(q.x-z.x,q.z-z.z)<1.7;break}
  case'zkarre':ok=fahre(s,A,dt,A.los?alle:alle.filter(m=>!m.bot),1);break;
@@ -64,8 +81,11 @@ export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten||!A.
   // Einen Platz bekommt der naechste Mensch, wenn die Bots allein nicht reichen
   let l=[...frei];if(l.length>bots.length&&men.length){const nah=l.slice().sort((a,b)=>Math.min(...men.map(m=>d(m,a)))-Math.min(...men.map(m=>d(m,b))))[0];l=l.filter(q=>q!==nah)}
   const vergeben=new Map();for(const b of bots){const q=l.filter(q=>!vergeben.has(q)).sort((a,c)=>d(b,a)-d(b,c))[0];if(q)vergeben.set(q,b)}for(const[q,b]of vergeben)if(b===ich)return q;return null};
- switch(A.art){case'zrepa':case'zsammel':return verteil(A.p,1.4);case'kdoppel':case'kalle':return verteil(A.p,1.5);case'kteil':return verteil(A.p,2.8);
- case'zhalten':case'zsperr':case'zschutz':case'kkreis':return{...A.p[0],nah:1.9,platz:nr};
+ const id=Object.keys(s.bots||{}).find(k=>s.bots[k]===ich)||'',erster=q=>nr===0&&!men.some(m=>d(m,q)<2.2)?q:null;switch(A.art){case'zgen':if(A.n>=A.z)return{...A.p[0],nah:1.9,platz:nr};if(A.n===A.z-1)return erster(A.p[0]);if(traegt(A,id)>=0)return A.p[0];return verteil(A.p.filter(q=>q.k&&!q.w),1.6);
+ case'zrepa':if(traegt(A,id)>=0)return A.p.filter(q=>!q.k&&q.f<1).sort((a,b)=>d(ich,a)-d(ich,b))[0]||null;return verteil(A.p.filter(q=>q.k&&!q.w),1.6);
+ case'zsammel':{const l=A.p.filter(q=>q.k&&q.f<1);return l.length?verteil(l,1.4):A.p[3]?erster(A.p[3]):null}
+ case'kdoppel':case'kalle':return verteil(A.p,1.5);case'kteil':return verteil(A.p,2.8);
+ case'zhalten':if(A.n<1)return erster(A.p[0]);case'zsperr':case'zschutz':case'kkreis':return{...A.p[0],nah:1.9,platz:nr};
  case'zlauf':return nr===0?A.p[A.n]:null;case'zliefer':return men.some(m=>d(m,A.p[0])<1.6)?nr===0?{...A.p[0],nah:2.4,platz:nr}:null:nr===0?(d(ich,A.p[0])<1?A.p[1]:A.p[0]):null;
  case'zkarre':return nr===0||men.every(m=>d(m,A.p[0])>5)?{...A.p[0],nah:1.3,platz:nr}:null;case'kschwer':return{...A.p[0],nah:1.3,platz:nr};
  case'kkette':{const[a,z]=A.p,n=bots.length+men.length,plaetze=Array.from({length:n},(_,i)=>{const t=(i+1)/(n+1);return{x:a.x+(z.x-a.x)*t,z:a.z+(z.z-a.z)*t,f:0}}),frei=plaetze.slice();for(const m of men){const q=frei.sort((p,q)=>d(m,p)-d(m,q))[0];if(q)frei.splice(frei.indexOf(q),1)}return frei[nr]||null}
