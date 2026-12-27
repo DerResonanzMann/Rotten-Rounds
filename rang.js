@@ -1,0 +1,21 @@
+// Spielerlevel bis 1000, Prestige ab 50, Abzeichen. Nur Regeln, keine Anzeige von Blaettern.
+export const MAXLV=1000,PRAB=50,MAXVT=3;
+export const braucht=l=>Math.min(6000,600+60*l);
+export const bonus=p=>1+.1*(p.vt?.erf||0);
+// Erfahrung einer Runde, Teil fuer Teil, damit man sieht, wofuer es was gab
+export function ertrag(e){const t=[['toete',e.toete*10],['boss',e.boss*250],['mission',e.mission*120]];
+ if(e.art==='zombie')t.push(['runde',e.runde*(60+e.runde*6)]);if(e.art==='endlos')t.push(['zeit',Math.floor(e.sek*3.2)]);if(e.art==='tour'){t.push(['welle',e.welle*110]);if(e.sieg)t.push(['sieg',600])}
+ if(e.art==='duell'){t.push(['punkt',e.punkte*110]);t.push([e.sieg?'sieg':'dabei',e.fertig?e.sieg?450:120:0])}return t.filter(q=>q[1]>0)}
+export function gib(p,n){const a=p.stufe;p.xp+=Math.round(n);let marken=0;while(p.stufe<MAXLV&&p.xp>=braucht(p.stufe)){p.xp-=braucht(p.stufe);p.stufe++;marken+=5+(p.stufe%10===0?50:0)}if(p.stufe>=MAXLV)p.xp=0;p.marken+=marken;return{von:a,bis:p.stufe,marken}}
+// Vorteile: ein Punkt je Prestige. Im Duell wirken sie nicht, dort zaehlt nur Koennen.
+export const VT={geld:[['Startkapital','Starting cash'],['Zombies: +250 Punkte zum Start','Zombies: start with +250 points']],panzer:[['Vorbereitet','Prepared'],['Zombies: +1 Panzerplatte zum Start','Zombies: start with +1 armor plate']],gran:[['Taschen voll','Deep pockets'],['Zombies: +1 Granate zum Start','Zombies: start with +1 grenade']],mark:[['Sammler','Collector'],['+15 % Marken nach jeder Runde','+15% tokens after every run']],erf:[['Fleißig','Dedicated'],['+10 % Erfahrung','+10% XP']]};
+export const punkte=p=>p.pr-Object.values(p.vt||{}).reduce((a,b)=>a+b,0);
+export const lohn=pr=>250+Math.min(10,pr)*75;
+export function prestige(p){if(p.stufe<PRAB)return 0;p.pr++;p.stufe=0;p.xp=0;const n=lohn(p.pr);p.marken+=n;return n}
+// ---------- Abzeichen: die Form zeigt das Prestige, die Farbe die Level-Klasse
+const F=['#a9acb8','#7dd0a0','#59e6ff','#4d86ff','#b46bff','#ff4a9e','#ff7a1f','#ffc93f'],GR=[10,25,50,100,200,400,700];
+export const klasse=lv=>F[GR.filter(g=>lv>=g).length];
+const Z=['M17 3 7 18h7l-2 11 11-16h-7z','M16 3l4 8.500 9 1.200-6.600 6.300L24 28l-8-4.400L8 28l1.600-9L3 12.700l9-1.200z','M4 24 3 9l7 6 6-11 6 11 7-6-1 15z','M17 2c1 6 8 9 8 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 2 2 3 3 3 0-4 0-7 3-11z','M9 4h14l6 8-13 17L3 12z','M16 4C9 4 5 9 5 14c0 4 2 6 4 7v6h14v-6c2-1 4-3 4-7 0-5-4-10-11-10zM11.500 12a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM20.500 12a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z','M16 8c-2-3-7-5-14-4 1 9 5 13 11 14l-3 10 6-6 6 6-3-10c6-1 10-5 11-14-7-1-12 1-14 4z','M16 2l12 5v9c0 7-5 11-12 14C9 27 4 23 4 16V7zM16 8l-2 5H9l4 3.500L11.500 22l4.500-3 4.500 3-1.500-5.500L23 13h-5z','M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16zM16 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z','M16 1l3 9 9-3-5 8 8 4-9 2 1 9-7-6-7 6 1-9-9-2 8-4-5-8 9 3z'];
+const PF=['#ffc93f','#ff5a3c','#b46bff','#3dff8a'];
+export const zeichen=pr=>pr?`<svg class="pz_" viewBox="0 0 32 32" style="color:${PF[Math.floor((pr-1)/10)%PF.length]}"><path fill="currentColor" fill-rule="evenodd" d="${Z[(pr-1)%10]}"/></svg>`:'';
+export const abz=(lv,pr,gr='')=>`<i class="rg ${gr}" style="--g:${klasse(lv)}">${zeichen(pr)}<em>${lv|0}</em></i>`;

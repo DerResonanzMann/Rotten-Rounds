@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.4.0';
-export const NEU=[
+export const VERSION='0.5.0';
+export const NEU=[{v:'0.5.0',d:'27.12.2026',neu:[
+ ['Spielerlevel bis 1000: Jede Runde in jedem Modus bringt Erfahrung, jedes Level Marken','Player level up to 1000: every run in every mode earns XP, every level gives tokens'],
+ ['Prestige ab Level 50, wann du willst: neues Abzeichen, Marken, exklusive Kleidung und Lackierungen und ein Vorteilspunkt','Prestige from level 50, whenever you like: new badge, tokens, exclusive clothing and skins, and a perk point'],
+ ['Level und Prestige stehen beim Namen über dem Kopf, in der Teamliste und in der Lobby','Level and prestige next to your name above your head, in the team list and in the lobby'],
+ ['Freundesliste: Code teilen, sehen, wer online ist, und mit einem Tipp in die Lobby einladen','Friends list: share your code, see who is online and invite them to your lobby with one tap'],
+ ['Tipp auf einen Freund und du siehst seine Statistik: Runden, Kills, Punkte pro Minute, Spielzeit und Bestwerte','Tap a friend to see their stats: games, kills, points per minute, play time and best results'],
+ ['Weltweite Bestenliste für Zombies, Endlos, Tour und Duell','Global leaderboard for zombies, endless, tour and duel'],
+ ['21 neue Kleidungsstücke: Flammen, Galaxie, Leopard, Zebra, Collegejacke, Trainingsjacke und mehr','21 new pieces of clothing: flames, galaxy, leopard, zebra, varsity jacket, track jacket and more'],
+ ['9 neue Waffenlackierungen, darunter Eis, Tiger, Kirschblüte, Datenstrom, Holo und Diamant','9 new weapon skins, including ice, tiger, cherry blossom, data stream, holo and diamond']],
+ besser:[['Wer vorzeitig aufhört, behält Marken, Kills und Erfahrung aus der Runde','If you leave early you keep the tokens, kills and XP from that run'],['Freunde lassen sich direkt aus der Lobby einladen','Invite friends straight from the lobby']],fix:[]},
+
 {v:'0.4.0',d:'27.12.2026',
  neu:[['Duell: Deckung nehmen. Geduckt schützt dich das Stück vor dir, zum Schießen schaust du drüber','Duel: take cover. Ducked, the piece in front protects you, aim to shoot over it'],['Neue Duell-Karte „Der Keller“: enge Gänge, viele Räume, Gegner siehst du nur im Licht deiner Taschenlampe','New duel map “The Basement”: tight corridors, many rooms, you only see enemies in your flashlight beam'],['Fog of War als Option im Duell','Fog of War as a duel option'],['Deckung und Keller werden jede Runde neu ausgewürfelt','Cover and basement are rearranged every round'],['„Spielen“ öffnet die Lobby: Modus, Karte, Bots und Freunde an einem Ort','“Play” opens the lobby: mode, map, bots and friends in one place']],
  besser:[['Treffer im Duell: roter Rand, Pfeil zum Schützen, Blut, Ton und Schadenszahlen','Duel hits: red edge, arrow to the shooter, blood, sound and damage numbers'],['Du siehst, wer dich erwischt hat, womit und mit wie viel Restleben','You see who got you, with what and how much health they have left'],['Bots im Duell gehen in Deckung, tauchen auf und kommen von der Seite','Duel bots take cover, peek and flank']],
