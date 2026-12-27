@@ -1,6 +1,7 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.62.1';
-export const NEU=[{v:'0.62.1',d:'27.12.2026',neu:[],besser:[['Der Hinweis zum Home-Bildschirm öffnet auf dem iPhone direkt das Teilen-Menü','On iPhone, the Home Screen guide opens the share menu directly']],fix:[]},
+export const VERSION='0.62.2';
+export const NEU=[{v:'0.62.2',d:'27.12.2026',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
+{v:'0.62.1',d:'27.12.2026',neu:[],besser:[['Der Hinweis zum Home-Bildschirm öffnet auf dem iPhone direkt das Teilen-Menü','On iPhone, the Home Screen guide opens the share menu directly']],fix:[]},
 {v:'0.62.0',d:'27.12.2026',neu:[
  ['21 statt 12 Musiktitel, mindestens fünf je Club. Vier davon sind neu fürs Spiel gebaut: Kellerkind, Nachtstreife, Morgengrau und Jungle Keller. Die drei fast gleichen Techno-Titel sind auf einen geschrumpft','21 instead of 12 music tracks, at least five per club. Four were made for this game: Kellerkind, Nachtstreife, Morgengrau and Jungle Keller. The three near-identical techno tracks are down to one'],
  ['Am Handy startet das Spiel als App vom Home-Bildschirm. Eine Anleitung führt dich hin, so hat jeder genau ein Profil','On phones the game runs as an app from the Home Screen. A short guide gets you there, so everyone has exactly one profile']],
