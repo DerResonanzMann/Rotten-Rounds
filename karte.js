@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=034727ad';
-import{lokal,drin,weg,umriss}from'./form.js?v=034727ad';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=034727ad';
+import*as Pr from'./prof.js?v=9a9d92aa';
+import{lokal,drin,weg,umriss}from'./form.js?v=9a9d92aa';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=9a9d92aa';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -20,14 +20,15 @@ export let KANTE=[];export const klemm=(p,m=0)=>{for(const[a,b,d]of KANTE){const
 // Duell: jede Runde andere Deckung, auf allen Geraeten gleich (Saat vom Start der Party und Rundennummer)
 export function wuerfle(s,nr){const n=((s.saat||1)+nr*7919)%1e6+1;if(s.arena){lade('arena',s.karte,true,n);s.deckung=DECKUNG}else{CLUBDECK=clubDeck(n);s.deckung=CLUBDECK}}
 // Wandlinie mit Luecken fuer Tueren; Fenster und Loecher (fen) halten Spieler auf, aber keine Kugeln
-function linie(v,c,a,b){const da=t=>Math.abs((v?t.x:t.z)-c)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<b,l=[...TUER.filter(t=>!!t.v===!!v&&da(t)).map(t=>[v?t.z:t.x,TB/2]),...EIN.filter(t=>t.nx!==undefined&&!!t.nx===!!v&&da(t)).map(t=>[v?t.z:t.x,.88,1])].sort((p,q)=>p[0]-q[0]);let s=a;for(const[m,hb,fen]of[...l,[1e9,0]]){const e=Math.min(b,m-hb);if(fen)WAND.push(v?{x:c,z:m,w:.44,d:hb*2,wand:1,fen:1}:{x:m,z:c,w:hb*2,d:.44,wand:1,fen:1});if(e>s)WAND.push(v?{x:c,z:(s+e)/2,w:.44,d:e-s,wand:1}:{x:(s+e)/2,z:c,w:e-s,d:.44,wand:1});s=m+hb}}
+function linie(v,c,a,b){const da=t=>Math.abs((v?t.x:t.z)-c)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<b,l=[...TUER.filter(t=>!!t.v===!!v&&da(t)).map(t=>[v?t.z:t.x,TB/2]),...EIN.filter(t=>t.nx!==undefined&&!!t.nx===!!v&&da(t)).map(t=>[v?t.z:t.x,.88,1,t])].sort((p,q)=>p[0]-q[0]);let s=a;for(const[m,hb,fen,ein]of[...l,[1e9,0]]){const e=Math.min(b,m-hb);if(fen)WAND.push(v?{x:c,z:m,w:.44,d:hb*2,wand:1,fen:1,ein}:{x:m,z:c,w:hb*2,d:.44,wand:1,fen:1,ein});if(e>s)WAND.push(v?{x:c,z:(s+e)/2,w:.44,d:e-s,wand:1}:{x:(s+e)/2,z:c,w:e-s,d:.44,wand:1});s=m+hb}}
 export const raumVon=(x,z)=>{for(let i=0;i<RAUM.length;i++){const r=RAUM[i];if(x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1&&!weg(r,x,z))return i}return -1};
 export const tuerBox=t=>t.v?{x:t.x,z:t.z,w:.5,d:TB,wand:1}:{x:t.x,z:t.z,w:TB,d:.5,wand:1};
 export const offen=(s,i)=>(s.z.tuer>>i&1)===1;
 export const kasten=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
-export function boxen(s){s.deckung=[...WAND,...TUER.filter((_,i)=>!offen(s,i)).map(tuerBox),...PROP.filter(p=>p.w).map(kasten)];
- // begehbare Bereiche
- const da=new Set([0]);for(let n=0;n<RAUM.length;n++)TUER.forEach((t,i)=>{if(offen(s,i)){if(da.has(t.a))da.add(t.b);if(da.has(t.b))da.add(t.a)}});s.z.da=da;
+// Loecher zwischen zwei Raeumen: Sind beide offen, kommt dort kein Zombie mehr herein, und jeder kann hindurchgehen
+export const durch=(s,i)=>!!s.z.durch?.has(i);
+export function boxen(s){const da=new Set([0]);for(let n=0;n<RAUM.length;n++)TUER.forEach((t,i)=>{if(offen(s,i)){if(da.has(t.a))da.add(t.b);if(da.has(t.b))da.add(t.a)}});s.z.da=da;const du=s.z.durch=new Set(),duE=new Set();EIN.forEach((e,i)=>{if(e.art!=='loch')return;const h=raumVon(e.x-e.nx*1.2,e.z-e.nz*1.2);if(h>=0&&da.has(h)&&da.has(e.r)){du.add(i);duE.add(e);if(s.z.bretter)s.z.bretter[i]=0}});
+ s.deckung=[...WAND.filter(w=>!w.ein||!duE.has(w.ein)),...TUER.filter((_,i)=>!offen(s,i)).map(tuerBox),...PROP.filter(p=>p.w).map(kasten)];
  // Raster fuer das Wegfeld
  const g=s.z.netz=new Uint8Array(GX*GZ);for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i+X0+.5,z=j+Z0+.5;if(raumVon(x,z)<0){g[j*GX+i]=1;continue}for(const k of s.deckung){const m=k.wand?.18:.34;if(drin(k,x,z,m)){g[j*GX+i]=1;break}}}
  // Waende liegen genau zwischen zwei Zellen: Uebergaenge nach rechts (1) und unten (2) einzeln sperren

@@ -1,6 +1,15 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.74.1';
-export const NEU=[{v:'0.74.1',d:'27.12.2026',neu:[],
+export const VERSION='0.75.0';
+export const NEU=[{v:'0.75.0',d:'27.12.2026',neu:[
+ ['Löcher in der Wand sind Durchgänge: Sind beide Räume offen, kannst du hindurchgehen, und Zombies kommen dort nicht mehr herein','Holes in walls are passages: once both rooms are open you can walk through, and zombies no longer spawn there'],
+ ['Mit „Splitter und Upgrades“ steigen jetzt auch die Bots auf und bekommen eigene Fähigkeiten','With “Shards and upgrades”, bots now level up too and get their own abilities'],
+ ['Am Handy geht es auch ohne Home-Bildschirm: „Ohne Profil im Browser spielen“','On phones you can now play without the Home Screen: “Play in the browser without a profile”']],
+besser:[['Zombies ist deutlich schwerer: mehr und zähere Zombies, sie rennen früher, und ab Runde 12 kostet ein Treffer zwei Leben','Zombies is much harder: more and tougher zombies, they run earlier, and from round 12 a hit costs two health'],
+ ['Fähigkeiten räumen in Zombies nicht mehr von allein die Karte leer','Abilities no longer clear the map on their own in Zombies'],
+ ['Bots stehen nicht mehr an den Fenstern und schießen erst, wenn Zombies hereinklettern','Bots no longer camp at windows and only shoot once zombies climb in'],
+ ['„Sparsam“ läuft auf schwachen Laptops viel leichter und passt die Schärfe von selbst an','“Low” is much lighter on weak laptops and adjusts sharpness by itself']],
+fix:[['Mit jeder Runde wurde es langsamer, weil jeder Blutfleck das ganze Licht neu berechnet hat','The game got slower every round because each blood stain recalculated all lights']]},
+{v:'0.74.1',d:'27.12.2026',neu:[],
 besser:[['Upgrade-Auswahl online: Du bist unverwundbar, solange sie offen ist. Wählst du 8 Sekunden lang nichts, entscheidet der Zufall','Picking an upgrade online: you are invincible while it is open. After 8 seconds without a pick, chance decides']],
 fix:[['Online war die Runde für Mitspieler manchmal vorbei, während sie beim Gastgeber weiterlief. Jetzt endet sie für alle gleichzeitig','Online, a run could be over for teammates while it kept going for the host. Now it ends for everyone at once'],
  ['Bots standen beim Mitspieler als farbige Spieler in der Lobby und blieben dort, auch wenn der Gastgeber sie entfernt hatte','In a teammate\'s lobby, bots showed up as coloured players and stayed there even after the host removed them'],

@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=034727ad';
-import*as K from'./karte.js?v=034727ad';
-import*as Wa from'./waffen.js?v=034727ad';import*as Geh from'./geheim.js';
+import{E,spieler}from'./logik.js?v=9a9d92aa';
+import*as K from'./karte.js?v=9a9d92aa';
+import*as Wa from'./waffen.js?v=9a9d92aa';import*as Geh from'./geheim.js';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -38,7 +38,7 @@ export function starte(s,art,pf=0){const M=MIS[art],n=leute(s).length,A={art,t:M
  if(art==='zrepa'){const p=fest(s,['sicher'],n>1?3:2,4)||fest(s,['sicher'],1,0);if(!p)return starte(s,'zgen',pf);A.z=p.length;A.p=[...p,...orte(s,p.length,7,6,60).map(q=>({...q,k:1,w:''}))]}
  if(art==='zlauf'){const L=0,p=L?null:fest(s,['hebel','sicher'],6,4)||fest(s,['hebel','sicher'],4,3.4);if(!p)return starte(s,'zsammel',pf);A.p=p;A.z=p.length}
  if(art==='zliefer'||art==='zkarre'||art==='kschwer'){// Der Weg soll sich lohnen: aus vielen Plaetzen den nehmen, der am besten passt
-  let z=null;if(art==='kschwer'){const l=K.EIN.map((e,i)=>[e,i]).filter(([e,i])=>(e.art==='fenster'||e.art==='loch')&&s.z.da.has(e.r)&&!Wa.zuF(s,i));const alle=K.EIN.filter((e,i)=>s.z.da.has(e.r)&&!Wa.zuF(s,i)).length;if(l.length<2||alle<4)return starte(s,'zkarre',pf);const[e,i]=l[Math.floor(s.rnd()*l.length)];z={x:e.x+e.nx*1.1,z:e.z+e.nz*1.1,f:0};A.ein=i}else z=orte(s,1,0,6,60)[0];
+  let z=null;if(art==='kschwer'){const l=K.EIN.map((e,i)=>[e,i]).filter(([e,i])=>(e.art==='fenster'||e.art==='loch')&&!K.durch(s,i)&&s.z.da.has(e.r)&&!Wa.zuF(s,i));const alle=K.EIN.filter((e,i)=>s.z.da.has(e.r)&&!Wa.zuF(s,i)).length;if(l.length<2||alle<4)return starte(s,'zkarre',pf);const[e,i]=l[Math.floor(s.rnd()*l.length)];z={x:e.x+e.nx*1.1,z:e.z+e.nz*1.1,f:0};A.ein=i}else z=orte(s,1,0,6,60)[0];
   const F=K.feld(s,[z]),want=art==='zliefer'?34:art==='zkarre'?26:24;let l=null,g=1e9;for(let v=0;v<40;v++){const q=orte(s,1,0,2,60)[0],f=F[K.zelle(q.x,q.z)];if(f<900&&Math.abs(f-want)<g){g=Math.abs(f-want);l=q}}A.p=[l||orte(s,1,0,4,18)[0],z];if(art==='zliefer')A.z=clamp(Math.round(48/Math.max(8,F[K.zelle(A.p[0].x,A.p[0].z)])),1,4)}
  if(art==='zsperr')A.z=8+3*n;if(art==='zboeller'){A.z=5+2*n;s.eq.gran=Math.min(6,s.eq.gran+3);for(const k in s.bots||{})s.bots[k].gran=3}if(art==='zmesser')A.z=4+2*n;if(art==='zbrett')A.z=6+4*n;if(art==='zsauber')A.z=20;if(art==='kkreis')A.z=24;
  if(art==='kdoppel'){const p=fest(s,['hebel'],2,6,0,22)||fest(s,['hebel'],2,5);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}if(art==='kteil')A.p=orte(s,2,7,3,17);if(art==='kalle'){const p=fest(s,['druck'],Math.max(2,n),3,0,20)||fest(s,['druck'],Math.max(2,n),3);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}
@@ -92,5 +92,5 @@ export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten||!A.
  case'zlauf':return nr===0?A.p[A.n]:null;case'zliefer':return men.some(m=>d(m,A.p[0])<1.6)?nr===0?{...A.p[0],nah:2.4,platz:nr}:null:nr===0?(d(ich,A.p[0])<1?A.p[1]:A.p[0]):null;
  case'zkarre':return nr===0||men.every(m=>d(m,A.p[0])>5)?{...A.p[0],nah:1.3,platz:nr}:null;case'kschwer':return{...A.p[0],nah:1.3,platz:nr};
  case'kkette':{const[a,z]=A.p,n=bots.length+men.length,plaetze=Array.from({length:n},(_,i)=>{const t=(i+1)/(n+1);return{x:a.x+(z.x-a.x)*t,z:a.z+(z.z-a.z)*t,f:0}}),frei=plaetze.slice();for(const m of men){const q=frei.sort((p,q)=>d(m,p)-d(m,q))[0];if(q)frei.splice(frei.indexOf(q),1)}return frei[nr]||null}
- case'zbrett':{let b=null,g=1e9;K.EIN.forEach((e,i)=>{if((e.art==='fenster'||e.art==='loch')&&s.z.bretter[i]<5&&s.z.da.has(e.r)){const q={x:e.x+e.nx*.9,z:e.z+e.nz*.9},w=d(ich,q)+nr*3;if(w<g){g=w;b=q}}});return b}}
+ case'zbrett':{let b=null,g=1e9;K.EIN.forEach((e,i)=>{if((e.art==='fenster'||e.art==='loch')&&!K.durch(s,i)&&s.z.bretter[i]<5&&s.z.da.has(e.r)){const q={x:e.x+e.nx*.9,z:e.z+e.nz*.9},w=d(ich,q)+nr*3;if(w<g){g=w;b=q}}});return b}}
  return null}
