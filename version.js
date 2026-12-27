@@ -1,6 +1,7 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.62.3';
-export const NEU=[{v:'0.62.3',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
+export const VERSION='0.62.4';
+export const NEU=[{v:'0.62.4',d:'27.12.2026',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
+{v:'0.62.3',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
 {v:'0.62.2',d:'27.12.2026',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
 {v:'0.62.1',d:'27.12.2026',neu:[],besser:[['Hinweis zum Home-Bildschirm auf dem iPhone überarbeitet','Reworked the Home Screen guide on iPhone']],fix:[]},
 {v:'0.62.0',d:'27.12.2026',neu:[
