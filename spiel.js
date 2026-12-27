@@ -1,17 +1,17 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=c474c66c';import*as Mo from'./mods.js?v=c474c66c';import*as Bots_ from'./bots.js?v=c474c66c';import*as Pr from'./prof.js?v=c474c66c';
-import*as Du from'./duell.js?v=c474c66c';import*as Soz from'./sozial.js?v=c474c66c';import*as Rang from'./rang.js?v=c474c66c';import*as Pad from'./pad.js?v=c474c66c';
-import{VERSION,NEU}from'./version.js?v=c474c66c';import*as Me from'./messung.js?v=c474c66c';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=c846f28d';import*as Mo from'./mods.js?v=c846f28d';import*as Bots_ from'./bots.js?v=c846f28d';import*as Pr from'./prof.js?v=c846f28d';
+import*as Du from'./duell.js?v=c846f28d';import*as Soz from'./sozial.js?v=c846f28d';import*as Rang from'./rang.js?v=c846f28d';import*as Pad from'./pad.js?v=c846f28d';
+import{VERSION,NEU}from'./version.js?v=c846f28d';import*as Me from'./messung.js?v=c846f28d';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=c474c66c';
-import * as Ton from './ton.js?v=c474c66c';
-import * as Netz from './netz.js?v=c474c66c';
-import * as Sp from './sprache.js?v=c474c66c';
-import * as Wa from './waffen.js?v=c474c66c';
-import * as K_ from './karte.js?v=c474c66c';
-import * as Ra from './raum.js?v=c474c66c';
-import * as Look from './look.js?v=c474c66c';
-import * as Mod from './modelle.js?v=c474c66c';
-import * as Auf from './auftrag.js?v=c474c66c';
+import * as L from './logik.js?v=c846f28d';
+import * as Ton from './ton.js?v=c846f28d';
+import * as Netz from './netz.js?v=c846f28d';
+import * as Sp from './sprache.js?v=c846f28d';
+import * as Wa from './waffen.js?v=c846f28d';
+import * as K_ from './karte.js?v=c846f28d';
+import * as Ra from './raum.js?v=c846f28d';
+import * as Look from './look.js?v=c846f28d';
+import * as Mod from './modelle.js?v=c846f28d';
+import * as Auf from './auftrag.js?v=c846f28d';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -88,7 +88,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=c474c66c')),fetch('figuren/spieler.bin?v=c474c66c').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=c846f28d')),fetch('figuren/spieler.bin?v=c846f28d').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -435,6 +435,10 @@ const CY=[.2,.65,1.25],WE=[.8,1.1,1.5],GE=[1.6,.9,.2],MA=[1.5,.2,.8],RO=[1.6,.15
 const held={};
 const OBJ0={},AA=()=>s.art==='zombie'?'fass':AUTOART[s.club],WEGL=['saeule','gitter','turm','case','case2','kisten','truss','pult','kanal','kopf'];
 function farben(){kartNeu();const f=CLUB[s.club],eng=s.art==='zombie'||s.arena;if(!OBJ0.da){OBJ0.da=1;for(const n of WEGL)OBJ0[n]=OBJ[n].l}for(const n of WEGL)OBJ[n].l=eng?[]:OBJ0[n];for(const[k,n]of[['bodD','_b'],['bodN','_b_n'],['wanD','_w']])U[k].value=tex(s.club+n);U.mass.value=f.mass;U.hell.value=f.hell;U.rim.value.set(f.rim);U.neonA.value.set(f.a);U.neonB.value.set(f.b);U.nassU.value=f.nass;U.stil.value=L.CLUBS.indexOf(s.club);for(const n of['fass','box','auto'])OBJ[n].l=[];for(const a of s.autos){stell(AA(),a.x,0,a.z,a.rz);if(s.art==='zombie')OBJ.fass.l.at(-1).r=K_.raumVon(a.x,a.z)}if(eng){for(const p of K_.PROP)if(OBJ[p.o]){stell(p.o,p.x,0,p.z,p.ry);OBJ[p.o].l.at(-1).r=p.r}blut.length=0;for(const k in SHAL)delete SHAL[k];schildF=''}objekte.x=99;sichten.clear();leichen.length=0;U.heldF.value.set(L.HELDEN[s.held].farbe)}
+// Ton pruefen: sagt, ob das Spiel wirklich etwas ausgibt oder ob es am Browser oder an Windows liegt
+$('tontest').onclick=async()=>{const t=$('tontx');t.hidden=false;t.textContent=W('Hör hin …','Listen …');const r=await Ton.testen();t.textContent=!tonAn?W('Der Ton ist hier im Spiel ausgeschaltet.','Sound is turned off in the game.'):r==='zu'?W('Der Browser blockiert den Ton. Klick links neben der Adresse auf das Symbol und erlaube Ton für diese Seite.','The browser is blocking sound. Click the icon left of the address and allow sound for this page.'):r==='datei'?W('Die Töne konnten nicht geladen werden. Lade die Seite neu.','Sounds could not be loaded. Reload the page.'):r==='leise'?W('Die Regler für Musik und Effekte stehen auf 0.','The music and effects sliders are at 0.'):r==='gut'?W('Das Spiel gibt Ton aus. Hörst du nichts? Rechtsklick auf den Tab: Ist er stummgeschaltet? Sonst in Windows unter Einstellungen, System, Sound, Lautstärkemixer das Gerät für den Browser prüfen.','The game is playing sound. Hear nothing? Right-click the tab: is it muted? Otherwise check the browser in Windows under Settings, System, Sound, Volume mixer.'):W('Es kommt kein Signal an. Lade die Seite neu und teste noch einmal.','No signal. Reload the page and test again.')};
+// Jede Eingabe darf den Ton wecken, nicht nur Knoepfe
+for(const a of['pointerup','keydown','touchend'])addEventListener(a,()=>Ton.wecken(),{capture:true,passive:true});setInterval(()=>{if(!document.hidden)Ton.wacht()},1000);
 const titelStart=()=>{Ton.vorhoeren(modus==='start');Ton.start();Ton.spiele(wahlTitel[s.club])};
 function sag(id,t,d=4){if(gesagt[id])return;gesagt[id]=1;$('tipp').textContent=t;tippBis=zeit+d*1.5+.8}
 // Einblendungen: grosse Meldungen (g) stehen fest oben in der Mitte und bleiben gut lesbar stehen, kleine schweben am Ort
@@ -503,7 +507,7 @@ const BOTI_='<svg class="sf_" viewBox="0 0 48 60"><path fill="none" stroke="curr
 function lobbyB(){if($('runde').hidden)return;const q=stellung(),im=Netz.imSaal(),host=koop.rolle==='host',gast=!!q.gast,warte=koop.rolle&&!im,leute=im?Netz.kollegen():[],B_=$('runde');B_.classList.toggle('gast',gast);B_.classList.toggle('online',!!koop.rolle);
  $('rtitel').textContent=koop.rolle?q.offen?W('Öffentliche Lobby','Public lobby'):W('Private Lobby','Private lobby'):W('Allein spielen','Play solo');
  $('sichtz').hidden=!host;for(const b of $('sicht_').children){b.setAttribute('aria-pressed',(b.dataset.o==='1')===q.offen);b.disabled=!im}
- $('einz').hidden=!host||!im;$('rcode').textContent=Netz.code;$('rstat').textContent=warte?Netz.meldung||W('Lobby wird erstellt …','Creating lobby …'):gast?W('Der Gastgeber stellt die Runde ein.','The host is setting up the round.'):Netz.zustand==='geht nicht'?Netz.meldung:'';$('rstat').hidden=!$('rstat').textContent;
+ $('einz').hidden=!host||!im;$('rcode').textContent=Netz.code;$('rcodek').hidden=!im||!Netz.code;$('rstat').textContent=warte?Netz.meldung||W('Lobby wird erstellt …','Creating lobby …'):Netz.zustand==='geht nicht'?Netz.meldung:'';$('rstat').hidden=!$('rstat').textContent;
  $('platzz').hidden=!host;for(const b of $('platzw').children){const n=+b.dataset.n;b.setAttribute('aria-pressed',n===q.platz);b.disabled=n<1+leute.length}
  // Plaetze: Menschen zuerst, dann Bots, dann frei
  const max=q.platz,bots=Math.max(Math.min(q.bots,max-1-leute.length),q.art==='duell'&&!leute.length?1:0),zz=[],F=i=>Look.RANDF[i%Look.RANDF.length],me=Soz.praesenz(),pl=(n,h,lv,pr,i,ich)=>`<div class="sl da${ich?' ich':''}" style="--f:${F(i)}">${FIG_}<b>${n}</b><span>${lv>=0?Rang.abz(lv,pr):''}</span><small>${h?W('Gastgeber','Host'):ich?W('Du','You'):W('Dabei','Ready')}</small></div>`;

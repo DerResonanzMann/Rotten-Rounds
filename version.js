@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.67.1';
-export const NEU=[{v:'0.67.1',d:'27.12.2026',neu:[],
+export const VERSION='0.68.0';
+export const NEU=[{v:'0.68.0',d:'27.12.2026',neu:[
+ ['Lobby im Querformat: Spieler, Modus und Karte stehen nebeneinander in einem Block, alles auf einen Blick','Lobby in landscape: players, mode and map sit side by side in one block, all at a glance'],
+ ['„Ton testen“ in den Einstellungen sagt dir, warum du nichts hörst','“Test sound” in the settings tells you why you hear nothing']],
+besser:[['Der Lobby-Code steht oben neben dem Titel, Freunde und Link direkt unter Privat und Öffentlich','The lobby code sits next to the title, friends and link right below private and public']],
+fix:[['Bleibt der Ton stehen, startet das Spiel ihn selbst neu','If sound gets stuck, the game restarts it by itself']]},
+{v:'0.67.1',d:'27.12.2026',neu:[],
 besser:[['Panzerung siehst du jetzt auch als blaue Leiste über den Köpfen','Armor now also shows as a blue bar above heads'],
  ['Zombies weit weg vom Bild rechnen seltener','Zombies far off screen are calculated less often'],
  ['Leistung messen zeigt jetzt auch Wegfeld, Sichtabfragen, Zombies, Bots, Figuren und am PC die echte Zeit der Grafikkarte','Performance test now also shows path field, sight queries, zombies, bots, characters and, on PC, the real GPU time']],
