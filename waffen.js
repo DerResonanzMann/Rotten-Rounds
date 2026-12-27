@@ -1,11 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{lokal,welt}from'./form.js?v=b4c63cc3';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=b4c63cc3';
-import*as K from'./karte.js?v=b4c63cc3';
-import*as Auf from'./auftrag.js?v=b4c63cc3';
-import*as Bots from'./bots.js?v=b4c63cc3';
-import*as Mo from'./mods.js?v=b4c63cc3';
-import*as Du from'./duell.js?v=b4c63cc3';
+import*as Pr from'./prof.js?v=c474c66c';
+import{lokal,welt}from'./form.js?v=c474c66c';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=c474c66c';
+import*as K from'./karte.js?v=c474c66c';
+import*as Auf from'./auftrag.js?v=c474c66c';
+import*as Bots from'./bots.js?v=c474c66c';
+import*as Mo from'./mods.js?v=c474c66c';
+import*as Du from'./duell.js?v=c474c66c';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -38,7 +39,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=b4c63cc3';import{STATION}from'./karte.js?v=b4c63cc3';
+export{STATION}from'./karte.js?v=c474c66c';import{STATION}from'./karte.js?v=c474c66c';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -53,7 +54,8 @@ export function ausruesten(s){s.mw=[];s.h.pz=0;s.plT=0;s.w={l:[neueWaffe('pistol
  if(DUELL(s)){s.d={nr:0,pause:0,st:{},ziel:5,aus:0};s.autos=[];s.deckung=deckung_(s);s.h.max=s.h.hp=100;s.truhe=0;s.bl={}}}
 
 // ---------- Strahl gegen Saeulen, Deckung und Autos. Liefert die freie Strecke.
-export function frei_(s,x,z,w,L,autos,geh,o1=-1,o2=-1,nurHoch=0){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
+export function frei_(s,x,z,w,L,autos,geh,o1=-1,o2=-1,nurHoch=0){if(!Pr.P.an)return strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch);Pr.auf('sicht');const r=strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch);Pr.zu('sicht');return r}
+function strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
  const kreis=(cx,cz,r)=>{const dx=cx-x,dz=cz-z,t=dx*vx+dz*vz;if(t<0)return 1e9;const q=dx*dx+dz*dz-t*t;return q>r*r?1e9:Math.max(0,t-Math.sqrt(r*r-q))};
  for(const p of SAEULEN){const t=kreis(p[0],p[1],SR);if(t<b)b=t}
  const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i];if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||k.fen&&!geh)continue;const hx=k.w/2,hz=k.d/2;let t0=0,t1=b,ox=x-k.x,oz=z-k.z,ux=vx,uz=vz;if(k.s!==undefined){[ox,oz]=lokal(k,x,z);ux=vx*k.c-vz*k.s;uz=vx*k.s+vz*k.c}for(const[o,v,h]of[[ox,ux,hx],[oz,uz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}

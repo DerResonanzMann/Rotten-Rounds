@@ -1,5 +1,6 @@
-import{drin}from'./form.js?v=b4c63cc3';import*as K_ from'./karte.js?v=b4c63cc3';
-import*as Wa from'./waffen.js?v=b4c63cc3';
+import*as Pr from'./prof.js?v=c474c66c';
+import{drin}from'./form.js?v=c474c66c';import*as K_ from'./karte.js?v=c474c66c';
+import*as Wa from'./waffen.js?v=c474c66c';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -284,7 +285,7 @@ export function schritt(s,dt){
   {const l=hyp(s.geh.x,s.geh.z),k=Math.min(1,dt*3.2),f=stufe(s,'fokus');if(l>.1){const c=(s.geh.x*s.wx+s.geh.z*s.wz)/(hyp(s.wx,s.wz)||1);if(c<-.15)s.fokus=Math.max(0,s.fokus-dt*(2.6-.25*f));else s.fokus=Math.min(1,s.fokus+dt*(.30+.09*f)*(.4+.6*Math.max(0,c)));s.wx+=(s.geh.x-s.wx)*k;s.wz+=(s.geh.z-s.wz)*k}else s.fokus=Math.min(1,s.fokus+dt*(.42+.09*f));
    if(s.konter>0)s.konter-=dt;s.feu=(1+(.7+.12*f)*s.fokus)*(s.konter>0?1.8:1)*(s.rauch>0?1.35:1)}
   {const q=Math.floor(s.bt*4);s.still16=q!==s.s16?0:(s.still16||0)+dt;s.neu16=q!==s.s16||s.still16>.18;s.s16=q}
-  if(s.koop&&s.art!=='duell')helfen(s,dt);if(s.bots&&s.koop?.rolle==='host')Wa.botsSchritt(s,dt);
+  if(s.koop&&s.art!=='duell')helfen(s,dt);if(s.bots&&s.koop?.rolle==='host'){Pr.auf('bots');Wa.botsSchritt(s,dt);Pr.zu('bots')}
   // kleiner Blitz von selbst
   if(s.art==='zombie'&&(h.zap-=dt)<=0&&!sp&&!s.unten&&Wa.messer(s))h.zap=.65;if(!NM&&(h.zap-=dt*s.feu)<=0&&!sp&&s.neu16&&!s.unten){let b=1.7,z=null;for(const e of s.g)if(e.hp>0&&e.alter>.3){const d=hyp(e.x-h.x,e.z-h.z)-e.r;if(d<b){b=d;z=e}}if(z){h.zap=.72;E(s,'blitz',{x0:h.x,z0:h.z,x1:z.x,z1:z.z,q:0,klein:1});schaden(s,z,1,'zap')}else h.zap=.08}
   // Faehigkeiten
@@ -298,14 +299,17 @@ export function schritt(s,dt){
   // Autos
   for(const a of s.autos)if(a.zust===1&&(a.t-=dt)<=0){a.zust=2;E(s,'explosion',{x:a.x,z:a.z});flaeche(s,a.x,a.z,3.1,4,'auto')}
   // Gegner
-  if(s.art==='endlos')endlos(s,dt);else if(s.art==='zombie')Wa.zombie(s,dt);else if(s.art==='duell')Wa.duell(s,dt);
+  if(s.art==='endlos')endlos(s,dt);else if(s.art==='zombie'){Pr.auf('zlogik');Wa.zombie(s,dt);Pr.zu('zlogik')}else if(s.art==='duell')Wa.duell(s,dt);
   else if(s.modus==='welle'&&s.warte<=0){const da=s.g.length;if(s.warteschlange.length&&da<s.wmax&&(s.spawnT-=dt)<=0){const m=Math.min(s.warteschlange.length,da<s.wmax*.4?4:2);for(let i=0;i<m;i++)spawn(s,s.warteschlange.pop());s.spawnT=.3}
     if(!s.warteschlange.length&&!s.g.length){s.modus='pause';s.warte=1.25;s.schuss=[];s.gefahr=[];h.hp=Math.min(h.max,h.hp+1);s.licht=s.welle/(WELLEN.length+1);E(s,'welleFertig',{n:s.welle})}}
   if(s.modus==='pause'){s.comboT=Math.max(s.comboT,1.6);if(s.warte<=0){if(s.welle>=WELLEN.length)bossRein(s);else welle(s,s.welle+1);return}}
   const rest=s.warteschlange.length+s.g.length,ruck=s.phase==='strobo'?((s.bt%1)<.34?2.9:.06):s.phase==='blackout'?1.12:1,eile=(NM?1:s.art==='endlos'?1+Math.min(.3,s.zeit/1100)+(s.druck-1)*.16+(s.nacht-1)*.035:s.modus==='welle'&&rest<=6?1.5:.98)*ruck;
   // Raster fuer das Gedraenge: jeder schaut nur in seine Nachbarfelder
   const netz=new Map(),NK=(x,z)=>Math.floor(x/1.5+20)*64+Math.floor(z/1.5+20);for(const e of s.g)if(e.hp>0&&e.art!=='boss'){const k=NK(e.x,e.z);let l=netz.get(k);if(!l)netz.set(k,l=[]);l.push(e)}
-  for(const e of s.g){
+  // Zombies weit weg von allen Menschen sind nicht im Bild: Sie rechnen seltener, dafuer in groesseren Schritten
+  const DT=dt,TK=s.tk=((s.tk||0)+1)%36000,spar=s.art==='zombie',men=spar?[h,...Object.values(s.koop?.mit||{}).filter(m=>!m.bot)]:null;Pr.auf('zombies');
+  for(const e of s.g){let dt=DT;
+    if(spar&&e.art!=='boss'){if((TK+e.id)%15===0||e.takt_===undefined){let d=1e9;for(const m of men)d=Math.min(d,hyp(m.x-e.x,m.z-e.z));e.takt_=d>28?6:d>17?3:1}if(e.takt_>1){e.dtS=(e.dtS||0)+DT;if((TK+e.id)%e.takt_)continue;dt=e.dtS;e.dtS=0}else if(e.dtS){dt+=e.dtS;e.dtS=0}}
     e.alter+=dt;e.treff=Math.max(0,e.treff-dt);if(e.hp<=0)continue;if(e.art==='boss'){if(s.warte<=0){bossDenkt(s,e,dt);if(s.art==='zombie')Wa.drueck(s,e,.7)}continue}
     const lahm=(s.nebelR&&hyp(h.x-e.x,h.z-e.z)<s.nebelR+.3?.62:1)*(qualmt(s,e)?.68:1);const Z=s.art==='zombie'?Wa.zZiel(s,e,zielHeld(s,e)):zielHeld(s,e),eigen=Z===h,A=ARTEN[e.art],dx=Z.x-e.x,dz=Z.z-e.z,d=hyp(dx,dz)||1,ux=dx/d,uz=dz/d;let gx=0,gz=0;e.t-=dt;
     if(s.art==='zombie'&&Wa.zEin(s,e))continue;if(e.alter<.4&&s.art!=='zombie'){e.blick=Math.atan2(ux,uz);continue}
@@ -331,7 +335,7 @@ export function schritt(s,dt){
     const zv=s.art==='zombie'?Wa.zLauf(s,e):A.v;e.x+=(gx*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vx)*dt;e.z+=(gz*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vz)*dt;const q=Math.exp(-dt*7);e.vx*=q;e.vz*=q;e.lauf=hyp(gx,gz);
     e.x=clamp(e.x,-FELD.x,FELD.x);e.z=clamp(e.z,-FELD.z,FELD.z);if(s.art==='zombie')Wa.drueck(s,e,Math.min(.33,e.r));else if(s.arena)K_.klemm(e);
   }
-  s.g=s.g.filter(e=>e.hp>0);
+  Pr.zu('zombies');s.g=s.g.filter(e=>e.hp>0);
   for(const k of s.linien){if((k.t-=dt)<=0){k.weg=1;E(s,'knall',{x:k.x,z:k.z,r:2.1});flaeche(s,k.x,k.z,2.1,5+s.zeit/40,'auto');if((k.boese||1)&&hyp(h.x-k.x,h.z-k.z)<(k.boese?2:1.5))verletzt(s)}}s.linien=s.linien.filter(k=>!k.weg);
   for(const k of s.gefahr){k.t-=dt;if(k.von&&!s.g.some(e=>e.id===k.von)){k.weg=1;continue}if(k.t<=0){k.weg=1;if(!k.nur){E(s,'schlag',{x:k.x,z:k.z,r:k.r});if(hyp(h.x-k.x,h.z-k.z)<k.r)verletzt(s)}}}s.gefahr=s.gefahr.filter(k=>!k.weg);
   for(const k of s.ringe){k.r+=k.v*dt;if(!sp&&Math.abs(hyp(h.x-k.x,h.z-k.z)-k.r)<.24){k.weg=k.max<5;verletzt(s)}if(k.r>k.max)k.weg=1}s.ringe=s.ringe.filter(k=>!k.weg);

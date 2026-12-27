@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.67.0';
-export const NEU=[{v:'0.67.0',d:'27.12.2026',neu:[
+export const VERSION='0.67.1';
+export const NEU=[{v:'0.67.1',d:'27.12.2026',neu:[],
+besser:[['Panzerung siehst du jetzt auch als blaue Leiste über den Köpfen','Armor now also shows as a blue bar above heads'],
+ ['Zombies weit weg vom Bild rechnen seltener','Zombies far off screen are calculated less often'],
+ ['Leistung messen zeigt jetzt auch Wegfeld, Sichtabfragen, Zombies, Bots, Figuren und am PC die echte Zeit der Grafikkarte','Performance test now also shows path field, sight queries, zombies, bots, characters and, on PC, the real GPU time']],
+fix:[['„Gut“ und „Maximal“ kopierten in jedem Bild unnötig viele Daten, vor allem am PC','High and Ultra copied a lot of unneeded data every frame, mostly on PC'],
+ ['Bots warfen viel zu viele Granaten','Bots threw far too many grenades']]},
+{v:'0.67.0',d:'27.12.2026',neu:[
  ['Fünf Zombie-Bosse statt Roboter: Brecher, Springer, Brüterin, Speier und Giftbauch. Jeder kämpft anders und hat eine glühende Schwachstelle. Ab Runde 6, dann alle fünf Runden','Five zombie bosses instead of robots: Crusher, Leaper, Broodmother, Spitter and Toxic Belly. Each fights differently and has a glowing weak spot. From round 6, then every five rounds'],
  ['Zwei neue Zombies: der Panzerzombie mit Schild (nur von hinten verwundbar) und der Kreischer, der andere schneller macht. Zombies sind jetzt verschieden groß und stark','Two new zombies: the shield zombie (hit it from behind) and the screamer that speeds up others. Zombies now differ in size and strength'],
  ['Mission „Barrikade“: Schiebt die Bassbox vors Fenster, dort kommt vier Runden keiner mehr rein. „Munition holen“ füllt am Ziel alle Waffen vom Team','Mission “Barricade”: push the bass cabinet to a window and nobody gets in there for four rounds. “Fetch the Ammo” refills every gun on the team'],

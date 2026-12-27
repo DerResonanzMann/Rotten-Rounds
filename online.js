@@ -18,4 +18,10 @@ export const wert=(modus,[w,z,k,p,s])=>ruf('sr_wert2',{...m(),p_modus:modus,p_we
 export const liste=async(modus,nach)=>feld(await ruf('sr_liste2',{p_modus:modus,p_nach:nach,p_code:ich.code})).map(e=>({kills:zahl(e.kills,0,1e9),punkte:zahl(e.punkte,0,2e9),sek:zahl(e.sek,0,1e9),...leute(e),platz:zahl(e.platz,1,1e9),wert:zahl(e.wert,0,1e9),zusatz:zahl(e.zusatz,0,1e9)}));
 export const freunde=async codes=>codes.length?feld(await ruf('sr_freunde',{p_codes:codes.slice(0,60)})).map(e=>{const st={},best={};for(const k in e.st||{})st[k.slice(0,10)]=zahl(e.st[k],0,2e9);for(const k in e.best||{})if(Array.isArray(e.best[k]))best[k.slice(0,8)]=[zahl(e.best[k][0],0,1e9),zahl(e.best[k][1],0,1e9)];return{...leute(e),st,best,raum:!!e.raum,vor:zahl(e.vor,0,1e9)}}):[];
 export const einladen=(an,raum)=>ruf('sr_einladen',{...m(),p_an:an,p_raum:raum});
+// Freundesanfragen. fAn: null = noch nicht gefragt, false = der Dienst kennt sie noch nicht
+export let fAn=null;const fRuf=async(n,o)=>{try{const r=await ruf(n,o);fAn=true;return r}catch(e){if(e.message==='404'){fAn=false;ok=true}throw e}};
+export async function fliste(){const r=await fRuf('sr_fliste',m());if(!r?.ok)throw Error('nein');return{freunde:feld(r.freunde).map(leute),anfragen:feld(r.anfragen).map(leute),gesendet:feld(r.gesendet).map(leute)}}
+export const fanfrage=an=>fRuf('sr_fanfrage',{...m(),p_an:an});
+export const fantwort=(von,ja)=>fRuf('sr_fantwort',{...m(),p_von:von,p_ja:ja});
+export const fweg=wer=>fRuf('sr_fweg',{...m(),p_wer:wer});
 export const loeschen=()=>ruf('sr_loeschen',m());

@@ -1,6 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{lokal,drin,weg,umriss}from'./form.js?v=b4c63cc3';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=b4c63cc3';
+import*as Pr from'./prof.js?v=c474c66c';
+import{lokal,drin,weg,umriss}from'./form.js?v=c474c66c';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=c474c66c';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -37,7 +38,8 @@ const darf=(s,a,b)=>{const u=s.z.sperr,d=b-a;return d===1?!(u[a]&1):d===-1?!(u[b
 // diagonal nur, wenn beide Ecken frei sind
 const schraeg=(s,c,o,a)=>{const g=s.z.netz,x=c+o,z=c+a*GX,q=c+o+a*GX;return!g[x]&&!g[z]&&darf(s,c,x)&&darf(s,c,z)&&darf(s,x,q)&&darf(s,z,q)};
 // Entfernung jeder Zelle zum naechsten Ziel (Breitensuche)
-export function feld(s,ziele){const f=new Int16Array(GX*GZ).fill(9999),g=s.z.netz;let a=0,e=0;for(const p of ziele){let c=zelle(p.x,p.z);if(g[c]){let b=9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]){const d=hyp(i,j)+(wandDazwischen(s,p,k)?5:0);if(d<b){b=d;q=k}}}if(q<0)continue;c=q}f[c]=0;Q[e++]=c}
+export function feld(s,ziele){Pr.auf('nav');const f=feld_(s,ziele);Pr.zu('nav');return f}
+function feld_(s,ziele){const f=new Int16Array(GX*GZ).fill(9999),g=s.z.netz;let a=0,e=0;for(const p of ziele){let c=zelle(p.x,p.z);if(g[c]){let b=9,q=-1;for(let j=-2;j<3;j++)for(let i=-2;i<3;i++){const k=c+j*GX+i;if(k>=0&&k<g.length&&!g[k]){const d=hyp(i,j)+(wandDazwischen(s,p,k)?5:0);if(d<b){b=d;q=k}}}if(q<0)continue;c=q}f[c]=0;Q[e++]=c}
  while(a<e){const c=Q[a++],d=f[c]+1,i=c%GX;for(const k of[i>0?c-1:-1,i<GX-1?c+1:-1,c-GX,c+GX])if(k>=0&&k<g.length&&!g[k]&&f[k]>d&&darf(s,c,k)){f[k]=d;Q[e++]=k}}return f}
 const wandDazwischen=(s,p,c)=>{const x=c%GX+X0+.5,z=Math.floor(c/GX)+Z0+.5;for(let i=1;i<6;i++){const a=p.x+(x-p.x)*i/6,b=p.z+(z-p.z)*i/6;for(const k of s.deckung)if(k.wand&&drin(k,a,b,0))return true}return false};
 // Wegpunkt ein paar Schritte voraus, der mit Schulterbreite frei erreichbar ist. passt(x,z) prueft die gerade Linie.
