@@ -1,9 +1,9 @@
 // Konto: Name und Passwort, Fortschritt liegt online und kommt auf jedem Geraet wieder. Das Passwort verlaesst den Browser nur gehasht.
-import*as On from'./online.js?v=5681a622';
+import*as On from'./online.js?v=2b24a2f0';
 const LS='sr-konto';let K=null,O,P,laeuft=null,T=0;try{K=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 export const da=()=>K&&!K.raus?K.name:'',raus=()=>!!K?.raus,letzte=()=>K?.name||'';export let lage='';
 const merkK=()=>{try{K?localStorage.setItem(LS,JSON.stringify(K)):localStorage.removeItem(LS)}catch{}};
-export const putzN=n=>String(n||'').normalize('NFC').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,25).trim();const klein=n=>putzN(n).toLowerCase();
+export const putzN=n=>String(n||'').normalize('NFC').replace(/[^\p{L}\p{N} _()\[\]{}.,!?+*#=~^|/:;@%-]/gu,'').trim().slice(0,25).trim();const klein=n=>putzN(n).toLowerCase();
 const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)};
 async function schluessel(salz,pw){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']);
  return Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('strobe-riot/'+salz),iterations:210000},k,256)),b=>b.toString(16).padStart(2,'0')).join('')}

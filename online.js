@@ -11,7 +11,7 @@ export const putz=c=>String(c||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(
 export let ok=null;   // null = noch nicht versucht, true/false = letzter Versuch
 async function ruf(name,o){if(!bereit())throw Error('aus');const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{const r=await fetch(Z.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+name,{method:'POST',signal:a.signal,headers:{'Content-Type':'application/json',apikey:Z.key},body:JSON.stringify(o)});if(!r.ok)throw Error(r.status);const d=await r.json();ok=true;return d}catch(e){ok=false;throw e}finally{clearTimeout(t)}}
 const m=()=>({p_code:ich.code,p_geheim:ich.geheim});
-const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.floor(v))):0},wort=(v,l=25)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,l):'';
+const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.floor(v))):0},wort=(v,l=25)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _()\[\]{}.,!?+*#=~^|/:;@%-]/gu,'').slice(0,l):'';
 const leute=e=>({code:putz(e.code),name:wort(e.name)||'Raver',lv:zahl(e.lv,0,1000),pr:zahl(e.pr,0,999)}),feld=l=>Array.isArray(l)?l.filter(e=>e&&typeof e==='object'):[];
 export async function melden(p){const r=await ruf('sr_melden',{...m(),p_name:p.name,p_lv:p.lv,p_pr:p.pr,p_ou:p.ou,p_st:p.st,p_raum:p.raum||''});if(!r?.ok)throw Error('nein');nameDa=wort(r.name)||'';return feld(r.post).map(e=>({von:putz(e.von),name:wort(e.name)||'Raver',raum:String(e.raum||'').replace(/[^A-Z0-9]/g,'').slice(0,5)})).filter(e=>e.raum.length===5)}
 export const wert=(modus,[w,z,k,p,s])=>ruf('sr_wert2',{...m(),p_modus:modus,p_wert:Math.floor(w),p_zusatz:Math.floor(z||0),p_kills:Math.floor(k||0),p_punkte:Math.floor(p||0),p_sek:Math.floor(s||0)});

@@ -1,4 +1,4 @@
-import{W}from'./sprache.js?v=5681a622';
+import{W}from'./sprache.js?v=2b24a2f0';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;
@@ -41,7 +41,7 @@ function rufAn(){if(!willRein||!peer||peer.destroyed)return;if(peer.disconnected
 export async function beitritt(id,name){const c=sauber(id);if(c.length!==5){sag('geht nicht',W('Der Code hat fünf Zeichen.','The code has five characters.'));throw Error('code')}await verlasse();ziel=code=c;mein=name;versuch=0;frist=Date.now()+90000;willRein=true;sag('verbindet',W('Verbinde mit Runde '+c+' …','Connecting to round '+c+' …'));const r=await neuerPeer();if(r!=='ok'){willRein=false;sag('geht nicht',W('Die Vermittlung antwortet nicht. Prüf dein Internet und versuch es nochmal.','The matchmaking server is not answering. Check your internet and try again.'));throw Error('zu')}rufAn();return true}
 export async function verlasse(){if(info)zeigAn(null);willRein=false;clearInterval(takt);const alt=saal;saal=null;for(const l of alt?.leitung.values()||[])try{l.close()}catch{}code='';const p=peer;peer=null;p?.destroy();zustand='bereit';meldung=''}
 export const imSaal=()=>!!saal;export const wartet=()=>willRein&&!saal;
-const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},wort=(v,l=25)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,l):'';
+const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0},wort=(v,l=25)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _()\[\]{}.,!?+*#=~^|/:;@%-]/gu,'').slice(0,l):'';
 // Bots des Gastgebers laufen in der Runde wie Mitspieler, zaehlen aber nie als Menschen: nicht in der Lobby, nicht bei den Freunden
 const istBot=k=>/^bot\d$/.test(k);export const kollegen=()=>alle_().filter(k=>!istBot(k.peer));
 const alle_=()=>saal?[...saal.p.values()].slice(0,3).map(p=>({peer:p.peer,name:wort(p.presence.name)||'Raver',host:p.presence.host===true,da:p.updatedAt,p:p.presence})):[];

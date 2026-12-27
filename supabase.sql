@@ -158,7 +158,7 @@ create or replace function public.sr_konto_neu(p_code text, p_geheim text, p_nam
 language plpgsql security definer set search_path = '' as $$
 declare v text := trim(coalesce(p_name, '')); n text := lower(v);
 begin
-  if n !~ '^[[:alnum:] _-]{3,25}$' or coalesce(p_salz, '') !~ '^[0-9a-f]{32}$' or coalesce(p_pass, '') !~ '^[0-9a-f]{64}$' or jsonb_typeof(p_stand) is distinct from 'object' or length(p_stand::text) > 60000 then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+  if n !~ '^[][[:alnum:] _(){}.,!?+*#=~^|/:;@%-]{3,25}$' or coalesce(p_salz, '') !~ '^[0-9a-f]{32}$' or coalesce(p_pass, '') !~ '^[0-9a-f]{64}$' or jsonb_typeof(p_stand) is distinct from 'object' or length(p_stand::text) > 60000 then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
   if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false, 'grund', 'geraet'); end if;
   if exists (select 1 from public.sr_konto where code = p_code) then return jsonb_build_object('ok', false, 'grund', 'schon'); end if;
   perform pg_advisory_xact_lock(4711);
@@ -178,7 +178,7 @@ create or replace function public.sr_konto_name(p_code text, p_geheim text, p_na
 language plpgsql security definer set search_path = '' as $$
 declare v text := trim(coalesce(p_name, '')); n text := lower(v);
 begin
-  if n !~ '^[[:alnum:] _-]{3,25}$' then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
+  if n !~ '^[][[:alnum:] _(){}.,!?+*#=~^|/:;@%-]{3,25}$' then return jsonb_build_object('ok', false, 'grund', 'form'); end if;
   if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false, 'grund', 'geraet'); end if;
   perform pg_advisory_xact_lock(4711);
   if exists (select 1 from public.sr_konto where name = n and code <> p_code) then return jsonb_build_object('ok', false, 'grund', 'vergeben'); end if;
@@ -255,7 +255,7 @@ grant execute on function public.sr_konto_neu(text,text,text,text,text,jsonb), p
 -- Lebenszeichen und Profil, jetzt mit eindeutigen Namen bis 25 Zeichen
 create or replace function public.sr_melden(p_code text, p_geheim text, p_name text, p_lv int, p_pr int, p_ou text, p_st jsonb, p_raum text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare s jsonb := '{}'; k text; r jsonb; v text := trim(left(regexp_replace(coalesce(p_name, ''), '[^[:alnum:] _-]', '', 'g'), 25));
+declare s jsonb := '{}'; k text; r jsonb; v text := trim(left(regexp_replace(coalesce(p_name, ''), '[^][[:alnum:] _(){}.,!?+*#=~^|/:;@%-]', '', 'g'), 25));
 begin
   if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false); end if;
   foreach k in array array['spiele','toete','boss','mission','runde','punkte','sek','duell','duells','treffer'] loop
