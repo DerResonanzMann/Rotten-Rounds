@@ -1,4 +1,4 @@
-import*as Wa from'./waffen.js?v=cb4eb327';
+import*as Wa from'./waffen.js?v=b8df86e5';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -77,8 +77,8 @@ export function spawn(s,art,x,z){
 export function schaden(s,e,n,q=''){
   if(e.hp<=0||e.alter<.25&&e.art!=='boss')return false;if(e.art==='boss'){if(s.warte>0)return false;if(e.zust==='benommen')n*=2}if(!s.roh)n*=s.dmg*1.15;
   if(e.art==='swat'&&q!=='sprung'&&q!=='ult'&&Math.cos(Math.atan2(s.h.x-e.x,s.h.z-e.z)-e.blick)>.35)n*=.35;
-  if(s.koop?.rolle==='gast'&&!s.intern){if(q!=='tod')s.dmgOut[e.id]=(s.dmgOut[e.id]||0)+n;if(s.art==='zombie'){Wa.geldFuer(s,10);s.letzt[e.id]=s.zeit}e.treff=.14;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z);if(!dick(e)&&e.art!=='boss'){e.vx+=Math.sin(a)*2;e.vz+=Math.cos(a)*2}s.energie=Math.min(100,s.energie+.12);E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
-  e.hp-=n;e.treff=.14;if(e.hp<.05)e.hp=0;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z),k=e.art==='boss'?0:q==='kugelw'?(dick(e)?.15:.8):e.art==='brocken'||e.art==='swat'?1.2:3.4;if(s.art==='zombie'&&!s.intern&&q!=='koop')Wa.geldFuer(s,10);e.vx+=Math.sin(a)*k;e.vz+=Math.cos(a)*k;
+  if(s.koop?.rolle==='gast'&&!s.intern){if(q!=='tod')s.dmgOut[e.id]=(s.dmgOut[e.id]||0)+n;if(s.art==='zombie'){if(!s.stumm)Wa.geldFuer(s,10);s.letzt[e.id]=s.zeit}e.treff=.14;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z);if(!dick(e)&&e.art!=='boss'){e.vx+=Math.sin(a)*2;e.vz+=Math.cos(a)*2}s.energie=Math.min(100,s.energie+.12);E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
+  e.hp-=n;e.treff=.14;if(e.hp<.05)e.hp=0;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z),k=e.art==='boss'?0:q==='kugelw'?(dick(e)?.15:.8):e.art==='brocken'||e.art==='swat'?1.2:3.4;if(s.art==='zombie'&&!s.intern&&!s.stumm&&q!=='koop')Wa.geldFuer(s,10);e.vx+=Math.sin(a)*k;e.vz+=Math.cos(a)*k;
   if(e.hp>0){E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}
   const A=ARTEN[e.art];if(s.art==='zombie'){Wa.gefallen(s,e);const mein=s.intern?s.zeit-(s.letzt[e.id]??-9)<1.2:q!=='koop';if(e.art==='boss'){s.boss=null;s.schuss=[];s.gefahr=[];s.ringe=[];s.marken+=20;E(s,'bossTot',{x:e.x,z:e.z,weiter:1})}if(mein){s.kills++;Wa.zTod(s,e,q);s.mk+=1;if(s.mk>=20){s.mk=0;s.marken++}}s.combo++;s.comboT=comboDauer(s);s.best=Math.max(s.best,s.combo);E(s,'tod',{x:e.x,z:e.z,g:e.art,q,combo:0,r:e.r,id:e.id});return true}
   s.kills++;perle(s,e.x,e.z,e.art==='brocken'||e.art==='swat'?4:(e.elite?12:0)+1.6*(e.art==='box'||e.art==='werfer'||e.art==='laser'||e.art==='bombe'?2:1));if(e.elite){s.marken+=3;E(s,'marke',{x:e.x,z:e.z,n:3})}if(e.art==='bombe')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.16});s.mk+=1;if(s.mk>=45){s.mk=0;s.marken++}s.combo++;s.comboT=comboDauer(s);s.best=Math.max(s.best,s.combo);s.punkte+=A.p*mal(s);s.energie=Math.min(100,s.energie+(e.art==='brocken'||e.art==='swat'?5:1.6)*(s.art==='endlos'?.9:1)*(s.imLicht?1.8:1));if(s.energie>=100&&!s.voll){s.voll=1;E(s,'bereit')}
@@ -184,7 +184,7 @@ export function kurzschluss(s){
 function linieTrifft(e,x0,z0,x1,z1,b){const vx=x1-x0,vz=z1-z0,l=vx*vx+vz*vz||1e-6,t=clamp(((e.x-x0)*vx+(e.z-z0)*vz)/l,0,1);return hyp(e.x-x0-vx*t,e.z-z0-vz*t)<b+e.r}
 function auto(s,a){if(a.zust===0){a.zust=1;a.t=.95;E(s,'alarm',{x:a.x,z:a.z})}}
 export function verletzt(s,x,z){
-  const h=s.h;if(h.schutz>0||s.sprung||s.unten||s.modus==='sieg'||s.modus==='tot')return;if(s.mz)s.mz[3]++;h.hp-=s.art==='endlos'&&s.zeit>390?2:1;s.ruhe=0;s.druck=Math.max(.7,s.druck*.78);s.fokus=0;h.schutz=1.45;s.combo=Math.floor(s.combo/2);if(s.combo)s.comboT=comboDauer(s);
+  const h=s.h;if(h.schutz>0||s.sprung||s.unten||s.modus==='sieg'||s.modus==='tot')return;if(s.mz)s.mz[3]++;if(h.pz>0){h.pz--;s.plT=0;E(s,'platteWeg',{x:h.x,z:h.z})}else h.hp-=s.art==='endlos'&&s.zeit>390?2:1;s.ruhe=0;s.druck=Math.max(.7,s.druck*.78);s.fokus=0;h.schutz=1.45;s.combo=Math.floor(s.combo/2);if(s.combo)s.comboT=comboDauer(s);
   E(s,'aua',{x:h.x,z:h.z});for(const e of s.g)if(e.art!=='boss'){const d=hyp(e.x-h.x,e.z-h.z);if(d<3){const a=Math.atan2(e.x-h.x,e.z-h.z);e.vx+=Math.sin(a)*9;e.vz+=Math.cos(a)*9;e.zust='komm';e.t=0}}
   s.schuss=s.schuss.filter(b=>hyp(b.x-h.x,b.z-h.z)>2.5);
   if(h.hp<=0&&s.zweite>0){s.zweite--;h.hp=Math.ceil(h.max/2);h.schutz=3;E(s,'zweite',{x:h.x,z:h.z});flaeche(s,h.x,h.z,6,20,'ult');return}

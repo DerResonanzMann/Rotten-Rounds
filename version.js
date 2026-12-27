@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.2.2';
+export const VERSION='0.3.0';
 export const NEU=[
+{v:'0.3.0',d:'27.12.2026',
+ neu:[['Overdrive: Automat, der Waffen bis Stufe 5 verstärkt, jede Stufe mit eigener Tarnung','Overdrive: a machine that upgrades guns to level 5, each level with its own camo'],['Sechs Munitions-Mods: Eis, Feuer, Napalm, Blitz, Hirnfäule, Chemie. Zwei pro Waffe, mit Abklingzeit','Six ammo mods: ice, fire, napalm, lightning, brain rot, toxic. Two per gun, with a cooldown'],['Panzerplatten: drei am Körper, fünf im Gepäck, an drei Stellen je Karte zu kaufen','Armor plates: three worn, five carried, sold in three places on every map'],['Teamanzeige zeigt Waffe, Stufe, Mods und Platten deiner Mitspieler','The team list shows your teammates’ gun, level, mods and plates']],
+ besser:[['Waffen neu verteilt: Am Start gibt es nur eine bessere Pistole, die starken Waffen hängen weiter hinten','Guns moved around: only a better pistol near the start, strong guns are further away'],['Bots kaufen Verstärkungen, Mods und Platten','Bots buy upgrades, mods and plates']],fix:[]},
 {v:'0.2.2',d:'27.12.2026',
  neu:[['Zerlegen: Explosionen und schwere Waffen reißen Körperteile ab (in den Einstellungen abschaltbar)','Gore: explosions and heavy guns tear off limbs (can be turned off in the settings)'],['Blut läuft zu Lachen zusammen und bleibt liegen','Blood runs together into puddles and stays'],['Schussweite steuern: je weiter du den Zielstick ziehst, desto weiter schießt und wirfst du','Control your range: the further you pull the aim stick, the further you shoot and throw']],
  besser:[['Zielkreuz und Ziellinie sind auf jedem Boden klar zu sehen','Crosshair and aim line are clearly visible on every floor'],['Einblendungen wie „Runde 4“ stehen fest in der Mitte und bleiben fast viermal so lange','Messages like “Round 4” stay centred and last almost four times as long'],['Mehr Blutspritzer','More blood particles']],fix:[]},
