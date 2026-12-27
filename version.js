@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.81.1';
-export const NEU=[{v:'0.81.1',d:'27.12.2026',neu:[],
+export const VERSION='0.82.0';
+export const NEU=[{v:'0.82.0',d:'27.12.2026',neu:[
+ ['Neue Spieler starten mit der Übungsrunde. Danach geht es direkt zu den Lobbys','New players start with the training round. After that they go straight to the lobbies'],
+ ['Offene Lobbys zeigen jetzt den Ping zum Gastgeber: grün ist schnell, rot ist langsam','Open lobbies now show the ping to the host: green is fast, red is slow']],besser:[],fix:[]},
+{v:'0.81.1',d:'27.12.2026',neu:[],
 besser:[['Beim Start entscheidest du selbst: Profil anlegen, anmelden oder ohne Profil spielen. Das geht auch im Browser','At the start you decide: create a profile, sign in or play without one. This also works in the browser']],fix:[]},
 {v:'0.81.0',d:'27.12.2026',neu:[
  ['Im Browser auf dem Handy erklärt eine Startseite jetzt beide Wege: als App auf dem Home-Bildschirm oder direkt im Browser. Mit deinem Profil hast du überall denselben Fortschritt','In the phone browser a start page now explains both ways: as an app on the Home Screen or right in the browser. With your profile you have the same progress everywhere']],

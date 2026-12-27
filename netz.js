@@ -1,4 +1,4 @@
-import{W}from'./sprache.js?v=c8b731be';
+import{W}from'./sprache.js?v=5681a622';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;
@@ -30,7 +30,7 @@ function wach(){if(!peer||!saal&&!willRein)return;if(peer.destroyed)return;if(pe
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){wach();schicke();if(willRein)rufAn()}});
 export async function eroeffne(name,club){await verlasse();sag('verbindet',W('Runde wird eröffnet …','Opening round …'));for(let i=0;i<4;i++){const c=zufall(),r=await neuerPeer(VOR+c);if(r==='ok'){code=c;break}peer?.destroy();peer=null;if(r!=='unavailable-id'&&i>1)break}
   if(!code){sag('geht nicht',W('Die Vermittlung antwortet nicht. Prüf dein Internet und versuch es nochmal.','The matchmaking server is not answering. Check your internet and try again.'));throw Error('zu')}
-  macheSaal(true);peer.on('connection',l=>{l.on('open',()=>{if(!saal)return l.close();if(saal.p.size>=platzM-1){l.send({voll:1});setTimeout(()=>l.close(),400);return}const id=l.peer.slice(-12);saal.leitung.set(id,l);l.on('data',m=>{if(!saal||!m||typeof m!=='object'||typeof m.q!=='number')return;rein(l,m);if(m.q<=(l.q_||0))return;l.q_=m.q;const d=m.d&&typeof m.d==='object'?m.d:{};delete d.host;delete d.w;delete d.start;if(setze(id,d))schicke();melde()});const weg=()=>{if(saal?.leitung.get(id)===l){saal.leitung.delete(id);saal.p.delete(id);melde()}};l.on('close',weg);l.on('error',weg);schicke()})});
+  macheSaal(true);peer.on('connection',l=>{if(l.label==='ping'){l.on('data',m=>{if(typeof m?.pn==='number')try{l.send({pn:m.pn})}catch{}});setTimeout(()=>l.close(),12000);return}l.on('open',()=>{if(!saal)return l.close();if(saal.p.size>=platzM-1){l.send({voll:1});setTimeout(()=>l.close(),400);return}const id=l.peer.slice(-12);saal.leitung.set(id,l);l.on('data',m=>{if(!saal||!m||typeof m!=='object'||typeof m.q!=='number')return;rein(l,m);if(m.q<=(l.q_||0))return;l.q_=m.q;const d=m.d&&typeof m.d==='object'?m.d:{};delete d.host;delete d.w;delete d.start;if(setze(id,d))schicke();melde()});const weg=()=>{if(saal?.leitung.get(id)===l){saal.leitung.delete(id);saal.p.delete(id);melde()}};l.on('close',weg);l.on('error',weg);schicke()})});
   saal.presence({name,host:true,t:Date.now()});puls();sag('bereit');return code}
 let ziel='',mein='',frist=0;
 function rufAn(){if(!willRein||!peer||peer.destroyed)return;if(peer.disconnected){wach();return setTimeout(rufAn,1500)}versuch++;const l=peer.connect(VOR+ziel,{reliable:false,serialization:'json'});if(!l)return setTimeout(rufAn,2000);let auf=false;
@@ -71,4 +71,8 @@ function platz(nr){const o={debug:0,...window.__peerOpt},P={weg:false,l:new Map(
 setInterval(()=>{for(const p of plaetze)p.tick()},5000);
 export const oeffentlich=()=>!!info;
 export function zeigAn(e){if(!e){for(const p of plaetze)p.ende();plaetze=[];info=null;return}info={...e,c:code};if(!plaetze.length)hol().then(()=>{if(info&&!plaetze.length)plaetze=[platz(0),platz(1)]}).catch(()=>{})}
+// Misst die Antwortzeit zu jedem Gastgeber direkt, ohne die Runde zu betreten. fertig(code, ms) oder fertig(code, null)
+export async function pinge(codes,fertig){await hol();const p=new window.Peer({debug:0,...window.__peerOpt}),off=new Set(codes.slice(0,14)),ab=(c,v)=>{if(!off.delete(c))return;fertig(c,v);if(!off.size)setTimeout(()=>p.destroy(),200)};
+ setTimeout(()=>{for(const c of[...off])ab(c,null);p.destroy()},9000);p.on('error',e=>{const c=/([A-Z0-9]{5})$/.exec(String(e?.message||'').trim())?.[1];if(c)ab(c,null)});
+ p.on('open',()=>{for(const c of off){const l=p.connect(VOR+c,{label:'ping',serialization:'json'});if(!l){ab(c,null);continue}const w=[];const los=()=>{try{l.send({pn:performance.now()})}catch{}};l.on('open',los);l.on('data',m=>{if(typeof m?.pn!=='number')return;w.push(performance.now()-m.pn);if(w.length<5)setTimeout(los,60);else{w.sort((a,b)=>a-b);ab(c,Math.max(1,Math.round(w[1])));l.close()}})}})}
 export async function suche(){await hol();const o={debug:0,...window.__peerOpt},alle=new Map();await Promise.all(LISTE.map(id=>new Promise(ok=>{const p=new window.Peer(o);let f=0;const zu=()=>{if(f++)return;p.destroy();ok()};setTimeout(zu,8000);p.on('error',zu);p.on('open',()=>{const l=p.connect(id,{serialization:'json'});l?.on('open',()=>l.send({f:1}));l?.on('data',m=>{if(Array.isArray(m?.l))for(const x of m.l.slice(0,40)){const e=putz(x);if(e)alle.set(e.c,e)}zu()})})})));return[...alle.values()]}
