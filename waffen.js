@@ -1,11 +1,11 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{lokal,welt}from'./form.js?v=72234a45';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=72234a45';
-import*as K from'./karte.js?v=72234a45';
-import*as Auf from'./auftrag.js?v=72234a45';
-import*as Bots from'./bots.js?v=72234a45';
-import*as Mo from'./mods.js?v=72234a45';
-import*as Du from'./duell.js?v=72234a45';
+import{lokal,welt}from'./form.js?v=bf7d75c1';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=bf7d75c1';
+import*as K from'./karte.js?v=bf7d75c1';
+import*as Auf from'./auftrag.js?v=bf7d75c1';
+import*as Bots from'./bots.js?v=bf7d75c1';
+import*as Mo from'./mods.js?v=bf7d75c1';
+import*as Du from'./duell.js?v=bf7d75c1';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -36,10 +36,10 @@ export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Ein Treffer reicht'
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=72234a45';import{STATION}from'./karte.js?v=72234a45';
+export{STATION}from'./karte.js?v=bf7d75c1';import{STATION}from'./karte.js?v=bf7d75c1';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
-const START=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5]],STARTI=[[0,12.9],[0,-12.9],[-8.8,-4.3],[8.8,4.3]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
+const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
 export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','dmr','kurz','stakk','mg','wueste','sniper'];
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
@@ -77,12 +77,12 @@ export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv
  if(s.unten||!(z.x||z.z)){W.zielt=0;W.trifft=0;return}
  let wi=Math.atan2(z.x,z.z);
  // Zielhilfe fuer den Daumen: zieht nur sanft mit. Der Zug waechst weich, bleibt klein und wechselt nie sprunghaft das Ziel.
- {const roh=wi;let soll=0;if(z.hilf){const l=DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g,B=DUELL(s)?.10:.17;let b=9,ze=null;for(const e of l){if(e.hp<=0||e.alter<.25)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5||d<.5)continue;const w=dreh(Math.atan2(e.x-h.x,e.z-h.z),roh),k=Math.abs(w)-(W.hz===e?.05:0);if(Math.abs(w)<B&&k<b&&(DUELL(s)?Du.sichtD(s,h,e)&&Du.sieht(s,h,W.wi??h.blick,e):sicht(s,h,e))){b=k;soll=w;ze=e}}W.hz=ze;const q=Math.abs(soll)/B;soll*=.6*(1-q*q*q)}
+ {const roh=wi;let soll=0;if(z.hilf){const l=DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g,B=DUELL(s)?.27:.27;let b=9,ze=null;for(const e of l){if(e.hp<=0||e.alter<.25)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5||d<.5)continue;const w=dreh(Math.atan2(e.x-h.x,e.z-h.z),roh),k=Math.abs(w)-(W.hz===e?.05:0);if(Math.abs(w)<B&&k<b&&(DUELL(s)?Du.sichtD(s,h,e)&&Du.sieht(s,h,W.wi??h.blick,e):sicht(s,h,e))){b=k;soll=w;ze=e}}W.hz=ze;const q=Math.abs(soll)/B;soll*=.88*(1-q*q*q*q);W.hd=ze?hyp(ze.x-h.x,ze.z-h.z):0}
   // Zittern des Daumens glaetten, schnelle Drehungen gehen sofort durch
   const v=W.zielt>0&&W.gl!==undefined?dreh(roh,W.gl):0,f=z.hilf&&W.zielt>0&&W.gl!==undefined?1-Math.exp(-dt*(22+Math.abs(v)*110)):1;W.gl=f===1?roh:W.gl+v*f;W.zug=(W.zielt>0?W.zug||0:0);W.zug+=(soll-W.zug)*(1-Math.exp(-dt*9));wi=W.gl+W.zug}
  W.wi=wi;W.zielt=.25;h.blick=wi;
  // Liegt die Ziellinie auf einem Gegner? Mit dem Daumen wird nur dann geschossen, sonst schaut man sich einfach um.
- {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,z.weit+.5):A.w;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+.24+t*.012){b=t;ok=1}}W.trifft=ok;W.weit=b}
+ {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,Math.max(z.weit+.5,z.hilf&&W.hd?W.hd+.6:0)):A.w;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+(z.hilf?.34:.24)+t*.014){b=t;ok=1}}W.trifft=ok;W.weit=b}
  if(!z.an||z.hilf&&!z.frei&&!W.trifft||s.sprung||W.cd>0||W.lad>0||s.plT>0||DUELL(s)&&s.d.pause>0)return;
  if(w.mag<1){if(!nachladen(s)){W.cd=.35;E(s,'leer',{});if(!NEU(s)&&W.l.length>1){W.l.splice(W.i,1);W.i=0}}return}
  w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1)}
@@ -207,10 +207,12 @@ export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=start(s,platz_);D.nr=
 export function pvpSchaden(s,n,von){const h=s.h;if(s.unten||h.schutz>0||s.sprung||s.d.pause>0)return;h.hp=Math.max(0,Math.round((h.hp-n)*10)/10);s.ruhe=0;E(s,'getroffen',{x:h.x,z:h.z,n,von});if(h.hp<=0){s.unten=1;s.durch=von;h.dk=-1;E(s,'raus',{x:h.x,z:h.z,von})}}
 // Bei zweien immer gegenueber, sonst reihum
 export const platzNr=(ids,id,nr)=>{const l=[...ids].sort(),i=Math.max(0,l.indexOf(id));return l.length===2?(i+nr)%2:(i+nr)%4};
-export function duell(s,dt){const D=s.d,h=s.h,K=s.koop;Du.deckSchritt(s,dt);if(h.laut>0)h.laut-=dt;for(const m of Object.values(K?.mit||{}))if(!m.bot&&m.laut>0)m.laut-=dt;if(D.pause>0)D.pause-=dt;s.ruhe+=dt;
+export function duell(s,dt){const D=s.d,h=s.h,K=s.koop;if(D.nr===0&&K){const p=start(s,platzNr([s.ichId,...Object.keys(K.mit)],s.ichId,1));h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.blick=p[1]>0?Math.PI:0}Du.deckSchritt(s,dt);if(h.laut>0)h.laut-=dt;for(const m of Object.values(K?.mit||{}))if(!m.bot&&m.laut>0)m.laut-=dt;if(D.pause>0)D.pause-=dt;s.ruhe+=dt;
  if(s.ruhe>6&&h.hp<h.max&&!s.unten)h.hp=Math.min(h.max,h.hp+dt*7);if(!K||K.rolle==='gast'||D.ende)return;
  const l=[[s.ichId,{unten:s.unten}],...Object.entries(K.mit)],ids=l.map(q=>q[0]),neu=nr=>{neueRunde(s,nr,platzNr(ids,s.ichId,nr));for(const k in s.bots||{})botRunde(s,s.bots[k],platzNr(ids,k,nr))};
- for(const[k]of l)D.st[k]??=0;for(const k in D.st)if(!ids.includes(k))delete D.st[k];
+ for(const[k]of l)D.st[k]??=0;
+ // Vor der ersten Runde stehen alle schon an ihrem Platz, nicht erst in der Mitte
+ if(D.nr===0)for(const k in s.bots||{}){const m=s.bots[k],p=start(s,platzNr(ids,k,1));if(!m.steh0){m.steh0=1;m.x=p[0];m.z=p[1];m.blick=p[1]>0?Math.PI:0}}for(const k in D.st)if(!ids.includes(k))delete D.st[k];
  if(D.nr===0){if((D.wart=(D.wart||0)+dt)>1.2||s.bots&&!s.netz)neu(1);return}
  if(D.pause>0)return;D.zeit=(D.zeit||0)+dt;
  if(D.aus>0){if((D.aus-=dt)<=0){const best=Object.entries(D.st).sort((a,b)=>b[1]-a[1])[0];if(best[1]>=D.ziel){D.ende=best[0];return}neu(D.nr+1)}return}

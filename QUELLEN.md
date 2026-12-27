@@ -1,13 +1,13 @@
 # Quellen
 
 ## Musik
-Power Station, Fog Room, Substation: eigens für dieses Spiel produziert.
-Glitch Overdrive, Neural Override: Steven (QuantenBeatz), github.com/MacStenk/quantenbeatz, Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0/). Geändert: auf Schleifen gekürzt, Bässe und Lautheit angehoben.
-Acid, Legends, Hard Mode: HoliznaCC0, CC0
+Power Station, Kellerkind, Nachtstreife, Morgengrau, Jungle Keller: eigens für dieses Spiel produziert.
+Glitch Overdrive, Neural Override, Schranz 157, Acid Reactor, Alarm Protocol: Steven (QuantenBeatz), github.com/MacStenk/quantenbeatz, Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0/). Geändert: auf Schleifen gekürzt, Bässe und Lautheit angehoben.
+Acid, Legends, Hard Mode, Mutant Club: HoliznaCC0, CC0
 Final Hour: isaiah658, CC0 (opengameart.org/content/final-hour)
 Drum and Bass: bertsz, CC0 (opengameart.org/content/drum-and-bass)
-Night Prowler: section31, CC0 (opengameart.org/content/night-prowler)
-Vengeance Electro: Of Far Different Nature, CC0 (opengameart.org/content/vengeance-electro)
+Night Prowler, Hit and Run, City on Speed: section31, CC0 (opengameart.org/content/section-31s-game-music)
+Vengeance Electro, Funky House: Of Far Different Nature, CC0 (opengameart.org/content/vengeance-electro, opengameart.org/content/funky-house)
 
 ## Figuren und Bewegungen
 Quaternius: Ultimate Modular Men, Ultimate Modular Women, Universal Animation Library, CC0 (quaternius.com). Geändert: vereinfacht, umgefärbt, Tänze, Masken, Kapuzen, Mäntel und Boxenköpfe ergänzt. Requisiten, Effekte und Hallenkarte sind selbst gebaut.

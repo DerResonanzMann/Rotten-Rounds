@@ -1,6 +1,20 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.61.0';
-export const NEU=[{v:'0.61.0',d:'27.12.2026',neu:[
+export const VERSION='0.62.0';
+export const NEU=[{v:'0.62.0',d:'27.12.2026',neu:[
+ ['21 statt 12 Musiktitel, mindestens fünf je Club. Vier davon sind neu fürs Spiel gebaut: Kellerkind, Nachtstreife, Morgengrau und Jungle Keller. Die drei fast gleichen Techno-Titel sind auf einen geschrumpft','21 instead of 12 music tracks, at least five per club. Four were made for this game: Kellerkind, Nachtstreife, Morgengrau and Jungle Keller. The three near-identical techno tracks are down to one'],
+ ['Am Handy startet das Spiel als App vom Home-Bildschirm. Eine Anleitung führt dich hin, so hat jeder genau ein Profil','On phones the game runs as an app from the Home Screen. A short guide gets you there, so everyone has exactly one profile']],
+ besser:[['Musik ab dem ersten Tippen auf dem Startbildschirm','Music from the first tap on the start screen'],
+ ['Texte, Namen, Zahlen und Marken liegen nicht mehr übereinander. Ansagen kommen nacheinander','Texts, names, numbers and markers no longer overlap. Announcements come one after another'],
+ ['Punkte im Duell stehen links bei den Namen','Duel scores are on the left next to the names'],
+ ['Scoreboard nur noch am Ende des Matches, mit allen Runden zusammen','Scoreboard only at the end of the match, covering all rounds'],
+ ['Zielen mit dem Daumen: stärkere Hilfe, und die Schussweite reicht automatisch bis zum Gegner','Thumb aiming: stronger assist, and your range reaches the enemy automatically'],
+ ['Duell-Bots treffen schlechter, vor allem wenn du dich bewegst, und machen weniger Schaden','Duel bots miss more, especially while you move, and deal less damage'],
+ ['Beim Zielen geht die Kamera höher und zeigt mehr','The camera rises while aiming and shows more']],
+ fix:[['iPhone: Die untere Leiste war abgeschnitten, oben waren Texte und FPS unscharf','iPhone: the bottom bar was cut off, text and FPS at the top were blurry'],
+ ['In der Lobby war die Kartenauswahl zusammengedrückt','The map picker in the lobby was squashed'],
+ ['Im Duell standen am Anfang alle in der Mitte. Jetzt stehen alle gleich an ihrem Platz, weit auseinander','Everyone started in the middle in duels. Now all start in their own spot, far apart'],
+ ['Mitspieler landeten online auf der falschen Karte, wenn der Gastgeber Open Air oder Hafen gewählt hatte','Online players got the wrong map when the host picked Open Air or Harbour']]},
+{v:'0.61.0',d:'27.12.2026',neu:[
  ['Neue Kartenformen: Räume mit Schrägen, Rundungen, Nischen und Trennwänden statt nur Vierecken. Der Club bleibt, wie er war','New map shapes: rooms with slants, curves, alcoves and dividers instead of plain rectangles. The club stays as it was'],
  ['Viel mehr draußen: Landeplatz, Besucherwiese, Übungswald, Stadtpark, Baustelle, Tankstelle, Spielplatz, Sportplatz und Vorplatz','Much more outdoors: helipad, visitor lawn, training woods, city park, building site, gas station, playground, sports field and forecourt'],
  ['Zwei neue Karten für Endlos, Tour und Duell: Open Air und Hafen','Two new maps for endless, tour and duel: Open Air and Harbour'],

@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=72234a45';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=72234a45';
+import{W}from'./sprache.js?v=bf7d75c1';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=bf7d75c1';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -124,7 +124,7 @@ export const innenK=(K_,x,z,m=0)=>K_.every(([a,b,d])=>x*a+z*b<=d-m);
 export const AK_=[{id:'club',get name(){return W('Der Club','The Club')}},...AR.map(a=>({id:a.id,irr:a.irr,get name(){return W(...a.name)},get text(){return a.irr?W('Enge Gänge, nur mit Taschenlampe','Tight corridors, flashlight only'):''}}))];
 const SP=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]];
 // ---------- Zufaellige, punktsymmetrische Deckung: genug Platz zum Laufen, Startplaetze bleiben frei
-const HOCH=new Set(['container','laster','sregal','hregal','schornstein','geraet2','schrank3','mauer','kasse']),STRT=[[0,13.2],[0,-13.2],[-9.8,-6.5],[9.8,6.5],[-8.8,-4.3],[8.8,4.3]];
+const HOCH=new Set(['container','laster','sregal','hregal','schornstein','geraet2','schrank3','mauer','kasse']),STRT=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0],[-8.8,0],[8.8,0]];
 function streu(arten,zahl,fest=[],K_=[],schief=0){const l=[...fest],luft=(a,b)=>Math.max(Math.abs(a.x-b.x)-(a.w+b.w)/2,Math.abs(a.z-b.z)-(a.d+b.d)/2);let n=0;for(let v=0;v<500&&n<zahl;v++){const[o,L,T]=arten[n<arten.length?n:Math.floor(rn()*arten.length)],q=schief&&rn()<.4?(rn()<.5?.5:1.5):rn()<.5?0:1,sg=(L+T)*.7071,w=q%1?sg:q?T:L,d=q%1?sg:q?L:T,p={o,l:L,t:T,q,w,d,x:Math.round((rn()*20.4-10.2)*4)/4,z:Math.round((-rn()*12.6-.6)*4)/4};if(Math.abs(p.x)+w/2>10.5||Math.abs(p.z)+d/2>14.2||K_.length&&![-1,1].every(a=>[-1,1].every(b=>innenK(K_,p.x+a*w/2,p.z+b*d/2,1.1))))continue;const g={...p,x:-p.x,z:-p.z};if(luft(p,g)<1.4||l.some(k=>luft(k,p)<1.4||luft(k,g)<1.4))continue;if(STRT.some(([x,z])=>luft(p,{x,z,w:.8,d:.8})<1.5||luft(g,{x,z,w:.8,d:.8})<1.5))continue;l.push(p,g);n++}return l}
 export function clubDeck(saat){sd=saat*31+7;for(let i=0;i<5;i++)rn();const mitte=rn()<.6?[{x:0,z:0,w:rn()<.5?3:1,d:0}]:[];for(const m of mitte)m.d=m.w>2?1:3;return streu([[3,1],[2.8,1],[2.6,1],[2,1],[1.3,1.3],[2.4,1],[3.2,1]].map(([l,d])=>['kiste',l,d]),5+Math.floor(rn()*2),mitte).map(({x,z,w,d})=>({x,z,w,d}))}
 // Irrgarten: 5 mal 7 Zellen. Erst alles verbinden, dann ein paar Rundwege oeffnen; Durchgaenge sind Tueren oder ganz offen
@@ -135,7 +135,7 @@ function irrgarten(){const CX=4.4,CZ=30/7,nr=(i,j)=>j*5+i,kan=[];for(let j=0;j<7
  const mitten=[];for(let j=0;j<7;j++)for(let i=0;i<5;i++)mitten.push([-11+(i+.5)*CX,-15+(j+.5)*CZ]);return{W_,mitten}}
 // Kommt man von jedem Startplatz zu jedem anderen? Sonst fliegt Deckung wieder raus
 function verbunden(l){const N=.5,X=44,Z=60,g=new Uint8Array(X*Z);for(const k of l)for(let j=Math.max(0,Math.floor((k.z-k.d/2-.45+15)/N));j<=Math.min(Z-1,Math.floor((k.z+k.d/2+.45+15)/N));j++)for(let i=Math.max(0,Math.floor((k.x-k.w/2-.45+11)/N));i<=Math.min(X-1,Math.floor((k.x+k.w/2+.45+11)/N));i++)if(Math.abs((i+.5)*N-11-k.x)<k.w/2+.42&&Math.abs((j+.5)*N-15-k.z)<k.d/2+.42)g[j*X+i]=1;
- const c=(x,z)=>Math.floor((z+15)/N)*X+Math.floor((x+11)/N),q=[c(0,12.9)];if(g[q[0]])return false;g[q[0]]=2;while(q.length){const e=q.pop(),i=e%X;for(const n of[i?e-1:-1,i<X-1?e+1:-1,e-X,e+X])if(n>=0&&n<g.length&&!g[n]){g[n]=2;q.push(n)}}return[[0,-12.9],[-8.8,-4.3],[8.8,4.3]].every(([x,z])=>g[c(x,z)]===2)}
+ const c=(x,z)=>Math.floor((z+15)/N)*X+Math.floor((x+11)/N),q=[c(0,12.9)];if(g[q[0]])return false;g[q[0]]=2;while(q.length){const e=q.pop(),i=e%X;for(const n of[i?e-1:-1,i<X-1?e+1:-1,e-X,e+X])if(n>=0&&n<g.length&&!g[n]){g[n]=2;q.push(n)}}return[[0,-12.9],[-8.8,0],[8.8,0]].every(([x,z])=>g[c(x,z)]===2)}
 // Sichtbarer Raum einer Arena: die Waende stehen ein Stueck hinter der Laufgrenze
 function arenaForm(r,KA){const X=12.6,Z=16.6,P=[];const L_=KA.map(([a,b,d])=>[a,b,d+.75]);L_.push([1,0,X],[-1,0,X],[0,1,Z],[0,-1,Z]);L_.sort((p,q)=>Math.atan2(p[1],p[0])-Math.atan2(q[1],q[0]));for(let i=0;i<L_.length;i++){const[a,b,c]=L_[i],[d,e,f]=L_[(i+1)%L_.length],D=a*e-b*d;P.push([(c*e-b*f)/D,(a*f-c*d)/D])}
  r.ecken=[0,0,0,0];r.kant=[];r.weg=[];const E=[[-X,-Z],[X,-Z],[X,Z],[-X,Z]];E.forEach((e,i)=>{const p=P.filter(q=>Math.sign(q[0])===Math.sign(e[0])&&Math.sign(q[1])===Math.sign(e[1])&&hyp(q[0]-e[0],q[1]-e[1])>.05&&!(Math.abs(q[0]-e[0])<.01&&Math.abs(q[1]-e[1])<.01));if(p.length<2)return;p.sort((a,b)=>Math.abs(b[1]-e[1])-Math.abs(a[1]-e[1])||Math.abs(a[0]-e[0])-Math.abs(b[0]-e[0]));r.ecken[i]={p,a:Math.abs(p[p.length-1][0]-e[0]),b:Math.abs(p[0][1]-e[1])};for(let k=1;k<p.length;k++){r.kant.push([...p[k-1],...p[k]]);r.weg.push([e,p[k-1],p[k]])}});r.eigen=r.kant.map(k=>wandK(...k))}
