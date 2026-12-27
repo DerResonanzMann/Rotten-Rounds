@@ -1,5 +1,5 @@
 // Konto: Name und Passwort, Fortschritt liegt online und kommt auf jedem Geraet wieder. Das Passwort verlaesst den Browser nur gehasht.
-import*as On from'./online.js?v=254cfb39';
+import*as On from'./online.js?v=f9780450';
 const LS='sr-konto';let K=null,O,P,laeuft=null,T=0;try{K=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 export const da=()=>K&&!K.raus?K.name:'',raus=()=>!!K?.raus,letzte=()=>K?.name||'';export let lage='';
 const merkK=()=>{try{K?localStorage.setItem(LS,JSON.stringify(K)):localStorage.removeItem(LS)}catch{}};
@@ -20,14 +20,14 @@ function setze(s){for(const k in P)delete P[k];Object.assign(P,s.profil);P.onlin
 // ---------- Abgleich
 export function sync(){return laeuft??=(async()=>{if(!K||K.raus||!P)return false;try{for(let v=0;v<3;v++){const l=stand(),t=JSON.stringify(l),neu=hash(t)!==K.h,r=await On.konto('stand',{p_ver:K.ver,p_stand:neu?l:null});
   if(!r?.ok){if(r?.grund==='keins'){K=null;merkK();lage='';O.weg()}else if(r?.grund==='geraet'){K.raus=1;merkK();lage='raus';O.weg()}else lage='fehler';return false}
-  if(r.stand){if(O.imSpiel())return false;const jetzt=stand(),neu=hash(JSON.stringify(jetzt))!==K.h,z=neu?zusammen(jetzt,r.stand,'a'):r.stand;setze(z);K.ver=r.ver;K.h=neu?'':hash(JSON.stringify(stand()));merkK();O.neu();if(!neu){lage='gut';return true}continue}
+  if(r.stand){if(O.imSpiel())return false;const jetzt=stand(),fest=r.stand.fest&&r.stand.fest!==K.fest,neu=!fest&&hash(JSON.stringify(jetzt))!==K.h,z=neu?zusammen(jetzt,r.stand,'a'):r.stand;setze(z);if(fest)K.fest=r.stand.fest;K.ver=r.ver;K.h=neu?'':hash(JSON.stringify(stand()));merkK();O.neu();if(!neu){lage='gut';return true}continue}
   K.ver=r.ver;if(neu)K.h=hash(t);merkK();lage='gut';return true}return true}catch{lage='fehler';return false}})().finally(()=>{laeuft=null})}
 export function bald(){T||=setTimeout(()=>{T=0;sync()},O?.imSpiel()?45000:4000)}
 export async function registriere(name,pw){name=putzN(name);if(name.length<3)return'kurz';if(pw.length<6)return'passkurz';try{const salz=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),k=await schluessel(salz,pw);P.online=1;O.setzName(name);O.sichern();const l=stand(),r=await On.konto('neu',{p_name:name,p_salz:salz,p_pass:k,p_stand:l});if(!r?.ok)return r?.grund||'netz';K={name,ver:r.ver,h:hash(JSON.stringify(l))};merkK();lage='gut';return'ok'}catch{return'netz'}}
 // Anmelden: Der Fortschritt vom Geraet und der vom Konto werden zusammengelegt, danach startet die Seite neu
 export async function melde(name,pw){name=putzN(name);if(name.length<3||pw.length<6)return'falsch';try{const salz=await On.salz(klein(name));if(!salz)return'falsch';const r=await On.kontoAn(klein(name),await schluessel(salz,pw));if(!r?.ok)return r?.grund||'netz';
-  const l=stand(),fremd=K&&On.code()!==r.code,frisch=!(P.st?.spiele>0)&&!(P.stufe>0)&&!(P.marken>0),z=fremd||frisch?r.stand:zusammen(l,r.stand,'b');
-  if(!K&&P.online===1&&On.code()!==r.code)await On.loeschen().catch(()=>{});setze(z);P.offenW=Object.keys(P.best||{});P.fneu=1;O.sichern();O.setzName(putzN(r.name)||name);K={name:putzN(r.name)||name,ver:r.ver,h:''};merkK();On.wechsle(r.code,r.geheim);neustart();return'ok'}catch{return'netz'}}
+  const l=stand(),fremd=K&&On.code()!==r.code,frisch=!(P.st?.spiele>0)&&!(P.stufe>0)&&!(P.marken>0),z=fremd||frisch||r.stand?.fest&&K?.fest!==r.stand.fest&&K?r.stand:zusammen(l,r.stand,'b');
+  if(!K&&P.online===1&&On.code()!==r.code)await On.loeschen().catch(()=>{});setze(z);P.offenW=Object.keys(P.best||{});P.fneu=1;O.sichern();O.setzName(putzN(r.name)||name);K={name:putzN(r.name)||name,ver:r.ver,h:'',fest:r.stand?.fest};merkK();On.wechsle(r.code,r.geheim);neustart();return'ok'}catch{return'netz'}}
 const neustart=()=>{Storage.prototype.setItem=()=>{};location.reload()};
 // Umbenennen gilt fuer das Konto: Mit dem neuen Namen meldet man sich dann auch an
 export async function nenne(name){name=putzN(name);if(name.length<3)return'kurz';if(name===K.name)return'ok';try{const r=await On.konto('name',{p_name:name});if(!r?.ok)return r?.grund||'netz';K.name=putzN(r.name)||name;K.nt=Date.now();merkK();O.setzName(K.name);return'ok'}catch{return'netz'}}
