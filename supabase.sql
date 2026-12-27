@@ -275,3 +275,50 @@ begin
   select coalesce(jsonb_agg(jsonb_build_object('von', w.von, 'name', q.name, 'raum', w.raum)), '[]') into r from weg w join public.sr_spieler q on q.code = w.von;
   return jsonb_build_object('ok', true, 'post', r, 'name', v);
 end $$;
+
+-- Admin: Aenderungen in der Tabelle sr_spieler (lv, pr, name) gelten auch im Spiel. fest = Zeitpunkt der letzten Aenderung von Hand,
+-- bis das Geraet des Spielers sie uebernommen hat.
+alter table public.sr_spieler add column if not exists fest text;
+
+create or replace function public.sr_vonhand() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if coalesce(current_setting('sr.spiel', true), '') <> '1' and (new.lv, new.pr) is distinct from (old.lv, old.pr) then
+    new.lv := least(greatest(new.lv, 0), 1000); new.pr := least(greatest(new.pr, 0), 999);
+    new.fest := floor(extract(epoch from clock_timestamp()) * 1000)::bigint::text;
+  end if;
+  if new.name is distinct from old.name then update public.sr_konto set name = lower(trim(new.name)) where code = new.code and name <> lower(trim(new.name)); end if;
+  return new;
+end $$;
+drop trigger if exists sr_vonhand on public.sr_spieler;
+create trigger sr_vonhand before update on public.sr_spieler for each row execute function public.sr_vonhand();
+
+create or replace function public.sr_melden(p_code text, p_geheim text, p_name text, p_lv int, p_pr int, p_ou text, p_st jsonb, p_raum text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare s jsonb := '{}'; k text; r jsonb; v text := trim(left(regexp_replace(coalesce(p_name, ''), '[^][[:alnum:] _(){}.,!?+*#=~^|/:;@%-]', '', 'g'), 25)); q public.sr_spieler; warte boolean;
+begin
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object('ok', false); end if;
+  foreach k in array array['spiele','toete','boss','mission','runde','punkte','sek','duell','duells','treffer'] loop
+    if jsonb_typeof(p_st -> k) = 'number' then s := s || jsonb_build_object(k, least(greatest(floor((p_st ->> k)::numeric), 0), 2000000000)); end if;
+  end loop;
+  -- Jeder Name nur einmal: Mit Konto gilt der Kontoname, sonst ein freier Name oder ein Ersatz
+  if exists (select 1 from public.sr_konto where code = p_code) then select name into v from public.sr_spieler where code = p_code;
+  elsif lower(v) in ('', 'raver') or exists (select 1 from public.sr_konto where name = lower(v)) or exists (select 1 from public.sr_spieler where lower(name) = lower(v) and code <> p_code) then v := 'Raver-' || left(p_code, 4); end if;
+  select * into q from public.sr_spieler where code = p_code for update;
+  -- Level von Hand gesetzt und noch nicht beim Spieler angekommen: dann bleibt es so stehen
+  warte := q.fest is not null and coalesce(p_st ->> 'fest', '') <> q.fest;
+  perform set_config('sr.spiel', '1', true);
+  update public.sr_spieler set
+    name = v,
+    lv = case when warte then lv else least(greatest(coalesce(p_lv, 0), 0), 1000) end, pr = case when warte then pr else least(greatest(coalesce(p_pr, 0), 0), 999) end,
+    ou = left(regexp_replace(coalesce(p_ou, ''), '[^0-9a-z]', '', 'g'), 24), st = s,
+    raum = left(regexp_replace(coalesce(p_raum, ''), '[^A-Z0-9]', '', 'g'), 5), gesehen = now()
+  where code = p_code;
+  perform set_config('sr.spiel', '', true);
+  delete from public.sr_post where zeit < now() - interval '5 minutes';
+  with weg as (delete from public.sr_post where an = p_code returning von, raum)
+  select coalesce(jsonb_agg(jsonb_build_object('von', w.von, 'name', q2.name, 'raum', w.raum)), '[]') into r from weg w join public.sr_spieler q2 on q2.code = w.von;
+  return jsonb_build_object('ok', true, 'post', r, 'name', v) || case when warte then jsonb_build_object('fest', jsonb_build_object('t', q.fest, 'lv', q.lv, 'pr', q.pr)) else '{}'::jsonb end;
+end $$;
+
+revoke all on function public.sr_vonhand() from public, anon, authenticated;

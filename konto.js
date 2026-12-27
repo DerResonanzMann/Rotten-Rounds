@@ -1,5 +1,5 @@
 // Konto: Name und Passwort, Fortschritt liegt online und kommt auf jedem Geraet wieder. Das Passwort verlaesst den Browser nur gehasht.
-import*as On from'./online.js?v=f9780450';
+import*as On from'./online.js?v=88d3ad90';
 const LS='sr-konto';let K=null,O,P,laeuft=null,T=0;try{K=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 export const da=()=>K&&!K.raus?K.name:'',raus=()=>!!K?.raus,letzte=()=>K?.name||'';export let lage='';
 const merkK=()=>{try{K?localStorage.setItem(LS,JSON.stringify(K)):localStorage.removeItem(LS)}catch{}};
@@ -14,7 +14,7 @@ export function mische(a,b,vor='a'){if(a===undefined||a===null)return b;if(b===u
  if(Array.isArray(a)&&Array.isArray(b)){if(a.length&&b.length&&zahlL(a)&&zahlL(b)){for(let i=0;i<Math.max(a.length,b.length);i++)if((a[i]||0)!==(b[i]||0))return(a[i]||0)>(b[i]||0)?a:b;return a}const g=new Set(),k=v=>obj(v)&&v.code?v.code:JSON.stringify(v);return[...a,...b].filter(v=>!g.has(k(v))&&g.add(k(v)))}
  if(obj(a)&&obj(b)){const o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))o[k]=mische(a[k],b[k],vor);return o}return vor==='a'?a:b}
 const rang=p=>[p.pr||0,p.stufe||0,p.xp||0],hoeher=(a,b)=>{const x=rang(a),y=rang(b);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]>y[i];return true};
-export function mischeP(a,b,vor){const o=mische(a,b,vor),h=hoeher(a,b)?a:b;for(const k of['pr','stufe','xp','vt'])if(h[k]!==undefined)o[k]=h[k];o.tag=!a.tag?b.tag:!b.tag?a.tag:a.tag.d===b.tag.d?((a.tag.f||[]).filter(Boolean).length>=(b.tag.f||[]).filter(Boolean).length?a.tag:b.tag):a.tag.d>b.tag.d?a.tag:b.tag;return o}
+export function mischeP(a,b,vor){const o=mische(a,b,vor),fa=a.fest||'',fb=b.fest||'',h=fa!==fb?fa>fb?a:b:hoeher(a,b)?a:b;if(fa||fb)o.fest=fa>fb?fa:fb;for(const k of['pr','stufe','xp','vt'])if(h[k]!==undefined)o[k]=h[k];o.tag=!a.tag?b.tag:!b.tag?a.tag:a.tag.d===b.tag.d?((a.tag.f||[]).filter(Boolean).length>=(b.tag.f||[]).filter(Boolean).length?a.tag:b.tag):a.tag.d>b.tag.d?a.tag:b.tag;return o}
 const zusammen=(l,s,vor)=>({profil:mischeP(l.profil,s.profil||{},vor),rek:mische(l.rek,s.rek||{},vor)});
 function setze(s){for(const k in P)delete P[k];Object.assign(P,s.profil);P.online=1;O.setzRek(s.rek||{});O.sichern()}
 // ---------- Abgleich

@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.82.3';
-export const NEU=[{v:'0.82.3',d:'27.12.2026',neu:[],
+export const VERSION='0.82.4';
+export const NEU=[{v:'0.82.4',d:'27.12.2026',neu:[],
+besser:[['Setzt der Betreiber dein Level oder Prestige in der Datenbank, gilt das jetzt auch im Spiel','If the operator sets your level or prestige in the database, it now applies in the game too']],fix:[]},
+{v:'0.82.3',d:'27.12.2026',neu:[],
 besser:[['Wird dein Profil vom Betreiber zurückgesetzt oder repariert, übernimmt das Spiel diesen Stand','If the operator resets or repairs your profile, the game takes over that state']],fix:[]},
 {v:'0.82.2',d:'27.12.2026',neu:[],besser:[],
 fix:[['Nach einem Update musst du nicht mehr zweimal auf „Tippen zum Starten“ tippen','After an update you no longer have to tap “Tap to start” twice']]},
