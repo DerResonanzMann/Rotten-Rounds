@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=e74bada1';
-import*as K from'./karte.js?v=e74bada1';
-import*as Wa from'./waffen.js?v=e74bada1';
+import{E,spieler}from'./logik.js?v=31038b2f';
+import*as K from'./karte.js?v=31038b2f';
+import*as Wa from'./waffen.js?v=31038b2f';import*as Geh from'./geheim.js';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -20,7 +20,7 @@ export function verb(A,i,id){const q=A?.p[i];if(!q)return'';const t=traegt(A,id)
 export function punkte(A,id){if(TRAG.has(A.art)){if(A.art==='zgen'&&A.n>=A.z-1)return[A.p[0]];const t=traegt(A,id)>=0;return A.p.filter(q=>t?!q.k&&(q.f<1||A.art==='zgen'):q.k&&q.f<1&&!q.w)}
  if(A.art==='zsammel'){const l=A.p.filter(q=>q.k&&q.f<1);return l.length?l:A.p.filter(q=>!q.k&&q.f<1)}return null}
 const fest=(s,arten,n,ab,min=0,max=60)=>{const da=K.MISO.filter(o=>arten.includes(o.art)&&s.z.da.has(o.r)),l=da.map(o=>[s.rnd(),o]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]).filter(o=>{const d=hyp(o.sx-s.h.x,o.sz-s.h.z);return d>=min&&d<=max});for(const k of[1,.7,.45]){const p=[];for(const o of l)if(p.length<n&&p.every(q=>hyp(q.x-o.sx,q.z-o.sz)>ab*k))p.push({x:o.sx,z:o.sz,f:0});if(p.length>=n)return p}return null};
-export function druecke(s,i,id=s.ichId||'host'){const A=s.auftrag,q=A?.p[i],v=verb(A,i,id);if(!v||v==='leer')return false;
+export function druecke(s,i,id=s.ichId||'host'){if(i>=Geh.NR){Geh.druecke(s,i-Geh.NR);return true}const A=s.auftrag,q=A?.p[i],v=verb(A,i,id);if(!v||v==='leer')return false;
  if(v==='nimm')q.w=id;else if(v==='einbau'||v==='tank'){const t=A.p[traegt(A,id)];if(t){t.f=1;t.w='';t.x=q.x;t.z=q.z}if(v==='einbau')q.f=1;if(A.art!=='zsammel')A.n++}else if(v==='start'){A.n=A.z;A.t=Math.max(A.t,26)}
  else if(A.art==='kdoppel')q.t=5;else if(A.art==='zhalten'){A.n=1;A.t=Math.max(A.t,30)}else{q.f=1;A.n++}
  A.los=1;E(s,'drueck',{x:q.x,z:q.z,a:A.art,f:q.f,v});if(q.f>=1&&!q.k)E(s,'punkt',{x:q.x,z:q.z});return true}

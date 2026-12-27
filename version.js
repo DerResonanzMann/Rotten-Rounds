@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.72.0';
-export const NEU=[{v:'0.72.0',d:'27.12.2026',neu:[
+export const VERSION='0.74.0';
+export const NEU=[{v:'0.74.0',d:'27.12.2026',neu:[
+ ['Jede Zombie-Karte hat jetzt ein großes Geheimnis: Nach dem Strom flackert irgendwo blaues Licht. Fünf Schritte führen zu einem eigenen Endboss','Every zombie map now has a big secret: once the power is on, blue light flickers somewhere. Five steps lead to its own final boss'],
+ ['Belohnung für alle im Team: alle Perks, jede Waffe eine Stufe höher, 5.000 Punkte und bis zu 150 Marken','Reward for the whole team: all perks, every gun one level up, 5,000 points and up to 150 tokens'],
+ ['Zwei neue Lackierungen, die es nur für Geheimnisse gibt, dazu acht neue Erfolge','Two new skins you can only get from secrets, plus eight new achievements']],
+besser:[],fix:[['Warnkreise am Boden sind jetzt zu sehen: Du erkennst, wo ein Boss landet oder zuschlägt, wo Granaten hochgehen und wie weit ein Missionskreis reicht','Warning circles on the ground are now visible: you can see where a boss lands or strikes, where grenades go off and how far a mission circle reaches']]},
+{v:'0.73.0',d:'27.12.2026',neu:[
+ ['Jeden Tag drei Aufgaben mit Marken und Erfahrung, dazu ein Bonus für alle drei. Er wächst, wenn du mehrere Tage in Folge alles schaffst. Zu finden unter Erfolge','Three daily tasks with tokens and XP, plus a bonus for all three that grows with your streak. Find them under Achievements'],
+ ['Die Tour geht jetzt auch online: gemeinsam durch alle vier Clubs, ohne Pause dazwischen','The Tour now works online: play through all four clubs together without a break'],
+ ['Übungsrunde unter „Spielen“: Laufen, Schießen, Türen, Strom, Perks und Overdrive Schritt für Schritt','Training under “Play”: moving, shooting, doors, power, perks and Overdrive step by step']],
+besser:[],fix:[]},
+{v:'0.72.0',d:'27.12.2026',neu:[
  ['215 Erfolge mit 865 Stufen: für jede Waffe, jeden Boss, jede Karte, jede Mission, jedes Power-up und jede Fähigkeit','215 achievements with 865 tiers: for every gun, boss, map, mission, power-up and ability'],
  ['Schaffst du einen Erfolg oder eine Stufe, erscheint sofort ein kleines Fenster oben rechts','When you complete an achievement or tier, a small window pops up at the top right right away']],
 besser:[['Lobby: Die Karten stehen direkt unter dem Modus','Lobby: maps are right below the mode']],

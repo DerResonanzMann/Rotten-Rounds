@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=e74bada1';
-import*as K from'./karte.js?v=e74bada1';
-import*as Wa from'./waffen.js?v=e74bada1';
-import*as Mo from'./mods.js?v=e74bada1';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=e74bada1';
+import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=31038b2f';
+import*as K from'./karte.js?v=31038b2f';
+import*as Wa from'./waffen.js?v=31038b2f';
+import*as Mo from'./mods.js?v=31038b2f';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=31038b2f';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);

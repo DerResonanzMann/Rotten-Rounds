@@ -1,8 +1,8 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=e74bada1';
-import{umriss,kurz,wandK,weg}from'./form.js?v=e74bada1';
-import{PERK}from'./waffen.js?v=e74bada1';
+import*as K from'./karte.js?v=31038b2f';
+import{umriss,kurz,wandK,weg}from'./form.js?v=31038b2f';
+import{PERK}from'./waffen.js?v=31038b2f';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
