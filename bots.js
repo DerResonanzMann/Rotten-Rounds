@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=cc5d345d';
-import*as K from'./karte.js?v=cc5d345d';
-import*as Wa from'./waffen.js?v=cc5d345d';
-import*as Mo from'./mods.js?v=cc5d345d';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=cc5d345d';
+import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=b4c63cc3';
+import*as K from'./karte.js?v=b4c63cc3';
+import*as Wa from'./waffen.js?v=b4c63cc3';
+import*as Mo from'./mods.js?v=b4c63cc3';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=b4c63cc3';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2,smg:3,schrot:3,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -13,20 +13,27 @@ export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.ve
 const sag=(s,m,k)=>{if(m.sagT>0)return;m.sagT=9+s.rnd()*12;E(s,'botSagt',{x:m.x,z:m.z,k})};
 const tempoLade=m=>m.perk.mate?.5:1;
 function wechsel(m,i){if(m.wi_===i)return;m.l[m.wi_].mag=m.mag;m.wi_=i;m.w=m.l[i];m.mag=m.w.mag;m.lad=0;m.cd=.35}
+// Tueren: 0 = duerfen sie kaufen, 1 = nur mit deinem Ja, 2 = gar nicht
+export const REGEL={tuer:0};
+function darfTuer(s,m,i){if(REGEL.tuer===2)return false;if(!REGEL.tuer)return true;if((s.tuerJa?.[i]||0)>s.zeit)return true;if(!s.frage&&(s.tuerNein?.[i]||0)<s.zeit&&(s.frageT||0)<s.zeit){s.frage={i,name:m.name,bis:s.zeit+14};E(s,'botFragt',{x:m.x,z:m.z,i,name:m.name})}return false}
+export function antwort(s,ja){const f=s.frage;if(!f)return;s.frage=null;s.frageT=s.zeit+(ja?3:20);if(ja)(s.tuerJa??={})[f.i]=s.zeit+60;else(s.tuerNein??={})[f.i]=s.zeit+100}
 // Was lohnt sich als Naechstes? Liefert Station oder Tuer, die bezahlbar und erreichbar ist
 function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.runde,rest=m.l.reduce((a,w)=>a+(w.id==='pistole'?0:w.res),0),dazu=(q,g)=>{const p={x:q.x,z:q.z};l.push([g-hyp(p.x-m.x,p.z-m.z)*.06,q])};
- if(!Z.strom){const q=Wa.STATION.find(q=>q.art==='strom');if(Z.da.has(q.r))dazu(q,7)}
+ // Strom ist Sache der Menschen. Erst wenn laenger niemand hingeht, machen es die Bots
+ if(!Z.strom){const q=Wa.STATION.find(q=>q.art==='strom');if(Z.da.has(q.r)){Z.stT??=s.zeit;if(Z.runde>=4&&s.zeit-Z.stT>120)dazu(q,7)}}
  for(const q of Wa.STATION){if(!Z.da.has(q.r)||q.e&&!Z.strom||!Wa.da_(s,q))continue;
   if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da){const p=Wa.WAFFE[q.id].preis/2;if(m.geld>=p&&da.res<Wa.WAFFE[q.id].res*.2)dazu(q,8)}else if(m.geld>=Wa.WAFFE[q.id].preis&&(STUFE[q.id]>beste||m.l.length<2||rest<20&&STUFE[q.id]>=2))dazu(q,5+(STUFE[q.id]-beste)*.8)}
   if(q.art==='perk'&&!m.perk[q.id]&&q.id!=='tasche'&&m.geld>=Wa.PERK[q.id].preis)dazu(q,q.id==='tonic'?6.5:5);
   if(q.art==='verst'&&m.w.id!=='pistole'&&(m.w.up<5&&m.geld>=Mo.vPreis(m.w)+400||(m.w.mods.length<2&&m.geld>=Mo.MPREIS+400)))dazu(q,7);if(q.art==='platte'&&m.pz+m.plI<3&&m.geld>=1200&&r>2)dazu(q,4.5);
+  if(q.art==='turm'&&!m.bau&&r>3&&s.turm.length<1&&m.geld>=Wa.PREIS.turm+900)dazu(q,6.6);if(q.art==='minen'&&!m.bau&&r>3&&s.minen.length<3&&m.geld>=Wa.PREIS.minen+900)dazu(q,6);
   if(q.art==='kiste'&&!s.kiste&&m.geld>=Wa.PREIS.kiste+400&&beste<6)dazu(q,3.6)}
- K.TUER.forEach((t,i)=>{if(K.offen(s,i)||t.e&&!Z.strom||!Z.da.has(t.a)&&!Z.da.has(t.b))return;if(m.geld>=t.preis+(beste>2?0:900)&&r>1&&Z.da.size<3+r*.9)dazu({art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis},3.2+m.fleiss*1.5)});
+ K.TUER.forEach((t,i)=>{if(K.offen(s,i)||t.e&&!Z.strom||!Z.da.has(t.a)&&!Z.da.has(t.b))return;if(m.geld>=t.preis+(beste>2?0:900)&&r>1&&Z.da.size<3+r*.9&&darfTuer(s,m,i))dazu({art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis},(s.tuerJa?.[i]||0)>s.zeit?12:3.2+m.fleiss*1.5)});
  l.sort((a,b)=>b[0]-a[0]);return l[0]&&l[0][0]>1?l[0][1]:null}
 function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m.l.push(w);else{let b=1;for(let i=1;i<m.l.length;i++)if(wert(m.l[i])<wert(m.l[b]))b=i;m.l[b]=w;if(m.wi_===b)m.wi_=0;m.w=m.l[m.wi_]}wechsel(m,m.l.indexOf(w));m.w=w;m.mag=w.mag;m.wi_=m.l.indexOf(w)};
- const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.WAFFE[q.id].preis/2:Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:0;if(m.geld<p)return;m.geld-=p;
- if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte')m.plI++;if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=Mo.MK.filter(k=>!w.mods.includes(k));w.mods.push(l[Math.floor(s.rnd()*l.length)])}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));nimm(l[Math.floor(s.rnd()*l.length)])}
+ const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.WAFFE[q.id].preis/2:Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(m.geld<p||q.art==='tuer'&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
+ if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte')m.plI++;if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=Mo.MK.filter(k=>!w.mods.includes(k));w.mods.push(l[Math.floor(s.rnd()*l.length)])}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));nimm(l[Math.floor(s.rnd()*l.length)])}
  E(s,'botKauft',{x:q.x,z:q.z,art_:q.art})}
+const A_mis=s=>s.auftrag?.art==='zboeller';
 function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
 function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).length,nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
  if(ZO){if(!nah)m.blut=(m.blut??Wa.BLUT)-dt;if(m.blut<=0&&!m.geist){m.geist=1;m.gr=s.z.runde;E(s,'botGeist',{name:m.name})}if(m.geist){m.hilfe=0;if(s.z.runde!==m.gr){const g=Math.floor(m.geld/20)*10,alt=m.max-(m.perk.tonic?3:0);neu(m,s);m.geld=g;m.max=alt;m.geist=0;m.gr=m.blut=undefined;m.unten=false;m.hp=m.max;m.x=s.h.x+.6;m.z=s.h.z;Wa.drueck(s,m,.42);m.schutz=3}return}}
@@ -38,6 +45,8 @@ function plane(s,m,alle,bots){const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>
  const A=s.auftrag;if(A){const q=platzFuer(s,m,bots);if(q&&(A.pf||traegt(A,Object.keys(s.bots).find(k=>s.bots[k]===m))>=0||A.art[0]==='k'||m.fleiss>.45||A.t<A.d*.75)){if(m.misA!==A.art){m.misA=A.art;m.sagT=0;sag(s,m,'mission')}const w=(q.platz||0)*2.1+m.mut*3;return{art:'mission',dr:DRUCK.has(A.art)?A.p.indexOf(q):-1,x:q.x+(q.nah?Math.sin(w)*q.nah*.75:0),z:q.z+(q.nah?Math.cos(w)*q.nah*.75:0),fest:1}}}else m.misA='';
  for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
  const ruhig=s.z.pause>0||nahG<(m.geld>7000?14:m.geld>3500?8:m.geld>1800?6:4);if(ruhig){if(m.ziel?.art==='kauf'&&!m.ziel.fertig&&m.geld>=(m.ziel.p||0))return m.ziel;const q=einkauf(s,m);if(q&&!bots.some(b=>b!==m&&b.ziel?.art==='kauf'&&b.ziel.st.id===q.id&&(q.art==='tuer'||q.art==='strom')))return{art:'kauf',st:q,x:q.x,z:q.z}}
+ // Geschuetz oder Minen dahin, wo Zombies hereinkommen, nahe bei einem Menschen
+ if(m.bau&&(ruhig||nahG<4)){if(m.ziel?.art==='bau'&&m.ziel.n===m.bau.n)return m.ziel;let b=null,g=1e9;const o=alle.find(q=>!q.bot&&!q.unten&&!q.geist)||m;K.EIN.forEach((e,i)=>{if(e.nx===undefined||!s.z.da.has(e.r)||Wa.zuF(s,i))return;const f=m.bau.art==='turm'?4.2:1.7,x=e.x+e.nx*f,z=e.z+e.nz*f,w=hyp(x-o.x,z-o.z)+hyp(x-m.x,z-m.z)*.4;if(w<g&&K.frei(s,x,z)&&!s.minen.some(q=>hyp(q.x-x,q.z-z)<2.2)&&!s.turm.some(q=>hyp(q.x-x,q.z-z)<5)){g=w;b={art:'bau',n:m.bau.n,x,z,w:Math.atan2(-e.nx,-e.nz)}}});if(b)return b}
  if(ruhig){let b=null,g=13;K.EIN.forEach((e,i)=>{if(e.art!=='fenster'&&e.art!=='loch'||s.z.bretter[i]>3||!s.z.da.has(e.r))return;const x=e.x+e.nx*.9,z=e.z+e.nz*.9,w=hyp(x-m.x,z-m.z)*(1.4-m.fleiss*.6)+(bots.some(b=>b!==m&&b.ziel?.i===i)?9:0);if(w<g){g=w;b={art:'brett',i,x,z,fest:1}}});if(b)return b}
  // Eigene Stellung in einem offenen Bereich, nicht am Rockzipfel. Spaet im Spiel rueckt man zusammen.
  if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const weit=clamp(26-s.z.runde,12,24),p=alle.filter(q=>q!==m&&!q.unten),t=p[Math.floor(s.rnd()*p.length)]||s.h;let b=null,g=-1e9;for(let i=0;i<10;i++){const[x,z]=K.ort(s,1,40,.5),d=hyp(x-t.x,z-t.z),n=Math.min(...p.map(q=>hyp(q.x-x,q.z-z)),30),w=-Math.max(0,d-weit)*2+Math.min(n,7)-hyp(x-m.x,z-m.z)*.15+s.rnd()*3;if(w>g){g=w;b={art:'ecke',x,z,t:7+s.rnd()*14}}}return b}
@@ -56,6 +65,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
   if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=Wa.sicht(s,m,q0)&&d<7?0:K.feld(s,[q0])}if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.45){m.wpT=.22;const w=m.feld?Wa.wegBreit(s,m,m.feld):null;if(!w||!m.wp||hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5||m.feld[K.zelle(...w)]<m.feld[K.zelle(...m.wp)]||(m.wpA=(m.wpA||0)+1)>4){m.wp=w;m.wpA=0}}const w=m.feld?m.wp:null;if(w){const e=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/e;gz=(w[1]-m.z)/e}else if(m.feld===0){gx=dx/d;gz=dz/d}else if(m.feld&&d<2.5){gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
   else if(Q.art==='kauf'){m.rast+=dt;if(m.rast>.45){m.rast=0;kaufe(s,m,Q.st);Q.fertig=1;m.ziel=null;m.zT=.3+s.rnd()*.5}}
   else if(Q.art==='mission'&&Q.dr>=0){const A=s.auftrag,q=A?.p[Q.dr];const vb=verb(A,Q.dr,k);if((m.drT=(m.drT||0)+dt)>.5&&q&&vb&&vb!=='leer'){const o=A.p[1-Q.dr],los=A.art!=='kdoppel'||!(q.t>1)&&(o.t>0||!alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<3)&&bots.some(p=>p!==m&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<1.6));if(los){m.drT=0;druecke(s,Q.dr,k);m.zT=Math.min(m.zT,.15)}}}
+  else if(Q.art==='bau'){if(m.bau&&(m.bT=(m.bT||0)+dt)>.5){m.bT=0;Wa.baue(s,m.bau.art,m.x,m.z,Q.w);if(--m.bau.n<1)m.bau=null;m.ziel=null;m.zT=0}}
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}
   else if(Q.art==='ecke'){// nicht herumstehen wie eine Statue: umsehen, kleine Schritte
    if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4}gx=m.tx||0;gz=m.tz||0}}
@@ -72,10 +82,13 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  else if(m.mag<Wa.magGr(m.w)*.4&&dz_>8&&m.lad<=0&&(m.w.res>0||m.w.id==='pistole'))m.lad=A.lade*tempoLade(m);
  if(ZO&&dz_>4&&m.lad<=0&&m.cd<=0){let i=-1,g=wert(m.w);m.l.forEach((w,j)=>{if(j!==m.wi_&&w.mag+w.res>0&&wert(w)>g){g=wert(w);i=j}});if(i>=0)wechsel(m,i)}
  if(z!==m.zE){m.zE=z;m.reak=.14+s.rnd()*.24*(1.4-m.mut)}m.reak-=dt;m.zitt=(m.zitt||0)+dt*(2+m.mut*2);const im=z&&dz_<A.w,soll=im?Math.atan2(z.x+(z.vx||0)*.05-m.x,z.z+(z.vz||0)*.05-m.z)+Math.sin(m.zitt)*.05*(1.3-m.mut):hyp(m.vx,m.vz)>.9?Math.atan2(m.vx,m.vz):Q?.art==='ecke'&&m.um!==undefined?m.um:m.blick;{const q=dreh(soll,m.blick),v_=Math.abs(q)<.015?0:clamp(q*(im?9:4),-(im?8:4),im?8:4);m.bv=(m.bv||0)+(v_-(m.bv||0))*Math.min(1,dt*18);m.blick+=m.bv*dt}
- if(ZO&&z&&nah>=5&&m.gran>0&&dz_>2.4&&(m.gT=(m.gT||0)-dt)<=0){m.gT=6+s.rnd()*6;m.gran--;s.wurf.push({x0:m.x,z0:m.z,x:z.x,z:z.z,t:0,von:m})}
- if(im&&m.reak<=0&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.22&&Wa.sicht(s,m,z)){m.cd=A.t*(m.perk.doppel?1/1.45:1)*(s.macht?.tempo>0?1/1.6:1)*(1+(A.t<.15&&m.mag%7===0?3:.12));if(!(s.macht?.endlos>0))m.mag--;m.n++;m.wi=m.blick;Wa.feuer(s,m.x,m.z,m.blick,m.w,false,.04);
+ // Granate: nur in einen Pulk, nie zwei Bots zugleich, und eine bleibt meist fuer den Notfall
+ if(ZO){if(m.grR!==s.z.runde){m.grR=s.z.runde;m.gran=Math.min(4,m.gran+1)}
+  if(m.gran>0&&(m.gT=(m.gT||0)-dt)<=0&&!(s.botG>s.zeit)&&m.lad<=0){m.gT=.35;let bn=0,bz=null;for(const e of s.g){if(e.hp<=0||e.zust==='reiss'||!m.siehtN?.has(e.id))continue;const d=hyp(e.x-m.x,e.z-m.z);if(d<3.2||d>10)continue;let n=0;for(const o of s.g)if(o.hp>0&&hyp(o.x-e.x,o.z-e.z)<2.9)n+=o.art==='boss'?4:o.art==='zfett'||o.art==='zpanzer'?2:1;if(n>bn){bn=n;bz=e}}
+   const not=nah>=5||m.hp<=2&&nah>2;if(bz&&bn>=(not?3:m.gran>1||A_mis(s)?5:7)){m.gT=8+s.rnd()*6;s.botG=s.zeit+3.5;m.gran--;const x=bz.x+(bz.vx||0)*.3,z_=bz.z+(bz.vz||0)*.3;s.wurf.push({x0:m.x,z0:m.z,x,z:z_,t:0,von:m});m.gLetzt=[(m.gLetzt?.[0]||0)+1,+x.toFixed(1),+z_.toFixed(1)];E(s,'botWurf',{x:m.x,z:m.z})}}}
+ if(im&&m.reak<=0&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.22&&Wa.sicht(s,m,z)){m.cd=A.t*(m.perk.doppel?1/1.45:1)*(s.macht?.tempo>0?1/1.6:1)*(1+(A.t<.15&&m.mag%7===0?3:.12));if(!(s.macht?.endlos>0))m.mag--;m.n++;s.wer=m;m.wi=m.blick;Wa.feuer(s,m.x,m.z,m.blick,m.w,false,.04);
   const l=[z];if(A.durch||A.typ==='flamme')for(const e of s.g)if(e!==z&&e.hp>0&&l.length<=A.durch+Math.min(3,m.w.up)){const w=Math.atan2(e.x-m.x,e.z-m.z);if(Math.abs(dreh(w,m.blick))<.09&&hyp(e.x-m.x,e.z-m.z)<A.w)l.push(e)}
-  if(ZO)Mo.treff(s,m.w,z,m);const g=s.geld,pu=s.punkte;for(const e of l){const hp=e.hp;schaden(s,e,(A.dmg*(A.n>1?A.n*.62:1)+(A.expl||0)*.6)*Mo.VF[m.w.up||0]*Wa.kraft(s)*.82*(s.macht?.insta>0&&e.art!=='zfett'&&e.art!=='boss'?99:1),'koop');if(ZO){verdiene(s,m,10+(e.hp<=0&&hp>0?50:0));if(e.hp<=0)m.kills++}else if(e.hp<=0&&hp>0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}if(ZO){s.geld=g;s.punkte=pu}}
+  if(ZO)Mo.treff(s,m.w,z,m);const g=s.geld,pu=s.punkte;for(const e of l){const hp=e.hp;schaden(s,e,(A.dmg*(A.n>1?A.n*.62:1)+(A.expl||0)*.6)*Mo.VF[m.w.up||0]*Wa.kraft(s)*.82*(s.macht?.insta>0&&e.art!=='zfett'&&e.art!=='boss'?99:1),'koop');if(ZO){verdiene(s,m,10+(e.hp<=0&&hp>0?50:0));if(e.hp<=0)m.kills++}else if(e.hp<=0&&hp>0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}if(ZO){s.geld=g;s.punkte=pu}s.wer=null}
  // Messer, wenn es eng wird
  if(ZO&&z&&dz_<1.35&&(m.meT=(m.meT||0)-dt)<=0){m.meT=.7;const hp=z.hp,g=s.geld,pu=s.punkte;E(s,'messer',{x:m.x,z:m.z,w:Math.atan2(z.x-m.x,z.z-m.z)});schaden(s,z,9+s.z.runde,'koop');s.geld=g;s.punkte=pu;m.mz[0]++;verdiene(s,m,10+(z.hp<=0&&hp>0?100:0))}
  if(ZO&&m.plI>0&&m.pz<3&&nah<2&&(m.plT+=dt)>1.6){m.plT=0;m.plI--;m.pz++}

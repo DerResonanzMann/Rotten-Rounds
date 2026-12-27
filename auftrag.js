@@ -1,10 +1,10 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=cc5d345d';
-import*as K from'./karte.js?v=cc5d345d';
-import*as Wa from'./waffen.js?v=cc5d345d';
+import{E,spieler}from'./logik.js?v=b4c63cc3';
+import*as K from'./karte.js?v=b4c63cc3';
+import*as Wa from'./waffen.js?v=b4c63cc3';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
-export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:80,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
+export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
  kdoppel:{t:60,team:2,pf:1},kalle:{t:60,team:2,pf:1},kteil:{t:75,team:2},kschwer:{t:95,team:2,pf:1},kkreis:{t:70,team:2},kkette:{t:60,team:2}};
 // Diese Missionen bedient man: davorstellen und druecken
 export const DRUCK=new Set(['zrepa','kdoppel','zlauf','zgen','zsammel','zhalten']);
@@ -37,14 +37,16 @@ export function starte(s,art,pf=0){const M=MIS[art],n=leute(s).length,A={art,t:M
  if(art==='zgen'){const g=orte(s,1,0,3,20)[0],m=n>1?3:2;A.z=m+1;A.p=[g,...orte(s,m,7,6,60).map(q=>({...q,k:1,w:''}))]}
  if(art==='zrepa'){const p=fest(s,['sicher'],n>1?3:2,4)||fest(s,['sicher'],1,0);if(!p)return starte(s,'zgen',pf);A.z=p.length;A.p=[...p,...orte(s,p.length,7,6,60).map(q=>({...q,k:1,w:''}))]}
  if(art==='zlauf'){const L=0,p=L?null:fest(s,['hebel','sicher'],6,4)||fest(s,['hebel','sicher'],4,3.4);if(!p)return starte(s,'zsammel',pf);A.p=p;A.z=p.length}
- if(art==='zliefer'||art==='zkarre'||art==='kschwer'){const l=orte(s,1,0,4,18),z=orte(s,1,0,8,24);for(let v=0;v<20;v++){const f=K.feld(s,[l[0]])[K.zelle(z[0].x,z[0].z)];if(f>9&&f<26)break;z[0]=orte(s,1,0,5,24)[0]};A.p=[l[0],z[0]]}
+ if(art==='zliefer'||art==='zkarre'||art==='kschwer'){// Der Weg soll sich lohnen: aus vielen Plaetzen den nehmen, der am besten passt
+  let z=null;if(art==='kschwer'){const l=K.EIN.map((e,i)=>[e,i]).filter(([e,i])=>(e.art==='fenster'||e.art==='loch')&&s.z.da.has(e.r)&&!Wa.zuF(s,i));const alle=K.EIN.filter((e,i)=>s.z.da.has(e.r)&&!Wa.zuF(s,i)).length;if(l.length<2||alle<4)return starte(s,'zkarre',pf);const[e,i]=l[Math.floor(s.rnd()*l.length)];z={x:e.x+e.nx*1.1,z:e.z+e.nz*1.1,f:0};A.ein=i}else z=orte(s,1,0,6,60)[0];
+  const F=K.feld(s,[z]),want=art==='zliefer'?34:art==='zkarre'?26:24;let l=null,g=1e9;for(let v=0;v<40;v++){const q=orte(s,1,0,2,60)[0],f=F[K.zelle(q.x,q.z)];if(f<900&&Math.abs(f-want)<g){g=Math.abs(f-want);l=q}}A.p=[l||orte(s,1,0,4,18)[0],z];if(art==='zliefer')A.z=clamp(Math.round(48/Math.max(8,F[K.zelle(A.p[0].x,A.p[0].z)])),1,4)}
  if(art==='zsperr')A.z=8+3*n;if(art==='zboeller'){A.z=5+2*n;s.eq.gran=Math.min(6,s.eq.gran+3);for(const k in s.bots||{})s.bots[k].gran=3}if(art==='zmesser')A.z=4+2*n;if(art==='zbrett')A.z=6+4*n;if(art==='zsauber')A.z=20;if(art==='kkreis')A.z=24;
  if(art==='kdoppel'){const p=fest(s,['hebel'],2,6,0,22)||fest(s,['hebel'],2,5);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}if(art==='kteil')A.p=orte(s,2,7,3,17);if(art==='kalle'){const p=fest(s,['druck'],Math.max(2,n),3,0,20)||fest(s,['druck'],Math.max(2,n),3);if(!p)return starte(s,pf?'zsammel':'zhalten',pf);A.p=p}
  if(art==='kkette'){let ok=false;for(let v=0;v<60&&!ok;v++){const l=K.MISO.filter(o=>o.art!=='druck'&&s.z.da.has(o.r)),w1=l[Math.floor(s.rnd()*l.length)],w2=l[Math.floor(s.rnd()*l.length)];if(!w1||w1===w2)continue;const p=[w1,w2].map(o=>({x:o.sx,z:o.sz,f:0})),d=hyp(p[0].x-p[1].x,p[0].z-p[1].z),w=3.2*(n+1);if(d<w-.4&&d>w*.55&&Wa.sicht(s,p[0],p[1])){A.p=p;ok=true}}if(!ok)return starte(s,'kdoppel',pf)}
  A.b=[0,1,2,3].map(i=>summe(s,i));s.auftrag=A;s.z.misAlt=art;if(art==='zjagd'){const e=Wa.zNeu(s,'zfett');e.elite=1;e.hp=e.max=Math.round(e.hp*1.6);A.id=e.id}E(s,'auftrag',{name:art,pf:A.pf});return A}
 // Ein Gegner ist gefallen: zaehlt in der Sperrzone
 export function tot(s,e){const A=s.auftrag;if(A?.art==='zsperr'&&hyp(e.x-A.p[0].x,e.z-A.p[0].z)<radius('zsperr')+.6)A.n++}
-function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.3).length;q.f=nah>=mind?1:nah/mind*.99;if(nah<mind)return false;if((A.fT=(A.fT||0)-dt)<=0){A.fT=.6;A.feld=K.feld(s,[z])}const r=K.richtung(s,A.feld,q.x,q.z),d=hyp(z.x-q.x,z.z-q.z),v=(mind>1?1.5:1.25)*(1+.25*Math.min(2,nah-mind));if(d<1.2)return true;const g=r||[(z.x-q.x)/d,(z.z-q.z)/d];q.x+=g[0]*v*dt;q.z+=g[1]*v*dt;z.f=clamp(1-d/20,0,.99);return false}
+function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.3).length;q.f=nah>=mind?1:nah/mind*.99;if(nah<mind)return false;if((A.fT=(A.fT||0)-dt)<=0){A.fT=.6;A.feld=K.feld(s,[z])}const r=K.richtung(s,A.feld,q.x,q.z),d=hyp(z.x-q.x,z.z-q.z),v=(mind>1?1.2:1.05)*(1+.25*Math.min(2,nah-mind));if(d<1.2)return true;const g=r||[(z.x-q.x)/d,(z.z-q.z)/d];q.x+=g[0]*v*dt;q.z+=g[1]*v*dt;z.f=clamp(1-d/20,0,.99);return false}
 export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(!A){if(Z.pause>0||Z.runde<2)return;const n=spieler(s);if(pflichtRunde(Z.runde)&&Z.pfR!==Z.runde&&Z.rest<Z.ges*.4){Z.pfR=Z.runde;const l=Object.keys(MIS).filter(k=>MIS[k].pf&&k!==Z.misAlt&&(MIS[k].team||1)<=alle.length);const t=l.filter(k=>MIS[k].team),w=t.length&&s.rnd()<.7?t:l;starte(s,w[Math.floor(s.rnd()*w.length)],1);return}
   if((Z.misT-=dt)>0)return;const l=Object.keys(MIS).filter(k=>k!==Z.misAlt&&(MIS[k].team||1)<=alle.length&&(k!=='zbrett'||Z.bretter.reduce((a,b)=>a+b,0)<Z.bretter.length*3)),t=l.filter(k=>MIS[k].team),w=t.length&&s.rnd()<.55?t:l;void n;starte(s,w[Math.floor(s.rnd()*w.length)]);return}
@@ -60,7 +62,8 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  case'zgen':if(A.n>=A.z)fuell(A.p[0],da(A.p[0],3.4).length,15,.03);ok=A.p[0].f>=1;break;
  case'zsammel':for(const q of A.p)if(q.k)fuell(q,da(q,1.4).length,.15);ok=A.p.every(q=>q.f>=1);break;
  case'zlauf':ok=A.n>=A.z;break;
- case'zliefer':{const q=A.p[0],z=A.p[1],m=da(q,1.25)[0];if(m){q.x+=(m.x-q.x)*Math.min(1,dt*14);q.z+=(m.z-q.z)*Math.min(1,dt*14);q.f=1}else q.f=0;ok=hyp(q.x-z.x,q.z-z.z)<1.7;break}
+ case'zliefer':{const q=A.p[0],z=A.p[1],m=da(q,1.25)[0];if(m){q.x+=(m.x-q.x)*Math.min(1,dt*14);q.z+=(m.z-q.z)*Math.min(1,dt*14);q.f=1}else q.f=0;if(hyp(q.x-z.x,q.z-z.z)<1.7){A.n++;ok=A.n>=A.z;if(!ok){// naechste Kiste, moeglichst weit weg
+    E(s,'punkt',{x:z.x,z:z.z});const l=orte(s,8,2,5,60).sort((a,b)=>hyp(b.x-z.x,b.z-z.z)-hyp(a.x-z.x,a.z-z.z))[0];q.x=l.x;q.z=l.z;q.f=0}}break}
  case'zkarre':ok=fahre(s,A,dt,A.los?alle:alle.filter(m=>!m.bot),1);break;
  case'kschwer':ok=fahre(s,A,dt,alle,2);break;
  case'zsperr':A.p[0].f=clamp(A.n/A.z,0,1);ok=A.n>=A.z;break;
@@ -73,7 +76,7 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  case'kkette':{const[a,z]=A.p,l=[a],r=[...alle];let o=a,g=false;for(;;){if(hyp(z.x-o.x,z.z-o.z)<=4.3&&l.length>1){g=true;break}const w=r.filter(m=>hyp(m.x-o.x,m.z-o.z)<=4.3).sort((p,q)=>hyp(p.x-z.x,p.z-z.z)-hyp(q.x-z.x,q.z-z.z))[0];if(!w)break;r.splice(r.indexOf(w),1);l.push(w);o=w}A.kette=g?[...l,z].map(m=>[m.x,m.z]):null;for(const q of A.p)q.f=clamp(q.f+(g?dt/5:-dt*.15),0,1);ok=a.f>=1;break}}
  // Pflicht: Es kommen Zombies nach, bis es geschafft ist
  if(A.pf){A.dauer=(A.dauer||0)+dt;if(!ok)Z.rest=Math.max(Z.rest,1);if(!ok&&A.dauer>100){const l=Object.keys(MIS).filter(k=>MIS[k].pf&&k!==A.art&&(MIS[k].team||1)<=alle.length);starte(s,l[Math.floor(s.rnd()*l.length)],1);return}}
- if(ok){s.auftrag=null;Z.misT=26+s.rnd()*22;if(A.pf)Z.rest=Math.min(Z.rest,4);s.lohnNr=(s.lohnNr||0)+1;s.lohnGut=A.pf||MIS[A.art].team?1:0;Wa.zLohn(s,s.lohnGut)}
+ if(ok){if(A.art==='kschwer'&&A.ein!==undefined)Wa.verrammle(s,A.ein);if(A.art==='zliefer')Wa.sammle(s,{art:'muni',x:A.p[1].x,z:A.p[1].z,t:0});s.auftrag=null;Z.misT=26+s.rnd()*22;if(A.pf)Z.rest=Math.min(Z.rest,4);s.lohnNr=(s.lohnNr||0)+1;s.lohnGut=A.pf||MIS[A.art].team?1:0;Wa.zLohn(s,s.lohnGut)}
  else if(aus){if(A.art==='zjagd'){const e=s.g.find(e=>e.id===A.id);if(e)e.elite=0}s.auftrag=null;Z.misT=26+s.rnd()*22;Z.wild=1;E(s,'wild',{})}}
 // Wohin sollte ein Bot laufen? Menschen gehen vor: Er nimmt den Platz, der noch frei ist.
 export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten||!A.los)return null;const men=[...(s.unten?[]:[s.h]),...Object.values(s.koop.mit).filter(m=>!m.unten&&!m.bot)],d=(a,b)=>hyp(a.x-b.x,a.z-b.z),bots=mitBots.filter(m=>!m.unten),nr=bots.indexOf(ich);

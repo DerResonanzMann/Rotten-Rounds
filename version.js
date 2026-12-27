@@ -1,6 +1,18 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.66.1';
-export const NEU=[{v:'0.66.1',d:'27.12.2026',neu:[],
+export const VERSION='0.67.0';
+export const NEU=[{v:'0.67.0',d:'27.12.2026',neu:[
+ ['Fünf Zombie-Bosse statt Roboter: Brecher, Springer, Brüterin, Speier und Giftbauch. Jeder kämpft anders und hat eine glühende Schwachstelle. Ab Runde 6, dann alle fünf Runden','Five zombie bosses instead of robots: Crusher, Leaper, Broodmother, Spitter and Toxic Belly. Each fights differently and has a glowing weak spot. From round 6, then every five rounds'],
+ ['Zwei neue Zombies: der Panzerzombie mit Schild (nur von hinten verwundbar) und der Kreischer, der andere schneller macht. Zombies sind jetzt verschieden groß und stark','Two new zombies: the shield zombie (hit it from behind) and the screamer that speeds up others. Zombies now differ in size and strength'],
+ ['Mission „Barrikade“: Schiebt die Bassbox vors Fenster, dort kommt vier Runden keiner mehr rein. „Munition holen“ füllt am Ziel alle Waffen vom Team','Mission “Barricade”: push the bass cabinet to a window and nobody gets in there for four rounds. “Fetch the Ammo” refills every gun on the team'],
+ ['Lobby: Bots fragen erst, bevor sie Türen kaufen, oder dürfen es gar nicht','Lobby: bots ask before buying doors, or may not buy them at all'],
+ ['Am Boden kannst du den anderen zuschauen und mit den Pfeilen wechseln','While down you can watch the others and switch with the arrows']],
+besser:[['Der Stromschalter ist vom Start an als erstes Ziel markiert. Bots lassen dir damit Zeit','The power switch is marked as the first goal from the start. Bots give you time for it'],
+ ['Zielhilfe: Zielst du nah an einem Zombie vorbei, zieht die Waffe auf ihn','Aim assist: aim close to a zombie and your gun pulls onto it'],
+ ['Bots werfen Granaten in dichte Gruppen und stellen Geschütze und Minen auf, aber nie alle zugleich','Bots throw grenades into dense groups and place turrets and mines, but never all at once'],
+ ['Die Musik ist auf den Karten nicht mehr gedämpft','Music is no longer muffled on the maps'],
+ ['Zombies sind blutiger und haben auf jeder Grafikstufe ihre helle Kante','Zombies are bloodier and keep their bright edge on every graphics level']],
+fix:[['Der Umriss am Boden liegender Spieler war zerrissen','The outline of downed players was torn'],['Bei „Zu zweit anpacken“ und „Bring die Kiste“ war das Ziel oft nur ein paar Meter entfernt','In the carry and push missions the goal was often only a few metres away']]},
+{v:'0.66.1',d:'27.12.2026',neu:[],
 besser:[['PC: E kauft, öffnet und bedient alles (F geht auch). Der Hinweis steht unten in der Mitte, und jeder Knopf zeigt seine Taste','PC: E buys, opens and uses everything (F works too). The prompt sits at the bottom centre and every button shows its key'],
  ['Schusslinien sind kräftiger','Bullet trails are stronger']],
 fix:[['Nach dem Aufheben von Teilen, mit dem Flammenwerfer oder durch einen kletternden Zombie blieb ein Treffer mit rotem X stehen, und Schüsse waren nicht mehr zu sehen','After picking up parts, using the flamethrower or through a climbing zombie, a hit with a red X got stuck and shots were no longer visible']]},
