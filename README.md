@@ -2,68 +2,48 @@
 
 ![Strobe Riot: four players in a techno club with zombies closing in](titelbild.jpg)
 
-Co-op zombie action that starts in a techno club and ends up in hospitals, prisons and army bases. It runs right in your browser, on phone and PC. No install, no account.
+**Free 3D co-op zombie shooter in your browser.** Fight hordes, bosses and secrets through techno clubs, hospitals, subway stations, supermarkets, prisons and army bases. Solo, with bots, or with up to four players online. On phone and PC, no install, no account.
 
 ## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
 
-### Modes
+## Six zombie maps
 
-- **Zombies:** six maps, from the club to a hospital, a military base, a subway station, a supermarket and a prison. Buy doors open, switch the power on, board up windows, buy guns and perks
-- **Endless and Tour:** survive as long as you can, or fight through six waves to the boss
-- **Duel:** 1v1 or free-for-all with cover, first to five wins
-- **Training:** ten short steps that explain everything
+| | |
+|---|---|
+| ![Fighting zombies on the club floor](bilder/club.jpg) **Club** | ![Holding out in the hospital](bilder/hospital.jpg) **Hospital** |
+| ![Zombies closing in at the military base, isometric camera](bilder/base.jpg) **Military base** | ![A boss attacks in the subway station](bilder/subway.jpg) **Subway station** |
+| ![Shooting between supermarket shelves](bilder/supermarket.jpg) **Supermarket** | ![The prison yard, isometric camera](bilder/prison.jpg) **Prison** |
 
-### What to expect
+Buy doors open, switch the power on, board up windows and survive round after round. Every map hides a secret with several steps and its own boss at the end.
 
-- **A secret on every zombie map,** with several steps and its own boss at the end
-- **20 random missions,** some of them built for teams, plus daily tasks
+## More ways to play
+
+| | |
+|---|---|
+| ![Endless mode with a high combo](bilder/endless.jpg) **Endless and Tour:** roguelite runs with 18 abilities and 6 evolutions, or six waves up to the boss | ![First-person view of zombies in the club](bilder/first-person.jpg) **First person:** or play from above, angled or isometric |
+
+**Duel:** 1v1 or free-for-all with cover, first to five wins.
+
+## What's in it
+
 - **Around 30 guns you aim yourself,** with upgrades, ammo mods and skins
-- **Grenades, mines, turrets, armor plates and power-ups** like Insta-Kill and double points
-- **18 abilities, 6 evolutions, 3 fighters** and permanent upgrades
+- **Grenades, mines, turrets, perks, armor plates and power-ups** like Insta-Kill
+- **Boss rounds and special zombies** that come through windows, walls, manholes and the ceiling
+- **20 random missions and daily tasks**
 - **Levels, prestige, more than 200 achievements** and a leaderboard
-- **Your own character:** clothes, hair, hats, glasses, jewellery and backpacks that everyone online sees
-- **Bots that play for themselves:** they buy doors, guns and perks, repair windows and revive you
-- **A light show driven by the music:** techno, drum and bass, electro and rap
-
-### Play it your way
-
-- **Online for up to four in every mode:** send a link or pick an open round from the list
-- **Four cameras:** top, angled, isometric and first person
-- **Phone, mouse and keyboard, or controller** with adjustable vibration
-- **Portrait or landscape,** graphics from Economy to Maximum and a resolution slider
+- **Your own character** with clothes, hair, hats and backpacks
+- **Smart bots** that buy guns, open doors and revive you
+- **Lights that react to the music:** techno, drum and bass, electro and rap
+- **Playable offline** once you have downloaded it in the settings
 - **English and German**
 
-> ⚠️ Contains flashing lights. You can turn off the strobe in the settings.
-
-## Controls
-
-| | Phone | PC | Controller |
-|---|---|---|---|
-| Move | drag on the left | WASD | left stick |
-| Aim and shoot | drag the crosshair, fires when the line is on an enemy | mouse, left click | right stick, RT |
-| Dash | lightning button | space | A or LT |
-| Reload / switch gun | buttons | R / Q or 1 to 4 | X / Y |
-| Buy, repair, open | white button | E or F | X |
-| Grenade | grenade button | G | LB |
-| Turret or mine | button | T | RB |
+> ⚠️ Contains blood and flashing lights. You can turn off the strobe in the settings.
 
 **Tip for iPhone:** Share → Add to Home Screen, and it opens in full screen like an app.
 
-## Play online
-
-*Online → Host a round → pick a mode and bots → Send invite.* Devices find each other through the free [PeerJS](https://peerjs.com) service and then play directly with each other. Set the round to *Public* and it shows up in the list of open rounds, with your name and code visible to everyone. The host needs to keep the game open. Some mobile networks block direct connections; the same Wi-Fi usually works best.
-
-## Run it locally
-
-```
-python3 -m http.server
-```
-
-Then open http://localhost:8000. No build step: plain JavaScript, [three.js](https://threejs.org) and Web Audio.
-
 ## Deutsch
 
-Zombie-Action im Technoclub, direkt im Browser, fürs Handy und den PC. Allein, mit Bots oder zu viert: *Online → Runde eröffnen → Einladung schicken*, und deine Freunde landen direkt in deiner Runde. Die Sprache stellst du in den Einstellungen um. Achtung: Das Spiel enthält flackerndes Licht, Strobo lässt sich abschalten.
+Kostenloser 3D-Koop-Zombie-Shooter im Browser, fürs Handy und den PC. Kämpf dich allein, mit Bots oder zu viert online durch Technoclub, Krankenhaus, Militärbasis, U-Bahn, Supermarkt und Gefängnis. Jede Karte hat ein eigenes Geheimnis mit Boss. Die Sprache stellst du in den Einstellungen um. Achtung: Das Spiel enthält Blut und flackerndes Licht, Strobo lässt sich abschalten.
 
 ## Credits
 

@@ -1,17 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=9ed14b82';import*as Mo from'./mods.js?v=9ed14b82';import*as Bots_ from'./bots.js?v=9ed14b82';import*as Pr from'./prof.js?v=9ed14b82';
-import*as Du from'./duell.js?v=9ed14b82';import*as Soz from'./sozial.js?v=9ed14b82';import*as Rang from'./rang.js?v=9ed14b82';import*as Erf from'./erfolge.js';import*as Tag from'./tag.js';import*as Geh from'./geheim.js';import*as Pad from'./pad.js?v=9ed14b82';
-import{VERSION,NEU}from'./version.js?v=9ed14b82';import*as Me from'./messung.js?v=9ed14b82';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=6e9d2b29';import*as Mo from'./mods.js?v=6e9d2b29';import*as Bots_ from'./bots.js?v=6e9d2b29';import*as Pr from'./prof.js?v=6e9d2b29';
+import*as Du from'./duell.js?v=6e9d2b29';import*as Soz from'./sozial.js?v=6e9d2b29';import*as Rang from'./rang.js?v=6e9d2b29';import*as Erf from'./erfolge.js?v=6e9d2b29';import*as Tag from'./tag.js?v=6e9d2b29';import*as Geh from'./geheim.js?v=6e9d2b29';import*as Off from './offline.js?v=6e9d2b29';
+import*as Pad from'./pad.js?v=6e9d2b29';
+import{VERSION,NEU}from'./version.js?v=6e9d2b29';import*as Me from'./messung.js?v=6e9d2b29';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=9ed14b82';
-import * as Ton from './ton.js?v=9ed14b82';
-import * as Netz from './netz.js?v=9ed14b82';
-import * as Sp from './sprache.js?v=9ed14b82';
-import * as Wa from './waffen.js?v=9ed14b82';
-import * as K_ from './karte.js?v=9ed14b82';
-import * as Ra from './raum.js?v=9ed14b82';
-import * as Look from './look.js?v=9ed14b82';
-import * as Mod from './modelle.js?v=9ed14b82';
-import * as Auf from './auftrag.js?v=9ed14b82';
+import * as L from './logik.js?v=6e9d2b29';
+import * as Ton from './ton.js?v=6e9d2b29';
+import * as Netz from './netz.js?v=6e9d2b29';
+import * as Sp from './sprache.js?v=6e9d2b29';
+import * as Wa from './waffen.js?v=6e9d2b29';
+import * as K_ from './karte.js?v=6e9d2b29';
+import * as Ra from './raum.js?v=6e9d2b29';
+import * as Look from './look.js?v=6e9d2b29';
+import * as Mod from './modelle.js?v=6e9d2b29';
+import * as Auf from './auftrag.js?v=6e9d2b29';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -90,7 +91,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=9ed14b82')),fetch('figuren/spieler.bin?v=9ed14b82').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=6e9d2b29')),fetch('figuren/spieler.bin?v=6e9d2b29').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -1322,7 +1323,11 @@ $('svk').onclick=async()=>{sichern();const o={};for(let i=0;i<localStorage.lengt
 $('svl').onclick=()=>{$('svb').hidden=false;$('svo').hidden=false;$('svt').value='';$('svt').focus();sagt('Füge den kopierten Text ein. Der Spielstand hier wird dabei ersetzt.','Paste the copied text. It replaces the save on this device.')};
 $('svo').onclick=()=>{let o;try{const t=$('svt').value.replace(/\s+/g,'');if(!t.startsWith('SR1.'))throw 0;o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.slice(4)),c=>c.charCodeAt(0))));if(!o||typeof o['kurzschluss-profil']!=='string')throw 0;JSON.parse(o['kurzschluss-profil'])}catch{return sagt('Das ist kein vollständiger Spielstand. Kopier ihn noch einmal.','That is not a complete save. Copy it again.')}
  for(const k of Object.keys(localStorage))if(PRE.test(k))localStorage.removeItem(k);for(const k in o)if(PRE.test(k)&&typeof o[k]==='string')localStorage.setItem(k,o[k]);localStorage.setItem=()=>{};Storage.prototype.setItem=()=>{};location.reload()}}
-const optPad=()=>{vibZeig();$('padstand').textContent=Pad.da?Pad.name+W(' ist verbunden',' is connected'):W('Kein Controller verbunden','No controller connected');$('padh').innerHTML=[['LS',W('Laufen','Move')],['RS',W('Zielen und Schussweite','Aim and range')],[Pad.taste(7),W('Schießen','Shoot')],[Pad.taste(0)+' / '+Pad.taste(6),W('Blitzsprung','Dash')],[Pad.taste(2),W('Kaufen, sonst nachladen','Buy, otherwise reload')],[Pad.taste(3),W('Waffe wechseln','Switch weapon')],[Pad.taste(1),W('Deckung, Panzerplatte oder Kurzschluss','Cover, armor plate or short circuit')],[Pad.taste(4),W('Granate','Grenade')],[Pad.taste(5),W('Geschütz oder Mine','Turret or mine')],['Select',W('Kamera','Camera')],['Start','Pause']].map(q=>`<p><b>${q[0]}</b><span>${q[1]}</span></p>`).join('')};
+// Offline spielen
+const offZeig=()=>{const o=Off.L_,k=$('offk'),t=$('offt'),an=o.art==='aus'||o.art==='fehlt'||o.art==='voll';k.disabled=!an;k.textContent=o.art==='da'?W('Bereit','Ready'):o.art==='laedt'?Math.round(o.n*100)+' %':o.art==='nie'?W('Geht nicht','Not available'):W('Herunterladen','Download');
+ t.textContent=o.art==='da'?W('Das Spiel startet jetzt auch ohne Internet, allein oder mit Bots.','The game now starts without internet, solo or with bots.'):o.art==='laedt'?W(`Lädt einmalig ${Math.round(o.mb)} MB. Lass das Spiel so lange offen.`,`Downloading ${Math.round(o.mb)} MB once. Keep the game open until it is done.`):o.art==='fehlt'?W('Verbindung unterbrochen. Tippe noch einmal, es geht dort weiter.','Connection lost. Tap again to continue where it stopped.'):o.art==='voll'?W('Auf dem Gerät ist zu wenig Speicher frei.','There is not enough free storage on this device.'):o.art==='nie'?W('Dieser Browser kann das Spiel nicht speichern.','This browser cannot store the game.'):W('Speichert das Spiel auf dem Gerät, rund 60 MB. Danach geht es auch ohne Internet.','Stores the game on this device, about 60 MB. After that it works without internet.')};
+Off.bei(offZeig);$('offk').onclick=()=>Off.laden();if(!window.__halt||window.__off)setTimeout(()=>Off.start().then(offZeig),window.__off?0:4000);
+const optPad=()=>{offZeig();vibZeig();$('padstand').textContent=Pad.da?Pad.name+W(' ist verbunden',' is connected'):W('Kein Controller verbunden','No controller connected');$('padh').innerHTML=[['LS',W('Laufen','Move')],['RS',W('Zielen und Schussweite','Aim and range')],[Pad.taste(7),W('Schießen','Shoot')],[Pad.taste(0)+' / '+Pad.taste(6),W('Blitzsprung','Dash')],[Pad.taste(2),W('Kaufen, sonst nachladen','Buy, otherwise reload')],[Pad.taste(3),W('Waffe wechseln','Switch weapon')],[Pad.taste(1),W('Deckung, Panzerplatte oder Kurzschluss','Cover, armor plate or short circuit')],[Pad.taste(4),W('Granate','Grenade')],[Pad.taste(5),W('Geschütz oder Mine','Turret or mine')],['Select',W('Kamera','Camera')],['Start','Pause']].map(q=>`<p><b>${q[0]}</b><span>${q[1]}</span></p>`).join('')};
 function padTick(dt){Pad.tick(dt,padO);if(Pad.p.an&&modus==='spiel'&&EGO()&&(Pad.p.lx||Pad.p.ly)){const v=q=>q*Math.abs(q);egoW-=v(Pad.p.lx)*dt*3.6*EMPF;egoP=clamp(egoP-v(Pad.p.ly)*dt*2.1*EMPF,-.9,.8)}}
 function frame(t){requestAnimationFrame(frame);const roh_=alt?t-alt:0;const dt=alt?Math.min(.05,(t-alt)/1000):.016;alt=t;if(window.__halt)return;if(modus==='start')demo();padTick(dt);const t1=performance.now();pauseNetz(dt);spielSchritt(dt);const t2=performance.now();mz_.log=t2-t1;if(roh_>4&&roh_<900&&!document.hidden){anzeigeM(roh_,t);if(mess_)messSchritt(roh_);gem.push(roh_);if(test_&&gem.length>=34){const m=[...gem.slice(8)].sort((a,b)=>a-b)[13];test_(m)}else regel()}zeichne(modus==='pause'?(test_?.001:0):langsam>0?dt*lerp(faktor,1,.35):dt);mz_.cpu=performance.now()-t2}
 const hsh_alt=0,hsh2=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};

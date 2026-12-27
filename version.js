@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.77.1';
-export const NEU=[{v:'0.77.1',d:'27.12.2026',neu:[],
+export const VERSION='0.78.0';
+export const NEU=[{v:'0.78.0',d:'27.12.2026',neu:[
+ ['Offline spielen: Das Spiel speichert sich auf dem Gerät und startet danach auch ohne Internet, allein oder mit Bots. Vom Home-Bildschirm aus lädt es sich von selbst, im Browser über Einstellungen, Allgemein','Play offline: the game stores itself on your device and then starts without internet, solo or with bots. From the home screen it downloads by itself, in the browser use Settings, General']],
+besser:[],fix:[]},
+{v:'0.77.1',d:'27.12.2026',neu:[],
 besser:[['Die FPS-Anzeige ist jetzt überall an und sitzt ganz oben rechts. Sie und die Leistungsmessung stehen in den Einstellungen ganz oben','The FPS display is now on everywhere and sits in the top right corner. It and the performance test are at the very top of the settings']],fix:[]},
 {v:'0.77.0',d:'27.12.2026',neu:[
  ['Isometrische Kamera: schräg von der Ecke auf den Raum. Umstellen in den Einstellungen unter Kamera','Isometric camera: look into the room from its corner. Switch it in the settings under Camera'],
