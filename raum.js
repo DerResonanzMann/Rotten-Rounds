@@ -1,13 +1,15 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=6dc9595a';
-import{umriss,kurz,wandK,weg}from'./form.js?v=6dc9595a';
-import{PERK}from'./waffen.js?v=6dc9595a';
+import*as K from'./karte.js?v=4eaa80e1';
+import{umriss,kurz,wandK,weg}from'./form.js?v=4eaa80e1';
+import{PERK}from'./waffen.js?v=4eaa80e1';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
-export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
- q(w,h,d,c,x,y,z,art=2,ry=0,rz=0){C.set(c);const n=this.P.length/3,co=Math.cos(ry),si=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);for(const[a,b,e]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){if(b<0&&y-h/2<.02)continue;const u=a?[0,0,1]:[1,0,0],v=b?[0,0,1]:[0,1,0],m=this.P.length/3;for(const[s,t]of[[-1,-1],[1,-1],[1,1],[-1,1]]){let X=(a+u[0]*s+v[0]*t)*w/2,Y=(b+u[1]*s+v[1]*t)*h/2,Z=(e+u[2]*s+v[2]*t)*d/2;[X,Y]=[X*cz-Y*sz,X*sz+Y*cz];this.P.push(x+X*co+Z*si,y+Y,z+Z*co-X*si);const nx=a*cz-b*sz,ny=a*sz+b*cz;this.N.push(nx*co+e*si,ny,e*co-nx*si);this.F.push(C.r,C.g,C.b);this.A.push(art)}const f=(a+b+(-e))>0;this.I.push(...(f?[m,m+2,m+1,m,m+3,m+2]:[m,m+1,m+2,m,m+2,m+3]))}void n}
- geo(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.N,3));g.setAttribute('farbe',new T.Float32BufferAttribute(this.F,3));g.setAttribute('art',new T.Float32BufferAttribute(this.A,1));g.setIndex(this.I);return g}}
+export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
+ q(w,h,d,c,x,y,z,art=2,ry=0,rz=0){C.set(c);const n=this.P.length/3,co=Math.cos(ry),si=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);for(const[a,b,e]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){if(b<0&&(y-h/2<.02||!rz&&y-h/2<1.75)||!rz&&!this.zs&&h<.046&&!b&&art===2)continue;const u=a?[0,0,1]:[1,0,0],v=b?[0,0,1]:[0,1,0],m=this.P.length/3;for(const[s,t]of[[-1,-1],[1,-1],[1,1],[-1,1]]){let X=(a+u[0]*s+v[0]*t)*w/2,Y=(b+u[1]*s+v[1]*t)*h/2,Z=(e+u[2]*s+v[2]*t)*d/2;[X,Y]=[X*cz-Y*sz,X*sz+Y*cz];this.P.push(x+X*co+Z*si,y+Y,z+Z*co-X*si);const nx=a*cz-b*sz,ny=a*sz+b*cz;this.N.push(nx*co+e*si,ny,e*co-nx*si);this.F.push(C.r,C.g,C.b);this.A.push(art);this.Z.push(this.zs?this.zs[0]:-1e3,this.zs?y-h/2:0,this.zs?.[2]||0)}const f=(a+b+(-e))>0;this.I.push(...(f?[m,m+2,m+1,m,m+3,m+2]:[m,m+1,m+2,m,m+2,m+3]))}void n}
+ geo(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.N,3));g.setAttribute('farbe',new T.Float32BufferAttribute(this.F,3));g.setAttribute('art',new T.Float32BufferAttribute(this.A,1));g.setAttribute('zs',new T.Float32BufferAttribute(this.Z,3));
+ // Boden, Waende und der Rest getrennt, damit jeder Teil nur seine eigene, kurze Rechnung braucht
+ const t=[[],[],[]];for(let i=0;i<this.I.length;i+=3){const a=this.A[this.I[i]];t[a<.5?0:a<1.5?1:2].push(this.I[i],this.I[i+1],this.I[i+2])}g.setIndex(t.flat());let o=0;t.forEach((q,i)=>{if(q.length)g.addGroup(o,q.length,i);o+=q.length});return g}}
 let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},zu=(a,b)=>a+(b-a)*rn(),aus=l=>l[Math.floor(rn()*l.length)];
 const FL=['#2f7a3c','#7a3a12','#c9c2a8','#8a1f2c','#1f4f7a','#b88a1c'];
 // Moebel in eigenen Koordinaten, danach gedreht und verschoben
@@ -127,16 +129,18 @@ export function automat(s){const b=new Bau();sd=77;STAT[s.art]((w,h,d,f,x,y,z,ar
 export function seite(s){const r=K.RAUM[s.r];return s.q!==undefined?s.q*1.5708:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>(r.z0+r.z1)/2?3.14:0}
 export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D=r.z1-r.z0,cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,H=r.aussen?2.5:3.1,c='#ffffff';
  // Boden
- {const m=b.P.length/3;const u=umriss(r);for(const[x,z]of[[cx,cz],...u]){b.P.push(x,0,z);b.N.push(0,1,0);b.F.push(1,1,1);b.A.push(0)}for(let k=0;k<u.length;k++)b.I.push(m,m+1+k,m+1+(k+1)%u.length)}
+ {const m=b.P.length/3;const u=umriss(r);for(const[x,z]of[[cx,cz],...u]){b.P.push(x,0,z);b.N.push(0,1,0);b.F.push(1,1,1);b.A.push(0);b.Z.push(-1e3,0,0)}for(let k=0;k<u.length;k++)b.I.push(m,m+1+k,m+1+(k+1)%u.length)}
  // Schraege, runde und eingezogene Waende, Trennwaende mit Pfosten am Ende
- for(const w of r.kant||[]){const k=wandK(...w),l=k.l,nx=-(w[3]-w[1])/l,nz=(w[2]-w[0])/l,v=(cx-k.x)*nx+(cz-k.z)*nz>0?1:-1;b.q(l+.1,H,.22,c,k.x+nx*v*.11,H/2,k.z+nz*v*.11,1,k.ry)}
- for(const w of r.innen||[]){const k=wandK(...w);b.q(k.l,H,.44,c,k.x,H/2,k.z,1,k.ry);b.q(.56,H+.05,.56,'#6b727d',w[2],H/2,w[3],2,k.ry)}
+ for(const w of r.kant||[]){const k=wandK(...w),l=k.l,nx=-(w[3]-w[1])/l,nz=(w[2]-w[0])/l,v=(cx-k.x)*nx+(cz-k.z)*nz>0?1:-1;b.zs=[k.z,0];b.q(l+.1,H,.22,c,k.x+nx*v*.11,H/2,k.z+nz*v*.11,1,k.ry)}
+ for(const w of r.innen||[]){const k=wandK(...w);b.zs=Math.abs(w[2]-w[0])>Math.abs(w[3]-w[1])*.6?[k.z,0]:[k.x,0,1];b.q(k.l,H,.44,c,k.x,H/2,k.z,1,k.ry);b.q(.56,H+.05,.56,'#6b727d',w[2],H/2,w[3],2,k.ry)}
+ b.zs=null;
  // Waende innen am Rand, mit Luecken fuer Tueren, Fenster und Loecher
- for(const[v,k,a,e,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]]){const l=[];const teil=(p,q,y0,y1,f=c,art=1)=>{if(q-p<.02)return;const h=y1-y0,m=(p+q)/2,o=k+n*.11;v?b.q(.22,h,q-p,f,o,y0+h/2,m,art):b.q(q-p,h,.22,f,m,y0+h/2,o,art)};
+ for(const[v,k,a,e,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]]){b.zs=[k,0,v?1:0];const l=[];const teil=(p,q,y0,y1,f=c,art=1)=>{if(q-p<.02)return;const h=y1-y0,m=(p+q)/2,o=k+n*.11;v?b.q(.22,h,q-p,f,o,y0+h/2,m,art):b.q(q-p,h,.22,f,m,y0+h/2,o,art)};
   for(const t of K.TUER)if(!!t.v===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,K.TB/2,'t',t]);
   for(const t of K.EIN)if(t.nx!==undefined&&(!!t.nx)===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,t.art==='fenster'?.95:.85,t.art,t]);
   l.sort((p,q)=>p[0]-q[0]);const kz_=kurz(r,v?(n>0?0:1):(n>0?2:3)),ende=e-kz_[1];let s=a+kz_[0];for(const[m,w,t,e_]of l){teil(s,m-w,0,H);s=m+w;if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2);if(e_?.e){const q=(a,y,h,d,f,art)=>v?b.q(.34,h,d,f,k+n*.16,y,m+a,art):b.q(d,h,.34,f,m+a,y,k+n*.16,art);for(let j=0;j<10;j++)q(-w+.13+j*(2*w-.26)/9,2.44,.16,(2*w-.2)/10,j%2?'#15161b':'#ffc93f',2);for(const g of[-1,1]){q(g*(w+.02),1.95,.2,.2,'#ff2a1a',5);q(g*(w+.02),1.68,.2,.2,'#3dff8a',4);q(g*(w+.02),1.05,1.0,.08,'#2f6f8f',2)}}}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}
   teil(s,ende,0,H)}
+ b.zs=null;
  // Moebel und Stationen
  for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz);MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
  // Missionsorte: fester Teil. Hebel, Lampen und die Platte selbst bewegen sich und kommen aus spiel.js

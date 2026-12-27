@@ -28,3 +28,5 @@ three.js 0.180 (MIT), PeerJS 1.5.5 (MIT), Schrift Exo 2 (SIL Open Font License).
 Waffenklänge: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) von Ben Jaszczak, Brian Nelson, Kevin Heras und Matthew Nanney, CC0. Geschnitten, gemischt und verdichtet. Die Waffenmodelle sind selbst gebaut, die Namen erfunden.
 
 Zombiestimmen, Schritte und Wetter, alle CC0 von OpenGameArt: „Zombies Sound Pack“ und Monsterstimmen von artisticdude, Schreie, Schleim, Wasser und Schritte von rubberduck, Ogrebane, Darsycho, iletzy, primbal, TinyWorlds, congusbongus, qubodup, w.forster und GboxMikeFozzy, einzelne Geräusche von Kenney.
+
+- meshoptimizer 1.3 (Arseny Kapoulkine), MIT License: https://github.com/zeux/meshoptimizer

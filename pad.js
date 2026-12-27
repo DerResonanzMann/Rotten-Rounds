@@ -34,6 +34,8 @@ function menue(dt,O,b,neu,x,y,rx,ry){const w=O.blatt();if(!w)return;const l=alle
 function geh(r,l,O){if(fok.type==='range'&&(r==='l'||r==='r')){fok.value=+fok.value+(r==='r'?1:-1)*(+fok.step||1);fok.dispatchEvent(new Event('input',{bubbles:true}));fok.dispatchEvent(new Event('change',{bubbles:true}));return}
  const a=fok.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=1e9,z=null;for(const e of l){if(e===fok)continue;const q=e.getBoundingClientRect(),ux=q.left+q.width/2,uy=q.top+q.height/2,quer=r==='l'||r==='r',v=r==='l'?a.left-q.right:r==='r'?q.left-a.right:r==='o'?a.top-q.bottom:q.top-a.bottom;if(v<-6)continue;const s=quer?Math.max(0,Math.max(q.top-a.bottom,a.top-q.bottom)):Math.max(0,Math.max(q.left-a.right,a.left-q.right)),d=Math.max(0,v)+s*(quer?6:2.4)+(quer?Math.abs(uy-ay):Math.abs(ux-ax))*.15;if(quer&&s>4)continue;if(d<best){best=d;z=e}}
  if(z){markiere(z);O.ton('tab')}}
-export function rumms(st,lg){if(!p.an)return;try{const g=lies();g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:lg,strongMagnitude:st,weakMagnitude:st*.7})?.catch?.(()=>{})}catch{}}
+// Vibration: an/aus und Staerke 10-150 %
+export const vib={an:1,k:1};export const kannVib=()=>!!lies()?.vibrationActuator?.playEffect;
+export function rumms(st,lg,immer){if(!p.an&&!immer||!vib.an)return;st=Math.min(1,st*vib.k);try{const g=lies();g?.vibrationActuator?.playEffect?.('dual-rumble',{duration:lg,strongMagnitude:st,weakMagnitude:st*.7})?.catch?.(()=>{})}catch{}}
 // Aenderungen an der Seite (neu gezeichnete Listen): Markierung auf das gleiche Element zurueckholen
 export function halte(w){if(!p.an||!fok||document.contains(fok))return;const d=fok.dataset,i=fok.id,n=(i&&document.getElementById(i))||[...(w||document).querySelectorAll('button')].find(e=>Object.keys(d).length&&Object.keys(d).every(k=>e.dataset[k]===d[k]));fok=null;if(n&&sichtbar(n))markiere(n)}

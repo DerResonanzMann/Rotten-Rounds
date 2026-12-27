@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.76.1';
-export const NEU=[{v:'0.76.1',d:'27.12.2026',neu:[],
+export const VERSION='0.77.0';
+export const NEU=[{v:'0.77.0',d:'27.12.2026',neu:[
+ ['Isometrische Kamera: schräg von der Ecke auf den Raum. Umstellen in den Einstellungen unter Kamera','Isometric camera: look into the room from its corner. Switch it in the settings under Camera'],
+ ['Auflösung per Regler von 0 bis 200 Prozent, für jede Qualitätsstufe einzeln gespeichert','Resolution slider from 0 to 200 percent, saved separately for each quality level'],
+ ['Farbiger Kreis unter jedem Spieler und Bot','A coloured circle under every player and bot'],
+ ['Controller: Vibration an- und ausschalten, Stärke per Regler','Controller: turn vibration on or off and set its strength'],
+ ['Spielstand kopieren und an einem anderen Ort laden (Einstellungen)','Copy your save and load it somewhere else (settings)'],
+ ['Neues App-Symbol und neues Bild beim Teilen','New app icon and new preview picture when you share the game']],
+besser:[['Deutlich schneller am Handy: rund halb so viele Flächen, und was nicht im Bild ist, wird nicht mehr gezeichnet. Ziel sind 60 Bilder pro Sekunde auf Gut und 30 auf Maximal, notfalls senkt das Spiel kurz die Auflösung','Much faster on phones: about half the polygons, and what is off screen is no longer drawn. The goal is 60 frames per second on Good and 30 on Maximum; if needed the game briefly lowers the resolution'],
+ ['Stehst du an einer Seitenwand, schaut die Kamera schräg auf sie. So siehst du Waffen und Automaten von vorn','Standing at a side wall, the camera looks at it from an angle, so you see guns and machines from the front']],
+fix:[['Wände sind oben geschlossen, du schaust nicht mehr zwischen sie hinein','Walls are closed on top, you no longer see inside them']]},
+{v:'0.76.1',d:'27.12.2026',neu:[],
 besser:[['Zielzeichen haben das passende Symbol: Waffe, Tür, Perk, Verstärker, Bretter. Der Blitz steht nur noch für Strom','Goal markers have matching icons: gun, door, perk, upgrade, boards. The bolt now only means power'],
  ['Automaten vibrieren die ganze Zeit leicht, so siehst du sie sofort','Machines vibrate slightly all the time, so you spot them right away'],
  ['Übungsrunde: Der richtige Knopf bekommt einen großen leuchtenden Rahmen mit Pfeil','Training: the right button gets a big glowing frame with an arrow']],
