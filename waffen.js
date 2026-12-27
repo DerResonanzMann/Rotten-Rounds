@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=6e9d2b29';
-import{lokal,welt}from'./form.js?v=6e9d2b29';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=6e9d2b29';
-import*as K from'./karte.js?v=6e9d2b29';
-import*as Geh from'./geheim.js?v=6e9d2b29';import*as Auf from'./auftrag.js?v=6e9d2b29';
-import*as Bots from'./bots.js?v=6e9d2b29';
-import*as Mo from'./mods.js?v=6e9d2b29';
-import*as Du from'./duell.js?v=6e9d2b29';
+import*as Pr from'./prof.js?v=a44b9da7';
+import{lokal,welt}from'./form.js?v=a44b9da7';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=a44b9da7';
+import*as K from'./karte.js?v=a44b9da7';
+import*as Geh from'./geheim.js?v=a44b9da7';import*as Auf from'./auftrag.js?v=a44b9da7';
+import*as Bots from'./bots.js?v=a44b9da7';
+import*as Mo from'./mods.js?v=a44b9da7';
+import*as Du from'./duell.js?v=a44b9da7';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=6e9d2b29';import{STATION}from'./karte.js?v=6e9d2b29';
+export{STATION}from'./karte.js?v=a44b9da7';import{STATION}from'./karte.js?v=a44b9da7';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -105,17 +105,18 @@ export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv
   if(NEU(s)&&!z.ego&&!z.maus){const a=W.zielt>0&&W.gl!==undefined?W.gl:h.blick0??h.blick,r=dreh(roh,a),mx=DREH*(A.lahm||1)**2*dt;W.gl=a+clamp(r*(z.hilf?f:1),-mx,mx);W.dreht=Math.abs(dreh(roh,W.gl))}else{W.gl=f===1?roh:W.gl+v*f;W.dreht=0}W.zug=(W.zielt>0?W.zug||0:0);W.zug+=(soll-W.zug)*(1-Math.exp(-dt*(DUELL(s)?9:15)));wi=W.gl+W.zug}
  W.wi=wi;W.zielt=.25;h.blick=h.blick0=wi;
  // Liegt die Ziellinie auf einem Gegner? Mit dem Daumen wird nur dann geschossen, sonst schaut man sich einfach um.
- {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,Math.max(z.weit+.5,z.hilf&&W.hd?W.hd+.6:0)):A.w;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+(z.hilf?.34:.24)+t*.014){b=t;ok=1}}W.trifft=ok;W.weit=b}
+ {const vx=Math.sin(wi),vz=Math.cos(wi);W.rw=z.weit?Math.min(A.w,Math.max(z.weit+(z.boden?.05:.5),z.hilf&&W.hd?W.hd+.6:0)):A.w;W.bo=z.weit&&z.weit<A.w-.05&&(z.hilf||z.boden)?z.weit:0;const D2=DUELL(s),eig=D2&&h.auf>0?h.dk:-1,L=frei_(s,h.x,h.z,wi,W.rw,false,false,eig)[0];let b=L,ok=0;for(const e of DUELL(s)?Object.values(s.koop?.mit||{}).filter(m=>!m.unten):s.g){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-h.x,dz=e.z-h.z,t=dx*vx+dz*vz;if(t>0&&(t<b+(ok?0:.12)||D2&&!ok&&t<W.rw&&e.auf>0&&Du.sichtD(s,h,e))&&(!D2||Du.sieht(s,h,wi,e))&&Math.abs(dx*vz-dz*vx)<(e.r||.42)+(z.hilf?.34:.24)+t*.014){b=t;ok=1}}W.trifft=ok;W.weit=b}
  if(!z.an||W.dreht>.45||z.hilf&&!z.frei&&!W.trifft||s.sprung||W.cd>0||W.lad>0||s.plT>0||DUELL(s)&&s.d.pause>0)return;
  if(w.mag<1){if(!nachladen(s)){W.cd=.35;E(s,'leer',{});if(!NEU(s)&&W.l.length>1){W.l.splice(W.i,1);W.i=0}}return}
- if(s.macht?.endlos>0)w.mag=Math.max(w.mag,2);else w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1)*(s.macht?.tempo>0?1.6:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1)}
+ if(s.macht?.endlos>0)w.mag=Math.max(w.mag,2);else w.mag--;W.n++;W.cd=(A.salve&&(W.sv=((W.sv||0)+1)%A.salve)===0?.27:A.t)/((s.perk?.doppel?1.45:1)*(s.rauch>0?1.25:1)*(s.macht?.tempo>0?1.6:1));if(DUELL(s))h.laut=.7;feuer(s,h.x,h.z,wi,w,true,0,W.rw,DUELL(s)&&h.auf>0?h.dk:-1,W.bo)}
 // Ein Schuss, auch fuer Mitspieler und Bot (dann nur Bild und Ton)
-export function feuer(s,x,z,wi,w,echt,streu=0,rw=0,eig=-1){const A=WAFFE[w.id];rw||=A.w;let ende_=rw;E(s,'abzug',{x,z,w:w.id,wi,up:w.up,fremd:!echt});const st=s.unten?0:1,treff=[];
+// bo: Abstand, in dem die Kugel in den Boden schlaegt (0 = fliegt weiter)
+export function feuer(s,x,z,wi,w,echt,streu=0,rw=0,eig=-1,bo=0){const A=WAFFE[w.id];rw||=A.w;let ende_=rw;E(s,'abzug',{x,z,w:w.id,wi,up:w.up,fremd:!echt});const st=s.unten?0:1,treff=[];
  for(let i=0;i<A.n;i++){const a=wi+(s.rnd()+s.rnd()-1)*Math.min(STREU,A.streu+streu)*(w.up?.7:1),[L,auto]=frei_(s,x,z,a,rw,echt&&!DUELL(s),false,eig);let ende=L;const vx=Math.sin(a),vz=Math.cos(a),l=[];
   const ziele=DUELL(s)?(echt?Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten).map(([k,m])=>({k,m,x:m.x,z:m.z,r:.42})):[]):s.g;
   for(const e of ziele){if(e.hp<=0||e.alter<.25)continue;const dx=e.x-x,dz=e.z-z,t=dx*vx+dz*vz;if(t<-.1||t>L+.15&&!(e.m?.auf>0&&t<rw&&frei_(s,x,z,a,t,false,false,eig,e.m.dk)[0]>=t-.3))continue;if(Math.abs(dx*vz-dz*vx)<e.r+.12)l.push([t,e])}
-  l.sort((p,q)=>p[0]-q[0]);const mx=1+A.durch+Math.min(3,w.up||0);let n=0;for(const[t,e]of l){if(n>=mx)break;n++;if(echt)treff.push([e,n]);if(n>=mx)ende=Math.max(.3,t-.1)}
-  ende_=ende;E(s,'kugel',{x0:x+vx*.7,z0:z+vz*.7,x1:x+vx*ende,z1:z+vz*ende,w:w.id,up:w.up,wand:ende>=L-.01&&L<rw-.1,i});if(auto&&ende>=L-.01)s.triffAuto=auto}
+  l.sort((p,q)=>p[0]-q[0]);const mx=1+A.durch+Math.min(3,w.up||0);let n=0,b_=bo&&L>=bo-.05;for(const[t,e]of l){if(n>=mx)break;n++;if(echt)treff.push([e,n]);if(n>=mx){ende=Math.max(.3,t-.1);b_=false}}if(b_)ende=Math.max(.3,bo*(A.n>1?.9+.2*s.rnd():1));
+  ende_=ende;E(s,'kugel',{x0:x+vx*.7,z0:z+vz*.7,x1:x+vx*ende,z1:z+vz*ende,w:w.id,up:w.up,wand:!b_&&ende>=L-.01&&L<rw-.1,bo:b_?1:0,i});if(auto&&ende>=L-.01)s.triffAuto=auto}
  if(A.expl&&st){const x1=x+Math.sin(wi)*ende_,z1=z+Math.cos(wi)*ende_;if(echt){s.bummW=1;bumm(s,x1,z1,2.9,A.expl*(1+.75*(Mo.VF[w.up||0]-1))*kraft(s));s.bummW=0}else E(s,'explosionG',{x:x1,z:z1,r:2.9})}
  if(!st||!echt)return;const dmg=A.dmg*Mo.VF[w.up||0];if(treff.length)Mo.treff(s,w,treff[0][0]);
  if(DUELL(s)){const z=new Map();for(const[e]of treff)z.set(e.k,[e,(z.get(e.k)?.[1]||0)+1]);for(const[e,n]of z.values()){const v=Du.treffer(w.id,n);if(e.m.bot&&s.koop.rolle==='host')botTreffer(s,e.m,v,s.ichId);else s.pd[e.k]=Math.round(((s.pd[e.k]||0)+v)*10)/10;E(s,'pvpTreffer',{x:e.x,z:e.z,n:v,k:e.k})}return}

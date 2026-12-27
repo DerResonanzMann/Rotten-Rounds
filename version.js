@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.78.0';
-export const NEU=[{v:'0.78.0',d:'27.12.2026',neu:[
+export const VERSION='0.79.0';
+export const NEU=[{v:'0.79.0',d:'27.12.2026',neu:[
+ ['Du triffst genau den Punkt unter dem Fadenkreuz. Zielst du auf den Boden, schlägt die Kugel dort ein','You hit exactly the spot under the crosshair. Aim at the floor and the bullet lands there'],
+ ['Maus und Tastatur: W läuft zum Mauszeiger, S zurück, A und D zur Seite. In den Einstellungen unter Steuerung umstellbar','Mouse and keyboard: W runs towards the pointer, S back, A and D sideways. Can be changed in the settings under Controls']],
+besser:[['Die isometrische Kamera und die Grafik „Gut“ sind jetzt Standard. Schafft ein Gerät das nicht, schaltet das Spiel selbst herunter','The isometric camera and “High” graphics are now the default. If a device cannot keep up, the game lowers the setting itself'],
+ ['Sparsam: Schatten, Leuchten und abgetrennte Körperteile sind dort aus und lassen sich einzeln einschalten','Low: shadows, glow and severed body parts are off there and can be turned on one by one']],
+fix:[['Türen von Räumen, die du noch nicht siehst, schweben nicht mehr im Dunkeln','Doors of rooms you cannot see yet no longer float in the dark'],
+ ['Übungsrunde: Der Hinweis am Knopf flackert nicht mehr','Training: the hint at the button no longer flickers']]},
+{v:'0.78.0',d:'27.12.2026',neu:[
  ['Offline spielen: Das Spiel speichert sich auf dem Gerät und startet danach auch ohne Internet, allein oder mit Bots. Vom Home-Bildschirm aus lädt es sich von selbst, im Browser über Einstellungen, Allgemein','Play offline: the game stores itself on your device and then starts without internet, solo or with bots. From the home screen it downloads by itself, in the browser use Settings, General']],
 besser:[],fix:[]},
 {v:'0.77.1',d:'27.12.2026',neu:[],
