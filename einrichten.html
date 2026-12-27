@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Strobe Riot: Datenbank einrichten</title><style>body{margin:0;background:#0c0c12;color:#fff;font:600 16px/1.45 system-ui;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:92vh;box-sizing:border-box}h1{font-size:22px;margin:0}button{font:800 20px system-ui;padding:18px;border:0;border-radius:14px;background:#ffc93f;color:#0c0c12}textarea{flex:1;min-height:50vh;background:#17171f;color:#c9c9d6;border:0;border-radius:12px;padding:12px;font:12px/1.4 ui-monospace,monospace}p{margin:0}</style><h1>Datenbank einrichten</h1><p>Tipp auf den Knopf, füge den Text in Supabase im SQL Editor ein und tipp dort auf „Run“. Am Ende steht dort „Strobe Riot ist bereit“.</p><button id="k">Alles kopieren</button><textarea id="t" readonly spellcheck="false">-- Strobe Riot: Spielerprofile, Freunde, Einladungen und Bestenlisten
+-- Einmal komplett im SQL Editor ausführen. Nochmal ausführen schadet nicht, Daten bleiben erhalten.
+-- Das Spiel kommt an keine Tabelle direkt heran, nur an die Funktionen unten.
+
+create table if not exists public.sr_spieler (
+  code text primary key check (code ~ &#x27;^[A-Z2-9]{8}$&#x27;),
+  geheim text not null,
+  name text not null default &#x27;Raver&#x27;,
+  lv int not null default 0,
+  pr int not null default 0,
+  ou text not null default &#x27;&#x27;,
+  st jsonb not null default &#x27;{}&#x27;,
+  raum text not null default &#x27;&#x27;,
+  gesehen timestamptz not null default now(),
+  seit timestamptz not null default now()
+);
+create table if not exists public.sr_best (
+  code text not null references public.sr_spieler(code) on delete cascade,
+  modus text not null check (modus in (&#x27;endlos&#x27;,&#x27;tour&#x27;,&#x27;zombie&#x27;,&#x27;duell&#x27;)),
+  wert int not null,
+  zusatz int not null default 0,
+  zeit timestamptz not null default now(),
+  primary key (code, modus)
+);
+create index if not exists sr_best_rang on public.sr_best (modus, wert desc, zusatz desc, zeit);
+create table if not exists public.sr_post (
+  an text not null references public.sr_spieler(code) on delete cascade,
+  von text not null references public.sr_spieler(code) on delete cascade,
+  raum text not null,
+  zeit timestamptz not null default now(),
+  primary key (an, von)
+);
+
+alter table public.sr_spieler enable row level security;
+alter table public.sr_best enable row level security;
+alter table public.sr_post enable row level security;
+revoke all on public.sr_spieler, public.sr_best, public.sr_post from public, anon, authenticated;
+
+-- Gehört der Code zu diesem Gerät? Legt den Spieler beim ersten Mal an.
+create or replace function public.sr_pruefe(p_code text, p_geheim text) returns boolean
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare h text := encode(sha256(convert_to(p_geheim, &#x27;UTF8&#x27;)), &#x27;hex&#x27;); g text;
+begin
+  if p_code !~ &#x27;^[A-Z2-9]{8}$&#x27; or length(coalesce(p_geheim, &#x27;&#x27;)) not between 20 and 80 then return false; end if;
+  insert into public.sr_spieler (code, geheim) values (p_code, h) on conflict (code) do nothing;
+  select geheim into g from public.sr_spieler where code = p_code;
+  return g = h;
+end $$;
+
+create or replace function public.sr_melden(p_code text, p_geheim text, p_name text, p_lv int, p_pr int, p_ou text, p_st jsonb, p_raum text) returns jsonb
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare s jsonb := &#x27;{}&#x27;; k text; r jsonb;
+begin
+  if not public.sr_pruefe(p_code, p_geheim) then return jsonb_build_object(&#x27;ok&#x27;, false); end if;
+  foreach k in array array[&#x27;spiele&#x27;,&#x27;toete&#x27;,&#x27;boss&#x27;,&#x27;mission&#x27;,&#x27;runde&#x27;,&#x27;punkte&#x27;,&#x27;sek&#x27;,&#x27;duell&#x27;,&#x27;duells&#x27;,&#x27;treffer&#x27;] loop
+    if jsonb_typeof(p_st -&gt; k) = &#x27;number&#x27; then s := s || jsonb_build_object(k, least(greatest(floor((p_st -&gt;&gt; k)::numeric), 0), 2000000000)); end if;
+  end loop;
+  update public.sr_spieler set
+    name = coalesce(nullif(left(regexp_replace(coalesce(p_name, &#x27;&#x27;), &#x27;[^[:alnum:] _-]&#x27;, &#x27;&#x27;, &#x27;g&#x27;), 14), &#x27;&#x27;), &#x27;Raver&#x27;),
+    lv = least(greatest(coalesce(p_lv, 0), 0), 1000), pr = least(greatest(coalesce(p_pr, 0), 0), 999),
+    ou = left(regexp_replace(coalesce(p_ou, &#x27;&#x27;), &#x27;[^0-9a-z]&#x27;, &#x27;&#x27;, &#x27;g&#x27;), 24), st = s,
+    raum = left(regexp_replace(coalesce(p_raum, &#x27;&#x27;), &#x27;[^A-Z0-9]&#x27;, &#x27;&#x27;, &#x27;g&#x27;), 5), gesehen = now()
+  where code = p_code;
+  delete from public.sr_post where zeit &lt; now() - interval &#x27;5 minutes&#x27;;
+  with weg as (delete from public.sr_post where an = p_code returning von, raum)
+  select coalesce(jsonb_agg(jsonb_build_object(&#x27;von&#x27;, w.von, &#x27;name&#x27;, q.name, &#x27;raum&#x27;, w.raum)), &#x27;[]&#x27;) into r from weg w join public.sr_spieler q on q.code = w.von;
+  return jsonb_build_object(&#x27;ok&#x27;, true, &#x27;post&#x27;, r);
+end $$;
+
+create or replace function public.sr_wert(p_code text, p_geheim text, p_modus text, p_wert int, p_zusatz int) returns boolean
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+declare hoechst int := case p_modus when &#x27;zombie&#x27; then 500 when &#x27;duell&#x27; then 1000000 else 100000000 end;
+begin
+  if not public.sr_pruefe(p_code, p_geheim) or p_modus not in (&#x27;endlos&#x27;,&#x27;tour&#x27;,&#x27;zombie&#x27;,&#x27;duell&#x27;) then return false; end if;
+  if p_wert &lt; 1 or p_wert &gt; hoechst then return false; end if;
+  insert into public.sr_best as b (code, modus, wert, zusatz) values (p_code, p_modus, p_wert, least(greatest(coalesce(p_zusatz, 0), 0), 10000000))
+  on conflict (code, modus) do update set wert = excluded.wert, zusatz = excluded.zusatz, zeit = now()
+  where (excluded.wert, excluded.zusatz) &gt; (b.wert, b.zusatz);
+  return true;
+end $$;
+
+create or replace function public.sr_liste(p_modus text, p_code text default &#x27;&#x27;) returns jsonb
+language sql stable security definer set search_path = &#x27;&#x27; as $$
+  with r as (select b.code, b.wert, b.zusatz, q.name, q.lv, q.pr, row_number() over (order by b.wert desc, b.zusatz desc, b.zeit) as platz
+             from public.sr_best b join public.sr_spieler q using (code) where b.modus = p_modus)
+  select coalesce(jsonb_agg(jsonb_build_object(&#x27;platz&#x27;, platz, &#x27;code&#x27;, code, &#x27;name&#x27;, name, &#x27;lv&#x27;, lv, &#x27;pr&#x27;, pr, &#x27;wert&#x27;, wert, &#x27;zusatz&#x27;, zusatz) order by platz), &#x27;[]&#x27;)
+  from r where platz &lt;= 50 or code = p_code;
+$$;
+
+create or replace function public.sr_freunde(p_codes text[]) returns jsonb
+language sql stable security definer set search_path = &#x27;&#x27; as $$
+  select coalesce(jsonb_agg(jsonb_build_object(&#x27;code&#x27;, q.code, &#x27;name&#x27;, q.name, &#x27;lv&#x27;, q.lv, &#x27;pr&#x27;, q.pr, &#x27;ou&#x27;, q.ou, &#x27;st&#x27;, q.st, &#x27;raum&#x27;, q.raum,
+    &#x27;vor&#x27;, extract(epoch from now() - q.gesehen)::int,
+    &#x27;best&#x27;, (select coalesce(jsonb_object_agg(b.modus, jsonb_build_array(b.wert, b.zusatz)), &#x27;{}&#x27;) from public.sr_best b where b.code = q.code))), &#x27;[]&#x27;)
+  from public.sr_spieler q where q.code = any (p_codes[1:60]);
+$$;
+
+create or replace function public.sr_einladen(p_code text, p_geheim text, p_an text, p_raum text) returns boolean
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+begin
+  if not public.sr_pruefe(p_code, p_geheim) or p_raum !~ &#x27;^[A-Z0-9]{5}$&#x27; or p_an = p_code then return false; end if;
+  if not exists (select 1 from public.sr_spieler where code = p_an) then return false; end if;
+  insert into public.sr_post (an, von, raum) values (p_an, p_code, p_raum)
+  on conflict (an, von) do update set raum = excluded.raum, zeit = now();
+  return true;
+end $$;
+
+create or replace function public.sr_loeschen(p_code text, p_geheim text) returns boolean
+language plpgsql security definer set search_path = &#x27;&#x27; as $$
+begin
+  if not public.sr_pruefe(p_code, p_geheim) then return false; end if;
+  delete from public.sr_spieler where code = p_code;
+  return true;
+end $$;
+
+revoke all on function public.sr_pruefe(text, text) from public, anon, authenticated;
+revoke all on function public.sr_melden(text, text, text, int, int, text, jsonb, text), public.sr_wert(text, text, text, int, int), public.sr_liste(text, text), public.sr_freunde(text[]), public.sr_einladen(text, text, text, text), public.sr_loeschen(text, text) from public;
+grant execute on function public.sr_melden(text, text, text, int, int, text, jsonb, text), public.sr_wert(text, text, text, int, int), public.sr_liste(text, text), public.sr_freunde(text[]), public.sr_einladen(text, text, text, text), public.sr_loeschen(text, text) to anon, authenticated;
+
+select &#x27;Strobe Riot ist bereit&#x27; as ergebnis;
+</textarea><script>k.onclick=async()=>{try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}k.textContent='Kopiert';setTimeout(()=>k.textContent='Alles kopieren',2500)}</script></html>
