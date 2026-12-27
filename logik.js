@@ -1,5 +1,5 @@
-import{drin}from'./form.js?v=5dc68297';import*as K_ from'./karte.js?v=5dc68297';
-import*as Wa from'./waffen.js?v=5dc68297';
+import{drin}from'./form.js?v=cc5d345d';import*as K_ from'./karte.js?v=cc5d345d';
+import*as Wa from'./waffen.js?v=cc5d345d';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -76,6 +76,7 @@ export function spawn(s,art,x,z){
   const e={id:ID++,art,x,z,hp,max:hp,r:A.r,q:A.q,vx:0,vz:0,blick:0,zust:'komm',t:0,alter:0,treff:0,kug:0,elite:0,kurier:0,takt:s.rnd()*6,dreh:s.rnd()<.5?-1:1};s.g.push(e);E(s,'spawn',{x,z});return e;
 }
 export function schaden(s,e,n,q=''){
+  if(!(n===n)||!(e.hp===e.hp)){if(e.hp===e.hp)return false;e.hp=1}
   if(e.hp<=0||e.alter<.25&&e.art!=='boss')return false;if(e.art==='boss'){if(s.warte>0)return false;if(e.zust==='benommen')n*=2}if(!s.roh)n*=s.dmg*1.15;let kr=0;if(q==='kugelw'&&!s.stumm&&!s.roh&&s.rnd()<.1){n*=1.75;kr=1}
   if(e.art==='swat'&&q!=='sprung'&&q!=='ult'&&Math.cos(Math.atan2(s.h.x-e.x,s.h.z-e.z)-e.blick)>.35)n*=.35;
   if(s.szl&&!s.roh&&!s.intern&&q!=='koop'&&q!=='tod'&&n<9e3&&s.szl.length<60)s.szl.push([e.id,e.x,e.z,n,kr,e.art==='boss'?2.6:1.9]);(s.letzt??={});
@@ -143,7 +144,7 @@ export function entpacke(s,o){if(typeof o?.g!=='string'||o.g.length>3400)return;
   if(s.z&&Array.isArray(o.z)){const n=Math.min(999,+o.z[0]||0);if(n>s.z.runde){s.z.runde=n;E(s,'runde',{n})}if(+o.z[3]>0&&!(s.z.pause>0)&&n)E(s,'rundeEnde',{n});s.z.rest=+o.z[1]||0;s.z.ges=+o.z[2]||1;s.z.pause=+o.z[3]||0;for(let i=0,m=o.z[4]&~s.z.tuer;i<Wa.tuerZahl();i++)if(m>>i&1)Wa.oeffne(s,i);if(o.z[5])Wa.stromAn(s);if(typeof o.z[6]==='string'&&o.z[6].length===s.z.bretter.length)for(let i=0;i<s.z.bretter.length;i++)s.z.bretter[i]=clamp(+o.z[6][i]||0,0,5);if(o.z[7]&&!s.z.wild)E(s,'wild',{});s.z.wild=o.z[7]?1:0;if(Array.isArray(o.z[8])){const[n,i]=o.z[8];if(s.z.dnS===undefined)s.z.dnS=+n||0;else if(+n>s.z.dnS){s.z.dnS=+n;Wa.dingFern(s,+i|0)}}}
   if(s.d&&Array.isArray(o.d)&&o.d[1]&&typeof o.d[1]==='object'){const n=+o.d[0]||0,st={};for(const k of Object.keys(o.d[1]).slice(0,5))st[k.slice(0,12)]=clamp(+o.d[1][k]||0,0,99);for(const k in st)if(st[k]>(s.d.st[k]||0)&&s.d.nr)E(s,'punkt_',{k});s.d.st=st;if(n>s.d.nr)Wa.neueRunde(s,n,Wa.platzNr(Object.keys(st),s.ichId,n));if(o.d[2])s.d.ende=String(o.d[2]).slice(0,12)}
   for(let i=0;i+17<=o.g.length;i+=17){const id=z(i,i+3),ar=z(i+3,i+4),art=AL[ar%18]||'kriecher',x=z(i+4,i+7)/50-60,zz=z(i+7,i+10)/50-60,hp=z(i+10,i+14)/10,zu=ZL[z(i+14,i+15)]||'komm',t=z(i+15,i+17)/20;da.add(id);let e=s.g.find(q=>q.id===id);if(!e){e=spawn(s,art,x,zz);e.id=id;e.elite=ar>17?1:0;if(e.elite){e.q*=1.38;e.r*=1.3}e.max=hp;if(art==='boss'){s.boss=e;s.bossArt=CLUBS.includes(o.b?.[2])?o.b[2]:s.bossArt;s.warte=+o.b?.[3]||0;E(s,'boss',{x,z:zz})}}
-    const d=hyp(e.x-x,e.z-zz);if(d>2.5){e.x=x;e.z=zz}else{e.x+=(x-e.x)*.35;e.z+=(zz-e.z)*.35}e.hp=hp;if(art==='boss'&&o.b)e.max=+o.b[1]||hp;if(e.zust!==zu&&(zu!=='komm'||e.t<=0)){e.zust=zu;e.t=t;if(zu==='zielt')e.w=e.blick}}
+    const d=hyp(e.x-x,e.z-zz);if(!(d<=2.5)){e.x=x;e.z=zz}else{e.x+=(x-e.x)*.35;e.z+=(zz-e.z)*.35}e.hp=hp;if(art==='boss'&&o.b)e.max=+o.b[1]||hp;if(e.zust!==zu&&(zu!=='komm'||e.t<=0)){e.zust=zu;e.t=t;if(zu==='zielt')e.w=e.blick}}
   for(const e of [...s.g])if(!da.has(e.id)&&e.alter>.3){const b=e.art==='boss',k=s.modus;schaden(s,e,1e9,'tod');if(b)s.modus=k;e.hp=0}s.g=s.g.filter(e=>e.hp>0);s.intern=0;
   if(o.p&&PHASEN[o.p[0]]){if(s.phase!==o.p[0]){s.phase=o.p[0];E(s,'phase',{name:o.p[0]})}s.phaseT=+o.p[1]||1}else if(s.phase){s.phase=null;s.heiss=null}
   if(typeof o.h==='string'&&o.h.length===KX*KZ){if(!s.heiss)s.heiss=new Uint8Array(KX*KZ);for(let i=0;i<KX*KZ;i++)s.heiss[i]=o.h[i]==='1'?1:0}

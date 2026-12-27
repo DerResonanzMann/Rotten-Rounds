@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=5dc68297';
-import*as K from'./karte.js?v=5dc68297';
-import*as Wa from'./waffen.js?v=5dc68297';
+import{E,spieler}from'./logik.js?v=cc5d345d';
+import*as K from'./karte.js?v=cc5d345d';
+import*as Wa from'./waffen.js?v=cc5d345d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:80,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},

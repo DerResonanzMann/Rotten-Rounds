@@ -1,8 +1,8 @@
 // Duell: Schaden, Deckung nehmen, Sicht (Fog of War, Taschenlampe), Bots mit Wegfindung. Wer zuletzt steht, holt den Punkt.
-import{E,FELD,SAEULEN,SR}from'./logik.js?v=5dc68297';
-import*as K from'./karte.js?v=5dc68297';
-import{lokal,welt,amRand,drin}from'./form.js?v=5dc68297';
-import*as Wa from'./waffen.js?v=5dc68297';
+import{E,FELD,SAEULEN,SR}from'./logik.js?v=cc5d345d';
+import*as K from'./karte.js?v=cc5d345d';
+import{lokal,welt,amRand,drin}from'./form.js?v=cc5d345d';
+import*as Wa from'./waffen.js?v=cc5d345d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // Schaden je Kugel bei 100 Leben. Jede Waffe braucht rund eine Sekunde Treffer, niemand faellt durch einen einzigen Schuss.
 export const PV={pistole:16,magnum:36,wueste:26,smg:8,uzi:6.5,pdw:7,schrot:9,kurz:7,auto:6,sturm:11,ak:12.5,stakk:11,dmr:28,sniper:72,mg:8,rotor:5.5,tesla:30,rohr:60,flamme:4},HOECHST={kurz:58,schrot:62,auto:34};

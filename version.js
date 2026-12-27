@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.66.0';
-export const NEU=[{v:'0.66.0',d:'27.12.2026',neu:[
+export const VERSION='0.66.1';
+export const NEU=[{v:'0.66.1',d:'27.12.2026',neu:[],
+besser:[['PC: E kauft, öffnet und bedient alles (F geht auch). Der Hinweis steht unten in der Mitte, und jeder Knopf zeigt seine Taste','PC: E buys, opens and uses everything (F works too). The prompt sits at the bottom centre and every button shows its key'],
+ ['Schusslinien sind kräftiger','Bullet trails are stronger']],
+fix:[['Nach dem Aufheben von Teilen, mit dem Flammenwerfer oder durch einen kletternden Zombie blieb ein Treffer mit rotem X stehen, und Schüsse waren nicht mehr zu sehen','After picking up parts, using the flamethrower or through a climbing zombie, a hit with a red X got stuck and shots were no longer visible']]},
+{v:'0.66.0',d:'27.12.2026',neu:[
  ['Neun Powerups: Instakill, Nuke, Volle Munition, Doppelte Punkte, Voll geladen und neu Double Tap, Zimmermann, Ausverkauf und Endlos-Magazin. Sie gelten für das ganze Team','Nine power-ups: Insta-Kill, Nuke, Max Ammo, Double Points, Full Charge and new Double Tap, Carpenter, Fire Sale and Bottomless Mag. They count for the whole team'],
  ['Laufende Powerups stehen unten in der Mitte, mit eigenem Zeichen und einem Ring für die Restzeit','Active power-ups sit at the bottom centre with their own icon and a ring for the time left'],
  ['Automaten leuchten, sobald der Strom an ist, und ruckeln ab und zu. Ihr Zeichen sitzt jetzt auf dem Automaten statt als Symbol davor','Machines light up once the power is on and rattle now and then. Their sign is on the machine itself instead of a floating icon']],

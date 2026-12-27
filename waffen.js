@@ -1,11 +1,11 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import{lokal,welt}from'./form.js?v=5dc68297';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=5dc68297';
-import*as K from'./karte.js?v=5dc68297';
-import*as Auf from'./auftrag.js?v=5dc68297';
-import*as Bots from'./bots.js?v=5dc68297';
-import*as Mo from'./mods.js?v=5dc68297';
-import*as Du from'./duell.js?v=5dc68297';
+import{lokal,welt}from'./form.js?v=cc5d345d';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR}from'./logik.js?v=cc5d345d';
+import*as K from'./karte.js?v=cc5d345d';
+import*as Auf from'./auftrag.js?v=cc5d345d';
+import*as Bots from'./bots.js?v=cc5d345d';
+import*as Mo from'./mods.js?v=cc5d345d';
+import*as Du from'./duell.js?v=cc5d345d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -38,7 +38,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:950,verst:0,turm:1500,minen:800,platte:400};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=5dc68297';import{STATION}from'./karte.js?v=5dc68297';
+export{STATION}from'./karte.js?v=cc5d345d';import{STATION}from'./karte.js?v=cc5d345d';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -125,9 +125,9 @@ export const zHPn=s=>zHP(s.z.runde)*(1+.2*(spieler(s)-1));
 export function zNeu(s,art){const i=einstieg(s,art),n=K.EIN[i],b=n.art==='fenster'||n.art==='loch',e=spawn(s,art,n.x-(b?n.nx*.8:0),n.z-(b?n.nz*.8:0));e.ein=i;e.hp=e.max=Math.round(zHPn(s)*(art==='zfett'?8:art==='zkrabb'?.6:art==='zknall'?.8:1)*(s.z.wild?1.2:1));e.zust=b?s.z.bretter[i]>0?'reiss':'klett':n.art==='gully'?'steigt':'faellt';e.t=EINT[e.zust];return e}
 const EINT={reiss:1.2,klett:.9,steigt:1.2,faellt:.75};
 // Hereinkommen: Bretter abreissen, klettern, aus dem Gully steigen, von der Decke fallen
-export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;if(e.ein===undefined){let b=1e9;K.EIN.forEach((n,i)=>{const d=hyp(n.x-e.x,n.z-e.z);if(d<b){b=d;e.ein=i}})}
+export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;const pas=n=>z==='steigt'?n.art==='gully':z==='faellt'?n.art==='decke':n.nx!==undefined;if(e.ein===undefined||!K.EIN[e.ein]||!pas(K.EIN[e.ein])){let b=1e9;e.ein=0;K.EIN.forEach((n,i)=>{if(!pas(n))return;const d=hyp(n.x-e.x,n.z-e.z);if(d<b){b=d;e.ein=i}})}
  const n=K.EIN[e.ein],gast=s.koop?.rolle==='gast';e.lauf=0;if(n.nx!==undefined)e.blick=Math.atan2(n.nx,n.nz);
- if(z==='klett'){const k=1-clamp(e.t/EINT.klett,0,1),d=-.8+1.9*k;e.x=n.x+n.nx*d;e.z=n.z+n.nz*d}
+ if(z==='klett'&&n.nx!==undefined){const k=1-clamp(e.t/EINT.klett,0,1),d=-.8+1.9*k;e.x=n.x+n.nx*d;e.z=n.z+n.nz*d}
  if(e.t<=0){if(z==='reiss'){if(gast){e.t=.5;return true}s.z.bretter[e.ein]=Math.max(0,s.z.bretter[e.ein]-1);E(s,'brett',{x:n.x,z:n.z});if(s.z.bretter[e.ein]<1){e.zust='klett';e.t=EINT.klett}else e.t=1.1}else{if(z==='faellt')E(s,'plumps',{x:e.x,z:e.z});e.zust='komm';e.t=0}}
  return true}
 // Breite Sicht: passt der ganze Koerper durch, nicht nur ein duenner Strahl?

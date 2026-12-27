@@ -17,7 +17,7 @@ export function tick(dt,O){const g=lies();if(!g){if(da){da=false;name='';aus(O);
   for(let i=0;i<b.length;i++)if(neu(i)&&i!==7)O.druck(i)}
  else if(p.an){p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=false;menue(dt,O,b,neu,x,y,rx,ry)}
  alt=b}
-function ein(){p.an=true;const c=document.body;c.classList.add('pad');[['ba',0],['bb',1],['bx',2],['by',3],['bl',4],['br',5],['bz',7]].forEach(([n,i])=>c.style.setProperty('--'+n,'"'+taste(i)+'"'))}
+function ein(){p.an=true;const c=document.body;c.classList.add('pad');c.classList.remove('tast');[['ba',0],['bb',1],['bx',2],['by',3],['bl',4],['br',5],['bz',7]].forEach(([n,i])=>c.style.setProperty('--'+n,'"'+taste(i)+'"'))}
 export function aus(){p.an=false;p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=false;document.body.classList.remove('pad');markiere(null)}
 addEventListener('pointerdown',e=>{if(p.an&&e.isTrusted)aus()},true);
 // ---------- Menues
