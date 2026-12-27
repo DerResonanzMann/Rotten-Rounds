@@ -1,6 +1,7 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.5.0';
-export const NEU=[{v:'0.5.0',d:'27.12.2026',neu:[
+export const VERSION='0.5.1';
+export const NEU=[{v:'0.5.1',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Auf Kleidung, Gesicht und Augen lag das Bild eines anderen Teils','iPhone: clothing, face and eyes showed the image of a different item']]},
+{v:'0.5.0',d:'27.12.2026',neu:[
  ['Spielerlevel bis 1000: Jede Runde in jedem Modus bringt Erfahrung, jedes Level Marken','Player level up to 1000: every run in every mode earns XP, every level gives tokens'],
  ['Prestige ab Level 50, wann du willst: neues Abzeichen, Marken, exklusive Kleidung und Lackierungen und ein Vorteilspunkt','Prestige from level 50, whenever you like: new badge, tokens, exclusive clothing and skins, and a perk point'],
  ['Level und Prestige stehen beim Namen über dem Kopf, in der Teamliste und in der Lobby','Level and prestige next to your name above your head, in the team list and in the lobby'],

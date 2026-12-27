@@ -40,7 +40,7 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // ---------- Laden: jedes Teil ist eine kleine Datei, Stoffe sind Bilder. Beides bleibt im Speicher.
 const DAT=new Map(),BIL=new Map(),da=(M,k,f)=>{let e=M.get(k);if(!e){e={v:null};e.p=f().then(v=>e.v=v).catch(()=>{M.delete(k);return null});M.set(k,e)}return e};
 const bin=d=>da(DAT,d,async()=>{const a=await fetch(ORT+'teile/'+d+'.bin');if(!a.ok)throw 0;return new DataView(await a.arrayBuffer())});
-const stoff=n=>da(BIL,n,async()=>{const a=await fetch(ORT+'stoff/'+n+'.webp?v=406d948e');if(!a.ok)throw 0;const b=await createImageBitmap(await a.blob(),{premultiplyAlpha:'none'}),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,b.width,b.height)});
+const stoff=n=>da(BIL,n,async()=>{const a=await fetch(ORT+'stoff/'+n+'.webp?v=8e807735');if(!a.ok)throw 0;const b=await createImageBitmap(await a.blob(),{premultiplyAlpha:'none'}),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,b.width,b.height)});
 const UNTER=new Set(['kappe','kappe_rueck','muetze','bauhelm','hexe','fedora','fischer','tropen','einsatz']),KAHL=new Set(['kapuze','vollhelm','katzenhelm']),ZU=new Set(['vollhelm','katzenhelm']);
 function liste_(ou){const a=lies(ou),g=a[0]?'w':'m',T=J.teile[g],hut=wahl(a,'hut'),l=[['haut','k',0,'haut_'+g],['augen','k',0,'augen'],['braue','k',0,'braue']],top=T.top[wahl(a,'top')];for(const s of SLOTS){if(s==='schmuck')continue;let n=wahl(a,s);if(n==='ohne'||s==='haar'&&KAHL.has(hut)||s==='hose'&&top.z||s==='brille'&&ZU.has(hut)||s==='ohr'&&KAHL.has(hut))continue;if(s==='hand')n=n.slice(2);l.push([s,n,SLOT[s][1]>=0?a[SLOT[s][1]]:0,T[s][n].t])}return{a,g,T,hut,l}}
 export const bereit=ou=>liste_(ou).l.every(([s,n,,t])=>{const L=liste_(ou);return DAT.get(L.T[s][n].d)?.v&&(!t||BIL.get(t)?.v)});
@@ -48,12 +48,17 @@ export const hole=ou=>{const L=liste_(ou);return Promise.all(L.l.flatMap(([s,n,,
 // ---------- Stoffbild je Spieler: alle Teile in ein Bild von 1024 Punkten, dabei einfaerben
 const FELD={top:[0,0,512],hose:[512,0,512],haut:[0,512,512],schuh:[512,512,256],haar:[768,512,256],hut:[512,768,256],hand:[768,768,128],brille:[896,768,128],augen:[768,896,128],braue:[896,896,128],ruecken:[768,768,128]};
 const mittel=new WeakMap(),mw=d=>{let m=mittel.get(d);if(m)return m;let r=0,g=0,b=0,n=0;const q=d.data;for(let i=0;i<q.length;i+=52)if(q[i+3]>200){r+=q[i];g+=q[i+1];b+=q[i+2];n++}m=[r/n,g/n,b/n,(r+g+b)/n/3];mittel.set(d,m);return m};
-export function male(ou,cv){const{a,l}=liste_(ou),x=cv.getContext('2d',{willReadFrequently:false}),tmp=new OffscreenCanvas(512,512),y=tmp.getContext('2d');x.clearRect(0,0,1024,1024);
- for(const[s,n,f,t]of l){if(!t)continue;const d=BIL.get(t)?.v,[X,Y,G]=FELD[s];if(!d)continue;const o=new ImageData(d.width,d.height),p=d.data,q=o.data,haut=s==='haut',haar=s==='haar'||s==='braue',orig=!haut&&!haar&&(s==='augen'||f===ORIG);
+// Bewusst ohne Zwischenleinwand: Safari auf dem iPhone zeichnet verzoegert und nahm sonst fuer die Kleidung das Bild eines anderen Teils.
+function setzeEin(Z,o,w,h,X,Y,G){const fx=w/G,fy=h/G,nx=Math.max(1,Math.round(fx)),ny=Math.max(1,Math.round(fy)),k=1/(nx*ny);
+ for(let y=0;y<G;y++)for(let x=0;x<G;x++){let r=0,g=0,b=0,a=0;if(nx>1||ny>1){for(let v=0;v<ny;v++)for(let u=0;u<nx;u++){const i=(Math.min(h-1,Math.floor(y*fy)+v)*w+Math.min(w-1,Math.floor(x*fx)+u))*4;r+=o[i];g+=o[i+1];b+=o[i+2];a+=o[i+3]}r*=k;g*=k;b*=k;a*=k}
+  else{const sx=Math.max(0,(x+.5)*fx-.5),sy=Math.max(0,(y+.5)*fy-.5),x0=Math.floor(sx),y0=Math.floor(sy),x1=Math.min(w-1,x0+1),y1=Math.min(h-1,y0+1),p=sx-x0,q=sy-y0,A=(1-p)*(1-q),B=p*(1-q),C=(1-p)*q,D=p*q,i=(y0*w+x0)*4,j=(y0*w+x1)*4,m=(y1*w+x0)*4,n=(y1*w+x1)*4;r=o[i]*A+o[j]*B+o[m]*C+o[n]*D;g=o[i+1]*A+o[j+1]*B+o[m+1]*C+o[n+1]*D;b=o[i+2]*A+o[j+2]*B+o[m+2]*C+o[n+2]*D;a=o[i+3]*A+o[j+3]*B+o[m+3]*C+o[n+3]*D}
+  const z=((Y+y)*1024+X+x)*4;Z[z]=r;Z[z+1]=g;Z[z+2]=b;Z[z+3]=a}}
+export function male(ou,cv){const{a,l}=liste_(ou),x=cv.getContext('2d',{willReadFrequently:false}),ganz=new ImageData(1024,1024),Z=ganz.data;
+ for(const[s,n,f,t]of l){if(!t)continue;const d=BIL.get(t)?.v,[X,Y,G]=FELD[s];if(!d)continue;const p=d.data,q=new Uint8ClampedArray(p.length),haut=s==='haut',haar=s==='haar'||s==='braue',orig=!haut&&!haar&&(s==='augen'||f===ORIG);
   if(orig){for(let i=0;i<p.length;i+=4){q[i]=p[i];q[i+1]=p[i+1];q[i+2]=p[i+2];q[i+3]=255}}
   else if(haut){const m=mw(d),c=hx(HAUT[a[1]]),k=c.map((v,i)=>v/Math.max(40,m[i]*1.10));for(let i=0;i<p.length;i+=4){for(let j=0;j<3;j++)q[i+j]=Math.min(255,p[i+j]*k[j]);q[i+3]=255}}
   else{const c=haar?hx(HAARF[a[2]]):hx(FARBEN[Math.min(f,FARBEN.length-1)]),g=s==='braue'?1:1/158,hell=Math.max(...c);for(let i=0;i<p.length;i+=4){const L=(p[i]+p[i+1]+p[i+2])/3;if(!haar&&p[i+3]<190){q[i]=p[i];q[i+1]=p[i+1];q[i+2]=p[i+2]}else{const v=s==='braue'?.75:L*g,z=v>1?(v-1)*46:0,w=hell<70?6+L*.05:0;for(let j=0;j<3;j++)q[i+j]=Math.min(255,c[j]*v+z+w)}q[i+3]=haar?p[i+3]:255}}
-  if(tmp.width!==d.width||tmp.height!==d.height){tmp.width=d.width;tmp.height=d.height}y.putImageData(o,0,0);x.drawImage(tmp,X,Y,G,G)}return cv}
+  setzeEin(Z,q,d.width,d.height,X,Y,G)}x.putImageData(ganz,0,0);return cv}
 // ---------- Netz: alle Teile zusammen, Haut unter der Kleidung weg, Haare unter Hueten gekuerzt, Ketten auf die Kleidung gelegt
 const FF=[null,null,'#c4c9d4','#e2ab2c','#131317','#5a5f6b','#d8dade','#59e6ff','#c81f2c','#6b4a2c','#101318','#ff8a2c','#d8b06a'];
 export function netz(ou,fein=true){const{a,g,T,hut,l}=liste_(ou),inf=J.info[g],teile=[];let weg=null;
