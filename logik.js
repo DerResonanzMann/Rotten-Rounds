@@ -1,5 +1,5 @@
-import{drin}from'./form.js?v=bf7d75c1';import*as K_ from'./karte.js?v=bf7d75c1';
-import*as Wa from'./waffen.js?v=bf7d75c1';
+import{drin}from'./form.js?v=10da8c13';import*as K_ from'./karte.js?v=10da8c13';
+import*as Wa from'./waffen.js?v=10da8c13';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
