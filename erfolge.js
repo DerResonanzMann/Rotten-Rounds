@@ -1,5 +1,5 @@
 // Erfolge: viele Ziele in Stufen, jede Stufe gibt Marken und Erfahrung. Gezaehlt wird in profil.st, erreichte Stufen stehen in profil.erf.
-import{W,zahl,lang}from'./sprache.js?v=83482ff9';
+import{W,zahl,lang}from'./sprache.js?v=bba24e77';
 const Z=n=>zahl(n),s_=(n,a,b)=>n===1?a:b,min=n=>n%3600?n/60+' min':n/3600+' h';
 const LOHN=[10,20,35,60,100,160,250,400];
 export const GRUPPE={zombie:['Zombies','Zombies'],waffe:['Waffen','Weapons'],hart:['Auf die harte Tour','The hard way'],team:['Ausrüstung und Team','Gear and team'],duell:['Duell','Duel'],mehr:['Allgemein','General']};

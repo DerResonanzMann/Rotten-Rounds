@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.70.0';
-export const NEU=[{v:'0.70.0',d:'27.12.2026',neu:[
+export const VERSION='0.71.0';
+export const NEU=[{v:'0.71.0',d:'27.12.2026',neu:[
+ ['Schalter „Splitter und Upgrades“ für Zombies: Zombies lassen Splitter fallen, du steigst auf und wählst Fähigkeiten wie in Endlos','“Shards and upgrades” switch for Zombies: zombies drop shards, you level up and pick abilities like in Endless'],
+ ['Bots lösen in Endlos ihre Überladung aus, wenn es eng wird','Bots trigger their Overload in Endless when things get tight']],
+besser:[['Geschosse fliegen sichtbar mit Leuchtspur, das Mündungsfeuer ist größer und heller','Bullets now fly visibly with a tracer, muzzle flashes are bigger and brighter'],
+ ['Spielst du nur mit Bots, hält die Upgrade-Auswahl das Spiel an. Mit anderen Spielern läuft es weiter, aber du bist geschützt und hast 15 Sekunden','With bots only, picking an upgrade pauses the game. With other players it keeps running, but you are protected and have 15 seconds'],
+ ['Überladungen deiner Mitspieler siehst du jetzt auch','You now also see your teammates\' Overloads']],fix:[]},
+{v:'0.70.0',d:'27.12.2026',neu:[
  ['51 Erfolge mit 259 Stufen, von 100 bis 25.000 Zombies oder 100 Runden nur mit Pistole. Jede Stufe gibt Marken und Erfahrung, was du schon geschafft hast, zählt mit','51 achievements with 259 tiers, from 100 to 25,000 zombies or 100 rounds with pistols only. Every tier pays tokens and XP, and past progress counts'],
  ['12 neue Waffen, und jede Karte hat ihre eigene Auswahl an den Wänden','12 new guns, and every map has its own selection on the walls'],
  ['Nach der Runde siehst du jeden Level-Aufstieg und was du wodurch freigeschaltet hast','After a run you see every level-up and what you unlocked and how'],

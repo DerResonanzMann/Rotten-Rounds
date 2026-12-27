@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=83482ff9';
-import*as K from'./karte.js?v=83482ff9';
-import*as Wa from'./waffen.js?v=83482ff9';
-import*as Mo from'./mods.js?v=83482ff9';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=83482ff9';
+import{E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=bba24e77';
+import*as K from'./karte.js?v=bba24e77';
+import*as Wa from'./waffen.js?v=bba24e77';
+import*as Mo from'./mods.js?v=bba24e77';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=bba24e77';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -40,6 +40,10 @@ function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&
  if(m.hilfe>=1){m.blut=undefined;m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;m.sagT=0;sag(s,m,'danke');E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}}
 // Vor einer zu Tuer: der Punkt auf der offenen Seite. Mitten im Rahmen zeigt das Wegfeld sonst manchmal in den verschlossenen Raum
 function vorTuer(s,q){if(q.art!=='tuer')return{x:q.x,z:q.z};const t=K.TUER[q.i],r=K.RAUM[s.z.da.has(t.a)?t.a:t.b],w=1.2;return t.v?{x:t.x+Math.sign((r.x0+r.x1)/2-t.x)*w,z:t.z}:{x:t.x,z:t.z+Math.sign((r.z0+r.z1)/2-t.z)*w}}
+// Ueberladung in Endlos: laedt sich mit jedem Kill auf und raeumt den Kreis leer, wenn es sich lohnt
+function entladen(s,m,dt,nah){m.en=Math.min(100,(m.en||0)+Math.max(0,(m.kills||0)-(m.enK??m.kills??0))*3+dt*1);m.enK=m.kills||0;if(m.en<100||(m.enT=(m.enT||0)-dt)>0)return;m.enT=.3;
+ let n=0,n2=0,bo=0;for(const e of s.g)if(e.hp>0){const d=hyp(e.x-m.x,e.z-m.z);if(d<9.5)n++;if(d<4)n2++;if(e.art==='boss'&&d<9)bo=1}if(!(n>=12||n2>=5||m.hp<=2&&n2>=2||bo&&n>=4))return;
+ m.en=0;m.ulN=(m.ulN||0)+1;m.schutz=Math.max(m.schutz,1.1);E(s,'kurzschluss',{x:m.x,z:m.z,fremd:1});for(const e of[...s.g])if(e.hp>0&&hyp(e.x-m.x,e.z-m.z)<9.5){const p=s.punkte;schaden(s,e,e.art==='boss'?30+s.zeit/6:12+s.zeit/10,'koop');s.punkte=p;if(e.hp<=0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}m.enK=m.kills||0}
 // Liegt jemand am Boden, teilen sich die Bots auf: genau einer hilft auf, alle anderen decken ihn. Hilft schon ein Mensch, decken alle.
 function rolle(s,m,alle,bots){const l=alle.filter(q=>q.unten&&!q.geist).sort((a,b)=>(a.blut??99)-(b.blut??99));if(!l.length)return null;const frei=bots.filter(b=>!b.unten&&!b.geist),weg=new Set();let meins=null;
  for(const q of l){q.sani=null}for(const q of l){if(q===m)continue;const mensch=alle.some(p=>!p.bot&&!p.unten&&!p.geist&&p!==q&&hyp(p.x-q.x,p.z-q.z)<2.4);if(mensch){q.sani=1;continue}
@@ -101,6 +105,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  if(im&&m.reak<=0&&m.cd<=0&&m.lad<=0&&m.mag>0&&Math.abs(dreh(soll,m.blick))<.22&&Wa.sicht(s,m,z)){m.cd=A.t*(m.perk.doppel?1/1.45:1)*(s.macht?.tempo>0?1/1.6:1)*(1+(A.t<.15&&m.mag%7===0?3:.12));if(!(s.macht?.endlos>0))m.mag--;m.n++;s.wer=m;m.wi=m.blick;Wa.feuer(s,m.x,m.z,m.blick,m.w,false,.04);
   const l=[z];if(A.durch||A.typ==='flamme')for(const e of s.g)if(e!==z&&e.hp>0&&l.length<=A.durch+Math.min(3,m.w.up)){const w=Math.atan2(e.x-m.x,e.z-m.z);if(Math.abs(dreh(w,m.blick))<.09&&hyp(e.x-m.x,e.z-m.z)<A.w)l.push(e)}
   if(ZO)Mo.treff(s,m.w,z,m);const g=s.geld,pu=s.punkte;for(const e of l){const hp=e.hp;schaden(s,e,(A.dmg*(A.n>1?A.n*.62:1)+(A.expl||0)*.6)*Mo.VF[m.w.up||0]*Wa.kraft(s)*.82*(s.macht?.insta>0&&e.art!=='zfett'&&e.art!=='boss'?99:1),'koop');if(ZO){verdiene(s,m,10+(e.hp<=0&&hp>0?50:0));if(e.hp<=0)m.kills++}else if(e.hp<=0&&hp>0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}if(ZO){s.geld=g;s.punkte=pu}s.wer=null}
+ if(!ZO)entladen(s,m,dt,nah);
  // Messer, wenn es eng wird
  if(ZO&&z&&dz_<1.35&&(m.meT=(m.meT||0)-dt)<=0){m.meT=.7;const hp=z.hp,g=s.geld,pu=s.punkte;E(s,'messer',{x:m.x,z:m.z,w:Math.atan2(z.x-m.x,z.z-m.z)});schaden(s,z,9+s.z.runde,'koop');s.geld=g;s.punkte=pu;m.mz[0]++;verdiene(s,m,10+(z.hp<=0&&hp>0?100:0))}
  if(ZO&&m.plI>0&&m.pz<3&&nah<2&&(m.plT+=dt)>1.6){m.plT=0;m.plI--;m.pz++}
