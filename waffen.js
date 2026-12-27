@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=26bc3f27';
-import{lokal,welt}from'./form.js?v=26bc3f27';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=26bc3f27';
-import*as K from'./karte.js?v=26bc3f27';
-import*as Geh from'./geheim.js?v=26bc3f27';import*as Auf from'./auftrag.js?v=26bc3f27';
-import*as Bots from'./bots.js?v=26bc3f27';
-import*as Mo from'./mods.js?v=26bc3f27';
-import*as Du from'./duell.js?v=26bc3f27';
+import*as Pr from'./prof.js?v=8aadb052';
+import{lokal,welt}from'./form.js?v=8aadb052';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=8aadb052';
+import*as K from'./karte.js?v=8aadb052';
+import*as Geh from'./geheim.js?v=8aadb052';import*as Auf from'./auftrag.js?v=8aadb052';
+import*as Bots from'./bots.js?v=8aadb052';
+import*as Mo from'./mods.js?v=8aadb052';
+import*as Du from'./duell.js?v=8aadb052';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=26bc3f27';import{STATION}from'./karte.js?v=26bc3f27';
+export{STATION}from'./karte.js?v=8aadb052';import{STATION}from'./karte.js?v=8aadb052';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -72,13 +72,13 @@ export function frei_(s,x,z,w,L,autos,geh,o1=-1,o2=-1,nurHoch=0){if(!Pr.P.an)ret
 function strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
  const kreis=(cx,cz,r)=>{const dx=cx-x,dz=cz-z,t=dx*vx+dz*vz;if(t<0)return 1e9;const q=dx*dx+dz*dz-t*t;return q>r*r?1e9:Math.max(0,t-Math.sqrt(r*r-q))};
  for(const p of SAEULEN){const t=kreis(p[0],p[1],SR);if(t<b)b=t}
- const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i];if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||k.fen&&!geh)continue;const hx=k.w/2,hz=k.d/2;let t0=0,t1=b,ox=x-k.x,oz=z-k.z,ux=vx,uz=vz;if(k.s!==undefined){[ox,oz]=lokal(k,x,z);ux=vx*k.c-vz*k.s;uz=vx*k.s+vz*k.c}for(const[o,v,h]of[[ox,ux,hx],[oz,uz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
+ const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i],hx=k.w/2,hz=k.d/2;let ox=x-k.x,oz=z-k.z;{/* Grobtest mit Umkreis: die meisten Kisten liegen weit neben der Linie */const R2=hx*hx+hz*hz,t=-(ox*vx+oz*vz),q=ox*ox+oz*oz;if(q-t*t>R2||q>R2&&(t<0||t>b&&(t-b)*(t-b)>R2))continue}if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||k.fen&&!geh)continue;let t0=0,t1=b,ux=vx,uz=vz;if(k.s!==undefined){[ox,oz]=lokal(k,x,z);ux=vx*k.c-vz*k.s;uz=vx*k.s+vz*k.c}for(const[o,v,h]of[[ox,ux,hx],[oz,uz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
  if(s.arena)for(const[a_,b_,d]of K.KANTE){const v=vx*a_+vz*b_;if(v>1e-4){const t=(d+.9-x*a_-z*b_)/v;if(t>=0&&t<b)b=t}}
  if(autos)for(const k of s.autos)if(k.zust===0){const t=kreis(k.x,k.z,.95);if(t<b){b=t;a=k}}
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
 // Schiebt eine Figur aus der Deckung heraus
-export function drueck(s,p,r){if(s.arena)K.klemm(p);for(const k of s.deckung||[]){if(k.s!==undefined){const[X,Z]=lokal(k,p.x,p.z),ox=k.w/2+r-Math.abs(X),oz=k.d/2+r-Math.abs(Z);if(ox>0&&oz>0){const q=ox<oz?welt(k,X+ox*(X<0?-1:1),Z):welt(k,X,Z+oz*(Z<0?-1:1));p.x=q[0];p.z=q[1]}continue}const dx=p.x-k.x,dz=p.z-k.z,ox=k.w/2+r-Math.abs(dx),oz=k.d/2+r-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p.x+=ox*(dx<0?-1:1);else p.z+=oz*(dz<0?-1:1)}}}
+export function drueck(s,p,r){if(s.arena)K.klemm(p);for(const k of s.deckung||[]){{const ax=p.x-k.x,az=p.z-k.z,m=(k.w+k.d)/2+r;if(ax>m||ax<-m||az>m||az<-m)continue}if(k.s!==undefined){const[X,Z]=lokal(k,p.x,p.z),ox=k.w/2+r-Math.abs(X),oz=k.d/2+r-Math.abs(Z);if(ox>0&&oz>0){const q=ox<oz?welt(k,X+ox*(X<0?-1:1),Z):welt(k,X,Z+oz*(Z<0?-1:1));p.x=q[0];p.z=q[1]}continue}const dx=p.x-k.x,dz=p.z-k.z,ox=k.w/2+r-Math.abs(dx),oz=k.d/2+r-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p.x+=ox*(dx<0?-1:1);else p.z+=oz*(dz<0?-1:1)}}}
 
 export function nachladen(s){const w=aktiv(s);if(s.w.lad>0||w.mag>=magGr(w)||!(w.res>0||w.ewig))return false;s.w.lad=WAFFE[w.id].lade*(s.perk?.mate?.5:1);s.w.ladG=s.w.lad;E(s,'laden',{});return true}
 export function wechsle(s,i){const n=s.w.l.length;if(n<2)return false;s.w.i=i===undefined?(s.w.i+1)%n:Math.min(i,n-1);s.w.lad=0;s.w.cd=.22;E(s,'wechsel',{});return true}

@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.83.0';
-export const NEU=[{v:'0.83.0',d:'27.12.2026',neu:[
+export const VERSION='0.84.0';
+export const NEU=[{v:'0.84.0',d:'28.12.2026',neu:[
+ ['Power-ups werden jetzt laut angesagt, auf Deutsch oder Englisch. Abschalten unter Einstellungen, Ton','Power-ups are now announced out loud, in English or German. Turn it off in the settings under Sound'],
+ ['Auflösung: 100 % ist jetzt genau die Auflösung deines Bildschirms, 200 % doppelt so fein. Du kannst jeden Wert eintippen, zum Beispiel 67','Resolution: 100% is now exactly your screen’s resolution, 200% twice as fine. You can type any value, for example 67'],
+ ['Schalter für die dynamische Auflösung: Aus heißt, dein Wert bleibt fest','Switch for dynamic resolution: off means your value stays fixed']],
+besser:[['Schneller: Das Spiel rechnet rund ein Drittel weniger, „Mittel“ entlastet die Grafikkarte deutlich, und trockener Boden kostet weniger','Faster: about a third less game logic, “Medium” is much easier on the graphics card, and dry floors cost less'],
+ ['Springt das Bild zwischen 60 und 30 hin und her, senkt die dynamische Auflösung jetzt auch dann ein wenig','If the picture jumps between 60 and 30, dynamic resolution now lowers a little in that case too']],fix:[]},
+{v:'0.83.0',d:'27.12.2026',neu:[
  ['Die drei Aufgaben für heute stehen jetzt direkt im Hauptmenü, mit Fortschritt und Belohnung','Today’s three tasks are now right in the main menu, with progress and reward']],besser:[],fix:[]},
 {v:'0.82.5',d:'27.12.2026',neu:[],
 besser:[['Setzt der Betreiber dein ganzes Profil zurück, fängt es auf allen deinen Geräten neu an','If the operator resets your whole profile, it starts over on all your devices']],fix:[]},

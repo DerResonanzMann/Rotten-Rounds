@@ -30,3 +30,5 @@ Waffenklänge: [The Free Firearm Sound Library](https://opengameart.org/content/
 Zombiestimmen, Schritte und Wetter, alle CC0 von OpenGameArt: „Zombies Sound Pack“ und Monsterstimmen von artisticdude, Schreie, Schleim, Wasser und Schritte von rubberduck, Ogrebane, Darsycho, iletzy, primbal, TinyWorlds, congusbongus, qubodup, w.forster und GboxMikeFozzy, einzelne Geräusche von Kenney.
 
 - meshoptimizer 1.3 (Arseny Kapoulkine), MIT License: https://github.com/zeux/meshoptimizer
+
+- Ansagen: deutsche Stimme Thorsten-Voice (CC0, Modell „thorsten high“ fuer Piper), englische Stimme Kokoro-82M (Apache 2.0). Mit eigenen Effekten bearbeitet
