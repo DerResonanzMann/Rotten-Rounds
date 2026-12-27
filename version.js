@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.71.1';
-export const NEU=[{v:'0.71.1',d:'27.12.2026',neu:[],besser:[['Weit zielen geht jetzt in allen Modi, nicht nur im Duell: nach oben, unten und im Hochformat auch weiter zur Seite','Long aiming now works in every mode, not just duels: up, down and, in portrait, further to the sides']],fix:[]},
+export const VERSION='0.72.0';
+export const NEU=[{v:'0.72.0',d:'27.12.2026',neu:[
+ ['215 Erfolge mit 865 Stufen: für jede Waffe, jeden Boss, jede Karte, jede Mission, jedes Power-up und jede Fähigkeit','215 achievements with 865 tiers: for every gun, boss, map, mission, power-up and ability'],
+ ['Schaffst du einen Erfolg oder eine Stufe, erscheint sofort ein kleines Fenster oben rechts','When you complete an achievement or tier, a small window pops up at the top right right away']],
+besser:[['Lobby: Die Karten stehen direkt unter dem Modus','Lobby: maps are right below the mode']],
+fix:[['„Öffentliche Lobby“ war unten abgeschnitten','“Public Lobby” title was cut off at the bottom']]},
+{v:'0.71.1',d:'27.12.2026',neu:[],besser:[['Weit zielen geht jetzt in allen Modi, nicht nur im Duell: nach oben, unten und im Hochformat auch weiter zur Seite','Long aiming now works in every mode, not just duels: up, down and, in portrait, further to the sides']],fix:[]},
 {v:'0.71.0',d:'27.12.2026',neu:[
  ['Schalter „Splitter und Upgrades“ für Zombies: Zombies lassen Splitter fallen, du steigst auf und wählst Fähigkeiten wie in Endlos','“Shards and upgrades” switch for Zombies: zombies drop shards, you level up and pick abilities like in Endless'],
  ['Bots lösen in Endlos ihre Überladung aus, wenn es eng wird','Bots trigger their Overload in Endless when things get tight']],
