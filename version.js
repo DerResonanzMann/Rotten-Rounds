@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.75.0';
-export const NEU=[{v:'0.75.0',d:'27.12.2026',neu:[
+export const VERSION='0.76.0';
+export const NEU=[{v:'0.76.0',d:'27.12.2026',neu:[
+ ['Übungsrunde neu: zehn Schritte, vor jedem hält das Spiel an und erklärt, was du tust und warum. Der passende Knopf leuchtet. Neu dabei sind Ausweichen, Granaten und Fenster zunageln','New training: ten steps, and before each one the game stops and explains what you do and why. The matching button glows. Now includes dashing, grenades and boarding up windows'],
+ ['Vor jedem Kauf steht jetzt, was es ist: Waffe, Munition, Perk, Schutz, Falle, Automat. Bei Waffen auch die Art, zum Beispiel Schrotflinte','Every purchase now says what it is: gun, ammo, perk, armor, trap, machine. Guns also show their type, for example shotgun']],
+besser:[['Zielzeichen führen dich Tür für Tür: Liegt das Ziel in einem anderen Raum, zeigen sie erst auf die nächste Tür und nennen den Raum dahinter','Goal markers guide you door by door: if the goal is in another room they first point to the next door and name the room behind it'],
+ ['PC: Die Figur dreht sich sofort mit der Maus, und das Fadenkreuz sitzt immer genau auf dem Mauszeiger','PC: your character turns instantly with the mouse, and the crosshair always sits exactly on the pointer'],
+ ['Kein Schuss geht mehr als zehn Grad an der Ziellinie vorbei. Auch Laserblick und Schallplatten folgen jetzt deiner Ziellinie','No shot strays more than ten degrees from your aim line. Laser Eyes and Vinyl now follow your aim too']],
+fix:[['Preisschilder blinkten, wenn du dicht daneben standest','Price tags kept blinking when you stood close to them']]},
+{v:'0.75.0',d:'27.12.2026',neu:[
  ['Löcher in der Wand sind Durchgänge: Sind beide Räume offen, kannst du hindurchgehen, und Zombies kommen dort nicht mehr herein','Holes in walls are passages: once both rooms are open you can walk through, and zombies no longer spawn there'],
  ['Mit „Splitter und Upgrades“ steigen jetzt auch die Bots auf und bekommen eigene Fähigkeiten','With “Shards and upgrades”, bots now level up too and get their own abilities'],
  ['Am Handy geht es auch ohne Home-Bildschirm: „Ohne Profil im Browser spielen“','On phones you can now play without the Home Screen: “Play in the browser without a profile”']],
