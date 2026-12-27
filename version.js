@@ -1,6 +1,7 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.62.5';
-export const NEU=[{v:'0.62.5',d:'27.12.2026',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit farbigen Symbolen und Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
+export const VERSION='0.62.6';
+export const NEU=[{v:'0.62.6',d:'27.12.2026',neu:[],besser:[['Menü nutzt mehr vom Bildschirm: Titel weiter oben, Leiste weiter unten','The menu uses more of the screen: title higher up, bar further down'],['FPS stehen im Menü neben den Knöpfen statt darüber','In the menu, FPS sits next to the buttons instead of above']],fix:[['iPhone: Unten blieb ein leerer Streifen','iPhone: an empty strip stayed at the bottom']]},
+{v:'0.62.5',d:'27.12.2026',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit farbigen Symbolen und Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
 {v:'0.62.3',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
 {v:'0.62.2',d:'27.12.2026',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
 {v:'0.62.1',d:'27.12.2026',neu:[],besser:[['Hinweis zum Home-Bildschirm auf dem iPhone überarbeitet','Reworked the Home Screen guide on iPhone']],fix:[]},

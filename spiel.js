@@ -1,16 +1,16 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=8c409c36';import*as Mo from'./mods.js?v=8c409c36';import*as Du from'./duell.js?v=8c409c36';import*as Soz from'./sozial.js?v=8c409c36';import*as Rang from'./rang.js?v=8c409c36';import*as Pad from'./pad.js?v=8c409c36';
-import{VERSION,NEU}from'./version.js?v=8c409c36';import*as Me from'./messung.js?v=8c409c36';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=7636847f';import*as Mo from'./mods.js?v=7636847f';import*as Du from'./duell.js?v=7636847f';import*as Soz from'./sozial.js?v=7636847f';import*as Rang from'./rang.js?v=7636847f';import*as Pad from'./pad.js?v=7636847f';
+import{VERSION,NEU}from'./version.js?v=7636847f';import*as Me from'./messung.js?v=7636847f';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=8c409c36';
-import * as Ton from './ton.js?v=8c409c36';
-import * as Netz from './netz.js?v=8c409c36';
-import * as Sp from './sprache.js?v=8c409c36';
-import * as Wa from './waffen.js?v=8c409c36';
-import * as K_ from './karte.js?v=8c409c36';
-import * as Ra from './raum.js?v=8c409c36';
-import * as Look from './look.js?v=8c409c36';
-import * as Mod from './modelle.js?v=8c409c36';
-import * as Auf from './auftrag.js?v=8c409c36';
+import * as L from './logik.js?v=7636847f';
+import * as Ton from './ton.js?v=7636847f';
+import * as Netz from './netz.js?v=7636847f';
+import * as Sp from './sprache.js?v=7636847f';
+import * as Wa from './waffen.js?v=7636847f';
+import * as K_ from './karte.js?v=7636847f';
+import * as Ra from './raum.js?v=7636847f';
+import * as Look from './look.js?v=7636847f';
+import * as Mod from './modelle.js?v=7636847f';
+import * as Auf from './auftrag.js?v=7636847f';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -84,7 +84,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=8c409c36')),fetch('figuren/spieler.bin?v=8c409c36').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=7636847f')),fetch('figuren/spieler.bin?v=7636847f').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -386,9 +386,10 @@ const quad=(m,z)=>{voll.material=m;R.setRenderTarget(z);R.render(VS,VC)};
 // Kamera: von oben (leicht schraeg), schraeg oder Ego. Ego laesst sich im Spiel per Knopf umschalten.
 let vonOben=true,ego=false,egoW=0,egoP=0,egoK=0;try{vonOben=localStorage.getItem('sr-kam2')==='oben'}catch{}const EGO=()=>ego&&modus!=='start'&&!s.geist&&!s.unten&&s.modus!=='tot';let lookDr=0;const zo_=[1.02,1],ZOOM={haar:[1.68,.34],hut:[1.70,.36],brille:[1.68,.28],ohr:[1.66,.26],schmuck:[1.44,.36],top:[1.28,.60],hose:[.58,.66],schuh:[.22,.42],hand:[1.12,.55],ruecken:[1.28,.66],waffen:[1.32,.56]};let lookAn=false,B=1,H=1,dist=20;const STUFEN=[{d:1.1,b:0,m:0},{d:1.35,b:1,m:0},{d:1.65,b:1,m:4},{d:2.1,b:1,m:4}];
 let feinA=1;function groesse(){B=innerWidth;H=innerHeight;{// iOS 26 gibt der App vom Home-Bildschirm weniger Hoehe als dem Bildschirm und zeichnet oben einen unscharfen Rand darueber
- const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,g=B>H?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),fehlt=g-H;document.documentElement.classList.toggle('knapp',!!navigator.standalone&&B<H&&fehlt>20&&fehlt<80&&(()=>{const e=document.createElement('div');e.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(e);const n=e.offsetHeight;e.remove();return n>20})());if(app)document.documentElement.style.setProperty('--ganz',H+'px')}const q=STUFEN[stufe],p=Math.min(devicePixelRatio||1,q.d*[.75,1.12,1.5][gr_.aufl]*(guete<0?feinA:1));U.fein.value=stufe>1?1:0;R.setPixelRatio(p);R.setSize(B,H,false);const w=Math.round(B*p),h=Math.round(H*p);cam.aspect=B/H;dist=Math.max(cam.aspect>1.35&&H<560?13.6:16.4,4.7/(Math.tan(23*Math.PI/180)*cam.aspect));cam.updateProjectionMatrix();
+ const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,g=B>H?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),fehlt=g-H;const e=document.createElement('div');e.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(e);const rand=!!navigator.standalone&&B<H&&e.offsetHeight>20;e.remove();document.documentElement.classList.toggle('weich',rand);document.documentElement.classList.toggle('knapp',rand&&fehlt>20&&fehlt<80);if(app)document.documentElement.style.setProperty('--ganz',H+'px')}const q=STUFEN[stufe],p=Math.min(devicePixelRatio||1,q.d*[.75,1.12,1.5][gr_.aufl]*(guete<0?feinA:1));U.fein.value=stufe>1?1:0;R.setPixelRatio(p);R.setSize(B,H,false);const w=Math.round(B*p),h=Math.round(H*p);cam.aspect=B/H;dist=Math.max(cam.aspect>1.35&&H<560?13.6:16.4,4.7/(Math.tan(23*Math.PI/180)*cam.aspect));cam.updateProjectionMatrix();
  for(const r of[bild,gl1,gl2])r?.dispose();bild=gl1=gl2=null;if(q.b){bild=new T.WebGLRenderTarget(w,h,{stencilBuffer:true,samples:q.m,minFilter:T.LinearFilter,magFilter:T.LinearFilter});const a=Math.round(w/5),b=Math.round(h/5);gl1=new T.WebGLRenderTarget(a,b,RT);gl2=new T.WebGLRenderTarget(a,b,RT)}objekte.x=99}
 addEventListener('resize',()=>{groesse();if(typeof zug!=='undefined'&&zug)knueppelWeg()});
+if(navigator.standalone)for(const t of[80,400,1200,3000,6000])setTimeout(()=>{if(innerHeight!==H||innerWidth!==B)groesse()},t);
 R.info.autoReset=false;function male(dt=.016){R.info.reset();blutkarte(dt);lichtkarte();schattenmaske();boden.visible=!aus.boden&&raumJetzt<0;R.setClearColor(0,1);const b=bild&&!aus.bloom;R.setRenderTarget(b?bild:null);R.clear();if(!aus.alles)R.render(S,cam);if(!b)return;const w=weich.uniforms,f=fertig.uniforms;
  if(!gr_.leucht){f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,gr_.scharf?.85:0);f.gs.value=0;quad(fertig,null);return}hell.uniforms.t.value=bild.texture;hell.uniforms.px.value.set(1.2/bild.width,1.2/bild.height);quad(hell,gl1);w.t.value=gl1.texture;w.d.value.set(1/gl1.width,0);quad(weich,gl2);w.t.value=gl2.texture;w.d.value.set(0,1/gl1.height);quad(weich,gl1);f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,gr_.scharf?.85:0);f.gs.value=gr_.leucht?1:0;quad(fertig,null)}
 
@@ -1033,7 +1034,7 @@ const gem=[];let gutZ=0,gesperrt=9,ruhe_=0;const setzStufe=n=>{stufe=clamp(n,0,3
 function regel(){if(ruhe_>0){ruhe_--;gem.length=0;return}if(gem.length<30)return;const m=[...gem].sort((a,b)=>a-b)[17];gem.length=0;$('fps').textContent=Math.round(1e3/m)+W(' Bilder pro Sekunde, Grafikstufe ',' frames per second, graphics level ')+(stufe+1)+W(' von 4',' of 4');if(guete>=0||test_||mess_)return;if(m>19.5&&feinA>.68&&(stufe<2||feinA>.85)){feinA=Math.max(.66,feinA*(m>26?.80:.90));gutZ=0;groesse();ruhe_=14}else if(m>20&&stufe>0){gesperrt=stufe;setzStufe(stufe-1)}else if(m<17.4&&feinA<1){if(++gutZ>5){gutZ=0;feinA=Math.min(1,feinA*1.06);groesse();ruhe_=14}}else if(m<17.6&&++gutZ>9&&stufe+1<gesperrt&&stufe<3)setzStufe(stufe+1)}
 // Kleine Anzeige oben rechts: Bilder je Sekunde, Dauer eines Bildes, im Netz auch der Ping
 const mz_={f:[],t:0,cpu:0,log:0};const messZ=()=>{$('mess').hidden=!gr_.fps};messZ();
-function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');e.textContent=fps+' FPS  '+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'');e.dataset.g=fps>=50?0:fps>=33?1:2}
+function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');{const me=modus==='start',bl=me&&$('start').hidden;e.className=me?bl?'b':'m':'';e.textContent=fps+' FPS'+(me?'\n':'  ')+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'')}e.dataset.g=fps>=50?0:fps>=33?1:2}
 // Messung: laeuft von selbst durch alle Stufen und zeigt danach eine Seite zum Abfotografieren
 // ---------- Overdrive-Tafel
 let tafelAn=0;const MZ_={eis:'M11 1h2v6l4-3 1.500 1.700L14 9.500l0 1 5-2.800 1 1.700-5 2.800 5 2.800-1 1.700-5-2.800v1l4.500 3.800L17 20.400l-4-3V23h-2v-5.600l-4 3L5.500 18.700 10 14.900v-1l-5 2.800-1-1.700 5-2.800-5-2.800 1-1.700 5 2.800v-1L5.500 5.700 7 4l4 3z',feuer:'M12 1c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 2.500 2.500 2.500C11 7 10 4 12 1z',napalm:'M12 2c1 3 4 4 4 8 2-1 2-3 2-4 2 2 4 5 4 8H2c0-4 3-6 4-9 1 2 1 3 2 4 1-3 4-4 4-7zM2 16h20l-2 5H4z',blitz:'M14 1 4 14h7l-2 9 11-14h-7z',hirn:'M9 3a4 4 0 0 1 3 1.500A4 4 0 0 1 19 7a4 4 0 0 1 1 7 4 4 0 0 1-5 5 3 3 0 0 1-3 2 3 3 0 0 1-3-2 4 4 0 0 1-5-5 4 4 0 0 1 1-7 4 4 0 0 1 4-4zM11 7v11h2V7z',chemie:'M9 2h6v2h-1v5l6 10a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3l6-10V4H9zM8.500 15h7L13 11h-2z'};
