@@ -1,7 +1,7 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=7dc86a97';
-import{PERK}from'./waffen.js?v=7dc86a97';
+import*as K from'./karte.js?v=ad55cef3';
+import{PERK}from'./waffen.js?v=ad55cef3';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -56,6 +56,7 @@ Object.assign(MOB,{
  stockbett:q=>{for(const y of[.45,1.45]){q(.95,.1,2.05,'#4a5240',0,y,0);q(.88,.14,1.95,'#5c6650',0,y+.12,0);q(.6,.1,.34,W_,0,y+.22,-.75)}q(.9,.05,1.1,'#3f4a35',0,1.66,.4);for(const a of[-1,1])for(const b of[-1,1])q(.07,1.85,.07,DU,a*.46,.92,b*1.0)},
  spind:(q,w)=>{for(let i=0;i<3;i++){const x=-w/2+w/6+i*w/3;q(w/3-.03,1.85,.55,GN,x,.93,0);q(.3,.03,.02,DU,x,1.55,.285);q(.3,.03,.02,DU,x,1.47,.285);q(.04,.14,.04,MG,x+.16,1,.29)}},
  mast:q=>{q(1.2,.3,1.2,'#8a8f94',0,.15,0);q(.12,6,.12,W_,0,3,0);q(1.7,1,.04,'#7d1420',.9,5.2,0)},
+ mauer:(q,w,d)=>q(w,3.0,d,'#ffffff',0,1.5,0,1),
  sandsack:(q,w)=>{for(let y=0;y<3;y++)for(let i=0;i<Math.round(w/.5)-(y%2);i++)q(.52,.26,zu(.62,.74),aus(['#8a7a55','#7d6f4e','#948462']),-w/2+.25+i*.5+(y%2)*.25,.13+y*.25,0,2,zu(-.12,.12))},
  laster:(q,w,d)=>{q(w-.3,.2,d,'#1d1f1c',0,.62,0);q(w-.1,1.1,d*.27,GN,0,1.25,-d*.34);q(w-.3,.5,.05,'#1a2530',0,1.55,-d*.475);q(w-.02,1.5,d*.62,'#4d5a3e',0,1.5,d*.17);for(let i=0;i<5;i++)q(w+.02,1.52,.07,'#3a4530',0,1.51,-d*.1+i*d*.135);for(const a of[-1,1])for(const b of[-.33,.16,.36])rad(q,a*(w/2-.14),b*d,.46);for(const a of[-1,1])q(.3,.2,.05,'#fff2c8',a*.8,.95,-d*.478,4)},
  mkiste:(q,w,d)=>{q(w,.75,d,'#4d5a3e',0,.38,0);q(w+.05,.08,d+.05,'#3a4530',0,.79,0);for(const a of[-.4,.4])q(.08,.8,d+.06,'#22261f',a*w*.7,.4,0);q(.5,.02,.2,'#d8c860',0,.84,.1)},

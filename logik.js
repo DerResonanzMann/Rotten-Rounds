@@ -1,4 +1,4 @@
-import*as Wa from'./waffen.js?v=7dc86a97';
+import*as Wa from'./waffen.js?v=ad55cef3';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -262,7 +262,7 @@ export function schritt(s,dt){
       const w=sp.leer?0:stufe(s,'welle');if(w){const r=1.6+w*.38;E(s,'schock',{x:h.x,z:h.z,r});flaeche(s,h.x,h.z,r,1+Math.floor(w/2),'welle')}
       const f=sp.leer?0:stufe(s,'spur');if(f)s.spuren.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.8+f*.45,tick:0,n:f>3?2:1});
       if(!sp.leer&&stufe(s,'echo'))s.echos.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.42})}
-  }else{const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*(Wa.WAFFE[Wa.aktiv(s).id].lahm||1)*(s.d?.pause>0?0:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
+  }else{const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*(Wa.WAFFE[Wa.aktiv(s).id].lahm||1)*(s.d?.pause>0?0:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
     for(const a of s.autos){const x=h.x-a.x,z=h.z-a.z,d=hyp(x,z);if(d<1.25&&d>1e-3){h.x=a.x+x/d*1.25;h.z=a.z+z/d*1.25}}}
   for(const p of SAEULEN){const x=h.x-p[0],z=h.z-p[1],d=hyp(x,z),m=SR+.36;if(d<m&&d>1e-3){h.x=p[0]+x/d*m;h.z=p[1]+z/d*m}}
   if(!sp)Wa.drueck(s,h,.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);

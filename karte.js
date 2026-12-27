@@ -1,16 +1,18 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import{zombieKarte,arena,ZK,AK_,TB,grundriss}from'./karten.js?v=7dc86a97';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=ad55cef3';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],NR='',GRENZE=60;
+export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
 let WAND=[],X0=0,Z0=0,GX=1,GZ=1,Q=new Int32Array(1);
-export function lade(art,nr=0,duell=false){const k=art+nr+(duell?'d':'');if(k===NR)return;NR=k;const K=art==='arena'?arena(nr,duell):zombieKarte(nr);RAUM=K.raum;TUER=K.tuer;EIN=K.ein;PROP=K.prop;FASS=K.fass;KISTENORT=K.kiste;DECKUNG=K.deckung||[];SAEULE=K.saeulen||[];
+export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saat||''):'');if(k===NR)return;NR=k;const K=art==='arena'?arena(nr,duell,saat):zombieKarte(nr);RAUM=K.raum;TUER=K.tuer;EIN=K.ein;PROP=K.prop;FASS=K.fass;KISTENORT=K.kiste;DECKUNG=K.deckung||[];SAEULE=K.saeulen||[];
  for(const p of PROP)p.r=raumVon(p.x,p.z);
  STATION=[...K.stat.map(([art,id,x,z,q])=>({art,id,x,z,q,e:art==='perk'||art==='turm'||art==='verst'?1:0})),...KISTENORT.map(([x,z,q],i)=>({art:'kiste',id:'kiste',x,z,q,nr:i}))].map(q=>({...q,r:raumVon(q.x,q.z)}));
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;Q=new Int32Array(GX*GZ);
  // Waende: Kanten aller Raeume in Ein-Meter-Stuecken sammeln, damit gemeinsame Waende nur einmal vorkommen
  const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}
  WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}}
+// Duell: jede Runde andere Deckung, auf allen Geraeten gleich (Saat vom Start der Party und Rundennummer)
+export function wuerfle(s,nr){const n=((s.saat||1)+nr*7919)%1e6+1;if(s.arena){lade('arena',s.karte,true,n);s.deckung=DECKUNG}else{CLUBDECK=clubDeck(n);s.deckung=CLUBDECK}}
 // Wandlinie mit Luecken fuer Tueren; Fenster und Loecher (fen) halten Spieler auf, aber keine Kugeln
 function linie(v,c,a,b){const da=t=>Math.abs((v?t.x:t.z)-c)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<b,l=[...TUER.filter(t=>!!t.v===!!v&&da(t)).map(t=>[v?t.z:t.x,TB/2]),...EIN.filter(t=>t.nx!==undefined&&!!t.nx===!!v&&da(t)).map(t=>[v?t.z:t.x,.88,1])].sort((p,q)=>p[0]-q[0]);let s=a;for(const[m,hb,fen]of[...l,[1e9,0]]){const e=Math.min(b,m-hb);if(fen)WAND.push(v?{x:c,z:m,w:.44,d:hb*2,wand:1,fen:1}:{x:m,z:c,w:hb*2,d:.44,wand:1,fen:1});if(e>s)WAND.push(v?{x:c,z:(s+e)/2,w:.44,d:e-s,wand:1}:{x:(s+e)/2,z:c,w:e-s,d:.44,wand:1});s=m+hb}}
 export const raumVon=(x,z)=>{for(let i=0;i<RAUM.length;i++){const r=RAUM[i];if(x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1)return i}return -1};
