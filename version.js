@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.86.1';
-export const NEU=[{v:'0.86.1',d:'28.12.2026',neu:[],besser:[],fix:[
+export const VERSION='0.86.2';
+export const NEU=[{v:'0.86.2',d:'28.12.2026',neu:[],besser:[],fix:[
+ ['Online: Wer in der Pause war, als das Spiel endete, hing danach ohne Menü fest','Online: if you were in the pause menu when the game ended, you got stuck without any menu']]},
+{v:'0.86.1',d:'28.12.2026',neu:[],besser:[],fix:[
  ['Leistung messen: Das Spiel kann dabei nicht mehr stehen bleiben. Vorher kamen so zu gute Werte heraus','Performance test: the game can no longer stand still during the test, which made the numbers look too good']]},
 {v:'0.86.0',d:'28.12.2026',neu:[
  ['Name und Lebensleiste der Bosse schweben jetzt über ihrem Kopf','Boss names and health bars now float above their heads'],

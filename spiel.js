@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=95e2098a';import*as Mo from'./mods.js?v=95e2098a';import*as Bots_ from'./bots.js?v=95e2098a';import*as Pr from'./prof.js?v=95e2098a';
-import*as Du from'./duell.js?v=95e2098a';import*as Soz from'./sozial.js?v=95e2098a';import*as Rang from'./rang.js?v=95e2098a';import*as Erf from'./erfolge.js?v=95e2098a';import*as Tag from'./tag.js?v=95e2098a';import*as Geh from'./geheim.js?v=95e2098a';import*as Off from './offline.js?v=95e2098a';import*as Kt from'./konto.js?v=95e2098a';
-import*as Pad from'./pad.js?v=95e2098a';
-import{VERSION,NEU}from'./version.js?v=95e2098a';import*as Me from'./messung.js?v=95e2098a';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=efc19e22';import*as Mo from'./mods.js?v=efc19e22';import*as Bots_ from'./bots.js?v=efc19e22';import*as Pr from'./prof.js?v=efc19e22';
+import*as Du from'./duell.js?v=efc19e22';import*as Soz from'./sozial.js?v=efc19e22';import*as Rang from'./rang.js?v=efc19e22';import*as Erf from'./erfolge.js?v=efc19e22';import*as Tag from'./tag.js?v=efc19e22';import*as Geh from'./geheim.js?v=efc19e22';import*as Off from './offline.js?v=efc19e22';import*as Kt from'./konto.js?v=efc19e22';
+import*as Pad from'./pad.js?v=efc19e22';
+import{VERSION,NEU}from'./version.js?v=efc19e22';import*as Me from'./messung.js?v=efc19e22';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=95e2098a';
-import * as Ton from './ton.js?v=95e2098a';
-import * as Netz from './netz.js?v=95e2098a';
-import * as Sp from './sprache.js?v=95e2098a';
-import * as Wa from './waffen.js?v=95e2098a';
-import * as K_ from './karte.js?v=95e2098a';
-import * as Ra from './raum.js?v=95e2098a';
-import * as Look from './look.js?v=95e2098a';
-import * as Mod from './modelle.js?v=95e2098a';
-import * as Auf from './auftrag.js?v=95e2098a';
+import * as L from './logik.js?v=efc19e22';
+import * as Ton from './ton.js?v=efc19e22';
+import * as Netz from './netz.js?v=efc19e22';
+import * as Sp from './sprache.js?v=efc19e22';
+import * as Wa from './waffen.js?v=efc19e22';
+import * as K_ from './karte.js?v=efc19e22';
+import * as Ra from './raum.js?v=efc19e22';
+import * as Look from './look.js?v=efc19e22';
+import * as Mod from './modelle.js?v=efc19e22';
+import * as Auf from './auftrag.js?v=efc19e22';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -91,7 +91,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=95e2098a')),fetch('figuren/spieler.bin?v=95e2098a').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=efc19e22')),fetch('figuren/spieler.bin?v=efc19e22').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufall);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -509,7 +509,9 @@ $('karten').onclick=e=>{const b=e.target.closest('button');if(!b||performance.no
 function haltKn(){const on=!!koop.rolle;$('zlobby2').hidden=koop.rolle!=='host';$('aufgeben').hidden=koop.rolle==='gast';$('zurueck').textContent=on?W('Party verlassen','Leave party'):W('Hauptmenü','Main menu')}
 // Echte Mitspieler da? Sonst darf das Spiel stehen bleiben, auch in einer offenen Lobby mit Bots
 const allein=()=>!s.koop||!!s.koop.lokal||koop.rolle==='host'&&!Netz.kollegen().length;
-function halt(an){if(mess_||an&&modus!=='spiel')return;if(!an&&modus==='spiel'&&!$('halt').hidden){zeige('');return}if(!allein()){haltKn();$('halt').hidden?zeige(an?'halt':''):zeige('');return}if(!an&&modus!=='pause')return;modus=an?'pause':'spiel';if(an){pauseT=0;haltKn();zeige('halt');Ton.gedaempft(true);knueppelWeg()}else{zeige(s.modus==='wahl'?'wahl':'');Ton.gedaempft(s.modus==='wahl');alt=0}}
+function halt(an){if(mess_||an&&modus!=='spiel'||modus==='ende'||modus==='start')return;if(!an&&modus==='spiel'&&!$('halt').hidden){zeige('');return}if(!allein()){haltKn();$('halt').hidden?zeige(an?'halt':''):zeige('');return}if(!an&&modus!=='pause')return;modus=an?'pause':'spiel';if(an){pauseT=0;haltKn();zeige('halt');Ton.gedaempft(true);knueppelWeg()}else{zeige(s.modus==='wahl'?'wahl':'');Ton.gedaempft(s.modus==='wahl');alt=0}}
+// Sicherheitsnetz: Ist das Spiel vorbei oder angehalten und trotzdem kein Fenster zu sehen, kommt das passende von selbst zurueck
+setInterval(()=>{if(window.__halt||mess_||modus!=='ende'&&modus!=='pause'&&modus!=='start')return;if(BLATT.some(k=>k!=='hallo'&&!$(k).hidden)||tafelAn||!$('hallo').hidden)return;zeige(modus==='ende'?'ende':modus==='pause'?'halt':'start')},700);
 $('nochmal').onclick=()=>koop.rolle==='host'?koopStart():koop.rolle==='gast'?(zeige('runde'),lobby()):neuesSpiel();$('aufgeben').onclick=()=>koop.rolle==='host'?koopStart():koop.rolle?0:neuesSpiel();$('pause').onclick=()=>halt(true);$('weiter').onclick=()=>halt(false);
 const neuerClub=()=>{club=s.club;farben();strom=0;$('hud').className=hudArt();titelStart();gesagt.n=0;sag('n',CLUB[club].name+W(': Hier sind sie stärker.',': They are stronger here.'),4)};
 $('nacht').onclick=()=>{Ton.start();club=L.CLUBS[(L.CLUBS.indexOf(s.club)+1)%4];L.naechsterClub(s,club);modus='spiel';farben();strom=0;zeige('');$('hud').hidden=false;$('hud').className=hudArt();Ton.gedaempft(false);titelStart();gesagt.n=0;sag('n',CLUB[club].name+W(': Hier sind sie stärker.',': They are stronger here.'),4)};
