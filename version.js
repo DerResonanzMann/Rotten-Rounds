@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.92.1';
-export const NEU=[{v:'0.92.1',d:'28.12.2026',neu:[],besser:[['Im Look stehen Kleidung, Waffen und Lackierungen jetzt in bis zu drei Reihen untereinander, du musst viel weniger wischen','In Look, clothes, guns and skins are now shown in up to three rows, so you scroll much less'],
+export const VERSION='0.93.0';
+export const NEU=[{v:'0.93.0',d:'28.12.2026',neu:[
+ ['Waffen-Tarnungen wie Silber, Gold, Platin und Diamant schaltest du jetzt frei, indem du mit genau dieser Waffe spielst','Gun camos such as silver, gold, platinum and diamond are now unlocked by playing with that exact gun'],
+ ['Im Look hat jedes Teil seine eigene Farbreihe mit Namen, auch Skateboard, Leuchtstäbe, Teddy und Co.','In Look every item has its own color row with its name, including skateboard, glow sticks, teddy and more'],
+ ['Kleidung mit Muster lässt sich komplett umfärben, zum Beispiel Tarn, Leopard, Galaxie und Lava','Patterned clothes can be fully recolored, for example camo, leopard, galaxy and lava']],
+besser:[['Teile, die sich nur in der Farbe unterschieden, gibt es nur noch einmal. Gekaufte Marken bekommst du zurück','Items that only differed in color now exist once. Tokens you spent on them are refunded'],
+ ['Muster liegen jetzt sauber auf Shirts, Hosen und Jacken, ohne Streckung am Rücken und ohne harte Kante am Knie','Patterns now sit cleanly on shirts, pants and jackets, without stretching on the back or a hard edge at the knee'],
+ ['Neue Kampfstiefel mit Schnürung, neues Leder und eine saubere Collegejacke','New laced combat boots, new leather and a clean college jacket']],fix:[
+ ['Die gewählte Farbe wirkt jetzt bei allen Teilen, auch bei Lichtflügeln, Brillen und Krone','The chosen color now works on every item, including light wings, glasses and crown'],
+ ['Rucksack, Flügel, Umhang, Brillen, Masken und Ohrringe schweben nicht mehr','Backpack, wings, cape, glasses, masks and earrings no longer float'],
+ ['Hosen scheinen nicht mehr durch Shirts und Stiefel, Haare nicht mehr durch Hüte, kurze Jeans haben den richtigen Stoff','Pants no longer show through shirts and boots, hair no longer shows through hats, and short jeans have the right fabric']]},
+{v:'0.92.1',d:'28.12.2026',neu:[],besser:[['Im Look stehen Kleidung, Waffen und Lackierungen jetzt in bis zu drei Reihen untereinander, du musst viel weniger wischen','In Look, clothes, guns and skins are now shown in up to three rows, so you scroll much less'],
  ['Klarere Knöpfe nach der Partie und in der Pause: Zurück zur Lobby und Lobby verlassen (Hauptmenü)','Clearer buttons after a match and in the pause menu: Back to lobby and Leave lobby (main menu)']],fix:[['Bei langen Namen fehlte in der Ergebnistabelle die EXP-Spalte','With long names the EXP column was missing from the results table']]},
 {v:'0.92.0',d:'28.12.2026',neu:[
  ['Upgrades als Leitung: Die Linie füllt sich, je mehr du ein Teil levelst. Das gilt für Charakter, Perks und Munition','Upgrades as a pipeline: the line fills up as you level an item. This applies to character, perks and ammo'],
