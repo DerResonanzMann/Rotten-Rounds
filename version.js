@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.98.0';
-export const NEU=[{v:'0.98.0',d:'28.12.2026',neu:[
+export const VERSION='0.99.0';
+export const NEU=[{v:'0.99.0',d:'28.12.2026',neu:[
+ ['Waffen, die du gerade nicht benutzt, trägst du sichtbar auf dem Rücken, die Pistole steckt im Holster. Das siehst du auch bei Mitspielern und Bots','Guns you are not using are visible on your back, and the pistol sits in a holster. You see this on teammates and bots too'],
+ ['Zehn besondere Teile zum Freispielen: Heiligenschein, Hörner, Zylinder, Wikingerhelm, Discokopf, Jetpack, Dämonenflügel, Engelsflügel, Neonschwerter und ein kleiner Geist','Ten special items to unlock: halo, horns, top hat, viking helmet, disco head, jetpack, demon wings, angel wings, neon swords and a little ghost']],besser:[],fix:[]},
+{v:'0.98.0',d:'28.12.2026',neu:[
  ['Gürtel: sieben Stück, zum Beispiel Nieten, LED, Patronengurt und der Meistergürtel für Prestige 2','Belts: seven of them, such as studded, LED, bullet belt and the champion belt for prestige 2'],
  ['Neun Dinge mehr zum Anhängen: Quietscheente, Laterne, Discokugel, Luftballon, Antenne, Seil, Schal, Schläger links und der Umhang, den du jetzt zusammen mit dem Rucksack trägst','Nine more add-ons: rubber duck, lantern, disco ball, balloon, antenna, rope, scarf, left bat, and the cape, which you can now wear together with the backpack'],
  ['Acht neue LED-Masken und zehn neue Sachen für die Ohren, zum Beispiel Katzen- und Hasenkopfhörer','Eight new LED masks and ten new things for your ears, such as cat and bunny headphones'],

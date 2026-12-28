@@ -1,5 +1,5 @@
 // Spielerkarte, Prestige, Freunde, Bestenliste und Einladungen. spiel.js reicht alles herein, was hier gebraucht wird.
-import*as On from'./online.js?v=8deab7d0';import*as Ra from'./rang.js?v=8deab7d0';import*as Erf from'./erfolge.js?v=8deab7d0';import*as Tag from'./tag.js?v=8deab7d0';import*as Kt from'./konto.js?v=8deab7d0';import{W,lang}from'./sprache.js?v=8deab7d0';
+import*as On from'./online.js?v=fdf211e8';import*as Ra from'./rang.js?v=fdf211e8';import*as Erf from'./erfolge.js?v=fdf211e8';import*as Tag from'./tag.js?v=fdf211e8';import*as Kt from'./konto.js?v=fdf211e8';import{W,lang}from'./sprache.js?v=fdf211e8';
 const $=i=>document.getElementById(i);let nach_='wert',O,P,von='start',modus_='zombie',offen='',wer=null,einl=[],takt=0,frisch={},zuletzt=[],gesehen=new Map(),lst={},meld='',anfr=[],ges=[],fweg_='';const weggelegt=new Set();
 const MO=()=>({zombie:'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:W('Duell','Duel')});
 const uhr=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h?h+' h '+m+' min':m+' min'},mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
