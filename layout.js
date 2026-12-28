@@ -1,6 +1,6 @@
 // Eigene Anordnung der Knoepfe auf dem Handy, getrennt fuer Hochformat (h) und Querformat (q).
 // Gespeichert wird je Knopf der Mittelpunkt als Abstand zur naechsten Ecke: [von rechts?, x, von unten?, y, Groesse]. So passt es auch auf andere Bildschirme.
-import{W}from'./sprache.js?v=73813683';
+import{W}from'./sprache.js?v=b2b30bde';
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),KEY='sr-layout';
 // Granate, Ueberladung und Deckung teilen sich einen Platz: Es ist immer nur einer davon zu sehen
 const TEILE={ziel:['#ziel'],blitz:['#blitz'],granate:['#granate','#ult','#deckk'],waffe:['#waffe'],laden_:['#laden_'],panzer:['#panzer'],stell:['#stell'],feldk:['#feldk'],kauf:['#kauf'],kamk:['#kamk'],pause:['#pause'],links:['#links'],runde:['#mitte'],perks:['#perks'],mis:['#mis'],toast:['#toast'],fb:['#fb'],tipp:['#tipp','.ruf.g']};

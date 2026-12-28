@@ -1,11 +1,11 @@
 // An einer Tuer die anderen fragen: "Kauf du sie" oder "Teilen wir die Kosten". Regeln fuer Menschen (ueber das Netz) und Bots (rechnet der Gastgeber).
 // s.ta = eigene Anfrage {nr, i Tuer, t 0 kaufen 1 teilen, bis, mit}, s.tj = eigene Antwort [wer, nr, ja]. Beides reist mit der Sendung, bezahlt wird erst, wenn der Partner feststeht
-import*as K from'./karte.js?v=73813683';import*as Wa from'./waffen.js?v=73813683';import{E}from'./logik.js?v=73813683';
+import*as K from'./karte.js?v=b2b30bde';import*as Wa from'./waffen.js?v=b2b30bde';import{E}from'./logik.js?v=b2b30bde';
 const hyp=Math.hypot,ich=s=>s.ichId||'host',ib=m=>!!m&&(m.bot||/ \(BOT\)$/.test(m.name||'')),/* beim Gast traegt der Bot kein Kennzeichen, nur den Namen */lebt=m=>m&&!m.unten&&!m.geist;
 export const haelfte=i=>Math.ceil(K.TUER[i].preis/20)*10;
 const andere=s=>Object.entries(s.koop?.mit||{});
 // Gibt es hier etwas zu fragen? Liefert die Nummer der Tuer oder -1
-export const kann=s=>{const q=s.nah;return s.art==='zombie'&&!s.lern&&q?.art==='tuer'&&!s.unten&&!s.geist&&(!q.e||s.z.strom)&&!K.offen(s,q.i)&&andere(s).some(([,m])=>lebt(m))?q.i:-1};
+export const kann=s=>{const q=s.nah;return s.art==='zombie'&&(!s.lern||s.bots)&&q?.art==='tuer'&&!s.unten&&!s.geist&&(!q.e||s.z.strom)&&!K.offen(s,q.i)&&andere(s).some(([,m])=>lebt(m))?q.i:-1};
 export const laeuft=s=>!!s.ta&&!s.ta.fertig&&s.zeit<s.ta.bis;
 export function frage(s,t){const i=kann(s);if(i<0||laeuft(s))return false;if(t&&s.geld<haelfte(i)){E(s,'zuTeuer',{});return false}s.ta={nr:(s.taN=(s.taN||0)+1),i,t,bis:s.zeit+14,mit:''};E(s,'bitteRaus',{i,t});return true}
 // Legt zusammen, bis einer von ihnen den Preis hat. Liefert den, der zahlt

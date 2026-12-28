@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.118.0';
-export const NEU=[{v:'0.118.0',d:'28.12.2026',neu:[
+export const VERSION='0.119.0';
+export const NEU=[{v:'0.119.0',d:'28.12.2026',neu:[
+ ['Übungsrunde erweitert: Dash durch Umlenken, Fähigkeit, Panzerplatte, Türkosten teilen, Munition mischen, Wiederbeleben und alle Arten von Upgrades','Training expanded: dashing by flicking the stick, ability, armor, splitting door costs, mixing ammo, reviving and every kind of upgrade'],
+ ['In der Übungsrunde kannst du einzelne Schritte überspringen','You can skip single steps in training']],besser:[],fix:[]},
+ {v:'0.118.0',d:'28.12.2026',neu:[
  ['Wer nicht zielt und nicht schießt, läuft 15 % schneller. Das gilt auch für Bots','You run 15% faster when you are not aiming or shooting. Bots do too']],besser:[
  ['Dash durch Umlenken am Stick: Du musst jetzt deutlich schneller reißen. Ein normaler schneller Richtungswechsel löst keinen Dash mehr aus','Dash by flicking the stick: you now need a much faster flick. A normal quick turn no longer triggers a dash']],fix:[]},
  {v:'0.117.0',d:'28.12.2026',neu:[
