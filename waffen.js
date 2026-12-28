@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=70416f17';
-import{lokal,welt}from'./form.js?v=70416f17';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=70416f17';
-import*as K from'./karte.js?v=70416f17';
-import*as Geh from'./geheim.js?v=70416f17';import*as Auf from'./auftrag.js?v=70416f17';
-import*as Bots from'./bots.js?v=70416f17';
-import*as Mo from'./mods.js?v=70416f17';
-import*as Du from'./duell.js?v=70416f17';
+import*as Pr from'./prof.js?v=dc97c688';
+import{lokal,welt}from'./form.js?v=dc97c688';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=dc97c688';
+import*as K from'./karte.js?v=dc97c688';
+import*as Geh from'./geheim.js?v=dc97c688';import*as Auf from'./auftrag.js?v=dc97c688';
+import*as Bots from'./bots.js?v=dc97c688';
+import*as Mo from'./mods.js?v=dc97c688';
+import*as Du from'./duell.js?v=dc97c688';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=70416f17';import{STATION}from'./karte.js?v=70416f17';
+export{STATION}from'./karte.js?v=dc97c688';import{STATION}from'./karte.js?v=dc97c688';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -64,7 +64,7 @@ export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
 export function ausruesten(s){s.mw=[];s.h.pz=0;s.plT=0;s.w={l:[neueWaffe('pistole')],i:0,lad:0,cd:0,n:0,wi:0};s.ziel={x:0,z:0,an:false,hilf:true};s.kisteT=24;s.kisten=[];s.pd={};
- if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0,tempo:0,verkauf:0,endlos:0};s.puS=0;s.puB=[];s.pu=[0,0];s.kiste=null;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
+ if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0,tempo:0,verkauf:0,endlos:0};s.puS=0;s.puB=[];s.pu=[0,0];s.kiste=null;s.z.ki=Math.floor(s.rnd()*Math.max(1,K.KISTENORT.length));s.z.ku=0;s.z.kt=teddyZahl(s);s.z.kd=0;s.wunsch[8]=0;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
  if(DUELL(s)){s.d={nr:0,pause:0,st:{},ziel:5,aus:0};s.autos=[];s.deckung=deckung_(s);s.h.max=s.h.hp=100;s.truhe=0;s.bl={}}}
 
 // ---------- Strahl gegen Saeulen, Deckung und Autos. Liefert die freie Strecke.
@@ -188,7 +188,16 @@ export function vorrat(w){w.mag=magGr(w);w.res=Math.round(WAFFE[w.id].res*(1+.3*
 // Ab und zu wird der Beste der Runde gejagt: etwa 14 Sekunden lang, danach mindestens 30 Sekunden Ruhe
 function jagd(s){const Z=s.z,l=lebende(s);if(s.koop?.rolle==='gast')return;if(l.length<2||Z.runde<2){Z.best='';return}if(Z.best){if(s.zeit>Z.bestT||!l.includes(Z.best)){Z.best='';Z.bestT=s.zeit+30+s.rnd()*25}return}if(Z.bestR!==Z.runde){Z.bestR=Z.runde;Z.stand={};for(const k of l)Z.stand[k]=punkte_(s,k);Z.bestT=Math.max(Z.bestT||0,s.zeit+15);return}if(s.zeit<Z.bestT)return;let b='',g=149;for(const k of l){const p=punkte_(s,k)-(Z.stand[k]||0);if(p>g){g=p;b=k}}Z.best=b;Z.bestT=s.zeit+(b?14:8);if(b)E(s,'jagd',{k:b})}
 const punkte_=(s,k)=>k===(s.ichId||'host')?s.verd||0:s.koop.mit[k]?.verd??s.koop.mit[k]?.tb?.[1]??0;
-const kistenNr=s=>(Math.floor(Math.max(0,s.z.runde-1)/3)*2)%Math.max(1,K.KISTENORT.length);
+// ---------- Fundkiste: steht jedes Mal woanders. Nach vier bis acht Malen kommt statt einer Waffe der Teddy, und sie zieht um.
+// Der Gastgeber fuehrt Buch: ki = Platz (-1 = gerade unterwegs), ku = so oft benutzt, kt = beim wievielten Mal der Teddy kommt
+export const kistenNr=s=>s.z.ki??0;const teddyZahl=s=>4+Math.floor(s.rnd()*5);
+export const kistePlatz=i=>STATION.find(q=>q.art==='kiste'&&q.nr===i);
+export function kisteBenutzt(s){const Z=s.z;if(s.koop?.rolle==='gast'||Z.ki<0||Z.kd>0||s.macht?.verkauf>0)return;if(++Z.ku>=Z.kt)Z.kd=4.4}
+const teddyJetzt=s=>!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt;
+function kisteSchritt(s,dt){const Z=s.z;if(Z.kd>0&&(Z.kd-=dt)<=0){if(s.kiste&&s.kiste.id!=='teddy'){Z.kd=.5;return}Z.kd=0;const alt=Z.ki;Z.kalt=alt;Z.ki=-1;Z.kw=6;kisteWeg(s,alt)}
+ if(Z.ki<0&&(Z.kw=(Z.kw??3)-dt)<=0){const l=K.KISTENORT.map((_,i)=>i).filter(i=>i!==Z.kalt);Z.ki=l[Math.floor(s.rnd()*l.length)]??0;Z.ku=0;Z.kt=teddyZahl(s);kisteNeu(s,Z.ki)}}
+export function kisteWeg(s,i){const q=kistePlatz(i);if(s.kiste){if(s.kiste.id!=='teddy')s.geld+=s.kiste.p||0;s.kiste=null}if(q)E(s,'kisteWeg',{x:q.x,z:q.z,q:q.q||0})}
+export function kisteNeu(s,i){const q=kistePlatz(i);if(q)E(s,'kisteNeu',{x:q.x,z:q.z,r:q.r})}
 export const da_=(s,q)=>q.art!=='kiste'||q.nr===kistenNr(s);
 export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruhe+=dt;
  if(Z.runde!==Z.alt){Z.alt=Z.runde;const p=s.w.l.find(w=>w.id==='pistole');if(p)p.res=Math.max(p.res,WAFFE.pistole.res);if(Z.runde>1)s.eq.gran=Math.min(6,s.eq.gran+2);s.repG=0;if(s.geist)zurueck(s)}
@@ -207,7 +216,7 @@ export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruh
  // Was ist in Reichweite? Tueren zuerst, dann Stationen
  if(s.auftrag?.art==='zgen'&&!s.unten){const q=s.auftrag.p[0],x=h.x-q.x,z=(h.z-q.z)*1.35,d=hyp(x,z);if(d<1.3&&d>1e-3){h.x=q.x+x/d*1.3;h.z=q.z+z/d*1.3/1.35;drueck(s,h,.42)}}
  s.nah=null;if(!s.unten){let b=2;K.TUER.forEach((t,i)=>{if(K.offen(s,i))return;const d=hyp(t.x-h.x,t.z-h.z);if(d<b){b=d;s.nah={art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis,e:t.e}}});if(s.auftrag&&Auf.DRUCK.has(s.auftrag.art)){const A=s.auftrag;let g=1.75;A.p.forEach((q,i)=>{const tu=Auf.verb(A,i,s.ichId||'host');if(!tu)return;const d=hyp(q.x-h.x,q.z-h.z)+(tu==='leer'?.4:0);if(d<g){g=d;s.nah={art:'mis',id:A.art,i,tu,x:q.x,z:q.z,f:q.f}}})}if(!s.nah&&s.gh?.p.length){let g=1.9;s.gh.p.forEach((q,i)=>{const tu=Geh.verb(s,i);if(!tu)return;const d=hyp(q.x-h.x,q.z-h.z);if(d<g){g=d;s.nah={art:'mis',id:'zgeh',i:Geh.NR+i,tu,x:q.x,z:q.z,f:q.f}}})}if(!s.nah)for(const q of STATION){if(!da_(s,q))continue;const d=hyp(q.x-h.x,q.z-h.z);if(d<b){b=d;s.nah=q}}}
- if(s.kiste){s.kiste.t+=dt;if(s.kiste.t>12)s.kiste=null}
+ if(s.kiste){const k_=s.kiste,v_=k_.t;k_.t+=dt;if(k_.id==='teddy'&&v_<2.4&&k_.t>=2.4){s.geld+=k_.p||0;const q=kistePlatz(k_.nr);if(q)E(s,'teddy',{x:q.x,z:q.z})}if(k_.t>(k_.id==='teddy'?5:12))s.kiste=null}if(!gast)kisteSchritt(s,dt);
  Mo.schritt(s,dt);if(s.plT>0){if(s.unten)s.plT=0;else if((s.plT-=dt)<=0){s.h.pz++;s.eq.pl--;E(s,'platteAn',{x:h.x,z:h.z});s.plT=s.eq.pl>0&&s.h.pz<3?PLZEIT:0}}
  flicken(s,dt);bauten(s,dt)}
 // Panzerplatten: bis zu fuenf im Gepaeck, drei am Koerper. Anlegen dauert, solange schiesst man nicht.
@@ -247,14 +256,14 @@ export function sperre(s,q){if(q.e&&!s.z.strom)return'strom';if(q.art==='ding')r
 export function oeffne(s,i){if(K.offen(s,i))return;s.z.tuer|=1<<i;K.boxen(s);const t=K.TUER[i];E(s,'tuerAuf',{x:t.x,z:t.z,i})}
 export function stromAn(s){if(s.z.strom)return;s.z.strom=1;E(s,'strom',{x:s.h.x,z:s.h.z})}
 export function kaufe(s){const q=s.nah;if(!q||s.unten)return false;if(q.art==='mis'){if(q.tu==='leer'){E(s,'fehlt',{a:q.id});return false}if(s.zeit-(s.mpT||-9)<.16)return false;s.mpT=s.zeit;if(q.i>=Geh.NR&&!Geh.darf(s,q.i-Geh.NR))return false;if(s.koop?.rolle==='gast'){s.mp=[(s.mp?.[0]||0)+1,q.i];E(s,'drueck',{x:q.x,z:q.z,a:q.id,f:q.f})}else Auf.druecke(s,q.i);return true}const w_=sperre(s,q),p=preis(s,q);if(w_){if(w_==='strom')E(s,'keinStrom',{});return false}
- if(q.art==='kiste'&&s.kiste){if(s.kiste.t<2.4)return false;nimm(s,s.kiste.id);s.kiste=null;E(s,'gekauft',{x:q.x,z:q.z,art_:'nimm'});return true}
+ if(q.art==='kiste'&&s.kiste){if(s.kiste.t<2.4||s.kiste.id==='teddy')return false;nimm(s,s.kiste.id);s.kiste=null;E(s,'gekauft',{x:q.x,z:q.z,art_:'nimm'});return true}
  if(q.art==='verst'){E(s,'tafel',{});return true}
  if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;
  if(q.art==='ding'){const i=dingNr(q);s.wunsch[2]=(s.wunsch[2]||0)+1;s.wunsch[3]=i;ding(s,i);return true}
  if(q.art==='tuer'){E(s,'erf',{k:'tuer'});s.wunsch[0]|=1<<q.i;oeffne(s,q.i);return true}if(q.art==='strom'){s.wunsch[1]=1;stromAn(s);return true}
  if(q.art==='waffe')nimm(s,q.id);if(q.art==='perk')perkAn(s,q.id);if(q.art==='turm'||q.art==='minen')gib(s,q.art);
  if(q.art==='platte')s.eq.pl++;
- if(q.art==='kiste'){const l=WL.filter(k=>k!=='pistole'&&!s.w.l.some(w=>w.id===k)),g=l.flatMap(k=>['tesla','rotor','rohr','flamme','schiene','werfer','donner','riegel'].includes(k)?[k]:[k,k,k]);s.kiste={t:0,id:g[Math.floor(s.rnd()*g.length)],nr:q.nr}}
+ if(q.art==='kiste'){const l=WL.filter(k=>k!=='pistole'&&!s.w.l.some(w=>w.id===k)),g=l.flatMap(k=>['tesla','rotor','rohr','flamme','schiene','werfer','donner','riegel'].includes(k)?[k]:[k,k,k]);s.kiste={t:0,id:teddyJetzt(s)?'teddy':g[Math.floor(s.rnd()*g.length)],nr:q.nr,p};s.wunsch[8]=(s.wunsch[8]||0)+1;kisteBenutzt(s)}
  E(s,'gekauft',{x:q.x,z:q.z,art_:q.art,id:q.id});return true}
 export const deckung_=s=>s.arena?K.DECKUNG:K.CLUBDECK||DECKUNG;
 export const felder=(art,karte=0)=>{const z=art==='zombie';if(z)K.lade('z',karte);else if(karte>0)K.lade('arena',karte,art==='duell');FELD.x=z?60:11;FELD.z=z?60:15;SAEULEN.length=0;if(!z&&karte>0)SAEULEN.push(...K.SAEULE);else if(!z)SAEULEN.push([-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4])};

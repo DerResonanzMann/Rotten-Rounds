@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=70416f17';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=70416f17';
+import{W}from'./sprache.js?v=dc97c688';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=dc97c688';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -106,6 +106,8 @@ function baue(P){sd=P.sd;const raum=P.raum,tuer=[],ein=[],prop=[],schon=new Set(
  {let z=0;const l=raum.map((_,i)=>i).filter(i=>i>0);for(let i=l.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[l[i],l[j]]=[l[j],l[i]]}const D=['automat','melder','radio','melder','melder'];for(const i of l){if(z>=D.length)break;const n=stat.length;legeStat(D[z],i,'ding');if(stat.length>n)z++}}
  raum.forEach((r,i)=>{for(const[o,l,d]of r.randL){const L=wand(r,i,l,d,.12).map(([x,z,q,an])=>({...stell(o,x,z,l,d,q,i),an})).filter(p=>frei(p,r,i,.9));if(L.length)prop.push(aus(L))}});
  const fass=[];for(let v=0;v<200&&fass.length<6;v++){const i=Math.floor(rn()*raum.length),r=raum[i],p={x:r.x0+2+rn()*(r.x1-r.x0-4),z:r.z0+2+rn()*(r.z1-r.z0-4),w:1.3,d:1.3};if(frei(p,r,i,1.4)&&fass.every(f=>hyp(f[0]-p.x,f[1]-p.z)>8))fass.push([+p.x.toFixed(1),+p.z.toFixed(1)])}
+ // Weitere Plaetze fuer die Fundkiste, je einer in Raeumen, die noch keinen haben: Sie wandert ja durch die ganze Karte
+ {const hat=new Set(kiste.map(([x,z])=>raum.findIndex((r,i)=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1)));for(let i=0;i<raum.length&&kiste.length<8;i++){if(hat.has(i))continue;const n=stat.length;if(legeIn('kiste',i,'kiste')&&stat.length>n){const s=stat.pop();if(fass.some(f=>hyp(f[0]-s.x,f[1]-s.z)<2.2))continue;kiste.push([s.x,s.z,s.q])}}}
  return{...P,raum,tuer,ein,prop:prop.filter(p=>p.o!=='_'),fass,kiste,stat:stat.map(s=>[s.art,s.id,s.x,s.z])}}
 {const T=CLUB.tuer.map(t=>[t.a,t.b]),d=tiefe(CLUB.raum.length,T),wo=(x,z)=>CLUB.raum.findIndex(r=>x>=r.x0-.6&&x<=r.x1+.6&&z>=r.z0-.6&&z<=r.z1+.6),l=CLUB.stat.filter(q=>q[0]==='waffe').sort((a,b)=>d[wo(a[2],a[3])]-d[wo(b[2],b[3])]);const im0=l.filter(q=>d[wo(q[2],q[3])]===0);im0[0][1]='wueste';im0.slice(1).forEach(q=>CLUB.stat.splice(CLUB.stat.indexOf(q),1));const A=auswahl(0).slice(1),R=l.filter(q=>d[wo(q[2],q[3])]>0);R.forEach((q,i)=>q[1]=A[Math.round(i*(A.length-1)/Math.max(1,R.length-1))])}
 // ---------- Feste Missionsorte: Hebel und Sicherungskaesten an den Waenden, Druckplatten im Boden. Jede Karte hat sie immer an derselben Stelle.

@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=70416f17';
-import*as K from'./karte.js?v=70416f17';
-import*as Wa from'./waffen.js?v=70416f17';
-import*as Mo from'./mods.js?v=70416f17';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=70416f17';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=dc97c688';
+import*as K from'./karte.js?v=dc97c688';
+import*as Wa from'./waffen.js?v=dc97c688';
+import*as Mo from'./mods.js?v=dc97c688';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=dc97c688';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -26,12 +26,12 @@ function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.rund
   if(q.art==='perk'&&!m.perk[q.id]&&q.id!=='tasche'&&m.geld>=Wa.PERK[q.id].preis)dazu(q,q.id==='tonic'?6.5:5);
   if(q.art==='verst'&&m.w.id!=='pistole'&&(m.w.up<5&&m.geld>=Mo.vPreis(m.w)+400||(m.w.mods.length<2&&m.geld>=Mo.MPREIS+400)))dazu(q,7);if(q.art==='platte'&&m.pz+m.plI<3&&m.geld>=1200&&r>2)dazu(q,4.5);
   if(q.art==='turm'&&!m.bau&&r>3&&s.turm.length<1&&m.geld>=Wa.PREIS.turm+900)dazu(q,6.6);if(q.art==='minen'&&!m.bau&&r>3&&s.minen.length<3&&m.geld>=Wa.PREIS.minen+900)dazu(q,6);
-  if(q.art==='kiste'&&!s.kiste&&m.geld>=Wa.PREIS.kiste+400&&beste<6)dazu(q,3.6)}
+  if(q.art==='kiste'&&!s.kiste&&!(s.z.kd>0)&&m.geld>=Wa.PREIS.kiste+400&&beste<6)dazu(q,3.6)}
  K.TUER.forEach((t,i)=>{if(K.offen(s,i)||t.e&&!Z.strom||!Z.da.has(t.a)&&!Z.da.has(t.b))return;if(m.geld>=t.preis+(beste>2?0:900)&&r>1&&Z.da.size<3+r*.9&&darfTuer(s,m,i))dazu({art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis},(s.tuerJa?.[i]||0)>s.zeit?12:3.2+m.fleiss*1.5)});
  l.sort((a,b)=>b[0]-a[0]);return l[0]&&l[0][0]>1?l[0][1]:null}
 function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m.l.push(w);else{let b=1;for(let i=1;i<m.l.length;i++)if(wert(m.l[i])<wert(m.l[b]))b=i;m.l[b]=w;if(m.wi_===b)m.wi_=0;m.w=m.l[m.wi_]}wechsel(m,m.l.indexOf(w));m.w=w;m.mag=w.mag;m.wi_=m.l.indexOf(w)};
- const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.muniP(q.id,m.l.find(w=>w.id===q.id).up):Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(m.geld<p||q.art==='tuer'&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
- if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte')m.plI++;if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=Mo.MK.filter(k=>!w.mods.includes(k));w.mods.push(l[Math.floor(s.rnd()*l.length)])}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));nimm(l[Math.floor(s.rnd()*l.length)])}
+ const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.muniP(q.id,m.l.find(w=>w.id===q.id).up):Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(q.art==='kiste'&&(!Wa.da_(s,q)||s.z.kd>0))return;if(m.geld<p||q.art==='tuer'&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
+ if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte')m.plI++;if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=Mo.MK.filter(k=>!w.mods.includes(k));w.mods.push(l[Math.floor(s.rnd()*l.length)])}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const ted=!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt,l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));Wa.kisteBenutzt(s);if(ted){m.geld+=p;E(s,'teddy',{x:q.x,z:q.z})}else nimm(l[Math.floor(s.rnd()*l.length)])}
  E(s,'botKauft',{x:q.x,z:q.z,art_:q.art})}
 const A_mis=s=>s.auftrag?.art==='zboeller';
 function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}

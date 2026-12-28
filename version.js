@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.87.0';
-export const NEU=[{v:'0.87.0',d:'28.12.2026',neu:[
+export const VERSION='0.88.0';
+export const NEU=[{v:'0.88.0',d:'28.12.2026',neu:[
+ ['Die Fundkiste steht in jeder Runde woanders. Nach einigen Benutzungen kommt der Teddy: Du bekommst deine Punkte zurück, die Kiste hebt ab und landet an einem neuen Platz','The Lost & Found box starts somewhere new every game. After a few uses the teddy shows up: you get your points back, the box takes off and lands in a new spot'],
+ ['Eigene Töne für die Fundkiste: Melodie beim Öffnen, Lachen vom Teddy, Abheben und Landen','New sounds for the box: a melody when it opens, the teddy laughing, take-off and landing']],besser:[],fix:[
+ ['In der Pause standen oben 10 FPS, obwohl das Spiel nur gespart hat. Jetzt steht dort Pause oder Menü','While paused the display showed 10 FPS although the game was only saving power. It now says paused or menu']]},
+{v:'0.87.0',d:'28.12.2026',neu:[
  ['Wiederbelebt! Großer Schriftzug, eigener Ton, grünes Aufleuchten und der Name von dem, der dir geholfen hat','Revived! Big banner, its own sound, a green glow and the name of whoever helped you'],
  ['Mehr Rückmeldung: Herzschlag bei wenig Leben und am Boden, Klicken bei fast leerem Magazin, Hinweis beim letzten Zombie, Wackeln bei zu wenig Punkten, dazu passende Vibration','More feedback: heartbeat when you are low or down, clicks when the magazine runs low, a hint for the last zombie, a shake when you lack points, all with matching vibration'],
  ['Ab und zu jagen die Zombies den besten Spieler der Runde. Du wirst gewarnt','Now and then the zombies hunt the best player of the round. You get a warning']],
