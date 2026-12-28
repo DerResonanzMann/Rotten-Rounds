@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden}from'./logik.js?v=45bcae6d';
-import*as Wa from'./waffen.js?v=45bcae6d';import*as Ki from'./kits.js';
+import{E,schaden,trf}from'./logik.js?v=4b37f03e';
+import*as Wa from'./waffen.js?v=4b37f03e';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,5000,9000,15000,25000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=3000;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
@@ -46,7 +46,7 @@ function wirk_(s,m,x,z,wer,up){if(!MODS[m])return;const M_=i=>wer==='ich'&&Ki.mu
  if(m==='hirn'&&host){let n=0;for(const e of nah(3.2).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z)))if(e.art!=='boss'&&e.art!=='zfett'&&n<3+(M_(2)?2:0)){n++;e.hirn=9+(M_(4)?4:0);e.hirnB=wer==='ich'?(M_(3)?1:0)+(M_(5)?2:0):0}}
  while(s.mw.length>26)s.mw.shift()}
 function welle(s,x,z,n,wer,host,gr=1,st=1.2){E(s,'schallw',{x,z});for(const e of s.g){const d=hyp(e.x-x,e.z-z);if(e.hp<=0||e.zust==='steigt'||d>4.4*gr+e.r)continue;if(host&&e.art!=='boss'){const k=(e.art==='zfett'?4:9.5)/Math.max(.3,d);e.vx+=(e.x-x)*k;e.vz+=(e.z-z)*k;e.starr=Math.max(e.starr||0,st)}hau(s,e,n,wer)}}
-function hau(s,e,n,wer,boss){if(wer==='fern'||e.hp<=0)return;if(e.art==='boss')n*=boss?.24:.12;const g=s.geld,p=s.punkte;s.stumm=1;if(wer==='ich')schaden(s,e,n,'mod');else{const hp=e.hp;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){wer.geld+=50;wer.kills++}}s.stumm=0}
+function hau(s,e,n,wer,boss){if(e.hp<=0)return;if(wer==='fern')return trf(s,e,s.qu);if(e.art==='boss')n*=boss?.24:.12;const g=s.geld,p=s.punkte;s.stumm=1;if(wer==='ich')schaden(s,e,n,'mod');else{const hp=e.hp;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){wer.geld+=50;wer.kills++}}s.stumm=0}
 export function schritt(s,dt){const host=s.koop?.rolle!=='gast';for(const q of s.mw){s.qu=q.qu||'';q.t-=dt;if(q.mit&&!s.unten){q.x=s.h.x;q.z=s.h.z}if(q.folg){if(q.folg.hp>0){q.x=q.folg.x;q.z=q.folg.z}else q.folg=null}
  if(q.id==='loch'&&host)for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){const x=q.x-e.x,z=q.z-e.z,d=hyp(x,z);if(d<q.r&&d>.35){const k=dt*(e.art==='zfett'?20:46)/d;e.vx+=x*k;e.vz+=z*k;e.starr=Math.max(e.starr||0,.12)}}
  if(q.t<=0&&q.E){E(s,'modKnall',{x:q.x,z:q.z,r:q.r,id:q.id});for(const e of[...s.g])if(e.hp>0&&hyp(e.x-q.x,e.z-q.z)<q.r+e.r)hau(s,e,q.E,q.wer,q.boss)}if(q.t<=0&&q.W)welle(s,q.x,q.z,q.W,q.wer,host);

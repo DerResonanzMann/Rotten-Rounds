@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=45bcae6d';
-import{drin}from'./form.js?v=45bcae6d';import*as K_ from'./karte.js?v=45bcae6d';
-import*as Wa from'./waffen.js?v=45bcae6d';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=45bcae6d';
+import*as Pr from'./prof.js?v=4b37f03e';
+import{drin}from'./form.js?v=4b37f03e';import*as K_ from'./karte.js?v=4b37f03e';
+import*as Wa from'./waffen.js?v=4b37f03e';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=4b37f03e';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -96,9 +96,11 @@ export function spawn(s,art,x,z){
 }
 // Was die Karten anrichten. Im Zombie-Modus waechst es mit dem Leben der Zombies, zahlt aber kein Treffergeld
 const KOENNEN=new Set(['laser','kette','bass','platte','platten','rakete','schuss','nebel','feuer','kugel','spur','echo','welle','gewitter','sprung']);
+// Womit wurde getroffen? Fuer das Bild: hoechstens fuenfmal pro Sekunde je Zombie
+export const trf=(s,e,k)=>{if(k&&s.art==='zombie'&&!((e.wkT||0)>s.zeit&&e.wkT<s.zeit+1)){e.wkT=s.zeit+.2;E(s,'trf',{x:e.x,z:e.z,id:e.id,k,g:e.art})}};
 export function schaden(s,e,n,q=''){
   if(!(n===n)||!(e.hp===e.hp)){if(e.hp===e.hp)return false;e.hp=1}
-  if(e.hp<=0||e.alter<.25&&e.art!=='boss')return false;if(e.art==='boss'){if(s.warte>0)return false}let kr=0;if(!s.roh&&n<9e3&&q!=='tod'){const f=schwach(s,e);n*=f;if(f>1.5)kr=1}if(!s.roh)n*=s.dmg*1.15;if(s.spl&&KOENNEN.has(q)&&!s.roh&&!s.intern)n*=Wa.zHP(Math.max(1,s.z.runde))*KOEN;if(q==='kugelw'&&!s.stumm&&!s.roh&&s.rnd()<.1+Ki.krit(s)){n*=1.75;kr=1}
+  if(e.hp<=0||e.alter<.25&&e.art!=='boss')return false;if(e.art==='boss'){if(s.warte>0)return false}if(s.art==='zombie'&&!s.intern&&q!=='tod')trf(s,e,q==='messer'?s.perk?.klinge&&'p_klinge':s.qu==='c'||q==='feld'&&!s.qu?s.kit?.c:s.qu);let kr=0;if(!s.roh&&n<9e3&&q!=='tod'){const f=schwach(s,e);n*=f;if(f>1.5)kr=1}if(!s.roh)n*=s.dmg*1.15;if(s.spl&&KOENNEN.has(q)&&!s.roh&&!s.intern)n*=Wa.zHP(Math.max(1,s.z.runde))*KOEN;if(q==='kugelw'&&!s.stumm&&!s.roh&&s.rnd()<.1+Ki.krit(s)){n*=1.75;kr=1}
   if(e.art==='swat'&&q!=='sprung'&&q!=='ult'&&Math.cos(Math.atan2(s.h.x-e.x,s.h.z-e.z)-e.blick)>.35)n*=.35;
   if(s.szl&&!s.roh&&!s.intern&&q!=='koop'&&q!=='tod'&&n<9e3&&s.szl.length<60)s.szl.push([e.id,e.x,e.z,n,kr,e.art==='boss'?2.6:1.9]);(s.letzt??={});
   if(s.koop?.rolle==='gast'&&!s.intern){if(e.art==='boss'&&q!=='tod')s.bossIch=1;if(q!=='tod'){s.lqT=e.lq=s.bummW?'kugelw':q;e.lqu=s.qu||''}if(q!=='tod')s.dmgOut[e.id]=(s.dmgOut[e.id]||0)+n;if(s.art==='zombie'){if(!s.stumm&&!(s.spl&&KOENNEN.has(q)))Wa.treffGeld(s,e);}s.letzt[e.id]=s.zeit;e.treff=.14;const a=Math.atan2(e.x-s.h.x,e.z-s.h.z);if(!dick(e)&&e.art!=='boss'){e.vx+=Math.sin(a)*2;e.vz+=Math.cos(a)*2}s.energie=Math.min(100,s.energie+.12);E(s,'treffer',{x:e.x,z:e.z,g:e.art,q});return true}

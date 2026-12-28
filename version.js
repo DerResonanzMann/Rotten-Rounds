@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.95.0';
-export const NEU=[{v:'0.95.0',d:'28.12.2026',neu:[
+export const VERSION='0.96.0';
+export const NEU=[{v:'0.96.0',d:'28.12.2026',neu:[
+ ['Du siehst jetzt am Zombie, womit er getroffen wird: Er brennt, friert ein, steht unter Strom, wird vergoldet, vergiftet und mehr. Das gilt für alle Charakter-Upgrades, Perks und Munitions-Mods','You can now see on the zombie what is hitting it: it burns, freezes, gets electrified, gilded, poisoned and more. This covers all character upgrades, perks and ammo mods'],
+ ['Am PC kannst du in den Einstellungen unter Ton das Ausgabegerät wählen, falls du nichts hörst','On PC you can choose the output device under Sound in the settings if you hear nothing']],
+besser:[['Im Look kannst du die Farbe schon beim Anprobieren ändern, bevor du etwas kaufst','In Look you can change colors while trying things on, before buying'],
+ ['Im Look stehen deine Teile nebeneinander in der ersten Reihe, alles andere darunter','In Look your own items sit side by side in the first row, everything else below']],fix:[]},
+{v:'0.95.0',d:'28.12.2026',neu:[
  ['Die Tanzflächen wechseln im Takt ihre Farben, sobald der Strom an ist','The dance floors change color to the beat once the power is on'],
  ['Ab und zu steigt ein Zombie auf die Tanzfläche und tanzt, zwei andere schauen zu und werfen Geld. Kommst du zu nah oder schießt, ist die Party vorbei','Now and then a zombie gets on the dance floor and dances while two others watch and throw money. Get too close or shoot and the party is over'],
  ['Neuer Regler für die Schärfe in den Grafik-Einstellungen, von 0 bis 200 Prozent. 100 Prozent ist so scharf wie bisher','New sharpness slider in the graphics settings, from 0 to 200 percent. 100 percent is as sharp as before']],
