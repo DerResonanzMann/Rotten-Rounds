@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.121.1';
-export const NEU=[{v:'0.121.1',d:'28.12.2026',neu:[],besser:[
+export const VERSION='0.122.0';
+export const NEU=[{v:'0.122.0',d:'28.12.2026',neu:[
+ ['Meldungen am PC anpassen: Mission, Erfolg, Ansage und Tipp haben am PC und mit Controller jetzt eigene Plätze und Größen','Customize messages on PC: mission, award, big news and tip now have their own positions and sizes on PC and with a controller'],
+ ['Liegen Erfolg und Mission an derselben Stelle, erscheint der Erfolg unter der Mission','If award and mission share a spot, the award appears below the mission'],
+ ['Beim Anpassen rasten Knöpfe auch im gleichen Abstand zueinander ein','While customizing, buttons also snap to equal spacing']],besser:[
+ ['Mission und Erfolg sind am PC 150 % groß','Mission and award are 150% size on PC'],
+ ['Alle Knöpfe sitzen auf einer Linie und haben den gleichen Abstand, am Handy und am PC','All buttons line up with equal spacing, on phones and on PC'],
+ ['Beim Verschieben bleibt immer ein kleiner Rand zur Bildschirmkante','Parts always keep a small margin to the screen edge']],fix:[]},
+ {v:'0.121.1',d:'28.12.2026',neu:[],besser:[
  ['Mehr FPS: Blutflecken, Müll, Rauch, Funken und Explosionen brauchen nur noch etwa die Hälfte der Rechenleistung und sehen gleich aus','More FPS: blood, litter, smoke, sparks and explosions need only about half the processing power and look the same']],fix:[]},
  {v:'0.121.0',d:'28.12.2026',neu:[
  ['Dash nach vorn beim Laufen: ein kurzer Ruck am Stick reicht, der Finger bleibt liegen. Zur Seite geht es auch','Dash forward while running: a short flick of the stick is enough, keep your finger down. Sideways works too'],
