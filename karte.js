@@ -1,7 +1,11 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=de75774d';
-import{lokal,welt,drin,weg,umriss}from'./form.js?v=de75774d';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=de75774d';
+import*as Pr from'./prof.js?v=eb74ceba';
+import{lokal,welt,drin,weg,umriss}from'./form.js?v=eb74ceba';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=eb74ceba';
+// Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
+export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
+export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
+function hoehen(){if(!RAUM.some(r=>r.h||r.st)){HODAT=null;return}const w=GX,h=GZ,d=new Float32Array(w*h*4);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=X0+i+.5,z=Z0+j+.5,k=(j*w+i)*4;let r=RAUM.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1);if(r){d[k]=hoR(r,z);d[k+2]=r.st?-r.st/(r.z1-r.z0):0}else{r=RAUM.find(r=>x>r.x0-1&&x<r.x1+1&&z>r.z0-1&&z<r.z1+1);d[k]=r?hoR(r,Math.max(r.z0,Math.min(r.z1,z))):0}}HODAT={x0:X0,z0:Z0,w,h,d,nr:NR}}
 export{ZK,AK_,TB,grundriss,drin as drin_};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -12,7 +16,7 @@ export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saa
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;Q=new Int32Array(GX*GZ);
  // Waende: Kanten aller Raeume in Ein-Meter-Stuecken sammeln, damit gemeinsame Waende nur einmal vorkommen
  const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}
- WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}if(art!=='arena')for(const r of RAUM)if(r.eigen)WAND.push(...r.eigen);KANTE=K.kante||[];MISO=K.miso||[]}
+ WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}if(art!=='arena')for(const r of RAUM)if(r.eigen)WAND.push(...r.eigen);KANTE=K.kante||[];MISO=K.miso||[];hoehen()}
 // Hebel, Sicherungskaesten und Druckplatten der Karte. sx/sz = wo man davor steht
 export let MISO=[];export const misoBei=(x,z)=>MISO.find(o=>Math.abs(o.sx-x)<.2&&Math.abs(o.sz-z)<.2);
 // Schraege Raender einer Arena: [nx,nz,d], alles mit x*nx+z*nz>d liegt draussen
@@ -25,7 +29,7 @@ export const raumVon=(x,z)=>{for(let i=0;i<RAUM.length;i++){const r=RAUM[i];if(x
 export const tuerBox=t=>t.v?{x:t.x,z:t.z,w:.5,d:TB,wand:1}:{x:t.x,z:t.z,w:TB,d:.5,wand:1};
 export const offen=(s,i)=>(s.z.tuer>>i&1)===1;
 // Was niedriger ist als eine Waffe im Anschlag: Drueber schauen und schiessen geht, durchlaufen nicht
-const NIEDRIG=new Set(('schaukel korb bank podest stuhldoppel stuhlreihe hantel brunnen bett boller tisch sandsack ltisch schmink obst mkiste fassp wkorb kasse trage sofa feuer karte sperre kuehlt becken pflanze labor wagen werkbank optisch drehkreuz hecke bude theke wtisch tresen reifen klima palette geraet schreibtisch schrank2 schrank3 ausgabe tonne case case2 kisten pult laterne mast').split(' '));
+const NIEDRIG=new Set(('schaukel korb bank podest stuhldoppel stuhlreihe hantel brunnen bett boller tisch sandsack ltisch schmink obst mkiste fassp wkorb kasse trage sofa feuer karte sperre kuehlt becken pflanze labor wagen werkbank optisch drehkreuz hecke bude theke wtisch tresen htresen reifen klima palette geraet schreibtisch schrank2 schrank3 ausgabe tonne case case2 kisten pult laterne mast hbett koffer kommode pool liege herd luester piano rtisch kofferwagen rollstuhl tropf karton hocker2 muell').split(' '));
 export const kasten=p=>{const k=kasten_(p);if(NIEDRIG.has(p.o))k.nied=1;return k},kasten_=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
 // Loecher zwischen zwei Raeumen: Sind beide offen, kommt dort kein Zombie mehr herein, und jeder kann hindurchgehen
 export const durch=(s,i)=>!!s.z.durch?.has(i);
