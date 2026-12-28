@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.110.0';
-export const NEU=[{v:'0.110.0',d:'28.12.2026',neu:[
+export const VERSION='0.111.0';
+export const NEU=[{v:'0.111.0',d:'28.12.2026',neu:[
+ ['PVP: Die Bots denken jetzt taktisch. Einige stürmen, andere flankieren und kommen von hinten, manche bewachen Türen oder durchsuchen Räume','PVP: bots now think tactically. Some push, others flank and come from behind, some guard doors or search rooms'],
+ ['PVP: Bots verteilen sich auf verschiedene Türen und Seiten, melden sich Gegner, nehmen einen Gegner in die Zange und gehen zum Nachladen oder verletzt in Deckung','PVP: bots spread out over different doors and sides, report enemies, attack from two sides and take cover to reload or when hurt']],besser:[
+ ['PVP: Die Karten haben jetzt fast immer einen Rundweg, damit man sich gegenseitig umgehen kann','PVP: maps now almost always have a loop so you can get around each other'],
+ ['Teilt ein Bot mit dir eine Tür, kommt er auch zu dir','When a bot splits a door with you, it also comes over to you']],fix:[
+ ['Tür teilen: In Online-Lobbys hat das Spiel die Antwort der Bots nicht gehört. Jetzt zahlt der Bot seine Hälfte und die Tür geht auf','Splitting a door: in online lobbies the game did not hear the answer of the bots. Now the bot pays its half and the door opens'],
+ ['Grand Hotel online: Kaufte ein Gast eine der letzten Türen, konnten alle Türen aufgehen','Grand Hotel online: when a guest bought one of the last doors, all doors could open']]},
+ {v:'0.110.0',d:'28.12.2026',neu:[
  ['Einstellungen, Grafik: Akku sparen. 30 Bilder pro Sekunde und etwas weniger Auflösung, dafür hält das Handy länger durch und wird nicht so warm','Settings, graphics: save battery. 30 frames per second and a slightly lower resolution, so your phone lasts longer and stays cooler']],besser:[
  ['Auf dem Handy werden Licht- und Schattenkarten nur noch in jedem zweiten Bild gerechnet. Das spart Akku und man sieht keinen Unterschied','On phones, light and shadow maps are now computed every other frame. That saves battery with no visible difference'],
  ['Lampen, die gerade aus sind, kosten keine Rechenzeit mehr','Lights that are off no longer cost any computing time'],
