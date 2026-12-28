@@ -1,7 +1,7 @@
 // Controller (Xbox, PlayStation und andere mit Standardbelegung) ueber die Gamepad-Schnittstelle des Browsers.
-// Im Spiel: links laufen, rechts zielen, RT schiessen. In Menues: Steuerkreuz oder linker Stick, A waehlt, B geht zurueck.
+// Im Spiel: links laufen, rechts zielen, LT anvisieren (ruhiger, langsamer), RT schiessen. In Menues: Steuerkreuz oder linker Stick, A waehlt, B geht zurueck.
 const TOT=.17,h=Math.hypot;let alt=[],altR='',wT=0,fok=null,G=null,ps=false;
-export const p={an:false,geh:{x:0,z:0},ziel:{x:0,z:0,k:0},feuer:false,lx:0,ly:0};
+export const p={an:false,geh:{x:0,z:0},ziel:{x:0,z:0,k:0},feuer:false,fest:false,tab:false,lx:0,ly:0};
 export let da=false,name='';
 const KN={xbox:['A','B','X','Y','LB','RB','LT','RT'],ps:['✕','○','□','△','L1','R1','L2','R2']};
 export const taste=i=>KN[ps?'ps':'xbox'][i];
@@ -14,12 +14,12 @@ export function tick(dt,O){const g=lies();if(!g){if(da){da=false;name='';aus(O);
  if(!p.an&&(k>.3||rk>.3||b.some((v,i)=>v&&!alt[i])))ein();
  if(k>.3||rk>.3||b.some((v,i)=>v&&!alt[i]))document.body.classList.add('steu');
  p.lx=rx;p.ly=ry;const spiel=O.spiel();
- if(p.an&&spiel){if(fok)markiere(null);p.geh.x=x;p.geh.z=y;if(rk>.12){const l=h(rx,ry);p.ziel.x=rx/l;p.ziel.z=ry/l;p.ziel.k=rk}else p.ziel.k=0;p.feuer=b[7];
-  for(let i=0;i<b.length;i++)if(neu(i)&&i!==7)O.druck(i)}
- else if(p.an){p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=false;menue(dt,O,b,neu,x,y,rx,ry)}
+ if(p.an&&spiel){if(fok)markiere(null);p.geh.x=x;p.geh.z=y;if(rk>.12){const l=h(rx,ry);p.ziel.x=rx/l;p.ziel.z=ry/l;p.ziel.k=rk}else p.ziel.k=0;p.feuer=b[7];p.fest=b[6];p.tab=!!b[8];
+  for(let i=0;i<b.length;i++)if(neu(i)&&i!==7&&i!==6&&i!==8)O.druck(i)}
+ else if(p.an){p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=p.fest=p.tab=false;menue(dt,O,b,neu,x,y,rx,ry)}
  alt=b}
 function ein(){p.an=true;const c=document.body;c.classList.add('pad');c.classList.remove('tast');[['ba',0],['bb',1],['bx',2],['by',3],['bl',4],['br',5],['bz',7]].forEach(([n,i])=>c.style.setProperty('--'+n,'"'+taste(i)+'"'))}
-export function aus(){p.an=false;p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=false;document.body.classList.remove('pad');markiere(null)}
+export function aus(){p.an=false;p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=p.fest=p.tab=false;document.body.classList.remove('pad');markiere(null)}
 addEventListener('pointerdown',e=>{if(e.isTrusted)document.body.classList.remove('steu');if(p.an&&e.isTrusted)aus()},true);
 // Mauszeiger: weg, solange man mit dem Controller spielt, wieder da, sobald sich die Maus wirklich bewegt
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>3)document.body.classList.remove('steu')},true);

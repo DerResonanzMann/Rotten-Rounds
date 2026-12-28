@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.122.0';
-export const NEU=[{v:'0.122.0',d:'28.12.2026',neu:[
+export const VERSION='0.123.0';
+export const NEU=[{v:'0.123.0',d:'28.12.2026',neu:[
+ ['Anvisieren am PC: rechte Maustaste halten zum Zielen, linke Maustaste zum Schießen. Nachladen liegt auf R','Aiming on PC: hold the right mouse button to aim, left mouse button to shoot. Reload is on R'],
+ ['Anvisieren mit Controller: linker Trigger zielt, rechter Trigger schießt.','Focus with a controller: left trigger aims, right trigger shoots'],
+ ['Neue Tasten am Controller: A kaufen, B Dash, X nachladen, Y Waffe wechseln, LB Granate, RB Geschütz, Steuerkreuz runter Panzerplatte, hoch Fähigkeit, links Kamera','New controller buttons: A buy, B dash, X reload, Y switch weapon, LB grenade, RB turret, D-pad down armor plate, up ability, left camera'],
+ ['Punktetafel in jedem Modus: Select am Controller oder Tab auf der Tastatur gedrückt halten','Scoreboard in every mode: hold Select on the controller or Tab on the keyboard'],
+ ['Beim Anvisieren triffst du genauer und siehst weiter, läufst aber etwas langsamer','While aiming you shoot more precisely and see farther, but move a little slower']],besser:[
+ ['Mit der Maus läufst du jetzt auch schneller, solange du weder zielst noch schießt','With the mouse you now also run faster while neither aiming nor shooting']],fix:[]},
+ {v:'0.122.0',d:'28.12.2026',neu:[
  ['Meldungen am PC anpassen: Mission, Erfolg, Ansage und Tipp haben am PC und mit Controller jetzt eigene Plätze und Größen','Customize messages on PC: mission, award, big news and tip now have their own positions and sizes on PC and with a controller'],
  ['Liegen Erfolg und Mission an derselben Stelle, erscheint der Erfolg unter der Mission','If award and mission share a spot, the award appears below the mission'],
  ['Beim Anpassen rasten Knöpfe auch im gleichen Abstand zueinander ein','While customizing, buttons also snap to equal spacing']],besser:[
