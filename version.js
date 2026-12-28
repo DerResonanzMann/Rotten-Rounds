@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.111.0';
-export const NEU=[{v:'0.111.0',d:'28.12.2026',neu:[
+export const VERSION='0.111.1';
+export const NEU=[{v:'0.111.1',d:'28.12.2026',neu:[],besser:[
+ ['Zombies: Es gibt etwas mehr Punkte. Ein Kill bringt 70 statt 50, dicke Zombies 300 statt 250, Bosse 1000 statt 800 und jede Mission 50 mehr. Das gilt auch für Bots','Zombies: you earn a bit more points. A kill gives 70 instead of 50, fat zombies 300 instead of 250, bosses 1000 instead of 800 and every mission 50 more. This also applies to bots']],fix:[]},
+ {v:'0.111.0',d:'28.12.2026',neu:[
  ['PVP: Die Bots denken jetzt taktisch. Einige stürmen, andere flankieren und kommen von hinten, manche bewachen Türen oder durchsuchen Räume','PVP: bots now think tactically. Some push, others flank and come from behind, some guard doors or search rooms'],
  ['PVP: Bots verteilen sich auf verschiedene Türen und Seiten, melden sich Gegner, nehmen einen Gegner in die Zange und gehen zum Nachladen oder verletzt in Deckung','PVP: bots spread out over different doors and sides, report enemies, attack from two sides and take cover to reload or when hurt']],besser:[
  ['PVP: Die Karten haben jetzt fast immer einen Rundweg, damit man sich gegenseitig umgehen kann','PVP: maps now almost always have a loop so you can get around each other'],
