@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=ae96d56a';
-import*as K from'./karte.js?v=ae96d56a';
-import*as Wa from'./waffen.js?v=ae96d56a';
-import*as Mo from'./mods.js?v=ae96d56a';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=ae96d56a';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=817f54bc';
+import*as K from'./karte.js?v=817f54bc';
+import*as Wa from'./waffen.js?v=817f54bc';
+import*as Mo from'./mods.js?v=817f54bc';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=817f54bc';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -20,7 +20,7 @@ function wechsel(m,i){if(m.wi_===i)return;m.l[m.wi_].mag=m.mag;m.wi_=i;m.w=m.l[i
 // Tueren: 0 = duerfen sie kaufen, 1 = nur mit deinem Ja, 2 = gar nicht
 export const REGEL={tuer:0};
 function darfTuer(s,m,i){if(REGEL.tuer===2)return false;if(!REGEL.tuer)return true;if((s.tuerJa?.[i]||0)>s.zeit)return true;if(!s.frage&&(s.tuerNein?.[i]||0)<s.zeit&&(s.frageT||0)<s.zeit){s.frage={i,name:m.name,bis:s.zeit+14};E(s,'botFragt',{x:m.x,z:m.z,i,name:m.name})}return false}
-export function antwort(s,ja){const f=s.frage;if(!f)return;s.frage=null;s.frageT=s.zeit+(ja?3:20);if(ja)(s.tuerJa??={})[f.i]=s.zeit+60;else(s.tuerNein??={})[f.i]=s.zeit+100}
+export function antwort(s,ja){const f=s.frage;if(!f)return;s.frage=null;if(f.fn){f.fn(ja);return}s.frageT=s.zeit+(ja?3:20);if(ja)(s.tuerJa??={})[f.i]=s.zeit+60;else(s.tuerNein??={})[f.i]=s.zeit+100}
 // Was lohnt sich als Naechstes? Liefert Station oder Tuer, die bezahlbar und erreichbar ist
 // Was braucht dieser Bot gerade am meisten? Er schaut auf Munition, Leben, Stuerze, Waffe und seinen Geschmack. Ist das Beste noch zu teuer, spart er darauf.
 function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.runde,rest=m.l.reduce((a,w)=>a+(w.id==='pistole'?0:w.res),0),C=ART[m.kart]||ART[0],andere=Object.values(s.bots||{}).filter(b=>b!==m&&b.l),
@@ -78,6 +78,8 @@ function wache(s,m,am,bots){const ZO=s.art==='zombie',l=bots.filter(b=>!b.unten&
 function plane(s,m,alle,bots){const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>0&&hyp(e.x-m.x,e.z-m.z)<5).length;
  const aufP=ZO&&s.auftrag?.art==='kalle'&&s.auftrag.los&&s.auftrag.p.some(q=>alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-q.x,p.z-q.z)<1.3)),am=aufP?null:rolle(s,m,alle,bots);if(am){if(am.sani===m&&(nahG<9||m.mut>.6||(am.blut??99)<17)){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}return wache(s,m,am,bots)}
  if(!ZO){if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const w=s.rnd()*TAU,r=3+s.rnd()*5;for(let i=0;i<6;i++){const q={x:clamp(s.h.x+Math.sin(w+i)*r,-9,9),z:clamp(s.h.z+Math.cos(w+i)*r,-13,13)};if(SAEULEN.every(p=>hyp(p[0]-q.x,p[1]-q.z)>SR+.7))return{art:'ecke',x:q.x,z:q.z,t:2.5+s.rnd()*4}}return null}
+ // Ein Mitspieler hat gebeten, diese Tuer zu kaufen
+ if(m.bitte&&!K.offen(s,m.bitte.i)&&m.geld>=m.bitte.p){const t=K.TUER[m.bitte.i],q={art:'tuer',id:'t'+m.bitte.i,i:m.bitte.i,x:t.x,z:t.z,preis:t.preis};return{art:'kauf',st:q,...vorTuer(s,q),fest:1}}
  const A=s.auftrag;if(A){const q=platzFuer(s,m,bots);if(q&&(A.pf||traegt(A,Object.keys(s.bots).find(k=>s.bots[k]===m))>=0||A.art[0]==='k'||m.fleiss>.45||A.t<A.d*.75)){if(m.misA!==A.art){m.misA=A.art;m.sagT=0;sag(s,m,'mission')}const w=(q.platz||0)*2.1+m.mut*3;return{art:'mission',dr:DRUCK.has(A.art)?A.p.indexOf(q):-1,x:q.x+(q.nah?Math.sin(w)*q.nah*.75:0),z:q.z+(q.nah?Math.cos(w)*q.nah*.75:0),fest:1}}}else m.misA='';
  for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
  const ruhig=s.z.pause>0||nahG<(m.geld>7000?14:m.geld>3500?8:m.geld>1800?6:4);if(ruhig){if(m.ziel?.art==='kauf'&&!m.ziel.fertig&&m.geld>=(m.ziel.p||0))return m.ziel;const q=einkauf(s,m);if(q&&!bots.some(b=>b!==m&&b.ziel?.art==='kauf'&&b.ziel.st.id===q.id&&(q.art==='tuer'||q.art==='strom')))return{art:'kauf',st:q,...vorTuer(s,q)}}
