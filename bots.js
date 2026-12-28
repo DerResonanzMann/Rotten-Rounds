@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=fdf211e8';
-import*as K from'./karte.js?v=fdf211e8';
-import*as Wa from'./waffen.js?v=fdf211e8';
-import*as Mo from'./mods.js?v=fdf211e8';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=fdf211e8';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=f28a993f';
+import*as K from'./karte.js?v=f28a993f';
+import*as Wa from'./waffen.js?v=f28a993f';
+import*as Mo from'./mods.js?v=f28a993f';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=f28a993f';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -46,7 +46,7 @@ function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m
  if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte'){m.plI++;m.plR=s.z.runde}if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=m.modL.filter(k=>Mo.danach(w.mods,k)),x=s.rnd()<.6&&l.find(k=>w.mods.some(q=>Mo.fusion(q,k)))||l[0];w.mods=Mo.danach(w.mods,x).mods}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const ted=!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt,l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));Wa.kisteBenutzt(s);if(ted){m.geld+=p;E(s,'teddy',{x:q.x,z:q.z})}else nimm(l[Math.floor(s.rnd()*l.length)])}
  m.launeW={};m.kT=s.zeit+(5+s.rnd()*16)/(1+m.geld/9000);E(s,'botKauft',{was:q.id||'',k:m.name,x:q.x,z:q.z,art_:q.art})}
 const A_mis=s=>s.auftrag?.art==='zboeller';
-function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
+function koerper(s,m,dt){/* schnelle Schritte in Stuecken, sonst springt er durch Waende */const v_=hyp(m.vx,m.vz)*dt,n_=v_>.2?Math.ceil(v_/.2):1;for(let i=1;i<n_;i++){m.x+=m.vx*dt/n_;m.z+=m.vz*dt/n_;Wa.drueck(s,m,.42);Wa.haltDrin(s,m)}dt/=n_;m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
 function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).reduce((a,q)=>a+(q===s.h?Ki.helf(s):q.fu?.[5]||1),0),nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
  if(ZO){if(!nah)m.blut=(m.blut??Wa.BLUT)-dt;if(m.blut<=0&&!m.geist){m.geist=1;m.gr=s.z.runde;E(s,'botGeist',{name:m.name})}if(m.geist){m.hilfe=0;if(s.z.runde!==m.gr){const g=Math.floor(m.geld/20)*10,alt=m.max-(m.perk.tonic?3:0);neu(m,s);m.geld=g;m.max=alt;m.geist=0;m.gr=m.blut=undefined;m.unten=false;m.hp=m.max;m.x=s.h.x+.6;m.z=s.h.z;Wa.drueck(s,m,.42);m.schutz=3}return}}
  if(m.hilfe>=1){m.blut=undefined;m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;m.sagT=0;sag(s,m,'danke');E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}}
@@ -76,7 +76,7 @@ function wache(s,m,am,bots){const ZO=s.art==='zombie',l=bots.filter(b=>!b.unten&
  if(!b)b={x:am.x,z:am.z};return{art:'wache',x:b.x,z:b.z,q_:am}}
 // Aufgabe waehlen, etwa alle halbe Sekunde
 function plane(s,m,alle,bots){const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>0&&hyp(e.x-m.x,e.z-m.z)<5).length;
- const am=rolle(s,m,alle,bots);if(am){if(am.sani===m&&(nahG<9||m.mut>.6||(am.blut??99)<17)){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}return wache(s,m,am,bots)}
+ const aufP=ZO&&s.auftrag?.art==='kalle'&&s.auftrag.los&&s.auftrag.p.some(q=>alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-q.x,p.z-q.z)<1.3)),am=aufP?null:rolle(s,m,alle,bots);if(am){if(am.sani===m&&(nahG<9||m.mut>.6||(am.blut??99)<17)){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}return wache(s,m,am,bots)}
  if(!ZO){if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const w=s.rnd()*TAU,r=3+s.rnd()*5;for(let i=0;i<6;i++){const q={x:clamp(s.h.x+Math.sin(w+i)*r,-9,9),z:clamp(s.h.z+Math.cos(w+i)*r,-13,13)};if(SAEULEN.every(p=>hyp(p[0]-q.x,p[1]-q.z)>SR+.7))return{art:'ecke',x:q.x,z:q.z,t:2.5+s.rnd()*4}}return null}
  const A=s.auftrag;if(A){const q=platzFuer(s,m,bots);if(q&&(A.pf||traegt(A,Object.keys(s.bots).find(k=>s.bots[k]===m))>=0||A.art[0]==='k'||m.fleiss>.45||A.t<A.d*.75)){if(m.misA!==A.art){m.misA=A.art;m.sagT=0;sag(s,m,'mission')}const w=(q.platz||0)*2.1+m.mut*3;return{art:'mission',dr:DRUCK.has(A.art)?A.p.indexOf(q):-1,x:q.x+(q.nah?Math.sin(w)*q.nah*.75:0),z:q.z+(q.nah?Math.cos(w)*q.nah*.75:0),fest:1}}}else m.misA='';
  for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<9&&!bots.some(b=>b!==m&&b.ziel?.d===p))return{art:'drop',d:p,x:p.x,z:p.z};
@@ -108,16 +108,16 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  // Ausweichen: je naeher, desto wichtiger. Bei Missionen und beim Helfen wird mehr riskiert.
  // Wer aufhilft, laesst sich nicht wegdraengen: Er geht hin und bleibt da, ausser er ist selbst fast am Boden
  const hilf=Q?.art==='hilfe'&&(m.hp>2||m.max<3||m.hp>1&&nah<4)&&(!Q.q.bot||nah<3),beiihm=hilf&&hyp(q0.x-m.x,q0.z-m.z)<1.8;
- const k_=hilf?(beiihm?0:.08):Q?.fest||Q?.art==='hilfe'?(b<1.4?.55:.1):Q?.art==='wache'&&m.hp>1?(dz_<1.6?.6:.2):1.05;m.fxs=(m.fxs||0)+(fx-(m.fxs||0))*Math.min(1,dt*6);m.fzs=(m.fzs||0)+(fz-(m.fzs||0))*Math.min(1,dt*6);if(hyp(m.fxs,m.fzs)>.12){gx+=m.fxs*k_;gz+=m.fzs*k_}if(!hilf&&nah>3&&hyp(fx,fz)>.4){const s_=m.mut>.6?1:-1;gx+=fz*.35*s_;gz-=fx*.35*s_}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
+ const halte=ZO&&Q?.art==='mission'&&s.auftrag?.art==='kalle'&&m.dort,k_=halte?0:hilf?(beiihm?0:.08):Q?.fest||Q?.art==='hilfe'?(b<1.4?.55:.1):Q?.art==='wache'&&m.hp>1?(dz_<1.6?.6:.2):1.05;m.fxs=(m.fxs||0)+(fx-(m.fxs||0))*Math.min(1,dt*6);m.fzs=(m.fzs||0)+(fz-(m.fzs||0))*Math.min(1,dt*6);if(hyp(m.fxs,m.fzs)>.12){let ax=m.fxs*k_,az=m.fzs*k_;/* Auf dem Weg zur Mission nicht rueckwaerts draengen lassen, sonst kommt er nie durch eine enge Tuer */if(Q?.fest&&!m.dort&&(gx||gz)&&m.hp>1){const g_=hyp(gx,gz),o=(ax*gx+az*gz)/g_;if(o<0){ax-=o*.85*gx/g_;az-=o*.85*gz/g_}const a_=hyp(ax,az);if(a_>.7){ax*=.7/a_;az*=.7/a_}}gx+=ax;gz+=az}if(!hilf&&!halte&&(!Q?.fest||m.dort)&&nah>3&&hyp(fx,fz)>.4){const s_=m.mut>.6?1:-1;gx+=fz*.35*s_;gz-=fx*.35*s_}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
  if(m.seitT>0){m.seitT-=dt;gx=m.seitX;gz=m.seitZ}
  const v=4.7*(1+.06*bk(m,'tempo'))*(m.perk.mate?1.1:1)*(Wa.WAFFE[m.w.id].lahm||1);{const l_=hyp(gx,gz);if(l_<.16){gx=gz=0}m.dxs+=(gx-m.dxs)*Math.min(1,dt*7);m.dzs+=(gz-m.dzs)*Math.min(1,dt*7);if(!gx&&!gz&&hyp(m.dxs,m.dzs)<.07)m.dxs=m.dzs=0}if(!(m.spr>0)){m.vx=m.dxs*v;m.vz=m.dzs*v}else if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}
  // Dash im letzten Moment
- if(!beiihm&&dz_<1.35&&m.dash<=0&&nah>2&&s.rnd()<dt*5){m.dash=5+s.rnd()*3;m.spr=.13;const w=hilf?Math.atan2(q0.x-m.x,q0.z-m.z):Math.atan2(fx,fz)+(s.rnd()-.5)*.8;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=Math.max(m.schutz,.2);E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.5,z1:m.z+Math.cos(w)*2.5,fremd:1})}m.sprung=m.spr>0;
+ if(!beiihm&&!halte&&dz_<1.35&&m.dash<=0&&nah>2&&s.rnd()<dt*5){m.dash=5+s.rnd()*3;m.spr=.13;const w=hilf?Math.atan2(q0.x-m.x,q0.z-m.z):Math.atan2(fx,fz)+(s.rnd()-.5)*.8;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=Math.max(m.schutz,.2);E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.5,z1:m.z+Math.cos(w)*2.5,fremd:1})}m.sprung=m.spr>0;
  // Kommt der Bot seinem Ziel laenger nicht naeher, geht er kurz zur Seite und versucht es von dort neu
- if(ZO&&m.feld&&Q&&!m.dort){const c=m.feld[K.zelle(m.x,m.z)],key=m.fz?m.fz[0]+'/'+m.fz[1]:'';if(m.naK!==key||c<m.naB-.5){m.naK=key;m.naB=c;m.naT=0}else if((m.naT+=dt)>1.7){m.naT=.6;m.naN=(m.naN||0)+1;m.seitT=.45+s.rnd()*.35;const w=Math.atan2(gx,gz)+(m.naN%2?1.9:-1.9)+(s.rnd()-.5)*.9;m.seitX=Math.sin(w);m.seitZ=Math.cos(w);m.wp=null;m.wpT=0}}
+ if(ZO&&m.feld&&Q&&!m.dort){const c=m.feld[K.zelle(m.x,m.z)],key=m.fz?m.fz[0]+'/'+m.fz[1]:'';if(m.naK!==key||c<m.naB-.5){m.naK=key;m.naB=c;m.naT=0}else if((m.naT+=dt)>1.7){m.naT=Q.fest?0:.6;m.naN=(m.naN||0)+1;m.seitT=.45+s.rnd()*.35;const w=Math.atan2(gx,gz)+(m.naN%2?1.9:-1.9)+(s.rnd()-.5)*.9;m.seitX=Math.sin(w);m.seitZ=Math.cos(w);m.wp=null;m.wpT=0}}
  // Haengen geblieben? Neu planen
  if(l>.3&&!(Q?.art==='wache'&&m.dort)&&hyp(m.x-(m.ax??1e3),m.z-(m.az??1e3))<.25){if((m.hT=(m.hT||0)+dt)>1.6){m.hT=0;m.ziel=null;m.zT=0;if(ZO&&hyp(m.x-s.h.x,m.z-s.h.z)>8&&!Wa.sicht(s,m,s.h)){const[x,y]=K.ort(s,3,9,.4);if((m.fest_=(m.fest_||0)+1)>3){m.x=x;m.z=y;m.fest_=0}}}}else{m.hT=0;m.ax=m.x;m.az=m.z}
- koerper(s,m,dt);for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<1&&p.t<90){Wa.sammle?.(s,p,m)}
+ koerper(s,m,dt);Wa.haltDrin(s,m);for(const p of s.drops||[])if(hyp(p.x-m.x,p.z-m.z)<1&&p.t<90){Wa.sammle?.(s,p,m)}
  // Waffe waehlen und zielen wie ein Mensch: Reaktionszeit, leichtes Zittern, Feuerstoesse
  const A=Wa.WAFFE[m.w.id];if(m.mag<1&&m.lad<=0){const j=m.l.findIndex((w,i)=>i!==m.wi_&&(w.id==='pistole'||w.mag+w.res>0));if(m.w.id!=='pistole'&&m.w.res<=0&&ZO)wechsel(m,Math.max(0,j));else if(dz_<3&&m.l[0].mag>0&&m.wi_>0)wechsel(m,0);else{m.lad=A.lade*tempoLade(m);if(nah>4)sag(s,m,'lade')}}
  else if(m.mag<Wa.magGr(m.w)*.4&&dz_>8&&m.lad<=0&&(m.w.res>0||m.w.id==='pistole'))m.lad=A.lade*tempoLade(m);

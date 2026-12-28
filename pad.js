@@ -32,6 +32,8 @@ function menue(dt,O,b,neu,x,y,rx,ry){const w=O.blatt();if(!w)return;const l=alle
  if(r&&(r!==altR||wT<=0)){wT=r!==altR?.38:.12;geh(r,l,O)}altR=r;
  if(neu(0)&&fok){O.ton('klick');if(fok.tagName==='INPUT'&&fok.type!=='range')fok.focus();else if(fok.tagName==='SELECT'){fok.selectedIndex=(fok.selectedIndex+1)%fok.length;fok.dispatchEvent(new Event('change',{bubbles:true}))}else fok.click()}
  if(neu(1)||neu(9))O.zurueck(w);
+ // X: der Hauptknopf des Blattes (kaufen, abholen)
+ if(neu(2)){const b_=[...w.querySelectorAll('[data-x]')].find(e=>sichtbar(e));if(b_){O.ton('klick');b_.click()}}
  if(neu(4)||neu(5)){const t=[...w.querySelectorAll('[role=radiogroup],.reiter,#ltabs')].find(e=>sichtbar(e));if(t){const q=[...t.children].filter(e=>!e.disabled),i=q.findIndex(e=>e.getAttribute('aria-pressed')==='true'||e.getAttribute('aria-checked')==='true'),z=q[(i+(neu(5)?1:-1)+q.length)%q.length];const id=z?.dataset;z?.click();const n=id&&[...w.querySelectorAll('button')].find(e=>Object.keys(id).length&&Object.keys(id).every(k=>e.dataset[k]===id[k]));if(n)markiere(n)}}
  if(Math.abs(ry)>.1){const s=w.querySelector('.inhalt,#lchips')||w;s.scrollTop+=ry*dt*900}if(Math.abs(rx)>.1)O.dreh?.(rx*dt*3);if(b[6]!==b[7])O.zoom?.((b[7]?1.4:-1.4)*dt)}
 function geh(r,l,O){if(fok.type==='range'&&(r==='l'||r==='r')){fok.value=+fok.value+(r==='r'?1:-1)*(+fok.step||1);fok.dispatchEvent(new Event('input',{bubbles:true}));fok.dispatchEvent(new Event('change',{bubbles:true}));return}

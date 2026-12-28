@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=fdf211e8';
-import{lokal,welt}from'./form.js?v=fdf211e8';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=fdf211e8';
-import*as K from'./karte.js?v=fdf211e8';
-import*as Geh from'./geheim.js?v=fdf211e8';import*as Auf from'./auftrag.js?v=fdf211e8';
-import*as Bots from'./bots.js?v=fdf211e8';
-import*as Mo from'./mods.js?v=fdf211e8';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=fdf211e8';
+import*as Pr from'./prof.js?v=f28a993f';
+import{lokal,welt}from'./form.js?v=f28a993f';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=f28a993f';
+import*as K from'./karte.js?v=f28a993f';
+import*as Geh from'./geheim.js?v=f28a993f';import*as Auf from'./auftrag.js?v=f28a993f';
+import*as Bots from'./bots.js?v=f28a993f';
+import*as Mo from'./mods.js?v=f28a993f';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=f28a993f';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -79,7 +79,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=fdf211e8';import{STATION}from'./karte.js?v=fdf211e8';
+export{STATION}from'./karte.js?v=f28a993f';import{STATION}from'./karte.js?v=f28a993f';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -104,6 +104,9 @@ function strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch){const vx=Math.sin(w),vz=Math
  if(autos)for(const k of s.autos)if(k.zust===0){const t=kreis(k.x,k.z,.95);if(t<b){b=t;a=k}}
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
+// Niemand kommt durch eine Wand oder aus der Karte: Bei schnellen Schritten (Sprung, Rueckstoss) zaehlt der letzte gute Platz
+const inWand=(s,x,z)=>{for(const k of s.deckung)if(k.wand&&Math.abs(x-k.x)<k.w/2+.6&&Math.abs(z-k.z)<k.d/2+.6&&K.drin_(k,x,z,-.03))return true;return false};
+export function haltDrin(s,p){if(s.art!=='zombie'||!s.deckung)return;const gut=K.raumVon(p.x,p.z)>=0&&!inWand(s,p.x,p.z),a=p.gx,b=p.gz;if(a!==undefined&&hyp(p.x-a,p.z-b)<3){const d=hyp(p.x-a,p.z-b);if(gut&&d<.16){p.gx=p.x;p.gz=p.z;return}let zu=!gut;const n=Math.ceil(d/.18);for(let i=1;i<n&&!zu;i++)zu=inWand(s,a+(p.x-a)*i/n,b+(p.z-b)*i/n);if(zu){p.x=a;p.z=b;return}}if(gut){p.gx=p.x;p.gz=p.z}else if(a!==undefined&&K.raumVon(a,b)>=0){p.x=a;p.z=b}}
 // Schiebt eine Figur aus der Deckung heraus
 // Laeuft fuer jede Figur in jedem Schritt: darum ohne neue Objekte
 // Alle Hindernisse einmal als flache Zahlenliste: x, z, halbe Breite, halbe Tiefe, Kosinus, Sinus, schraeg?, durchschiessbar/hoch
@@ -215,7 +218,7 @@ export const gerade=(s,m,q)=>breit(s,m,q.x,q.z,.43)&&!fassWeg(s,m,q.x,q.z);
 const fassWeg=(s,m,x,z)=>{const dx=x-m.x,dz=z-m.z,l=dx*dx+dz*dz||1;for(const a of s.autos){const t=((a.x-m.x)*dx+(a.z-m.z)*dz)/l;if(t<=0)continue;const u=Math.min(1,t);if(hyp(m.x+dx*u-a.x,m.z+dz*u-a.z)<1.27)return true}return false};
 export const wegBreit=(s,m,f)=>K.wegpunkt(s,f,m.x,m.z,(x,z)=>breit(s,m,x,z,.44)&&!fassWeg(s,m,x,z));
 export function weg(s,e,Z,gx,gz,d){const F=Z.obj?s.z.feldO||s.z.feld:Z===s.z.lock?s.z.feldO||s.z.feld:e.zF||s.z.feld;
- if((e.skT=(e.skT||0)-1)<0){e.skT=8+(e.id%6);e.sieht=d<13&&sicht(s,e,Z);e.frei=e.sieht&&!(e.umweg>s.zeit)&&(d<1.4||breit(s,e,Z.x,Z.z,.36));e.wp=!e.frei&&F?K.wegpunkt(s,F,e.x,e.z,(x,z)=>breit(s,e,x,z,.36)):null}
+ if((e.skT=(e.skT||0)-1)<0){e.skT=8+(e.id%6);e.sieht=d<13&&sicht(s,e,Z);e.frei=e.sieht&&!(e.umweg>s.zeit)&&breit(s,e,Z.x,Z.z,d<1.4?.16:.36);e.wp=!e.frei&&F?K.wegpunkt(s,F,e.x,e.z,(x,z)=>breit(s,e,x,z,.36)):null}
  if(e.frei||!F)return[gx,gz];if(!e.wp)return e.sieht?[gx,gz]:K.richtung(s,F,e.x,e.z)||[gx,gz];
  const x=e.wp[0]-e.x,z=e.wp[1]-e.z,l=hyp(x,z);if(l<.3){e.skT=0;return K.richtung(s,F,e.x,e.z)||[gx,gz]}return[x/l,z/l]}
 // Schutz-Mission: Zombies in der Naehe gehen auf das Geraet los

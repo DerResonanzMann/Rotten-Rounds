@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=fdf211e8';
-import{drin}from'./form.js?v=fdf211e8';import*as K_ from'./karte.js?v=fdf211e8';
-import*as Wa from'./waffen.js?v=fdf211e8';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=fdf211e8';
+import*as Pr from'./prof.js?v=f28a993f';
+import{drin}from'./form.js?v=f28a993f';import*as K_ from'./karte.js?v=f28a993f';
+import*as Wa from'./waffen.js?v=f28a993f';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=f28a993f';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -308,7 +308,7 @@ export function schritt(s,dt){
   }else{const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*Ki.tempo(s)*Ki.lahm(s,Wa.WAFFE[Wa.aktiv(s).id].lahm)*(s.d?.pause>0?0:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
     for(const a of s.autos){const x=h.x-a.x,z=h.z-a.z,d=hyp(x,z);if(d<1.25&&d>1e-3){h.x=a.x+x/d*1.25;h.z=a.z+z/d*1.25}}}
   for(const p of SAEULEN){const x=h.x-p[0],z=h.z-p[1],d=hyp(x,z),m=SR+.36;if(d<m&&d>1e-3){h.x=p[0]+x/d*m;h.z=p[1]+z/d*m}}
-  if(!sp)Wa.drueck(s,h,.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);
+  if(!sp)Wa.drueck(s,h,.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);if(!sp||s.art==='zombie')Wa.haltDrin(s,h);
   Wa.schiesse(s,dt);if(s.triffAuto){auto(s,s.triffAuto);s.triffAuto=null}if(s.modus==='tot'||s.modus==='sieg')return;const NM=Wa.NEU(s);
   // Fokus: waechst, solange du ruhig laeufst oder stehst, faellt beim Zappeln
   {const l=hyp(s.geh.x,s.geh.z),k=Math.min(1,dt*3.2),f=stufe(s,'fokus');if(l>.1){const c=(s.geh.x*s.wx+s.geh.z*s.wz)/(hyp(s.wx,s.wz)||1);if(c<-.15)s.fokus=Math.max(0,s.fokus-dt*(2.6-.25*f));else s.fokus=Math.min(1,s.fokus+dt*(.30+.09*f)*(.4+.6*Math.max(0,c)));s.wx+=(s.geh.x-s.wx)*k;s.wz+=(s.geh.z-s.wz)*k}else s.fokus=Math.min(1,s.fokus+dt*(.42+.09*f));
@@ -363,7 +363,7 @@ export function schritt(s,dt){
     if(s.art==='endlos'&&s.koop?.rolle!=='gast'&&d>15&&e.zust==='komm'){[e.x,e.z]=randpunkt(s);e.alter=0;e.versetzt=1;continue}
     for(const a of s.autos){const x=e.x-a.x,z=e.z-a.z,D=hyp(x,z),m=1.05+e.r;if(D<m&&D>1e-3){const sg=(x*uz-z*ux)>0?1:-1;gx+=x/D*(m-D)*5+uz*sg*.7;gz+=z/D*(m-D)*5-ux*sg*.7}}
     const zv=s.art==='zombie'?Wa.zLauf(s,e):A.v;e.x+=(gx*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vx)*dt;e.z+=(gz*zv*lahm*eile*(s.art==='endlos'?1:1+(s.nacht-1)*.08)+e.vz)*dt;const q=Math.exp(-dt*7);e.vx*=q;e.vz*=q;e.lauf=hyp(gx,gz);
-    e.x=clamp(e.x,-FELD.x,FELD.x);e.z=clamp(e.z,-FELD.z,FELD.z);if(s.art==='zombie')Wa.drueck(s,e,Math.min(.33,e.r));else if(s.arena)K_.klemm(e);
+    e.x=clamp(e.x,-FELD.x,FELD.x);e.z=clamp(e.z,-FELD.z,FELD.z);if(s.art==='zombie'){Wa.drueck(s,e,Math.min(.33,e.r));if(e.zust==='komm'&&e.art!=='boss')Wa.haltDrin(s,e)}else if(s.arena)K_.klemm(e);
   }
   Pr.zu('zombies');raeumAb(s);
   for(const k of s.linien){if((k.t-=dt)<=0){k.weg=1;E(s,'knall',{x:k.x,z:k.z,r:2.1});flaeche(s,k.x,k.z,2.1,5+s.zeit/40,'auto');if((k.boese||1)&&hyp(h.x-k.x,h.z-k.z)<(k.boese?2:1.5))verletzt(s)}}s.linien=s.linien.filter(k=>!k.weg);
