@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.92.0';
-export const NEU=[{v:'0.92.0',d:'28.12.2026',neu:[
+export const VERSION='0.92.1';
+export const NEU=[{v:'0.92.1',d:'28.12.2026',neu:[],besser:[['Im Look stehen Kleidung, Waffen und Lackierungen jetzt in bis zu drei Reihen untereinander, du musst viel weniger wischen','In Look, clothes, guns and skins are now shown in up to three rows, so you scroll much less'],
+ ['Klarere Knöpfe nach der Partie und in der Pause: Zurück zur Lobby und Lobby verlassen (Hauptmenü)','Clearer buttons after a match and in the pause menu: Back to lobby and Leave lobby (main menu)']],fix:[['Bei langen Namen fehlte in der Ergebnistabelle die EXP-Spalte','With long names the EXP column was missing from the results table']]},
+{v:'0.92.0',d:'28.12.2026',neu:[
  ['Upgrades als Leitung: Die Linie füllt sich, je mehr du ein Teil levelst. Das gilt für Charakter, Perks und Munition','Upgrades as a pipeline: the line fills up as you level an item. This applies to character, perks and ammo'],
  ['9 statt 6 Verbesserungen je Teil, über 100 neue. Sie sind in Minor, Bonus und Major aufgeteilt, und aus jeder Gruppe wählst du eine','9 instead of 6 improvements per item, more than 100 new ones. They are split into Minor, Bonus and Major, and you pick one from each group'],
  ['Upgrades sammeln jetzt eigene XP für Runden, Missionen, Bosse und Geheimnisse, nicht mehr durch Kills. Jede Stufe braucht mehr als die davor','Upgrades now earn their own XP from rounds, missions, bosses and secrets, no longer from kills. Every step needs more than the last'],
