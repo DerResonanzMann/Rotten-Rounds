@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=8aadb052';
-import{lokal,welt}from'./form.js?v=8aadb052';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=8aadb052';
-import*as K from'./karte.js?v=8aadb052';
-import*as Geh from'./geheim.js?v=8aadb052';import*as Auf from'./auftrag.js?v=8aadb052';
-import*as Bots from'./bots.js?v=8aadb052';
-import*as Mo from'./mods.js?v=8aadb052';
-import*as Du from'./duell.js?v=8aadb052';
+import*as Pr from'./prof.js?v=ec3807ba';
+import{lokal,welt}from'./form.js?v=ec3807ba';
+import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=ec3807ba';
+import*as K from'./karte.js?v=ec3807ba';
+import*as Geh from'./geheim.js?v=ec3807ba';import*as Auf from'./auftrag.js?v=ec3807ba';
+import*as Bots from'./bots.js?v=ec3807ba';
+import*as Mo from'./mods.js?v=ec3807ba';
+import*as Du from'./duell.js?v=ec3807ba';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=8aadb052';import{STATION}from'./karte.js?v=8aadb052';
+export{STATION}from'./karte.js?v=ec3807ba';import{STATION}from'./karte.js?v=ec3807ba';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -160,7 +160,10 @@ export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;const pas=
  return true}
 // Breite Sicht: passt der ganze Koerper durch, nicht nur ein duenner Strahl?
 const breit=(s,a,x,z,r)=>{const d=hyp(x-a.x,z-a.z);if(d<.05)return true;const w=Math.atan2(x-a.x,z-a.z),c=Math.cos(w)*r,i=Math.sin(w)*r;for(const q of[1,-1])if(frei_(s,a.x+c*q,a.z-i*q,w,d,false,true)[0]<d-.05)return false;return true};
-export const wegBreit=(s,m,f)=>K.wegpunkt(s,f,m.x,m.z,(x,z)=>breit(s,m,x,z,.44));
+export const gerade=(s,m,q)=>breit(s,m,q.x,q.z,.43)&&!fassWeg(s,m,q.x,q.z);
+// Liegt eine Tonne im Weg? Man muss mit etwas Abstand vorbei, sonst laeuft man sich an ihr fest
+const fassWeg=(s,m,x,z)=>{const dx=x-m.x,dz=z-m.z,l=dx*dx+dz*dz||1;for(const a of s.autos){const t=((a.x-m.x)*dx+(a.z-m.z)*dz)/l;if(t<=0)continue;const u=Math.min(1,t);if(hyp(m.x+dx*u-a.x,m.z+dz*u-a.z)<1.27)return true}return false};
+export const wegBreit=(s,m,f)=>K.wegpunkt(s,f,m.x,m.z,(x,z)=>breit(s,m,x,z,.44)&&!fassWeg(s,m,x,z));
 export function weg(s,e,Z,gx,gz,d){const F=Z.obj?s.z.feldO||s.z.feld:s.z.feld;
  if((e.skT=(e.skT||0)-1)<0){e.skT=8+(e.id%6);e.sieht=d<13&&sicht(s,e,Z);e.frei=e.sieht&&!(e.umweg>s.zeit)&&(d<1.4||breit(s,e,Z.x,Z.z,.36));e.wp=!e.frei&&F?K.wegpunkt(s,F,e.x,e.z,(x,z)=>breit(s,e,x,z,.36)):null}
  if(e.frei||!F)return[gx,gz];if(!e.wp)return e.sieht?[gx,gz]:K.richtung(s,F,e.x,e.z)||[gx,gz];

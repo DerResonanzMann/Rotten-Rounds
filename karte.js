@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=8aadb052';
-import{lokal,drin,weg,umriss}from'./form.js?v=8aadb052';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=8aadb052';
+import*as Pr from'./prof.js?v=ec3807ba';
+import{lokal,welt,drin,weg,umriss}from'./form.js?v=ec3807ba';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=ec3807ba';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -27,13 +27,29 @@ export const offen=(s,i)=>(s.z.tuer>>i&1)===1;
 export const kasten=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
 // Loecher zwischen zwei Raeumen: Sind beide offen, kommt dort kein Zombie mehr herein, und jeder kann hindurchgehen
 export const durch=(s,i)=>!!s.z.durch?.has(i);
+let leer=null,leerN='';
 export function boxen(s){const da=new Set([0]);for(let n=0;n<RAUM.length;n++)TUER.forEach((t,i)=>{if(offen(s,i)){if(da.has(t.a))da.add(t.b);if(da.has(t.b))da.add(t.a)}});s.z.da=da;const du=s.z.durch=new Set(),duE=new Set();EIN.forEach((e,i)=>{if(e.art!=='loch')return;const h=raumVon(e.x-e.nx*1.2,e.z-e.nz*1.2);if(h>=0&&da.has(h)&&da.has(e.r)){du.add(i);duE.add(e);if(s.z.bretter)s.z.bretter[i]=0}});
  s.deckung=[...WAND.filter(w=>!w.ein||!duE.has(w.ein)),...TUER.filter((_,i)=>!offen(s,i)).map(tuerBox),...PROP.filter(p=>p.w).map(kasten)];
  // Raster fuer das Wegfeld
- const g=s.z.netz=new Uint8Array(GX*GZ);for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i+X0+.5,z=j+Z0+.5;if(raumVon(x,z)<0){g[j*GX+i]=1;continue}for(const k of s.deckung){const m=k.wand?.18:.34;if(drin(k,x,z,m)){g[j*GX+i]=1;break}}}
+ // Jede Kiste und Wand traegt nur bei den Zellen ein, die sie beruehrt. Das haelt den Moment kurz, in dem eine Tuer aufgeht
+ if(leerN!==NR){leerN=NR;leer=new Uint8Array(GX*GZ);for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++)leer[j*GX+i]=raumVon(i+X0+.5,j+Z0+.5)<0?1:0}
+ const g=s.z.netz=leer.slice(),u=s.z.sperr=new Uint8Array(GX*GZ),um=(k,m,f)=>{const r=k.s!==undefined?hyp(k.w,k.d)/2+m:0,rx=r||k.w/2+m,rz=r||k.d/2+m;for(let j=Math.max(0,Math.floor(k.z-rz-Z0-.5));j<=Math.min(GZ-1,Math.ceil(k.z+rz-Z0));j++)for(let i=Math.max(0,Math.floor(k.x-rx-X0-.5));i<=Math.min(GX-1,Math.ceil(k.x+rx-X0));i++)f(j*GX+i,i+X0+.5,j+Z0+.5)};
+ for(const k of s.deckung){const m=k.wand?.18:.34;um(k,m,(c,x,z)=>{if(!g[c]&&drin(k,x,z,m))g[c]=1})}
  // Waende liegen genau zwischen zwei Zellen: Uebergaenge nach rechts (1) und unten (2) einzeln sperren
- const u=s.z.sperr=new Uint8Array(GX*GZ),W_=s.deckung.filter(k=>k.wand),zu=(x,z,ax,az)=>W_.some(k=>k.s===undefined?Math.abs(x-k.x)<k.w/2+ax&&Math.abs(z-k.z)<k.d/2+az:drin(k,x,z,.06));for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=i+X0+.5,z=j+Z0+.5;u[j*GX+i]=(zu(x+.5,z,.02,.12)?1:0)|(zu(x,z+.5,.12,.02)?2:0)}
+ const zu=(k,x,z,ax,az)=>k.s===undefined?Math.abs(x-k.x)<k.w/2+ax&&Math.abs(z-k.z)<k.d/2+az:drin(k,x,z,.06);for(const k of s.deckung)if(k.wand)um(k,.7,(c,x,z)=>{u[c]|=(zu(k,x+.5,z,.02,.12)?1:0)|(zu(k,x,z+.5,.12,.02)?2:0)});
+ begeh(s,g,u);
  s.z.feld=null;s.z.fassung=(s.z.fassung||0)+1}
+// Probelauf: Neben Kisten, Regalen und Tonnen wird jeder Schritt von Zelle zu Zelle wirklich mit Koerperbreite gelaufen.
+// Nur was dabei klappt, gilt als Weg. Sonst rennt jemand ewig gegen eine Ecke, die auf dem Raster frei aussieht.
+export const FASSR=1.3;const LR=.42;
+function schub(p,l,au){for(const k of l){if(k.s!==undefined){const[X,Z]=lokal(k,p[0],p[1]),ox=k.w/2+LR-Math.abs(X),oz=k.d/2+LR-Math.abs(Z);if(ox>0&&oz>0){const X1=ox<oz?X+ox*(X<0?-1:1):X,Z1=ox<oz?Z:Z+oz*(Z<0?-1:1);[p[0],p[1]]=welt(k,X1,Z1)}continue}const dx=p[0]-k.x,dz=p[1]-k.z,ox=k.w/2+LR-Math.abs(dx),oz=k.d/2+LR-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p[0]+=ox*(dx<0?-1:1);else p[1]+=oz*(dz<0?-1:1)}}
+ for(const a of au){const x=p[0]-a.x,z=p[1]-a.z,q=hyp(x,z);if(q<FASSR&&q>1e-3){p[0]=a.x+x/q*FASSR;p[1]=a.z+z/q*FASSR}}}
+function geht(l,au,x,z,X,Z){const p=[x,z];schub(p,l,au);for(let i=0;i<20;i++){const dx=X-p[0],dz=Z-p[1],d=hyp(dx,dz);if(d<.36)return true;const v=Math.min(.12,d);p[0]+=dx/d*v;p[1]+=dz/d*v;schub(p,l,au)}return hyp(X-p[0],Z-p[1])<.4}
+function begeh(s,g,u){const nah=new Uint8Array(GX*GZ),au=s.autos||[],um=(x,z,r)=>{for(let j=Math.max(0,Math.floor(z-r-Z0));j<=Math.min(GZ-1,Math.floor(z+r-Z0));j++)for(let i=Math.max(0,Math.floor(x-r-X0));i<=Math.min(GX-1,Math.floor(x+r-X0));i++)nah[j*GX+i]=1};
+ for(const k of s.deckung)if(!k.wand)um(k.x,k.z,(k.s!==undefined?hyp(k.w,k.d):Math.max(k.w,k.d))/2+1);else if(k.s!==undefined)um(k.x,k.z,hyp(k.w,k.d)/2+.6);for(const a of au)um(a.x,a.z,2.4);TUER.forEach((q,i)=>{if(offen(s,i))um(q.x,q.z,TB/2+1)});for(const i of s.z.durch)um(EIN[i].x,EIN[i].z,2);
+ for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const c=j*GX+i;if(!nah[c]||g[c])continue;const x=i+X0+.5,z=j+Z0+.5,l=s.deckung.filter(k=>{const r=(k.s!==undefined?hyp(k.w,k.d)/2:0)+2;return Math.abs(k.x-x)<(k.s!==undefined?r:k.w/2+2)&&Math.abs(k.z-z)<(k.s!==undefined?r:k.d/2+2)}),b=au.filter(a=>hyp(a.x-x,a.z-z)<3.4);
+  const p=[x,z];for(let n=0;n<3;n++)schub(p,l,b);if(hyp(p[0]-x,p[1]-z)>.4){g[c]=1;continue}
+  if(i<GX-1&&!(u[c]&1)&&!(geht(l,b,x,z,x+1,z)&&geht(l,b,x+1,z,x,z)))u[c]|=1;if(j<GZ-1&&!(u[c]&2)&&!(geht(l,b,x,z,x,z+1)&&geht(l,b,x,z+1,x,z)))u[c]|=2}}
 export const zelle=(x,z)=>clamp(Math.floor(z-Z0),0,GZ-1)*GX+clamp(Math.floor(x-X0),0,GX-1);
 const darf=(s,a,b)=>{const u=s.z.sperr,d=b-a;return d===1?!(u[a]&1):d===-1?!(u[b]&1):d===GX?!(u[a]&2):!(u[b]&2)};
 // diagonal nur, wenn beide Ecken frei sind

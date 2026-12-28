@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.84.0';
-export const NEU=[{v:'0.84.0',d:'28.12.2026',neu:[
+export const VERSION='0.84.1';
+export const NEU=[{v:'0.84.1',d:'28.12.2026',neu:[],
+besser:[['Bots laufen dich am Boden an und bleiben, bis du wieder stehst, statt vor den Zombies wegzurennen','Bots come to you when you are down and stay until you are back up instead of running from the zombies'],
+ ['Türen öffnen ohne kurzen Hänger, und die Anzeige belastet das Gerät weniger','Doors open without a brief hitch, and the on-screen display is lighter on your device'],
+ ['Leistung messen zeigt zwei neue Werte: ohne Anzeige und nur den Takt des Bildschirms','The performance test has two new results: without the on-screen display, and screen refresh only']],
+fix:[['Bots bleiben nicht mehr an Tonnen, Regalen und Türrahmen hängen','Bots no longer get stuck on barrels, shelves and door frames'],
+ ['Namensschilder sitzen fest über den Köpfen und springen nicht mehr hoch und runter','Name tags stay right above heads and no longer jump up and down']]},
+{v:'0.84.0',d:'28.12.2026',neu:[
  ['Power-ups werden jetzt laut angesagt, auf Deutsch oder Englisch. Abschalten unter Einstellungen, Ton','Power-ups are now announced out loud, in English or German. Turn it off in the settings under Sound'],
  ['Auflösung: 100 % ist jetzt genau die Auflösung deines Bildschirms, 200 % doppelt so fein. Du kannst jeden Wert eintippen, zum Beispiel 67','Resolution: 100% is now exactly your screen’s resolution, 200% twice as fine. You can type any value, for example 67'],
  ['Schalter für die dynamische Auflösung: Aus heißt, dein Wert bleibt fest','Switch for dynamic resolution: off means your value stays fixed']],
