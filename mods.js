@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden,trf}from'./logik.js?v=3bfce361';
-import*as Wa from'./waffen.js?v=3bfce361';import*as Ki from'./kits.js';
+import{E,schaden,trf}from'./logik.js?v=de75774d';
+import*as Wa from'./waffen.js?v=de75774d';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,5000,9000,15000,25000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=3000;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
@@ -18,8 +18,9 @@ export function danach(mods,m){const l=mods||[],p=l.find(k=>fusion(k,m)),F=l.fin
  return l.length>1?{mods:[l[1],m],neu:m,weg:l[0]}:{mods:[...l,m],neu:m}}
 export const code=w=>(w?.mods||[]).reduce((a,m,i)=>a+(MK.indexOf(m)+1)*(i?32:1),0),ausCode=n=>[n%32,Math.floor(n/32)].map(i=>MK[i-1]).filter(Boolean);
 export const vPreis=(w,s)=>s?Ki.overdrive(s,VPREIS[w.up]??0):VPREIS[w.up]??0;
-export function verstaerke(s){const w=Wa.aktiv(s),p=vPreis(w,s);if(w.up>=VMAX)return false;if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;w.up++;Wa.vorrat(w);s.w.lad=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'verst',id:w.id,up:w.up});return true}
-export function modKauf(s,m){const w=Wa.aktiv(s);const d=danach(w.mods??=[],m);if(!d||MODS[m].aus)return false;if(s.geld<MPREIS){E(s,'zuTeuer',{});return false}s.geld-=MPREIS;w.mods=d.mods;(w.mc??={})[d.neu]=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'mod',id:d.neu,fus:d.neu!==m?1:0});if(d.neu!==m)E(s,'erf',{k:'mo_'+m});return true}
+export function verstaerke(s){if(s.pv)return false;const w=Wa.aktiv(s),p=vPreis(w,s);if(w.up>=VMAX)return false;if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;w.up++;Wa.vorrat(w);s.w.lad=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'verst',id:w.id,up:w.up});return true}
+export const mPreis=s=>s?.pv?1000:MPREIS;
+export function modKauf(s,m){const w=Wa.aktiv(s);const d=danach(w.mods??=[],m);if(!d||MODS[m].aus)return false;const P=mPreis(s);if(s.geld<P){E(s,'zuTeuer',{});return false}s.geld-=P;w.mods=d.mods;(w.mc??={})[d.neu]=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'mod',id:d.neu,fus:d.neu!==m?1:0});if(d.neu!==m)E(s,'erf',{k:'mo_'+m});return true}
 export const bereit=(s,w,m)=>Math.max(0,Math.min(1,1-((w.mc?.[m]||0)-s.zeit)/MODS[m].cd));
 // Ein eigener Treffer: eine bereite Mod loest aus
 export function treff(s,w,e,wer='ich'){if(!w.mods?.length||s.art!=='zombie'||(w.mz_||0)>s.zeit)return;for(const m of w.mods)if((w.mc?.[m]||0)<=s.zeit){{const T=MODS[m].aus||[m];(w.mc??={})[m]=s.zeit+MODS[m].cd*(wer==='ich'&&T.some(k=>Ki.mu(s,k,1))?.75:1)}w.mz_=s.zeit+1.3;if(wer==='ich'){const q=s.wunsch;q[2]??=0;q[3]??=0;q[4]=(q[4]||0)+1;q[5]=MK.indexOf(m);q[6]=+e.x.toFixed(1);q[7]=+e.z.toFixed(1)}if(wer==='ich'&&(MODS[m].aus||[m]).some(k=>Ki.mu(s,k,7)))w.mag=Math.min(Wa.magGr(w),w.mag+5);wirk(s,m,e.x,e.z,wer,w.up);return}}
