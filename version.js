@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.113.0';
-export const NEU=[{v:'0.113.0',d:'28.12.2026',neu:[
+export const VERSION='0.113.1';
+export const NEU=[{v:'0.113.1',d:'28.12.2026',neu:[],besser:[
+ ['Dash, Granate und Geschütz sitzen am Handy jetzt dicht neben deiner Anzeige','Dash, grenade and turret now sit right next to your status display on phones']],fix:[]},
+ {v:'0.113.0',d:'28.12.2026',neu:[
  ['Die Perks der Mitspieler und Bots siehst du als kleine runde Zeichen unter ihrem Namen in der Liste und über ihrem Kopf','You can see the perks of teammates and bots as small round icons below their name in the list and above their head'],
  ['Hast du einen Perk schon, zeigt das Schild am Automaten, was er macht und dass er gekauft ist','If you already own a perk, the sign at the machine shows what it does and that you bought it']],besser:[
  ['Deine Perk-Leiste ist kleiner und lässt sich einzeln verschieben und größer oder kleiner machen','Your perk bar is smaller and can be moved and resized on its own'],

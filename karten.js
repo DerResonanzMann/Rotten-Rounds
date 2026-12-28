@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=7da2cef4';
-import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=7da2cef4';
+import{W}from'./sprache.js?v=bcb3487d';
+import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=bcb3487d';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
