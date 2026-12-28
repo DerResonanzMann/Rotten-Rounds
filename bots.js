@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=371aa125';
-import*as K from'./karte.js?v=371aa125';
-import*as Wa from'./waffen.js?v=371aa125';
-import*as Mo from'./mods.js?v=371aa125';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=371aa125';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=1f29d90c';
+import*as K from'./karte.js?v=1f29d90c';
+import*as Wa from'./waffen.js?v=1f29d90c';
+import*as Mo from'./mods.js?v=1f29d90c';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=1f29d90c';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -12,7 +12,7 @@ export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
 const ART=[{l:['sturm','mg'],p:['doppel','tonic','mate','wind']},{l:['schrot'],p:['tonic','mate','wind','doppel']},{l:['mp'],p:['mate','doppel','wind','tonic']},{l:['sniper','sturm'],p:['wind','mate','tonic','doppel']},{l:['spezial','mg'],p:['tonic','wind','doppel','mate']}];
 function charakter(m,s){const weg=Object.values(s.bots||{}).map(b=>b.kart),frei=ART.map((_,i)=>i).filter(i=>!weg.includes(i)),l=frei.length?frei:ART.map((_,i)=>i);m.kart=l[Math.floor(s.rnd()*l.length)];m.geduld=.35+s.rnd()*.65;m.zock=s.rnd();m.modL=[...Mo.BASIS].sort(()=>s.rnd()-.5);m.launeW={};m.stuerze=0}
 const laune=(s,m,k)=>m.launeW[k]??=s.rnd()*2-1;
-export function neu(m,s){if(m.kart===undefined)charakter(m,s);Object.assign(m,{kT:s.zeit+3+s.rnd()*12,wunsch:null,geld:500,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:1,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
+export function neu(m,s){if(m.kart===undefined)charakter(m,s);Object.assign(m,{kT:s.zeit+3+s.rnd()*12,wunsch:null,geld:1000,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:1,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
 export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.verd=(m.verd||0)+v};
 const sag=(s,m,k)=>{if(m.sagT>0)return;m.sagT=9+s.rnd()*12;E(s,'botSagt',{x:m.x,z:m.z,k})};
 const tempoLade=m=>m.perk.mate?.5:1;
@@ -24,7 +24,7 @@ export function antwort(s,ja){const f=s.frage;if(!f)return;s.frage=null;if(f.fn)
 // Was lohnt sich als Naechstes? Liefert Station oder Tuer, die bezahlbar und erreichbar ist
 // Was braucht dieser Bot gerade am meisten? Er schaut auf Munition, Leben, Stuerze, Waffe und seinen Geschmack. Ist das Beste noch zu teuer, spart er darauf.
 function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.runde,rest=m.l.reduce((a,w)=>a+(w.id==='pistole'?0:w.res),0),C=ART[m.kart]||ART[0],andere=Object.values(s.bots||{}).filter(b=>b!==m&&b.l),
-  knapp=m.l.length>1&&rest<Wa.WAFFE[m.l[1].id].res*.2||m.l.length<2&&r>2;if(s.zeit<m.kT&&!knapp)return null;
+  knapp=m.l.length>1&&rest<Wa.WAFFE[m.l[1].id].res*.2||m.l.length<2&&r>2;if(s.zeit<m.kT&&!knapp||s.spar&&!knapp)return null;
   const dazu=(q,g,preis=0)=>{const k=q.art+(q.id||'');if(andere.some(b=>b.ziel?.art==='kauf'&&b.ziel.st.id===q.id&&b.ziel.st.art===q.art))g-=5;l.push([g+laune(s,m,k)*1.1-hyp(q.x-m.x,q.z-m.z)*.06,q,preis])};
  // Strom ist Sache der Menschen. Erst wenn laenger niemand hingeht, machen es die Bots
  if(!Z.strom){const q=Wa.STATION.find(q=>q.art==='strom');if(Z.da.has(q.r)){Z.stT??=s.zeit;if(Z.runde>=4&&s.zeit-Z.stT>120)dazu(q,7)}}
@@ -42,7 +42,7 @@ function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.rund
  if(traum&&kann&&traum!==kann&&!knapp&&m.geld>=traum[2]*(1-m.geduld*.55)&&traum[0]-kann[0]>1.4-m.geduld&&kann[1].art!=='tuer'){m.kT=s.zeit+4+s.rnd()*6;return null}
  if(!kann)m.kT=s.zeit+2+s.rnd()*3;return kann?kann[1]:null}
 function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m.l.push(w);else{let b=1;for(let i=1;i<m.l.length;i++)if(wert(m.l[i])<wert(m.l[b]))b=i;m.l[b]=w;if(m.wi_===b)m.wi_=0;m.w=m.l[m.wi_]}wechsel(m,m.l.indexOf(w));m.w=w;m.mag=w.mag;m.wi_=m.l.indexOf(w)};
- const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.muniP(q.id,m.l.find(w=>w.id===q.id).up):Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(q.art==='kiste'&&(!Wa.da_(s,q)||s.z.kd>0))return;if(m.geld<p||q.art==='tuer'&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
+ const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.muniP(q.id,m.l.find(w=>w.id===q.id).up):Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(q.art==='kiste'&&(!Wa.da_(s,q)||s.z.kd>0))return;if(m.geld<p||q.art==='tuer'&&m.bitte?.i!==q.i&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
  if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte'){m.plI++;m.plR=s.z.runde}if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=m.modL.filter(k=>Mo.danach(w.mods,k)),x=s.rnd()<.6&&l.find(k=>w.mods.some(q=>Mo.fusion(q,k)))||l[0];w.mods=Mo.danach(w.mods,x).mods}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const ted=!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt,l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));Wa.kisteBenutzt(s);if(ted){m.geld+=p;E(s,'teddy',{x:q.x,z:q.z})}else nimm(l[Math.floor(s.rnd()*l.length)])}
  m.launeW={};m.kT=s.zeit+(5+s.rnd()*16)/(1+m.geld/9000);E(s,'botKauft',{was:q.id||'',k:m.name,x:q.x,z:q.z,art_:q.art})}
 const A_mis=s=>s.auftrag?.art==='zboeller';
