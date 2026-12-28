@@ -1,5 +1,5 @@
 // Tagesaufgaben: jeden Tag drei, fuer alle dieselben. Gezaehlt wird der Zuwachs von profil.st seit Tagesbeginn (P.tag.b)
-import{W,zahl}from'./sprache.js?v=cb220fff';import{gib}from'./rang.js?v=cb220fff';
+import{W,zahl}from'./sprache.js?v=cd141bf3';import{gib}from'./rang.js?v=cd141bf3';
 const A=(k,n,de,en)=>({k,n,de,en});
 // Leicht, mittel, schwer. Aus jeder Liste kommt taeglich eine Aufgabe
 const POOL=[
@@ -17,8 +17,8 @@ const bonus=P=>ALLE+Math.min(6,P.tag.s||0)*10;
 const H=P=>P.tag.h??=[...P.tag.f,P.tag.a?1:0],lohn=(P,i)=>i<3?LOHN[i]:ALLE+Math.min(6,Math.max(0,(P.tag.s||1)-1))*10,bereit=P=>!P.tag?[]:[0,1,2,3].filter(i=>!H(P)[i]&&(i<3?P.tag.f[i]:P.tag.a));
 export const offen=P=>bereit(P).length,wertOffen=P=>bereit(P).reduce((o,i)=>{o.m+=lohn(P,i);o.xp+=lohn(P,i)*10;return o},{m:0,xp:0});
 export function hole(P,k){const o={m:0,xp:0,n:0};for(const i of bereit(P)){if(k!=='alle'&&k!=='t'+i)continue;o.m+=lohn(P,i);o.xp+=lohn(P,i)*10;o.n++;P.tag.h[i]=1}return o}
-export function pruefe(P){stelleEin(P);H(P);const neu=[],l=liste(P.tag.d);l.forEach((q,i)=>{if(P.tag.f[i]||stand(P,i)<q.n)return;P.tag.f[i]=1;neu.push({t:W('Tagesaufgabe','Daily task'),n:W(q.de,q.en),x:'',m:LOHN[i],xp:LOHN[i]*10})});
- if(!P.tag.a&&P.tag.f.every(Boolean)){P.tag.a=1;const m=bonus(P);P.tag.s=(P.tag.s||0)+1;neu.push({t:W('Tagesaufgabe','Daily task'),n:W('Alle drei geschafft!','All three done!'),x:P.tag.s>1?W(`${P.tag.s} Tage in Folge`,`${P.tag.s} days in a row`):'',m,xp:m*10})}return neu}
+export function pruefe(P){stelleEin(P);H(P);const neu=[],l=liste(P.tag.d);l.forEach((q,i)=>{if(P.tag.f[i]||stand(P,i)<q.n)return;P.tag.f[i]=1;P.st.tagn=(P.st.tagn||0)+1;neu.push({t:W('Tagesaufgabe','Daily task'),n:W(q.de,q.en),x:'',m:LOHN[i],xp:LOHN[i]*10})});
+ if(!P.tag.a&&P.tag.f.every(Boolean)){P.tag.a=1;const m=bonus(P);P.tag.s=(P.tag.s||0)+1;P.st.tags=Math.max(P.st.tags||0,P.tag.s);neu.push({t:W('Tagesaufgabe','Daily task'),n:W('Alle drei geschafft!','All three done!'),x:P.tag.s>1?W(`${P.tag.s} Tage in Folge`,`${P.tag.s} days in a row`):'',m,xp:m*10})}return neu}
 export const fertig=P=>P.tag?.f.filter(Boolean).length||0;
 // Kleine Anzeige im Hauptmenue
 export function kurz(P){stelleEin(P);const j=new Date(),r=Math.max(1,Math.ceil((new Date(j.getFullYear(),j.getMonth(),j.getDate()+1)-j)/6e4)),l=liste(P.tag.d),alle=P.tag.f.every(Boolean);
