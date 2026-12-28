@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=be1f5802';
-import*as K from'./karte.js?v=be1f5802';
-import*as Wa from'./waffen.js?v=be1f5802';
-import*as Mo from'./mods.js?v=be1f5802';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=be1f5802';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=bc961b7c';
+import*as K from'./karte.js?v=bc961b7c';
+import*as Wa from'./waffen.js?v=bc961b7c';
+import*as Mo from'./mods.js?v=bc961b7c';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=bc961b7c';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -16,7 +16,7 @@ export function neu(m,s){if(m.kart===undefined)charakter(m,s);Object.assign(m,{k
 export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.verd=(m.verd||0)+v};
 const sag=(s,m,k)=>{if(m.sagT>0)return;m.sagT=9+s.rnd()*12;E(s,'botSagt',{x:m.x,z:m.z,k})};
 const tempoLade=m=>m.perk.mate?.5:1;
-function wechsel(m,i){if(m.wi_===i)return;m.l[m.wi_].mag=m.mag;m.wi_=i;m.w=m.l[i];m.mag=m.w.mag;m.lad=0;m.cd=.35}
+function wechsel(m,i){if(m.wi_===i)return;m.l[m.wi_].mag=m.mag;m.wi_=i;m.w=m.l[i];/* jede Waffe hat ihre eigene Tarnung */m.w.sk??=Wa.tarnung(Math.random);m.skin=m.w.sk;m.mag=m.w.mag;m.lad=0;m.cd=.35}
 // Tueren: 0 = duerfen sie kaufen, 1 = nur mit deinem Ja, 2 = gar nicht
 export const REGEL={tuer:0};
 function darfTuer(s,m,i){if(REGEL.tuer===2)return false;if(!REGEL.tuer)return true;if((s.tuerJa?.[i]||0)>s.zeit)return true;if(!s.frage&&(s.tuerNein?.[i]||0)<s.zeit&&(s.frageT||0)<s.zeit){s.frage={i,name:m.name,bis:s.zeit+14};E(s,'botFragt',{x:m.x,z:m.z,i,name:m.name})}return false}

@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=be1f5802';
-import{lokal,welt}from'./form.js?v=be1f5802';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=be1f5802';
-import*as K from'./karte.js?v=be1f5802';
-import*as Geh from'./geheim.js?v=be1f5802';import*as Auf from'./auftrag.js?v=be1f5802';
-import*as Bots from'./bots.js?v=be1f5802';
-import*as Mo from'./mods.js?v=be1f5802';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=be1f5802';
+import*as Pr from'./prof.js?v=bc961b7c';
+import{lokal,welt}from'./form.js?v=bc961b7c';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=bc961b7c';
+import*as K from'./karte.js?v=bc961b7c';
+import*as Geh from'./geheim.js?v=bc961b7c';import*as Auf from'./auftrag.js?v=bc961b7c';
+import*as Bots from'./bots.js?v=bc961b7c';
+import*as Mo from'./mods.js?v=bc961b7c';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=bc961b7c';import{SKINS}from'./modelle.js?v=bc961b7c';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -79,7 +79,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=be1f5802';import{STATION}from'./karte.js?v=be1f5802';
+export{STATION}from'./karte.js?v=bc961b7c';import{STATION}from'./karte.js?v=bc961b7c';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -329,8 +329,9 @@ export function duell(s,dt){const D=s.d,h=s.h,K=s.koop;if(D.nr===0&&K){const p=s
  const lebt=l.filter(([,m])=>!m.unten);if(l.length>1&&lebt.length<2){if(lebt[0])D.st[lebt[0][0]]++;D.aus=2.4;E(s,'punkt_',{k:lebt[0]?.[0]||''})}}
 // ---------- Bots. Sie liegen wie echte Mitspieler in s.koop.mit und werden vom Gastgeber gerechnet.
 const BN=['Bassti','Rita','Keule','Momo','Jule','Olli','Kalle','Nele','Tarek','Pauli'],BH=['klinge','nova','blitz'];
+export const tarnung=r=>r()<.12?0:1+Math.floor(r()*(SKINS.length-1));
 export let aussehen=()=>'';export const setzAussehen=f=>{aussehen=f};
-function botBau(s,i,n,name){const w=i/n*TAU,e=DUELL(s),m=s.bots['bot'+(i+1)]={bot:1,name,ou:aussehen(s.rnd),skin:s.rnd()<.55?0:1+Math.floor(s.rnd()*14),held:BH[i],x:s.h.x+Math.sin(w)*1.6,z:s.h.z+Math.cos(w)*1.6,vx:0,vz:0,blick:0,hp:e?100:5,max:e?100:5,unten:false,sprung:false,hilfe:0,rauch:false,ziel:null,denk:0,cd:.8,sieht:0,schutz:1,dash:3,w:neueWaffe('pistole'),mag:12,lad:0,n:0,wi:0,pd:{},gehJ:0};if(ZOMBIE(s))[m.x,m.z]=K.nahe(s,m.x,m.z,s.h);if(!e)Bots.neu(m,s);return m}
+function botBau(s,i,n,name){const w=i/n*TAU,e=DUELL(s),m=s.bots['bot'+(i+1)]={bot:1,name,ou:aussehen(s.rnd),skin:tarnung(s.rnd),held:BH[i],x:s.h.x+Math.sin(w)*1.6,z:s.h.z+Math.cos(w)*1.6,vx:0,vz:0,blick:0,hp:e?100:5,max:e?100:5,unten:false,sprung:false,hilfe:0,rauch:false,ziel:null,denk:0,cd:.8,sieht:0,schutz:1,dash:3,w:neueWaffe('pistole'),mag:12,lad:0,n:0,wi:0,pd:{},gehJ:0};if(ZOMBIE(s))[m.x,m.z]=K.nahe(s,m.x,m.z,s.h);if(!e)Bots.neu(m,s);return m}
 export function botsNeu(s,n,netz){s.netz=!!netz;s.bots={};const na=[...BN].sort(()=>s.rnd()-.5);for(let i=0;i<n;i++)botBau(s,i,n,na[i])}
 // Mitten in der Runde: ein Bot springt fuer jemanden ein, der gegangen ist
 export function botDazu(s){s.bots??={};const i=[0,1,2].find(i=>!s.bots['bot'+(i+1)]);if(i===undefined)return'';const weg=new Set(Object.values(s.koop?.mit||{}).map(m=>m.name)),k='bot'+(i+1),m=botBau(s,i,3,BN.filter(n=>!weg.has(n))[Math.floor(s.rnd()*(BN.length-weg.size))]||BN[0]);m.schutz=3;if(ZOMBIE(s)){m.geld=500+Math.max(0,s.z.runde-1)*350}if(DUELL(s)){botRunde(s,m,i+1);if(s.d.nr>0&&!(s.d.pause>0)){m.unten=true;m.hp=0}}return k}
