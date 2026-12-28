@@ -1,7 +1,7 @@
 // PVP auf den grossen Karten: Team Deathmatch, Jeder gegen jeden und Schwarzmarkt (Waffen, Perks und Munitions-Mods kaufen, ohne Stufen).
 // Laeuft auf dem Unterbau der Zombie-Karten (s.art='zombie', s.pv gesetzt), nur ohne Zombies. Jeder rechnet sich selbst, der Gastgeber fuehrt Teams, Punkte und Bots.
-import{E}from'./logik.js?v=8bd953e0';
-import*as K from'./karte.js?v=8bd953e0';import*as Wa from'./waffen.js?v=8bd953e0';import*as Du from'./duell.js?v=8bd953e0';import*as Mo from'./mods.js?v=8bd953e0';
+import{E}from'./logik.js?v=0dc811aa';
+import*as K from'./karte.js?v=0dc811aa';import*as Wa from'./waffen.js?v=0dc811aa';import*as Du from'./duell.js?v=0dc811aa';import*as Mo from'./mods.js?v=0dc811aa';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 export const MODI=['tdm','ffa','markt'],GROESSE=[2,4,8,12,16,24],MENSCHEN=8,ZEIT=600,TOTT=3.5;
 export const zielVon=(m,g)=>m==='ffa'?clamp(10+g,12,30):clamp(Math.round((g*3.6+8)/5)*5,15,100);
@@ -29,7 +29,7 @@ const frei=(s,r=.3)=>{const l=[...s.z.da];for(let v=0;v<40;v++){const R=K.RAUM[l
 export function platz(s,id){const A=alle(s).filter(([k,,u])=>k!==id&&!u),fe=A.filter(([k])=>feind(s,id,k)),fr=A.filter(([k])=>!feind(s,id,k)),anf=s.d.zeit<1,L=teams(s)?s.pv.lager[s.d.tm[id]||0]:null;let b=-1e9,o=null;for(let i=0;i<26;i++){const p=frei(s);let w=0;if(anf&&L)w=-hyp(p.x-L[0],p.z-L[1])*2-Math.max(0,3-Math.min(9,...fr.map(([,m])=>hyp(m.x-p.x,m.z-p.z))))*4;else{const e=Math.min(26,...fe.map(([,m])=>hyp(m.x-p.x,m.z-p.z)));w=e*1.2;if(e<17&&fe.some(([,m])=>hyp(m.x-p.x,m.z-p.z)<17&&Wa.sicht(s,m,p)))w-=16;if(fr.length&&teams(s))w-=Math.min(18,...fr.map(([,m])=>hyp(m.x-p.x,m.z-p.z)))*.35;else if(anf)w+=e}if(w>b){b=w;o=p}}return o}
 const kit=(s,i)=>{const w=Wa.neueWaffe(KLASSEN[i][1]);w.res=9999;const p=Wa.neueWaffe('wueste');p.res=9999;return[w,p]};
 // Selbst wieder einsteigen
-export function rein(s){const h=s.h,p=platz(s,ichK(s));h.x=p.x;h.z=p.z;h.gx=undefined;h.vx=h.vz=0;s.unten=0;s.geist=0;s.hilfe=0;s.blut=undefined;s.durch='';s.pvT=undefined;h.max=100+(s.perk.tonic?50:0);h.hp=h.max;h.schutz=1.8;h.ladung=2;s.sprung=null;s.plT=0;s.pvB=0;s.pvL=0;s.eq.gran=2;if(s.pv.m!=='markt'){s.pv.kl=s.pv.wahl;s.w.l=kit(s,s.pv.kl);s.w.i=0}else for(const w of s.w.l){w.mag=Wa.magGr(w);w.res=Math.max(w.res,Wa.WAFFE[w.id].res)}s.w.lad=0;s.w.cd=.3;s.pvDa=1;E(s,'pvRein',{x:h.x,z:h.z})}
+export function rein(s){const h=s.h,p=platz(s,ichK(s));h.x=p.x;h.z=p.z;h.gx=undefined;h.vx=h.vz=0;s.unten=0;s.geist=0;s.hilfe=0;s.blut=undefined;s.durch='';s.pvT=undefined;h.max=100+(s.perk.tonic?50:0);h.hp=h.max;h.schutz=1.8;h.ladung=3;s.sprung=null;s.plT=0;s.pvB=0;s.pvL=0;s.eq.gran=2;if(s.pv.m!=='markt'){s.pv.kl=s.pv.wahl;s.w.l=kit(s,s.pv.kl);s.w.i=0}else for(const w of s.w.l){w.mag=Wa.magGr(w);w.res=Math.max(w.res,Wa.WAFFE[w.id].res)}s.w.lad=0;s.w.cd=.3;s.pvDa=1;E(s,'pvRein',{x:h.x,z:h.z})}
 export function waehleKlasse(s,i){if(!s.pv||s.pv.m==='markt'||!KLASSEN[i])return false;s.pv.wahl=i;if(s.d.pause>0&&s.pvDa&&!s.unten){s.pv.kl=i;s.w.l=kit(s,i);s.w.i=0}return true}
 // Schaden von a an b. Wer nicht hier gerechnet wird, bekommt ihn mit der naechsten Sendung
 export function hau(s,a,b,n,eff){const ich=ichK(s),von=a===ich?null:s.bots?.[a];if(!feind(s,a,b)||s.d.pause>0)return;if(b===ich)return schadenMir(s,n,a,eff);const m=s.koop?.mit[b];if(!m||m.unten)return;if(von)von.scha=(von.scha||0)+n;if(s.bots?.[b])return botTreffer(s,s.bots[b],n,a,eff);const pd=von?von.pd:s.pd;pd[b]=Math.round(((pd[b]||0)+n)*10)/10;(s.pdT??={})[a+b]=s.zeit}

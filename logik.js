@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=8bd953e0';
-import{drin}from'./form.js?v=8bd953e0';import*as K_ from'./karte.js?v=8bd953e0';
-import*as Wa from'./waffen.js?v=8bd953e0';import*as Pv from'./pvp.js?v=8bd953e0';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=8bd953e0';
+import*as Pr from'./prof.js?v=0dc811aa';
+import{drin}from'./form.js?v=0dc811aa';import*as K_ from'./karte.js?v=0dc811aa';
+import*as Wa from'./waffen.js?v=0dc811aa';import*as Pv from'./pvp.js?v=0dc811aa';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=0dc811aa';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -51,7 +51,7 @@ export const WELLENZAHL=WELLEN.length;
 export const AUTOS=[{x:-8.6,z:-3.6,rz:.4},{x:8.7,z:-3.9,rz:-.35},{x:0,z:-4.6,rz:.1},{x:-8.4,z:4.6,rz:2.7},{x:8.5,z:4.4,rz:.9},{x:.2,z:10.6,rz:.2}];
 let ID=1;
 export function neu(club='techno',rnd=Math.random,art='tour',{extra={},held='blitz',nacht=1,karte=0}={}){Wa.felder(art,karte);
-  const s={rnd,club,art,karte,arena:art!=='zombie'&&karte>0?1:0,perlen:[],bossNr:0,extra,held,druck:.8,ruhe:0,bt:0,taktserie:0,evo:{},feuer:[],linien:[],fokus:0,konter:0,wx:0,wz:1,spot:null,spotNr:0,imLicht:false,auftrag:null,aufT:34,aufNr:0,s16:-1,neu16:true,koop:null,dmgOut:{},unten:0,feu:0,gitter:[],phase:null,phaseT:0,phaseAlt:'',phasen:30,marken:0,mk:0,mischen:extra.neu||0,zweite:extra.zweite||0,dmg:1+.12*(extra.schaden||0),bossArt:club,truhe:0,ereigT:26,zeit:0,nacht,xp:0,xpZiel:11,stufen:0,eigene:[],ringe:[],drohnen:[],uhr:{},welle:0,modus:'welle',warte:.6,h:{x:0,z:3,vx:0,vz:0,blick:0,hp:5,max:5,schutz:0,ladung:2,lade:0,zap:.5},geh:{x:0,z:0},sprung:null,letzterSprung:-9,
+  const s={rnd,club,art,karte,arena:art!=='zombie'&&karte>0?1:0,perlen:[],bossNr:0,extra,held,druck:.8,ruhe:0,bt:0,taktserie:0,evo:{},feuer:[],linien:[],fokus:0,konter:0,wx:0,wz:1,spot:null,spotNr:0,imLicht:false,auftrag:null,aufT:34,aufNr:0,s16:-1,neu16:true,koop:null,dmgOut:{},unten:0,feu:0,gitter:[],phase:null,phaseT:0,phaseAlt:'',phasen:30,marken:0,mk:0,mischen:extra.neu||0,zweite:extra.zweite||0,dmg:1+.12*(extra.schaden||0),bossArt:club,truhe:0,ereigT:26,zeit:0,nacht,xp:0,xpZiel:11,stufen:0,eigene:[],ringe:[],drohnen:[],uhr:{},welle:0,modus:'welle',warte:.6,h:{x:0,z:3,vx:0,vz:0,blick:0,hp:5,max:5,schutz:0,ladung:3,lade:0,zap:.5},geh:{x:0,z:0},sprung:null,letzterSprung:-9,
    g:[],schuss:[],spuren:[],echos:[],kugeln:[],gefahr:[],herzen:[],kippen:[],kippT:16,rauch:0,husten:0,autos:AUTOS.map(a=>({...a,t:0,zust:0})),f:{},combo:0,comboT:0,best:0,punkte:0,kills:0,energie:0,warteschlange:[],spawnT:0,wetter:1,karten:null,boss:null,ereig:[],licht:0};
   const H=HELDEN[held]||HELDEN.blitz;s.f[H.waffe]=1;s.h.max=s.h.hp=5+(extra.leben||0)+(held==='klinge'?-1:held==='nova'?2:0);s.truhe=extra.start||0;
   Wa.ausruesten(s);if(Wa.NEU(s)){s.welle=1;s.wmax=16;s.wgesamt=1;s.warte=.5}else if(art==='endlos'){s.xpZiel=6;s.welle=1;s.wmax=16;s.wgesamt=1;s.warte=.5}else welle(s,1);return s;
@@ -60,7 +60,7 @@ const NM_=()=>true;
 // Aufhelfen: allein dauert es 6 Sekunden, jeder weitere Helfer macht es deutlich schneller (6 / 3,8 / 2,7 s)
 export const HILFNAH=1.9,hilfTempo=n=>n<1?0:(1+.6*(n-1))/6,helfer=(s,q)=>{let n=0;if(q!==s.h&&!s.unten&&hyp(s.h.x-q.x,s.h.z-q.z)<HILFNAH)n+=Ki.helf(s);for(const m of Object.values(s.koop?.mit||{}))if(m!==q&&!m.unten&&!m.geist&&hyp(m.x-q.x,m.z-q.z)<HILFNAH)n+=m.fu?.[5]||1;return n};
 export const stufe=(s,k)=>s.f[k]||0;
-export const maxLadung=s=>2+(stufe(s,'akku')>2?1:0)+(stufe(s,'akku')>4?1:0);
+export const maxLadung=s=>3+(stufe(s,'akku')>2?1:0)+(stufe(s,'akku')>4?1:0);
 // Naechster Held aus Sicht eines Gegners (im Koop mehrere)
 const qualmt=(s,e)=>{if(s.rauch>0&&hyp(s.h.x-e.x,s.h.z-e.z)<3.2)return true;if(s.koop)for(const k in s.koop.mit){const m=s.koop.mit[k];if(m.rauch&&hyp(m.x-e.x,m.z-e.z)<3.2)return true}return false};
 // Zombies teilen sich gerecht auf: Jeder bekommt der Reihe nach einen Spieler zugewiesen. Ab und zu (s.z.best) geht rund die Haelfte
@@ -206,6 +206,10 @@ export function flaeche(s,x,z,r,n,q){for(const e of [...s.g])if(e.hp>0&&hyp(e.x-
 function ziele(s,dx,dz){const w0=Math.atan2(dx,dz);let b=1e9,r=null;for(const e of s.g){if(e.hp<=0)continue;const d=hyp(e.x-s.h.x,e.z-s.h.z);if(d>6.5)continue;const w=Math.atan2(e.x-s.h.x,e.z-s.h.z);let k=Math.abs(Math.atan2(Math.sin(w-w0),Math.cos(w-w0)));if(k>.42)continue;const v=k*5+d*.35;if(v<b){b=v;r=w}}return r??w0}
 // Steht ein Treffer unmittelbar bevor?
 function knapp(s){const h=s.h;return s.g.some(e=>{const d=hyp(e.x-h.x,e.z-h.z);if(e.zust==='hol')return e.t<.24&&d<(e.r>.5?2.6:1.75);if(e.zust==='zuend')return e.t<.3&&d<2.3;if(e.zust==='sturm')return e.t<.8&&d<3.2;if(e.zust==='zielt'){if(e.t>.32)return false;const vx=Math.sin(e.w),vz=Math.cos(e.w),q=Math.abs((h.x-e.x)*vz-(h.z-e.z)*vx);return q<.7&&(h.x-e.x)*vx+(h.z-e.z)*vz>0}return false})||s.gefahr.some(k=>!k.nur&&k.t<.34&&hyp(h.x-k.x,h.z-k.z)<k.r+.2)||s.schuss.some(b=>hyp(b.x-h.x,b.z-h.z)<1.35)||s.ringe.some(k=>{const d=hyp(h.x-k.x,h.z-k.z)-k.r;return d>-.1&&d<1.1})}
+// Der Blitzsprung schiebt Zombies zur Seite und betaeubt sie ganz kurz. Fuer Mitspieler und Bots rechnet das der Gastgeber
+const FEST=new Set(['steigt','faellt','klett','reiss']);export function remple(s,x0,z0,x1,z1,schon){const vx=x1-x0,vz=z1-z0,l=hyp(vx,vz);if(l<.02||s.art!=='zombie'||s.pv)return;const ux=vx/l,uz=vz/l;for(const e of s.g){if(e.hp<=0||e.alter<.25||e.art==='boss'||FEST.has(e.zust)||schon.has(e.id)||!linieTrifft(e,x0,z0,x1,z1,.95))continue;schon.add(e.id);
+ const q=(e.x-x0)*-uz+(e.z-z0)*ux,se=Math.abs(q)<.05?(e.id%2?1:-1):Math.sign(q),k=e.art==='zfett'||e.art==='zpanzer'?5:10;e.vx=(-uz*se*.92+ux*.4)*k;e.vz=(ux*se*.92+uz*.4)*k;e.starr=Math.max(e.starr||0,.6);if(e.zust==='hol'||e.zust==='schlag'){e.zust='komm';e.t=.3}E(s,'schubs',{x:e.x,z:e.z})}}
+function rempler(s){if(s.koop?.rolle==='gast'||s.art!=='zombie'||s.pv||!s.koop)return;const R=s.rem??={};for(const k in s.koop.mit){const m=s.koop.mit[k],q=R[k]??={x:m.x,z:m.z,bis:0,schon:new Set()};if(m.sprung){if(s.zeit>q.bis)q.schon.clear();q.bis=s.zeit+.3}if(s.zeit<q.bis&&!m.unten&&hyp(m.x-q.x,m.z-q.z)<5)remple(s,q.x,q.z,m.x,m.z,q.schon);q.x=m.x;q.z=m.z}}
 export function springe(s,dx,dz,takt=false){
   if(!(s.modus==='welle'||s.modus==='boss')||s.sprung||s.unten||hyp(dx,dz)<1e-3)return false;const leer=s.h.ladung<1;
   if(leer)return false;const w=Math.atan2(dx,dz),h=s.h,L=s.art==='zombie'?Math.max(.05,Math.min(4.1,Wa.frei_(s,h.x,h.z,w,4.7,false,true)[0]-.5)):(leer?2.4:4.1)*(1+.07*stufe(s,'tempo')),x1=clamp(h.x+Math.sin(w)*L,-FELD.x,FELD.x),z1=clamp(h.z+Math.cos(w)*L,-FELD.z,FELD.z);
@@ -293,11 +297,11 @@ export function schritt(s,dt){
   if(s.modus==='wahl')return;
   if(s.modus==='tot'||s.modus==='sieg'){s.eigene=[];s.ringe=[];for(const e of s.g)e.alter+=dt;s.g=s.g.filter(e=>e.hp>0);return}
   h.schutz=Math.max(0,h.schutz-dt);s.imLicht=!!s.spot&&hyp(h.x-s.spot.x,h.z-s.spot.z)<2.35;
-  if(h.ladung<maxLadung(s)){h.lade+=dt/(2.6/(1+.22*stufe(s,'akku')))*(s.imLicht?1.35:1)*Ki.blitzL(s);if(h.lade>=1){h.lade=0;h.ladung++}}
+  if(h.ladung<maxLadung(s)){h.lade+=dt/(2.4/(1+.22*stufe(s,'akku')))*(s.imLicht?1.35:1)*Ki.blitzL(s);if(h.lade>=1){h.lade=0;h.ladung++}}
   if(s.combo>0&&(s.comboT-=dt)<=0){E(s,'kettenriss',{n:s.combo});s.combo=0}
   // Held
   const sp=s.sprung;
-  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=Math.min(1,sp.t);h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t;
+  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=Math.min(1,sp.t);h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t;if(!sp.leer)remple(s,x,z,h.x,h.z,sp.weg??=new Set());
     for(const e of [...s.g])if(!sp.leer&&e.hp>0&&!sp.schon.has(e.id)&&linieTrifft(e,x,z,h.x,h.z,sp.takt?.95:.62)){sp.schon.add(e.id);sp.n++;Ki.sprung(s,e);if(e.art==='boss')sp.bossTreffer=1;const p={x:e.x,z:e.z};if(schaden(s,e,(s.konter>2.2?5:1.2)*(s.held==='klinge'?2.5:1)*(1+s.zeit/300),'sprung')&&sp.n<=2)kette(s,p,1,sp.schon)}
     const v=s.schuss.length;s.schuss=s.schuss.filter(b=>!linieTrifft({x:b.x,z:b.z,r:.2},x,z,h.x,h.z,.6));if(s.schuss.length<v){s.energie=Math.min(100,s.energie+(v-s.schuss.length));E(s,'pariert',{x:h.x,z:h.z})}
     for(const a of s.autos)if(a.zust===0&&linieTrifft({x:a.x,z:a.z,r:.7},x,z,h.x,h.z,.3))auto(s,a);
@@ -315,7 +319,7 @@ export function schritt(s,dt){
   {const l=hyp(s.geh.x,s.geh.z),k=Math.min(1,dt*3.2),f=stufe(s,'fokus');if(l>.1){const c=(s.geh.x*s.wx+s.geh.z*s.wz)/(hyp(s.wx,s.wz)||1);if(c<-.15)s.fokus=Math.max(0,s.fokus-dt*(2.6-.25*f));else s.fokus=Math.min(1,s.fokus+dt*(.30+.09*f)*(.4+.6*Math.max(0,c)));s.wx+=(s.geh.x-s.wx)*k;s.wz+=(s.geh.z-s.wz)*k}else s.fokus=Math.min(1,s.fokus+dt*(.42+.09*f));
    if(s.konter>0)s.konter-=dt;s.feu=(1+(.7+.12*f)*s.fokus)*(s.konter>0?1.8:1)*(s.rauch>0?1.35:1)}
   {const q=Math.floor(s.bt*4);s.still16=q!==s.s16?0:(s.still16||0)+dt;s.neu16=q!==s.s16||s.still16>.18;s.s16=q}
-  if(s.koop&&!s.d)helfen(s,dt);if(s.bots&&s.koop?.rolle==='host'){Pr.auf('bots');Wa.botsSchritt(s,dt);Pr.zu('bots')}
+  if(s.koop&&!s.d)helfen(s,dt);rempler(s);if(s.bots&&s.koop?.rolle==='host'){Pr.auf('bots');Wa.botsSchritt(s,dt);Pr.zu('bots')}
   // kleiner Blitz von selbst
   if(s.art==='zombie'&&(h.zap-=dt)<=0&&!sp&&!s.unten&&!s.pv&&Wa.messer(s))h.zap=.65*Ki.messerT(s);if(!NM&&(h.zap-=dt*s.feu)<=0&&!sp&&s.neu16&&!s.unten){let b=1.7,z=null;for(const e of s.g)if(e.hp>0&&e.alter>.3){const d=hyp(e.x-h.x,e.z-h.z)-e.r;if(d<b){b=d;z=e}}if(z){h.zap=.72;E(s,'blitz',{x0:h.x,z0:h.z,x1:z.x,z1:z.z,q:0,klein:1});schaden(s,z,1,'zap')}else h.zap=.08}
   // Faehigkeiten

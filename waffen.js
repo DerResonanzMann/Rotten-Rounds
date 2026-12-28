@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=8bd953e0';
-import{lokal,welt}from'./form.js?v=8bd953e0';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=8bd953e0';
-import*as K from'./karte.js?v=8bd953e0';
-import*as Geh from'./geheim.js?v=8bd953e0';import*as Auf from'./auftrag.js?v=8bd953e0';
-import*as Bots from'./bots.js?v=8bd953e0';
-import*as Mo from'./mods.js?v=8bd953e0';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=8bd953e0';import{SKINS}from'./modelle.js?v=8bd953e0';
+import*as Pr from'./prof.js?v=0dc811aa';
+import{lokal,welt}from'./form.js?v=0dc811aa';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=0dc811aa';
+import*as K from'./karte.js?v=0dc811aa';
+import*as Geh from'./geheim.js?v=0dc811aa';import*as Auf from'./auftrag.js?v=0dc811aa';
+import*as Bots from'./bots.js?v=0dc811aa';
+import*as Mo from'./mods.js?v=0dc811aa';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=0dc811aa';import{SKINS}from'./modelle.js?v=0dc811aa';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=8bd953e0';import{STATION}from'./karte.js?v=8bd953e0';
+export{STATION}from'./karte.js?v=0dc811aa';import{STATION}from'./karte.js?v=0dc811aa';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=8bd953e0';
+import*as Pv from'./pvp.js?v=0dc811aa';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -319,7 +319,7 @@ export const deckung_=s=>s.arena?K.DECKUNG:K.CLUBDECK||DECKUNG;
 export const felder=(art,karte=0)=>{const z=art==='zombie';if(z)K.lade('z',karte);else if(karte>0)K.lade('arena',karte,art==='duell');FELD.x=z?60:11;FELD.z=z?60:15;SAEULEN.length=0;if(!z&&karte>0)SAEULEN.push(...K.SAEULE);else if(!z)SAEULEN.push([-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4])};
 
 // ---------- Duell: wer zuletzt steht, holt den Punkt. Der Gastgeber zaehlt.
-export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=start(s,platz_);D.nr=nr;D.zeit=0;K.wuerfle(s,nr);D.pause=2.2;D.aus=0;h.dk=-1;h.ek=null;h.auf=0;h.laut=0;s.tk='';h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.hp=h.max=100;h.schutz=2.2;h.ladung=2;h.blick=p[1]>0?Math.PI:0;s.unten=0;s.sprung=null;s.rauch=s.husten=0;const id=RUNDENWAFFE[(nr-1)%RUNDENWAFFE.length];s.w.l=id==='pistole'?[neueWaffe('pistole')]:[neueWaffe(id),neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.w.cd=.3;E(s,'duellRunde',{n:nr,w:id,x:h.x,z:h.z})}
+export function neueRunde(s,nr,platz_){const h=s.h,D=s.d,p=start(s,platz_);D.nr=nr;D.zeit=0;K.wuerfle(s,nr);D.pause=2.2;D.aus=0;h.dk=-1;h.ek=null;h.auf=0;h.laut=0;s.tk='';h.x=p[0];h.z=p[1];h.vx=h.vz=0;h.hp=h.max=100;h.schutz=2.2;h.ladung=3;h.blick=p[1]>0?Math.PI:0;s.unten=0;s.sprung=null;s.rauch=s.husten=0;const id=RUNDENWAFFE[(nr-1)%RUNDENWAFFE.length];s.w.l=id==='pistole'?[neueWaffe('pistole')]:[neueWaffe(id),neueWaffe('pistole')];s.w.i=0;s.w.lad=0;s.w.cd=.3;E(s,'duellRunde',{n:nr,w:id,x:h.x,z:h.z})}
 export function pvpSchaden(s,n,von){if(s.pv)return Pv.schadenMir(s,n,von);const h=s.h;if(s.unten||h.schutz>0||s.sprung||s.d.pause>0)return;h.hp=Math.max(0,Math.round((h.hp-n)*10)/10);s.ruhe=0;E(s,'getroffen',{x:h.x,z:h.z,n,von});if(h.hp<=0){s.unten=1;s.durch=von;h.dk=-1;E(s,'raus',{x:h.x,z:h.z,von})}}
 // Bei zweien immer gegenueber, sonst reihum
 export const platzNr=(ids,id,nr)=>{const l=[...ids].sort(),i=Math.max(0,l.indexOf(id));return l.length===2?(i+nr)%2:(i+nr)%4};
