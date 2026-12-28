@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden}from'./logik.js?v=b6dcdd9e';
-import*as Wa from'./waffen.js?v=b6dcdd9e';import*as Ki from'./kits.js';
+import{E,schaden}from'./logik.js?v=303b7d4a';
+import*as Wa from'./waffen.js?v=303b7d4a';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,5000,9000,15000,25000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=3000;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
@@ -22,27 +22,29 @@ export function verstaerke(s){const w=Wa.aktiv(s),p=vPreis(w,s);if(w.up>=VMAX)re
 export function modKauf(s,m){const w=Wa.aktiv(s);const d=danach(w.mods??=[],m);if(!d||MODS[m].aus)return false;if(s.geld<MPREIS){E(s,'zuTeuer',{});return false}s.geld-=MPREIS;w.mods=d.mods;(w.mc??={})[d.neu]=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'mod',id:d.neu,fus:d.neu!==m?1:0});if(d.neu!==m)E(s,'erf',{k:'mo_'+m});return true}
 export const bereit=(s,w,m)=>Math.max(0,Math.min(1,1-((w.mc?.[m]||0)-s.zeit)/MODS[m].cd));
 // Ein eigener Treffer: eine bereite Mod loest aus
-export function treff(s,w,e,wer='ich'){if(!w.mods?.length||s.art!=='zombie'||(w.mz_||0)>s.zeit)return;for(const m of w.mods)if((w.mc?.[m]||0)<=s.zeit){{const T=MODS[m].aus||[m];(w.mc??={})[m]=s.zeit+MODS[m].cd*(wer==='ich'&&T.some(k=>Ki.mu(s,k,1))?.75:1)}w.mz_=s.zeit+1.3;if(wer==='ich'){const q=s.wunsch;q[2]??=0;q[3]??=0;q[4]=(q[4]||0)+1;q[5]=MK.indexOf(m);q[6]=+e.x.toFixed(1);q[7]=+e.z.toFixed(1)}wirk(s,m,e.x,e.z,wer,w.up);return}}
+export function treff(s,w,e,wer='ich'){if(!w.mods?.length||s.art!=='zombie'||(w.mz_||0)>s.zeit)return;for(const m of w.mods)if((w.mc?.[m]||0)<=s.zeit){{const T=MODS[m].aus||[m];(w.mc??={})[m]=s.zeit+MODS[m].cd*(wer==='ich'&&T.some(k=>Ki.mu(s,k,1))?.75:1)}w.mz_=s.zeit+1.3;if(wer==='ich'){const q=s.wunsch;q[2]??=0;q[3]??=0;q[4]=(q[4]||0)+1;q[5]=MK.indexOf(m);q[6]=+e.x.toFixed(1);q[7]=+e.z.toFixed(1)}if(wer==='ich'&&(MODS[m].aus||[m]).some(k=>Ki.mu(s,k,7)))w.mag=Math.min(Wa.magGr(w),w.mag+5);wirk(s,m,e.x,e.z,wer,w.up);return}}
+export const teile=w=>(w.mods||[]).flatMap(m=>MODS[m].aus||[m]);
 // wer: 'ich' rechnet Schaden, ein Bot-Objekt rechnet auf dessen Konto, 'fern' = nur Bild (der Schaden kommt vom Mitspieler). Einfrieren und Verwirren entscheidet, wer die Zombies fuehrt.
 export function wirk(s,m,x,z,wer='fern',up=0){if(!MODS[m])return;const M_=i=>wer==='ich'&&Ki.mu(s,m,i),gr=M_(0)&&m!=='blitz'?1.25:1,H=Wa.zHP(Math.max(1,s.z.runde))*(1+up*.12)*(M_(3)&&m!=='hirn'?1.3:1),host=s.koop?.rolle!=='gast',nah=r=>s.g.filter(e=>e.hp>0&&e.zust!=='steigt'&&hyp(e.x-x,e.z-z)<r*gr+e.r);const F=MODS[m].aus;E(s,'mod',{id:m,x,z,ich:wer==='ich'?1:0});if(F)for(const k of F)wirk(s,k,x,z,wer,up);
  const boss=wer==='ich'&&(M_(4)&&m!=='hirn'),lege=q=>{const o={x,z,n:.1,wer,boss,...q};if(gr>1&&o.r&&!o.folg)o.r*=gr;s.mw.push(o)};
  if(m==='eis')for(const e of nah(3)){if(host&&e.art!=='boss'){e.starr=Math.max(e.starr||0,e.art==='zfett'?2:4);e.eis=4}hau(s,e,H*.35,wer)}
- if(m==='blitz'){let a={x,z};const da=new Set();for(let i=0;i<(M_(0)?10:7);i++){let b=M_(5)?6.4:4.6,q=null;for(const e of s.g)if(e.hp>0&&!da.has(e.id)){const d=hyp(e.x-a.x,e.z-a.z);if(d<b){b=d;q=e}}if(!q)break;da.add(q.id);if(i)E(s,'blitz',{x0:a.x,z0:a.z,x1:q.x,z1:q.z,q:i});if(host&&q.art!=='boss')q.starr=Math.max(q.starr||0,M_(2)?1.3:.6);const p={x:q.x,z:q.z};hau(s,q,H*.95,wer);a=p}}
+ if(M_(8)){if(m==='eis')lege({id:'sturm',r:2.8,t:2.5,H:H*.08});if(m==='feuer')lege({id:'zuend',r:2.4,t:.05,H:0,E:H*.4});if(m==='napalm')lege({id:m,x:x+2.2,z:z+1.2,r:2,t:6,H:H*.13});if(m==='streu')lege({id:'napalm',r:2,t:3.5,H:H*.1});if(m==='blut')lege({id:'chemie',r:2.2,t:4,H:H*.12});if(m==='hirn'&&host)for(const e of nah(4))if(e.art!=='boss')e.starr=Math.max(e.starr||0,1.3)}
+ if(m==='blitz'){let a={x,z};const da=new Set();for(let i=0;i<(M_(0)?10:7);i++){let b=M_(5)?6.4:4.6,q=null;for(const e of s.g)if(e.hp>0&&!da.has(e.id)){const d=hyp(e.x-a.x,e.z-a.z);if(d<b){b=d;q=e}}if(!q)break;da.add(q.id);if(i)E(s,'blitz',{x0:a.x,z0:a.z,x1:q.x,z1:q.z,q:i});if(host&&q.art!=='boss')q.starr=Math.max(q.starr||0,M_(2)?1.3:.6);const p={x:q.x,z:q.z};hau(s,q,H*.95,wer);a=p}if(M_(8))lege({id:'zuend',x:a.x,z:a.z,r:2.2,t:.15,H:0,E:H*.5})}
  if(m==='feuer')lege({id:m,r:2.4,t:3.2+(M_(5)?2:0),H:H*.17,z_:nah(2.4)});
- if(m==='napalm')lege({id:m,r:2.7,t:7,H:H*.13,zaeh:M_(2)?1:0,...(M_(5)?{E:H*.6}:{})});if(m==='chemie')lege({id:m,r:3.1,t:6,H:H*.11,...(M_(5)?{folg:nah(1.6)[0]}:{})});
- if(m==='schall'||m==='bass')welle(s,x,z,H*.4,wer,host,gr);if(m==='schall'&&M_(5))lege({id:'zuend',r:0,t:1,H:0,W:H*.4});if(m==='schall'&&M_(2)&&s.kc)s.kc.wind=s.zeit+3;
+ if(m==='napalm')lege({id:m,r:2.7,t:7,H:H*.13,zaeh:M_(2)?1:0,...(M_(5)?{E:H*.6}:{})});if(m==='chemie')lege({id:m,r:3.1,t:6,H:H*.11,...(M_(8)?{E:H*.6}:{}),...(M_(5)?{folg:nah(1.6)[0]}:{})});
+ if(m==='schall'||m==='bass')welle(s,x,z,H*.4,wer,host,gr,m==='schall'&&M_(8)?2.4:1.2);if(m==='schall'&&M_(5))lege({id:'zuend',r:0,t:1,H:0,W:H*.4});if(m==='schall'&&M_(2)&&s.kc)s.kc.wind=s.zeit+3;
  if(m==='streu'||m==='werk'||m==='hagel'){const n=(m==='hagel'?7:4)+(M_(5)?2:0),w0=s.rnd()*6.28;for(let i=0;i<n;i++){const w=w0+i/n*6.28,r=(1.6+s.rnd()*1.3)*gr;lege({id:'zuend',x:x+Math.sin(w)*r,z:z+Math.cos(w)*r,r:1.7,t:.45+i*.13,H:0,E:H*(M_(2)?.45:.32)})}}
- if(m==='gold'||m==='handel'){for(const e of nah(3.2)){e.gold=s.zeit+(M_(5)?9:6);if(wer==='ich'){Wa.geldFuer(s,M_(2)?70:40);if(e.art!=='boss')hau(s,e,H*.22,wer)}}}
- if(m==='saege'||m==='fraese')lege({id:'saege',r:2.6,t:5+(M_(5)?2:0),H:H*.17,...(M_(2)?{mit:1}:{})});
+ if(m==='gold'||m==='handel'){for(const e of nah(3.2)){e.gold=s.zeit+(M_(5)?9:6);if(wer==='ich'){Wa.geldFuer(s,M_(2)?70:40);if(e.art!=='boss')hau(s,e,H*.22,wer)}if(M_(8)&&host&&e.art!=='boss')e.starr=Math.max(e.starr||0,2)}}
+ if(m==='saege'||m==='fraese')lege({id:'saege',r:2.6,t:5+(M_(5)?2:0),H:H*(M_(8)?.255:.17),...(M_(2)?{mit:1}:{})});
  if(m==='werk')lege({id:'zuend',r:3.2,t:1.3,H:0,E:H*.7});
- if(m==='loch'){lege({id:m,r:4.6,t:2.6+(M_(5)?1:0),H:0,E:H*.45});if(M_(2))Wa.geldFuer(s,10*nah(4.6).length)}
+ if(m==='loch'){lege({id:m,r:4.6,t:2.6+(M_(5)?1:0),H:0,E:H*(M_(8)?.72:.45)});if(M_(2))Wa.geldFuer(s,10*nah(4.6).length)}
  if(m==='blut'){for(const e of nah(2.8))hau(s,e,H*.5,wer);if(wer==='ich'){if(!s.unten&&s.kc){Ki.heile(s,M_(2)&&s.h.hp<s.h.max/2?2:1);if(M_(5)&&s.h.pz<3&&s.kc.bpR!==s.z.runde){s.kc.bpR=s.z.runde;s.h.pz++;E(s,'platteAn',{x:s.h.x,z:s.h.z})}}}else if(wer!=='fern')wer.hp=Math.min(wer.max,wer.hp+1)}
  if(m==='thermo')lege({id:'zuend',r:3.3,t:1.1,H:0,E:H*.85});if(m==='gas')lege({id:'zuend',r:3.7,t:2.4,H:0,E:H*.95});if(m==='bass')lege({id:'zuend',r:0,t:.55,H:0,W:H*.4});
  if(m==='frost')lege({id:'sturm',r:3.4,t:5,H:H*.08});if(m==='plasma')lege({id:'plasma',r:3.6,t:6,H:0,B:H*.4});if(m==='kult'&&wer==='ich')Ki.heile(s);
  if(m==='seuche'){let n=0;for(const e of nah(3.4))if(e.art!=='boss'&&n<3){n++;lege({id:'chemie',r:1.9,t:8,H:H*.08,folg:e})}}
  if(m==='hirn'&&host){let n=0;for(const e of nah(3.2).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z)))if(e.art!=='boss'&&e.art!=='zfett'&&n<3+(M_(2)?2:0)){n++;e.hirn=9+(M_(4)?4:0);e.hirnB=wer==='ich'?(M_(3)?1:0)+(M_(5)?2:0):0}}
  while(s.mw.length>26)s.mw.shift()}
-function welle(s,x,z,n,wer,host,gr=1){E(s,'schallw',{x,z});for(const e of s.g){const d=hyp(e.x-x,e.z-z);if(e.hp<=0||e.zust==='steigt'||d>4.4*gr+e.r)continue;if(host&&e.art!=='boss'){const k=(e.art==='zfett'?4:9.5)/Math.max(.3,d);e.vx+=(e.x-x)*k;e.vz+=(e.z-z)*k;e.starr=Math.max(e.starr||0,1.2)}hau(s,e,n,wer)}}
+function welle(s,x,z,n,wer,host,gr=1,st=1.2){E(s,'schallw',{x,z});for(const e of s.g){const d=hyp(e.x-x,e.z-z);if(e.hp<=0||e.zust==='steigt'||d>4.4*gr+e.r)continue;if(host&&e.art!=='boss'){const k=(e.art==='zfett'?4:9.5)/Math.max(.3,d);e.vx+=(e.x-x)*k;e.vz+=(e.z-z)*k;e.starr=Math.max(e.starr||0,st)}hau(s,e,n,wer)}}
 function hau(s,e,n,wer,boss){if(wer==='fern'||e.hp<=0)return;if(e.art==='boss')n*=boss?.24:.12;const g=s.geld,p=s.punkte;s.stumm=1;if(wer==='ich')schaden(s,e,n,'mod');else{const hp=e.hp;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){wer.geld+=50;wer.kills++}}s.stumm=0}
 export function schritt(s,dt){const host=s.koop?.rolle!=='gast';for(const q of s.mw){q.t-=dt;if(q.mit&&!s.unten){q.x=s.h.x;q.z=s.h.z}if(q.folg){if(q.folg.hp>0){q.x=q.folg.x;q.z=q.folg.z}else q.folg=null}
  if(q.id==='loch'&&host)for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){const x=q.x-e.x,z=q.z-e.z,d=hyp(x,z);if(d<q.r&&d>.35){const k=dt*(e.art==='zfett'?20:46)/d;e.vx+=x*k;e.vz+=z*k;e.starr=Math.max(e.starr||0,.12)}}

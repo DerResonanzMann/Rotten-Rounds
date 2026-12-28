@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.91.0';
-export const NEU=[{v:'0.91.0',d:'28.12.2026',neu:[
+export const VERSION='0.92.0';
+export const NEU=[{v:'0.92.0',d:'28.12.2026',neu:[
+ ['Upgrades als Leitung: Die Linie füllt sich, je mehr du ein Teil levelst. Das gilt für Charakter, Perks und Munition','Upgrades as a pipeline: the line fills up as you level an item. This applies to character, perks and ammo'],
+ ['9 statt 6 Verbesserungen je Teil, über 100 neue. Sie sind in Minor, Bonus und Major aufgeteilt, und aus jeder Gruppe wählst du eine','9 instead of 6 improvements per item, more than 100 new ones. They are split into Minor, Bonus and Major, and you pick one from each group'],
+ ['Upgrades sammeln jetzt eigene XP für Runden, Missionen, Bosse und Geheimnisse, nicht mehr durch Kills. Jede Stufe braucht mehr als die davor','Upgrades now earn their own XP from rounds, missions, bosses and secrets, no longer from kills. Every step needs more than the last'],
+ ['Nach jeder Partie siehst du, wie viel XP deine drei gewählten Teile bekommen haben','After every match you see how much XP your three chosen items earned']],
+besser:[['Was du schon freigeschaltet hattest, bleibt frei','Everything you had already unlocked stays unlocked']],fix:[]},
+{v:'0.91.0',d:'28.12.2026',neu:[
  ['Komplett neues Upgrades-Menü mit drei Bereichen: Charakter-Upgrades, Perks und Munition. Jedes Teil hat 6 Verbesserungen, die du durch Spielen freischaltest. 3 davon sind gleichzeitig aktiv','Completely new Upgrades menu with three sections: character upgrades, perks and ammo. Each item has 6 improvements that you unlock by playing. 3 of them are active at once'],
  ['Drei Kits zum Speichern. In jedem Bereich levelst du immer nur das Teil, das du auswählst','Three kits to save. In each section you only level the item you pick'],
  ['10 Charakter-Upgrades, die sich durch Kills aufladen: Feueraura, Frostschild, Schockwelle, Geisterform, Heilkreis, Kampfdrohne, Zeitlupe, Bassbox, Doppelgänger und Goldregen','10 character upgrades that charge with kills: Fire Aura, Frost Shield, Shockwave, Ghost Form, Healing Circle, Combat Drone, Slow Motion, Bass Speaker, Double and Gold Rain'],
