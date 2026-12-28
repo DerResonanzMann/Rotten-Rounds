@@ -1,4 +1,4 @@
-import{W}from'./sprache.js?v=0419f24d';
+import{W}from'./sprache.js?v=a6698ec9';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;
@@ -75,4 +75,4 @@ export function zeigAn(e){if(!e){for(const p of plaetze)p.ende();plaetze=[];info
 export async function pinge(codes,fertig){await hol();const p=new window.Peer({debug:0,...window.__peerOpt}),off=new Set(codes.slice(0,14)),ab=(c,v)=>{if(!off.delete(c))return;fertig(c,v);if(!off.size)setTimeout(()=>p.destroy(),200)};
  setTimeout(()=>{for(const c of[...off])ab(c,null);p.destroy()},9000);p.on('error',e=>{const c=/([A-Z0-9]{5})$/.exec(String(e?.message||'').trim())?.[1];if(c)ab(c,null)});
  p.on('open',()=>{for(const c of off){const l=p.connect(VOR+c,{label:'ping',serialization:'json'});if(!l){ab(c,null);continue}const w=[];const los=()=>{try{l.send({pn:performance.now()})}catch{}};l.on('open',los);l.on('data',m=>{if(typeof m?.pn!=='number')return;w.push(performance.now()-m.pn);if(w.length<5)setTimeout(los,60);else{w.sort((a,b)=>a-b);ab(c,Math.max(1,Math.round(w[1])));l.close()}})}})}
-export async function suche(){await hol();const o={debug:0,...window.__peerOpt},alle=new Map();await Promise.all(LISTE.map(id=>new Promise(ok=>{const p=new window.Peer(o);let f=0;const zu=()=>{if(f++)return;p.destroy();ok()};setTimeout(zu,8000);p.on('error',zu);p.on('open',()=>{const l=p.connect(id,{serialization:'json'});l?.on('open',()=>l.send({f:1}));l?.on('data',m=>{if(Array.isArray(m?.l))for(const x of m.l.slice(0,40)){const e=putz(x);if(e)alle.set(e.c,e)}zu()})})})));return[...alle.values()]}
+export async function suche(){await hol();const o={debug:0,...window.__peerOpt},alle=new Map();let da=0;await Promise.all(LISTE.map(id=>new Promise(ok=>{const p=new window.Peer(o);let f=0;const zu=()=>{if(f++)return;p.destroy();ok()};setTimeout(zu,8000);p.on('error',zu);p.on('open',()=>{da=1;const l=p.connect(id,{serialization:'json'});l?.on('open',()=>l.send({f:1}));l?.on('data',m=>{if(Array.isArray(m?.l))for(const x of m.l.slice(0,40)){const e=putz(x);if(e)alle.set(e.c,e)}zu()})})})));if(!da)throw new Error('netz');return[...alle.values()]}
