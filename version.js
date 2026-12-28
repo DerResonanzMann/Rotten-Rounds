@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.86.0';
-export const NEU=[{v:'0.86.0',d:'28.12.2026',neu:[
+export const VERSION='0.86.1';
+export const NEU=[{v:'0.86.1',d:'28.12.2026',neu:[],besser:[],fix:[
+ ['Leistung messen: Das Spiel kann dabei nicht mehr stehen bleiben. Vorher kamen so zu gute Werte heraus','Performance test: the game can no longer stand still during the test, which made the numbers look too good']]},
+{v:'0.86.0',d:'28.12.2026',neu:[
  ['Name und Lebensleiste der Bosse schweben jetzt über ihrem Kopf','Boss names and health bars now float above their heads'],
  ['Am PC startet die App im Vollbild, sobald du klickst oder eine Taste drückst. Abschalten unter Einstellungen, Grafik','On PC the app goes fullscreen as soon as you click or press a key. Turn it off in the settings under Graphics']],
 besser:[['Zombie-Modus: Über Tische, Tresen, Kisten und Sandsäcke kann man jetzt schießen und zielen','Zombies: you can now aim and shoot over tables, counters, crates and sandbags'],
