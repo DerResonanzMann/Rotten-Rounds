@@ -1,6 +1,21 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.89.0';
-export const NEU=[{v:'0.89.0',d:'28.12.2026',neu:[
+export const VERSION='0.90.0';
+export const NEU=[{v:'0.90.0',d:'28.12.2026',neu:[
+ ['19 neue Waffen, zum Beispiel Kettenbogen, Bassbrecher, Raketenorgel, Kreissäge 42 und Muskete 1812. Einige hängen an der Wand, die meisten kommen aus der Fundkiste','19 new guns, such as Chain Arc, Bass Breaker, Rocket Organ, Buzz Saw 42 and Musket 1812. Some hang on walls, most come from the box'],
+ ['20 neue Waffen-Lackierungen und 66 neue Kleidungsstücke','20 new gun skins and 66 new pieces of clothing'],
+ ['Über 170 neue Erfolge. Manche schalten Lackierungen oder Kleidung frei, das steht jetzt direkt dabei','More than 170 new achievements. Some unlock skins or clothing, which is now shown right there'],
+ ['Zwischen den Runden läuft ein Timer. Anfangs hast du 20 Sekunden Vorbereitung, später immer weniger, mindestens 8','A timer runs between rounds. You start with 20 seconds to prepare, later less and less, but never under 8'],
+ ['Neue Ansagen: überall Englisch, tiefer, dunkler und klarer','New announcer: English everywhere, deeper, darker and clearer']],
+besser:[['Neue Anzeige: Mission oben links, Spieler unten links, große Rundenzahl oben rechts. Bei dir steht jetzt Du','New layout: mission top left, players bottom left, big round number top right. You are now labeled You'],
+ ['Alle Waffensounds neu abgemischt: mehr Knall, mehr Druck, sauberer Ausklang. Die Musik ist leiser und macht bei Schüssen Platz','All gun sounds remixed: more crack, more punch, cleaner tails. Music is quieter and makes room for shots'],
+ ['Deutlich weniger Arbeit für die Grafikkarte: Der Boden mit Rissen, Dreck und Flecken wird je Raum nur noch einmal berechnet','Much less work for the graphics chip: floors with cracks, dirt and stains are now calculated only once per room'],
+ ['Erfolge brauchen deutlich länger. Was du schon hast, bleibt','Achievements take much longer. What you already have stays yours'],
+ ['Der Knopf zum Starten ohne Blitzlicht ist jetzt genauso groß wie der normale','The button to start without flashes is now as big as the normal one'],
+ ['Das Tanzpodest sieht jetzt auch so aus: Leuchtboden, Stange, Stufe und Scheinwerfer','The dance podium now looks like one: light floor, pole, step and spotlights'],
+ ['Pause und Menü laufen mit 15 FPS und sparen Akku','Pause and menus run at 15 FPS to save battery']],fix:[
+ ['Zwölf Waffen hatten gar keinen Schusston, zum Beispiel Vektor .45, FL-58 und Donner .50','Twelve guns had no shot sound at all, such as Vector .45, FL-58 and Thunder .50'],
+ ['Mit ausgeschalteter dynamischer Auflösung bleibt die Auflösung jetzt wirklich fest und gilt für alle Grafikstufen','With dynamic resolution off, the resolution now really stays fixed and applies to every graphics level']]},
+{v:'0.89.0',d:'28.12.2026',neu:[
  ['Drei neue Munitions-Mods: Schallwelle, Schwarzes Loch und Blutdurst','Three new ammo mods: Shockwave, Black Hole and Bloodlust'],
  ['Mod-Fusionen: Bestimmte Paare verschmelzen in einer Waffe zu einer neuen Mod mit beiden Wirkungen und einem Extra. Acht gibt es. Danach passt noch eine weitere Mod dazu','Mod fusions: certain pairs in one gun fuse into a new mod with both effects plus an extra. There are eight. After that, one more mod still fits'],
  ['Verstärkte Waffen haben für jede der fünf Stufen einen eigenen Schusston, eigene Geschosse und eigene Spuren. Die Farben: Grün, Blau, Lila, Gold, Rot','Upgraded guns have their own shot sound, bullets and trails for each of the five levels. The colors: green, blue, purple, gold, red'],

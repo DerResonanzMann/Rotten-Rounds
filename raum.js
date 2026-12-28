@@ -1,8 +1,8 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=fa88f42b';
-import{umriss,kurz,wandK,weg}from'./form.js?v=fa88f42b';
-import{PERK}from'./waffen.js?v=fa88f42b';
+import*as K from'./karte.js?v=ca92c668';
+import{umriss,kurz,wandK,weg}from'./form.js?v=ca92c668';
+import{PERK}from'./waffen.js?v=ca92c668';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -30,7 +30,11 @@ const MOB={
  laterne:q=>{q(.13,4.4,.13,'#2b2f36',0,2.2,0);q(.4,.3,.4,'#1d2026',0,.15,0);q(.9,.10,.16,'#2b2f36',.4,4.4,0);q(.5,.06,.2,'#ffe6bd',.6,4.33,0,4)},
  feuer:q=>{for(let i=0;i<3;i++)q(.66,.9,.38,'#5e2c16',0,.46,0,2,i*1.047);q(.5,.04,.5,'#ff7a1f',0,.9,0,3)},
  bank:q=>{for(let i=0;i<3;i++)q(2.3,.05,.16,'#6b4a2c',0,.46,-.2+i*.2);for(const a of[-1,1])q(.1,.44,.55,'#33363d',a*.9,.22,0);q(2.3,.14,.05,'#6b4a2c',0,.78,-.32)},
- podest:q=>{q(2.2,.5,2.2,'#1b1c22',0,.25,0);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])q(a?.04:2.2,.05,a?2.2:.04,'#ff1f8e',a*1.1,.46,b*1.1,4);for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]])q(.05,1.6,.05,'#8d949e',a*1.03,1.3,b*1.03)}};
+ // Tanzpodest: Leuchtboden aus Kacheln, Tanzstange in der Mitte, Stufe davor, Gelaender und zwei Scheinwerfer hinten
+ podest:q=>{const F=['#ff1f8e','#7a3cff','#1fb8ff','#ffb01f'];q(2.2,.40,2.2,'#23242c',0,.20,0);q(2.26,.06,2.26,'#8d949e',0,.43,0);for(let i=0;i<4;i++)for(let k=0;k<4;k++){const an=(i+k)%2===0;q(.49,.03,.49,an?F[(i*3+k)%4]:'#15161c',-.78+i*.52,.47,-.78+k*.52,an?4:0)}
+  for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])q(a?.03:2.1,.05,a?2.1:.03,'#ff1f8e',a*1.115,.30,b*1.115,4);q(.8,.20,.34,'#2f313a',0,.10,1.27);q(.8,.02,.04,'#ff1f8e',0,.205,1.42,4);
+  for(const r of[0,.785]){q(.065,2.5,.065,'#dfe5ee',0,1.72,0,1,r);q(.36,.05,.36,'#b8bec8',0,.50,0,1,r);q(.16,.05,.16,'#b8bec8',0,2.96,0,1,r)}
+  for(const a of[-1,1]){q(.06,.95,.06,'#c4cad4',a*1.02,.92,-1.02);q(.22,.20,.26,'#17181e',a*1.02,1.48,-1.02);q(.16,.14,.03,'#ffe6bd',a*1.02,1.48,-.88,4)}q(2.0,.05,.05,'#c4cad4',0,1.36,-1.02);q(2.0,.04,.04,'#c4cad4',0,.94,-1.02)}};
 // Einrichtung der uebrigen Karten. Von oben gesehen zaehlen die Deckflaechen, darum sind sie gegliedert.
 const W_='#d9dfe2',MG='#8d959c',DU='#2a2e35',HO='#7a5630',GN='#3f4a35',beine=(q,w,d,h,c=DU)=>{for(const a of[-1,1])for(const b of[-1,1])q(.06,h,.06,c,a*(w/2-.06),h/2,b*(d/2-.06))},rad=(q,x,z,r=.36)=>q(.24,r*2,r*2,'#101013',x,r,z);
 Object.assign(MOB,{

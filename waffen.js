@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=fa88f42b';
-import{lokal,welt}from'./form.js?v=fa88f42b';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=fa88f42b';
-import*as K from'./karte.js?v=fa88f42b';
-import*as Geh from'./geheim.js?v=fa88f42b';import*as Auf from'./auftrag.js?v=fa88f42b';
-import*as Bots from'./bots.js?v=fa88f42b';
-import*as Mo from'./mods.js?v=fa88f42b';
-import*as Du from'./duell.js?v=fa88f42b';
+import*as Pr from'./prof.js?v=ca92c668';
+import{lokal,welt}from'./form.js?v=ca92c668';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=ca92c668';
+import*as K from'./karte.js?v=ca92c668';
+import*as Geh from'./geheim.js?v=ca92c668';import*as Auf from'./auftrag.js?v=ca92c668';
+import*as Bots from'./bots.js?v=ca92c668';
+import*as Mo from'./mods.js?v=ca92c668';
+import*as Du from'./duell.js?v=ca92c668';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -41,7 +41,26 @@ export const WAFFE={
  riegel:{name:'Riegel 75',typ:'mg',dmg:11.5,t:.115,mag:75,res:300,lade:3.9,streu:.075,n:1,w:13,durch:2,preis:10500,lahm:.8,ton:['mg',.84]},
  donner:{name:'Donner .50',typ:'sniper',dmg:190,t:1.5,mag:4,res:28,lade:2.8,streu:0,n:1,w:18,durch:14,preis:0,lahm:.86,ton:['sniper',.76]},
  schiene:{name:'Schienenkanone',typ:'spezial',dmg:120,t:.95,mag:6,res:36,lade:2.4,streu:0,n:1,w:18,durch:20,preis:0,ton:['tesla',.7]},
- werfer:{name:'Werfer 6',typ:'spezial',dmg:8,t:.5,mag:6,res:30,lade:2.9,streu:.02,n:1,w:10.5,durch:0,preis:0,expl:48,ton:['rohr',1.35]}};
+ werfer:{name:'Werfer 6',typ:'spezial',dmg:8,t:.5,mag:6,res:30,lade:2.9,streu:.02,n:1,w:10.5,durch:0,preis:0,expl:48,ton:['rohr',1.35]},
+ schlange:{name:'Schlange .357',typ:'pistole',dmg:13,t:.24,mag:6,res:60,lade:1.35,streu:.018,n:1,w:12,durch:1,preis:1800,ton:['magnum',1.18]},
+ zwilling:{name:'Zwilling',typ:'pistole',dmg:3.6,t:.12,mag:24,res:192,lade:1.6,streu:.11,n:2,w:9.5,durch:0,preis:0,ton:['pistole',1.08]},
+ nagler:{name:'Nagler',typ:'pistole',dmg:7,t:.15,mag:20,res:140,lade:1.4,streu:.02,n:1,w:11,durch:5,preis:0,ton:['pdw',.72]},
+ trommel:{name:'Trommel 45',typ:'mp',dmg:4.4,t:.085,mag:60,res:240,lade:2.4,streu:.085,n:1,w:9.5,durch:0,preis:3400,ton:['smg',.9]},
+ walze:{name:'Walze 64',typ:'mp',dmg:3.7,t:.07,mag:64,res:256,lade:1.9,streu:.07,n:1,w:10,durch:0,preis:0,ton:['pdw',.94]},
+ stachel:{name:'Stachel 61',typ:'mp',dmg:3.1,t:.045,mag:22,res:264,lade:1,streu:.1,n:1,w:8.5,durch:0,preis:2000,ton:['uzi',1.22]},
+ vierling:{name:'Vierling',typ:'schrot',dmg:5.2,t:.26,mag:4,res:52,lade:1.7,streu:.33,n:11,w:6,durch:3,preis:0,ton:['kurz',.92]},
+ tuersteher:{name:'Türsteher 10',typ:'schrot',dmg:6.4,t:.62,mag:5,res:45,lade:1.8,streu:.17,n:7,w:9.5,durch:3,preis:4200,ton:['schrot',.88]},
+ alpin:{name:'Alpin A1',typ:'sturm',dmg:7.4,t:.092,mag:40,res:240,lade:1.9,streu:.035,n:1,w:13,durch:1,preis:5800,ton:['sturm',1.06]},
+ marine:{name:'Marine 16',typ:'sturm',dmg:10.5,t:.055,salve:3,mag:30,res:210,lade:1.7,streu:.02,n:1,w:14,durch:1,preis:0,ton:['stakk',.92]},
+ bison:{name:'Büffel 17',typ:'sturm',dmg:12.5,t:.135,mag:25,res:175,lade:2,streu:.04,n:1,w:13,durch:2,preis:6500,ton:['ak',.9]},
+ fluester:{name:'Flüsterer',typ:'sniper',dmg:19,t:.16,mag:20,res:120,lade:1.8,streu:.015,n:1,w:13,durch:2,preis:5200,ton:['pdw',.6]},
+ muskete:{name:'Muskete 1812',typ:'sniper',dmg:260,t:1.3,mag:1,res:30,lade:1.5,streu:.02,n:1,w:15,durch:8,preis:0,ton:['kurz',.75]},
+ kreissaege:{name:'Kreissäge 42',typ:'mg',dmg:6.6,t:.046,mag:120,res:360,lade:4,streu:.1,n:1,w:12,durch:1,preis:0,lahm:.8,ton:['rotor',.92]},
+ schnecke:{name:'Schnecke 95',typ:'mg',dmg:9.4,t:.1,mag:75,res:300,lade:3.2,streu:.065,n:1,w:12.5,durch:1,preis:9500,lahm:.86,ton:['mg',1.08]},
+ bogen:{name:'Kettenbogen',typ:'spezial',dmg:9,t:.12,mag:40,res:200,lade:2.1,streu:.03,n:1,w:9,durch:0,preis:0,kette:3,ton:['tesla',1.5]},
+ lichter:{name:'Lichtschneider',typ:'spezial',dmg:6.2,t:.05,mag:90,res:270,lade:2.4,streu:0,n:1,w:12,durch:4,preis:0,ton:['uzi',1.5]},
+ bass:{name:'Bassbrecher',typ:'spezial',dmg:9,t:.7,mag:8,res:48,lade:2.2,streu:.42,n:14,w:6.5,durch:8,preis:0,ton:['rohr',.8]},
+ orgel:{name:'Raketenorgel',typ:'spezial',dmg:10,t:.34,mag:4,res:24,lade:3,streu:.05,n:1,w:12,durch:0,preis:0,expl:60,lahm:.85,ton:['rohr',1.12]}};
 export const muniP=(id,up)=>Math.round(WAFFE[id].preis*(up?.7:.35)/50)*50;
 export const TYP={pistole:'Pistole',mp:'Maschinenpistole',schrot:'Schrotflinte',sturm:'Sturmgewehr',sniper:'Scharfschütze',mg:'Maschinengewehr',spezial:'Spezialwaffe'};
 export const istPistole=id=>WAFFE[id].typ==='pistole';
@@ -51,9 +70,11 @@ export const DROP={muni:['Volle Munition','#3dff8a'],insta:['Instakill','#ff3b52
 // Wie lange die Powerups wirken, in Sekunden. Alle anderen wirken sofort.
 export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Object.keys(DROP);
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
+// Vorbereitungszeit nach Runde r: anfangs 20 Sekunden, je Runde etwas weniger, nie unter 8
+export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=fa88f42b';import{STATION}from'./karte.js?v=fa88f42b';
+export{STATION}from'./karte.js?v=ca92c668';import{STATION}from'./karte.js?v=ca92c668';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -64,7 +85,7 @@ export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
 export function ausruesten(s){s.mw=[];s.h.pz=0;s.plT=0;s.w={l:[neueWaffe('pistole')],i:0,lad:0,cd:0,n:0,wi:0};s.ziel={x:0,z:0,an:false,hilf:true};s.kisteT=24;s.kisten=[];s.pd={};
- if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:5,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0,tempo:0,verkauf:0,endlos:0};s.puS=0;s.puB=[];s.pu=[0,0];s.kiste=null;s.z.ki=Math.floor(s.rnd()*Math.max(1,K.KISTENORT.length));s.z.ku=0;s.z.kt=teddyZahl(s);s.z.kd=0;s.wunsch[8]=0;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
+ if(ZOMBIE(s)){s.z={runde:0,rest:0,ges:1,pause:10,spT:0,tuer:0,strom:0,wild:0,bretter:K.EIN.map(e=>e.art==='fenster'||e.art==='loch'?5:0),misT:22};s.stat=STATION;s.geld=500;s.eq={gran:2,turm:0,mine:0,pl:0};s.wurf=[];s.turm=[];s.minen=[];s.serie=0;s.rep={};s.wunsch=[0,0];s.gn=0;s.geist=0;s.mz=[0,0,0,0];s.autos=K.FASS.map(([x,z])=>({x,z,rz:x,t:0,zust:0}));K.boxen(s);if(s.karte){[s.h.x,s.h.z]=K.nahe(s,(K.RAUM[0].x0+K.RAUM[0].x1)/2,(K.RAUM[0].z0+K.RAUM[0].z1)/2)}s.perk={};s.drops=[];s.macht={insta:0,doppelt:0,tempo:0,verkauf:0,endlos:0};s.puS=0;s.puB=[];s.pu=[0,0];s.kiste=null;s.z.ki=Math.floor(s.rnd()*Math.max(1,K.KISTENORT.length));s.z.ku=0;s.z.kt=teddyZahl(s);s.z.kd=0;s.wunsch[8]=0;s.nah=null;s.letzt={};s.h.max=s.h.hp=Math.max(3,s.h.max-1);s.truhe=0}
  if(DUELL(s)){s.d={nr:0,pause:0,st:{},ziel:5,aus:0};s.autos=[];s.deckung=deckung_(s);s.h.max=s.h.hp=100;s.truhe=0;s.bl={}}}
 
 // ---------- Strahl gegen Saeulen, Deckung und Autos. Liefert die freie Strecke.
@@ -211,7 +232,7 @@ export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruh
    // Wer festhaengt oder zu weit weg ist, kommt an einer anderen Stelle neu herein
    for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){e.fT=(e.fT||0)+dt;if(e.fT>1.6){const w=hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3)),f=Z.feld?.[K.zelle(e.x,e.z)]??0;e.fT=0;e.klemm=w<.45&&f>2&&!(e.pause>0)?(e.klemm||0)+1:0;if(e.klemm===1||e.klemm===2){e.umweg=s.zeit+2.5;e.skT=0}else if(e.klemm>3||f>46)neuRein(s,e);e.fx=e.x;e.fz=e.z}}
    if(s.boss&&s.warte<=0){const e=s.boss;e.fT=(e.fT||0)+dt;if(e.fT>5){e.fT=0;if(hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3))<.6&&hyp(e.x-h.x,e.z-h.z)>5){[e.x,e.z]=K.ort(s,4,9,.6);E(s,'plumps',{x:e.x,z:e.z})}e.fx=e.x;e.fz=e.z}}
-   if(Z.rest<1&&!s.g.length&&!Z.boss&&!s.auftrag?.pf){Z.pause=10;Z.wild=0;E(s,'rundeEnde',{n:r})}}Auf.schritt(s,dt)}Geh.schritt(s,dt);
+   if(Z.rest<1&&!s.g.length&&!Z.boss&&!s.auftrag?.pf){Z.pause=PAUSE(r);Z.wild=0;E(s,'rundeEnde',{n:r})}}Auf.schritt(s,dt)}Geh.schritt(s,dt);
  for(const p of s.drops){p.t+=dt;if(!s.unten&&p.t<90&&hyp(p.x-h.x,p.z-h.z)<1.1)sammle(s,p)}s.drops=s.drops.filter(p=>p.t<20);
  // Was ist in Reichweite? Tueren zuerst, dann Stationen
  if(s.auftrag?.art==='zgen'&&!s.unten){const q=s.auftrag.p[0],x=h.x-q.x,z=(h.z-q.z)*1.35,d=hyp(x,z);if(d<1.3&&d>1e-3){h.x=q.x+x/d*1.3;h.z=q.z+z/d*1.3/1.35;drueck(s,h,.42)}}

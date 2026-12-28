@@ -1,11 +1,23 @@
 // Erfolge: viele Ziele in Stufen, jede Stufe gibt Marken und Erfahrung. Gezaehlt wird in profil.st, erreichte Stufen stehen in profil.erf.
-import{W,zahl,lang}from'./sprache.js?v=fa88f42b';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=fa88f42b';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=fa88f42b';import{MODS}from'./mods.js?v=fa88f42b';import*as K from'./karte.js?v=fa88f42b';import*as Tag from'./tag.js?v=fa88f42b';import{GEH}from'./geheim.js?v=fa88f42b';
+import{W,zahl,lang}from'./sprache.js?v=ca92c668';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=ca92c668';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=ca92c668';import{MODS}from'./mods.js?v=ca92c668';import*as K from'./karte.js?v=ca92c668';import*as Tag from'./tag.js?v=ca92c668';import{GEH}from'./geheim.js?v=ca92c668';import{SKINS}from'./modelle.js?v=ca92c668';import{NAMEN,preis}from'./look.js?v=ca92c668';
+// Besondere Belohnung (Lackierung oder Kleidung), die an einer Stufe haengt
+const EXTRA=(()=>{const m=new Map(),d=(p,n)=>{if(Array.isArray(p)){const k=p[0]+'/'+p[1];(m.get(k)||m.set(k,[]).get(k)).push(n)}};for(const q of SKINS)d(q[3],[q[1],q[2],1]);for(const n in NAMEN)d(preis(n),[...NAMEN[n],0]);return m})();
+export const extra=(e,i)=>(EXTRA.get(e.k+'/'+e.st[i])||[]).map(q=>(q[2]?W('Lackierung ','Skin ')+W('„'+q[0]+'“',q[1]):W(q[0],q[1]))).join(', ');
 const Z=n=>zahl(n),s_=(n,a,b)=>n===1?a:b,min=n=>n%3600?n/60+' min':n/3600+' h';
 const LOHN=[10,20,35,60,100,160,250,400];
 export const GRUPPE={zombie:['Zombies','Zombies'],waffe:['Waffen','Weapons'],meister:['Waffenmeister','Weapon mastery'],karte:['Karten','Maps'],mis:['Missionen','Missions'],geh:['Geheimnisse','Secrets'],kraft:['Fähigkeiten','Abilities'],team:['Ausrüstung und Team','Gear and team'],hart:['Harte Tour','The hard way'],duell:['Duell','Duel'],mehr:['Allgemein','General']};
 const w=(id,de,en)=>['k_'+id,'waffe',de[0],en[0],[50,250,1000,2500,5000,10000],n=>`${Z(n)} Zombies mit ${de[1]} erledigen`,n=>`Kill ${Z(n)} zombies with ${en[1]}`];
 // [Zaehler, Gruppe, Name, Name englisch, Stufen, Text, Text englisch, Bonus auf die Belohnungsstufe]
 const MISS=['zhalten','zschutz','zrepa','zgen','zsammel','zjagd','zliefer','zsperr','zboeller','zmesser','zbrett','zsauber','zlauf','zkarre','kdoppel','kalle','kteil','kschwer','kkreis','kkette','amps','halten','kurier'];
+// Abgestimmt in 0.90: Die erste Stufe braucht meist mehrere Partien, die letzte ist ein Ziel fuer Monate. Schon erreichte Stufen bleiben erhalten.
+const STUFEN={zk:[500,2500,10000,25000,50000,100000,250000,500000],runde:[10,15,20,25,30,40,50,75],boss:[5,25,75,200,500,1000],g_zfett:[25,150,600,2000,5000],g_zpanzer:[50,300,1200,4000],g_zschrei:[25,120,500,1500],g_zknall:[75,400,1500,5000],g_zspuck:[75,400,1500,5000],g_zombie:[1000,5000,25000,100000],g_zkrabb:[100,500,2500,10000],
+ serie:[50,90,140,250],mission:[15,75,250,600,1200,2500],messer:[50,300,1200,4000,10000],gran:[50,300,1200,4000,10000],turm:[100,600,2500,10000],over:[20,100,400,1200],voll5:[1,15,60,200],kiste:[50,250,800,2000],
+ rett:[10,50,200,600,1500],party:[25,100,400,1200,4000],tuer:[50,250,1000,3000,8000],brett:[250,1500,6000,20000],perk:[25,125,500,1500,4000],alleperk:[1,15,60],platte:[25,150,600,2000],drop:[50,250,1000,3000,8000],verd:[5e4,2.5e5,1e6,5e6,2e7,1e8],
+ pist:[8,12,20,30,50],nurmesser:[3,5,8,12,18],heil:[10,15,20,25,30,40],sauber:[15,75,250,800,2500],ohneperk:[10,15,20,25,35],einraum:[8,12,16,20,28],allein:[10,15,20,30,40],
+ duells:[5,25,100,300,1000],pvpk:[50,250,1000,4000,15000],makel:[5,40,150,500],zunull:[3,15,60,200],ueber:[300,600,900,1200,1800,2700],kombo:[100,200,400,800,1500],tours:[2,10,40,120],spiele:[25,100,300,1000,3000],sek:[18000,72000,180000,540000,1800000],
+ strom:[10,50,200,600],tbau:[15,75,300,1000],mbau:[25,150,600,2000],gwurf:[75,400,1500,5000],schuesse:[10000,50000,250000,1000000],spr:[500,2500,10000,40000],ulti:[10,75,300,1000],stuf:[15,25,35,50],splr:[10,15,20,30],multi:[8,12,18,25],killr:[150,300,600,1000,2000],geldm:[10000,25000,60000,150000],ek:[1000,5000,20000,80000],tage:[7,30,100,365],stueck:[10,30,75,140],lackn:[3,8,16,24]};
+const VOR_=[[/^k_/,[250,1500,6000,20000,50000,100000]],[/^kw_/,[100,500,2500,7500,20000]],[/^b_/,[3,20,75]],[/^kr_/,[10,15,25,35]],[/^kk_/,[500,2500,10000,40000]],[/^ke_/,[300,600,1200]],[/^kd_/,[5,40,150]],[/^p_/,[10,75,300,1000]],[/^pu_/,[15,100,400,1200]],[/^mi_/,[3,25,100]],[/^mo_/,[5,40,150]],[/^f_/,[5,40,150]],[/^ev_/,[3,20,75]],[/^h_/,[20,100,300]],[/^gh_/,[1,8,30]]];
+const ST=k=>STUFEN[k]||VOR_.find(q=>q[0].test(k))?.[1];
 const L=[
  ['zk','zombie','Zombiejäger','Zombie Hunter',[100,250,500,1000,2500,5000,10000,25000],n=>`${Z(n)} Zombies erledigen`,n=>`Kill ${Z(n)} zombies`],
  ['runde','zombie','Überlebender','Survivor',[5,10,15,20,25,30,40,50],n=>`Runde ${n} erreichen`,n=>`Reach round ${n}`],
@@ -87,8 +99,45 @@ const L=[
  ['ek','mehr','Tanzfläche geräumt','Dance Floor Cleared',[250,1000,5000,20000],n=>`${Z(n)} Gegner in Endlos und Tour erledigen`,n=>`Take out ${Z(n)} enemies in Endless and Tour`],
  ['tage','mehr','Stammkunde','Loyal Guest',[2,7,30,100],n=>`An ${n} verschiedenen Tagen spielen`,n=>`Play on ${n} different days`,1],
  ['stueck','mehr','Kleiderschrank','Wardrobe',[3,10,25,60],n=>`${n} Kleidungsstücke kaufen`,n=>`Buy ${n} pieces of clothing`],
- ['lackn','mehr','Sprühdose','Spray Can',[1,4,7,10],n=>s_(n,'Eine Waffenlackierung kaufen',`${n} Waffenlackierungen kaufen`),n=>s_(n,'Buy a gun skin',`Buy ${n} gun skins`)]
-].map(([k,g,de,en,st,t,te,plus=0])=>({k,g,get de(){return typeof de==='string'?de:de()},get en(){return typeof en==='string'?en:en()},st,t,te,plus}));
+ ['lackn','mehr','Sprühdose','Spray Can',[1,4,7,10],n=>s_(n,'Eine Waffenlackierung kaufen',`${n} Waffenlackierungen kaufen`),n=>s_(n,'Buy a gun skin',`Buy ${n} gun skins`)],
+ // ---- 0.90: noch mehr zum Abarbeiten
+ ['weit','waffe','Fernbeziehung','Long Distance',[250,1000,5000,20000],n=>`${Z(n)} Zombies aus über 11 Metern erschießen`,n=>`Shoot ${Z(n)} zombies from over 11 meters away`],
+ ['nahk','waffe','Auf Kuschelkurs','Too Close',[200,1000,4000,15000],n=>`${Z(n)} Zombies aus nächster Nähe erschießen`,n=>`Shoot ${Z(n)} zombies at point-blank range`],
+ ['kup','waffe','Unter Strom','Powered Up',[500,2500,10000,40000],n=>`${Z(n)} Zombies mit verstärkten Waffen erledigen`,n=>`Kill ${Z(n)} zombies with upgraded guns`],
+ ['k5','waffe','Rotglut','Red Hot',[250,1500,7500,30000],n=>`${Z(n)} Zombies mit Waffen der Stufe 5 erledigen`,n=>`Kill ${Z(n)} zombies with level 5 guns`,2],
+ ['modk','waffe','Chemiebaukasten','Chemistry Set',[100,750,3000,12000],n=>`${Z(n)} Zombies mit Munitions-Mods erledigen`,n=>`Kill ${Z(n)} zombies with ammo mods`,1],
+ ['fus','waffe','Kernfusion','Fusion Reactor',[1,10,50,200],n=>s_(n,'Zwei Mods verschmelzen',`${n}-mal zwei Mods verschmelzen`),n=>s_(n,'Fuse two mods',`Fuse two mods ${n} times`),1],
+ ['fusv','waffe','Alchemist','Alchemist',[3,5,8],n=>`${n} verschiedene Mod-Fusionen bauen`,n=>`Build ${n} different mod fusions`,3],
+ ['letzk','waffe','Letzte Kugel','Last Bullet',[50,250,1000,4000],n=>`${Z(n)} Zombies mit der letzten Kugel im Magazin erledigen`,n=>`Kill ${Z(n)} zombies with the last bullet in the magazine`,1],
+ ['nachl','waffe','Fingerfertig','Nimble Fingers',[500,2500,10000,40000],n=>`${Z(n)}-mal nachladen`,n=>`Reload ${Z(n)} times`],
+ ['wafv','meister','Allrounder','All-Rounder',[5,15,30,50],n=>`Mit ${n} verschiedenen Waffen je 50 Zombies erledigen`,n=>`Kill 50 zombies each with ${n} different guns`,2],
+ ['meisv','meister','Waffennarr','Gun Nut',[3,10,25,50],n=>`Mit ${n} verschiedenen Waffen je 1.000 Zombies erledigen`,n=>`Kill 1,000 zombies each with ${n} different guns`,4],
+ ['nukk','zombie','Großreinemachen','Spring Cleaning',[100,500,2000,8000],n=>`${Z(n)} Zombies mit selbst eingesammelten Nukes erledigen`,n=>`Kill ${Z(n)} zombies with nukes you picked up`],
+ ['kettk','zombie','Kettenreaktion','Chain Reaction',[25,150,600,2500],n=>`${Z(n)} Zombies durch explodierende Zombies und Autos erledigen`,n=>`Kill ${Z(n)} zombies with exploding zombies and cars`],
+ ['bodenk','hart','Vom Boden aus','Down but Not Out',[10,75,300,1000],n=>`${Z(n)} Zombies erledigen, während du am Boden liegst`,n=>`Kill ${Z(n)} zombies while you are down`,1],
+ ['dunkk','zombie','Lichtscheu','Afraid of the Light',[250,1000,5000,20000],n=>`${Z(n)} Zombies vor dem Einschalten des Stroms erledigen`,n=>`Kill ${Z(n)} zombies before the power is on`],
+ ['instk','zombie','Ein Treffer reicht','One Hit Is Enough',[100,500,2500,10000],n=>`${Z(n)} Zombies während Insta-Kill erledigen`,n=>`Kill ${Z(n)} zombies during Insta-Kill`],
+ ['rundk','zombie','Arbeitstier','Workhorse',[25,50,80,120],n=>`${n} Zombies in einer einzigen Runde erledigen`,n=>`Kill ${n} zombies in a single round`,1],
+ ['bossr','hart','Tanz mit dem Boss','Boss Dance',[1,5,20,60],n=>s_(n,'In einer Boss-Runde ohne Treffer bleiben, bis der Boss fällt',`${n} Bosse besiegen, ohne in der Runde getroffen zu werden`),n=>s_(n,'Beat a boss without being hit that round',`Beat ${n} bosses without being hit that round`),3],
+ ['bossa','hart','Einzelgespräch','One on One',[1,5,20,60],n=>s_(n,'Einen Zombie-Boss ganz allein besiegen',`${n} Zombie-Bosse ganz allein besiegen`),n=>s_(n,'Beat a zombie boss all alone',`Beat ${n} zombie bosses all alone`),2],
+ ['sauber10','hart','Makellos','Flawless',[1,10,40,150],n=>s_(n,'Eine Runde ab Runde 10 ohne Treffer schaffen',`${n} Runden ab Runde 10 ohne Treffer schaffen`),n=>s_(n,'Finish a round past 10 without being hit',`Finish ${n} rounds past 10 without being hit`),2],
+ ['r15','zombie','Spätschicht','Late Shift',[5,25,100,400],n=>`${n} Runden ab Runde 15 überstehen`,n=>`Survive ${n} rounds past round 15`,1],
+ ['r25','hart','Nachtschicht','Graveyard Shift',[5,25,100,300],n=>`${n} Runden ab Runde 25 überstehen`,n=>`Survive ${n} rounds past round 25`,3],
+ ['flott','hart','Im Eiltempo','Speedrunner',[5,25,100,400],n=>`${n} Runden ab Runde 5 in unter 55 Sekunden schaffen`,n=>`Finish ${n} rounds past 5 in under 55 seconds`,1],
+ ['friedl','hart','Pazifist','Pacifist',[1,5,25],n=>s_(n,'Eine Runde ohne eigenen Kill überstehen',`${n} Runden ohne eigenen Kill überstehen`),n=>s_(n,'Survive a round without a kill of your own',`Survive ${n} rounds without a kill of your own`),1],
+ ['egok','mehr','Durch meine Augen','Through My Eyes',[100,1000,5000,20000],n=>`${Z(n)} Zombies in der Ego-Ansicht erledigen`,n=>`Kill ${Z(n)} zombies in first person`],
+ ['egor','mehr','Mittendrin','Right in the Middle',[10,50,200],n=>`${n} Zombie-Runden in der Ego-Ansicht beenden`,n=>`Finish ${n} zombie rounds in first person`],
+ ['ausg','team','Kauflaune','Big Spender',[1e5,5e5,2e6,1e7],n=>`In Zombies ${Z(n)} Punkte ausgeben`,n=>`Spend ${Z(n)} points in Zombies`],
+ ['wkauf','team','Sammlerstück','Collector’s Item',[25,100,400],n=>`${n} Waffen von der Wand kaufen`,n=>`Buy ${n} guns off the wall`],
+ ['teddy','team','Schon wieder der','Not Him Again',[1,10,40],n=>s_(n,'Den Teddy in der Fundkiste erwischen',`${n}-mal den Teddy in der Fundkiste erwischen`),n=>s_(n,'Get the teddy from the box',`Get the teddy from the box ${n} times`),1],
+ ['meter','mehr','Marathon','Marathon',[5000,42200,200000,1000000],n=>`In Zombies ${Z(n/1000)} Kilometer laufen`,n=>`Run ${Z(n/1000)} kilometers in Zombies`,1],
+ ['nachts','mehr','Schlafen kann ich später','Sleep Is for Later',[25,150,600],n=>`${n} Zombie-Runden zwischen 0 und 5 Uhr schaffen`,n=>`Finish ${n} zombie rounds between midnight and 5 a.m.`],
+ ['morgens','mehr','Noch nicht im Bett?','Still Awake?',[10,60,250],n=>`${n} Zombie-Runden zwischen 5 und 9 Uhr schaffen`,n=>`Finish ${n} zombie rounds between 5 and 9 a.m.`],
+ ['wende','mehr','Wochenende','Weekend',[50,250,1000],n=>`${Z(n)} Zombie-Runden am Wochenende schaffen`,n=>`Finish ${Z(n)} zombie rounds on weekends`],
+ ...K.ZK.flatMap((q,i)=>[['kh_'+i,'karte',()=>q.name+': Standhaft',()=>q.name+': Steadfast',[8,15,22,30],n=>`Auf ${q.name} Runde ${n} schaffen, ohne am Boden zu liegen`,n=>`Clear round ${n} on ${q.name} without going down`,2],['kb_'+i,'karte',()=>q.name+': Bossjagd',()=>q.name+': Boss Hunt',[3,15,50],n=>`${n} Bosse auf ${q.name} besiegen`,n=>`Beat ${n} bosses on ${q.name}`,1],
+  ...[['pistole','Pistolen','pistols'],['mp','Maschinenpistolen','submachine guns'],['schrot','Schrotflinten','shotguns'],['sturm','Sturmgewehren','assault rifles'],['sniper','Scharfschützengewehren','marksman rifles'],['mg','Maschinengewehren','machine guns'],['spezial','Spezialwaffen','special weapons']].map(([t,d,e])=>['kt_'+i+'_'+t,'karte',()=>q.name+': '+d,()=>q.name+': '+e,[150,750,3000],n=>`${Z(n)} Zombies auf ${q.name} mit ${d} erledigen`,n=>`Kill ${Z(n)} zombies on ${q.name} with ${e}`])]),
+ ...WL.filter(id=>id!=='pistole').map(id=>['k5_'+id,'meister',()=>WAFFE[id].name+': Stufe 5',()=>WAFFE[id].name+': Level 5',[100,1000,5000],n=>`${Z(n)} Zombies mit dieser Waffe auf Stufe 5 erledigen: ${WAFFE[id].name}`,n=>`Kill ${Z(n)} zombies with the ${WAFFE[id].name} at level 5`,1])
+].map(e=>{const s=ST(e[0]);if(s)e[4]=s;return e}).map(([k,g,de,en,st,t,te,plus=0])=>({k,g,get de(){return typeof de==='string'?de:de()},get en(){return typeof en==='string'?en:en()},st,t,te,plus}));
 export const LISTE=L,GESAMT=L.reduce((a,e)=>a+e.st.length,0);
 const ROEM=['I','II','III','IV','V','VI','VII','VIII'];
 export const name=(e,i)=>W(e.de,e.en)+(e.st.length>1?' '+ROEM[i]:''),text=(e,i)=>(lang==='de'?e.t(e.st[i]).replace(/(^| )1-mal/g,'$1einmal'):e.te(e.st[i]).replace(/\b1 times?\b/,'once'));
@@ -98,7 +147,7 @@ export const fertig=P=>L.reduce((a,e)=>a+(P.erf?.[e.k]||0),0);
 export function pruefe(P){P.erf??={};const neu=[];for(const e of L){let i=P.erf[e.k]||0;const v=P.st[e.k]||0;while(i<e.st.length&&v>=e.st[i]){neu.push({e,i,m:marken(e,i),xp:xp(e,i)});P.marken+=marken(e,i);i++}P.erf[e.k]=i}return neu}
 let gr='alle';
 export function blatt(P,ziel){const X=e=>{const i=P.erf?.[e.k]||0,v=P.st[e.k]||0,voll=i>=e.st.length,j=Math.min(i,e.st.length-1);return{e,i,v,voll,j,f:voll?2:Math.min(1,v/e.st[j])}},l=L.map(X),n=fertig(P),knapp=l.filter(q=>!q.voll&&q.f>0).sort((a,b)=>b.f-a.f).slice(0,6);
- const wert=(e,v)=>e.k==='sek'||e.k==='ueber'||e.k.startsWith('ke_')?(v/60|0)+' min':Z(Math.floor(v)),zeile=({e,i,v,voll,j,f})=>`<div class="erz${voll?' fertig':''}"><b>${name(e,j)}</b><u>${voll?W('Geschafft','Done'):`+${marken(e,j)} ◆`}</u><small>${text(e,j)}</small><span class="xpz"><i style="width:${voll?100:(f*100).toFixed(1)}%"></i></span><em>${voll?wert(e,v):wert(e,Math.min(v,e.st[j]))+' / '+wert(e,e.st[j])}</em><p>${e.st.map((_,k)=>`<i class="${k<i?'an':''}"></i>`).join('')}</p></div>`;
+ const wert=(e,v)=>e.k==='sek'||e.k==='ueber'||e.k.startsWith('ke_')?(v/60|0)+' min':Z(Math.floor(v)),zeile=({e,i,v,voll,j,f})=>`<div class="erz${voll?' fertig':''}"><b>${name(e,j)}</b><u>${voll?W('Geschafft','Done'):`+${marken(e,j)} ◆`}</u><small>${text(e,j)}</small>${(()=>{const k=e.st.findIndex((_,q)=>q>=(voll?0:j)&&extra(e,q));return k<0?'':`<small class="erx">${W('Belohnung Stufe ','Reward at tier ')+ROEM[k]}: ${extra(e,k)}</small>`})()}<span class="xpz"><i style="width:${voll?100:(f*100).toFixed(1)}%"></i></span><em>${voll?wert(e,v):wert(e,Math.min(v,e.st[j]))+' / '+wert(e,e.st[j])}</em><p>${e.st.map((_,k)=>`<i class="${k<i?'an':''}"></i>`).join('')}</p></div>`;
  const alt=ziel.querySelector('.ergr')?.scrollLeft||0;
  ziel.innerHTML=Tag.html(P)+`<h3>${W('Erfolge','Achievements')}</h3><div class="erkopf"><b>${n} / ${GESAMT}</b><small>${W('Stufen aus','tiers from')} ${L.length} ${W('Erfolgen','achievements')}</small><span class="xpz"><i style="width:${(n/GESAMT*100).toFixed(1)}%"></i></span></div>${knapp.length?`<h3>${W('Fast geschafft','Almost there')}</h3><div class="wisch">${knapp.map(zeile).join('')}</div>`:''}<div class="wisch ergr">${[['alle',['Alle','All']],...Object.entries(GRUPPE)].map(([k,t])=>`<button data-g="${k}" aria-pressed="${k===gr}">${W(...t)}</button>`).join('')}</div><div class="erl">${l.filter(q=>gr==='alle'||q.e.g===gr).sort((a,b)=>a.voll-b.voll||b.f-a.f).map(zeile).join('')}</div>`;ziel.querySelector('.ergr').scrollLeft=alt;
  ziel.onclick=ev=>{const g=ev.target.closest('[data-g]')?.dataset.g;if(g){gr=g;blatt(P,ziel)}}}
