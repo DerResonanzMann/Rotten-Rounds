@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.97.0';
-export const NEU=[{v:'0.97.0',d:'28.12.2026',neu:[
+export const VERSION='0.98.0';
+export const NEU=[{v:'0.98.0',d:'28.12.2026',neu:[
+ ['Gürtel: sieben Stück, zum Beispiel Nieten, LED, Patronengurt und der Meistergürtel für Prestige 2','Belts: seven of them, such as studded, LED, bullet belt and the champion belt for prestige 2'],
+ ['Neun Dinge mehr zum Anhängen: Quietscheente, Laterne, Discokugel, Luftballon, Antenne, Seil, Schal, Schläger links und der Umhang, den du jetzt zusammen mit dem Rucksack trägst','Nine more add-ons: rubber duck, lantern, disco ball, balloon, antenna, rope, scarf, left bat, and the cape, which you can now wear together with the backpack'],
+ ['Acht neue LED-Masken und zehn neue Sachen für die Ohren, zum Beispiel Katzen- und Hasenkopfhörer','Eight new LED masks and ten new things for your ears, such as cat and bunny headphones'],
+ ['Figur wählbar, von sehr dünn bis sehr dick','Choose your build, from very thin to very big']],
+besser:[['Fahne, Umhang, Schal und Luftballon bewegen sich beim Laufen mit','Flag, cape, scarf and balloon move as you run'],
+ ['Shirts, Hoodies und Hosen stehen nur noch einmal in der Liste. Das Motiv wählst du darunter, dazu die Farbe','Shirts, hoodies and pants appear only once in the list. Pick the design below, plus the color'],
+ ['LED-Masken leuchten deutlich heller, der Afro ist neu gebaut','LED masks glow much brighter, the afro has been rebuilt']],
+fix:[['Jedes Anbauteil hat jetzt seinen eigenen Platz: Leuchtstäbe, Skateboard, Schläger, Fahne und Rucksack stecken nicht mehr ineinander, die Spraydosen schweben nicht mehr','Every add-on now has its own place: glow sticks, skateboard, bats, flag and backpack no longer overlap, and the spray cans no longer float'],
+ ['Haare schauen nicht mehr durch Mützen und Hüte und haben keine Flecken mehr','Hair no longer pokes through hats and no longer looks blotchy']]},
+{v:'0.97.0',d:'28.12.2026',neu:[
  ['Deine Figur legt die Waffe beim Zielen und Schießen richtig an der Schulter an und senkt sie danach wieder. Raketenwerfer liegen auf der Schulter, Rotor und Feuerzunge an der Hüfte','Your character shoulders the gun while aiming and firing and lowers it afterwards. Rocket launchers rest on the shoulder, Rotor and Flame Tongue sit at the hip'],
  ['Im Look geht die Kamera genau auf das, was du gerade aussuchst. Mit zwei Fingern, Mausrad, + und − oder LT und RT kannst du zoomen','In Look the camera moves to exactly what you are choosing. Zoom with two fingers, the mouse wheel, + and − or LT and RT']],
 besser:[['Charakter-Upgrade mit C oder X auf der Tastatur und mit RB am Controller. Geschütz und Mine liegen jetzt auf T und Steuerkreuz unten','Character upgrade with C or X on the keyboard and RB on a controller. Turret and mine are now on T and D-pad down'],
