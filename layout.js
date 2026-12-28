@@ -1,18 +1,19 @@
 // Eigene Anordnung der Knoepfe auf dem Handy, getrennt fuer Hochformat (h) und Querformat (q).
 // Gespeichert wird je Knopf der Mittelpunkt als Abstand zur naechsten Ecke: [von rechts?, x, von unten?, y, Groesse]. So passt es auch auf andere Bildschirme.
-import{W}from'./sprache.js?v=0a075c71';
+import{W}from'./sprache.js?v=655c59e4';
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),KEY='sr-layout';
 // Granate, Ueberladung und Deckung teilen sich einen Platz: Es ist immer nur einer davon zu sehen
 const TEILE={ziel:['#ziel'],blitz:['#blitz'],granate:['#granate','#ult','#deckk'],waffe:['#waffe'],laden_:['#laden_'],panzer:['#panzer'],stell:['#stell'],feldk:['#feldk'],kauf:['#kauf'],kamk:['#kamk'],pause:['#pause'],links:['#links'],runde:['#mitte'],perks:['#perks']};
 // Anzeigen haengen mit ihrer Ecke am Rand und wachsen von dort nach innen. Abstand -1 = so dicht am Rand, wie Kerbe und runde Ecken es erlauben
 const ECKE={links:1,runde:1,perks:1};
 const GRUND={blitz:.62},V='body:not(.pad):not(.tast) #hud#hud#hud#hud#hud#hud ';
-const LINKS={q:{ziel:[1,52,1,105,.7],blitz:[0,224,1,52,.9,1],granate:[0,163,1,79,.7,1],waffe:[1,66,1,28,.8],laden_:[1,131,1,29,.7],panzer:[1,34,1,185,.7],stell:[0,163,1,28,.7,1],feldk:[1,130,1,89,.7],kauf:[1,221,1,52,.8],kamk:[1,162,0,64,.5],pause:[1,162,0,31,.7],links:[0,-1,1,-1,.8],runde:[1,25,0,19,1],perks:[1,20,0,91,.6]},
+const LINKS={q:{ziel:[1,52,1,105,.7],blitz:[0,224,1,52,.9,1],granate:[0,163,1,79,.7,1],waffe:[1,66,1,28,.8],laden_:[1,131,1,29,.7],panzer:[1,34,1,185,.7],stell:[0,163,1,28,.7,1],feldk:[1,130,1,89,.7],kauf:[1,264,1,61,1.2],kamk:[1,162,0,64,.5],pause:[1,162,0,31,.7],links:[0,-1,1,-1,.8],runde:[1,25,0,19,1],perks:[1,20,0,91,.6]},
  h:{ziel:[1,50,1,135,.7],blitz:[0,180,1,83,.7],granate:[0,134,1,113,.7],waffe:[1,58,1,61,.8],laden_:[1,120,1,59,.7],panzer:[1,27,1,210,.7],stell:[0,134,1,63,.7],feldk:[1,115,1,112,.7],kauf:[1,64,1,298,.8],kamk:[1,136,0,110,.5],pause:[1,137,0,77,.7],links:[0,-1,1,-1,.7],runde:[1,8,0,67,1],perks:[1,11,0,138,.5]}};
 const RECHTS={q:{links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]},h:{links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]}},ALT=['{"q":{"blitz":[0,256,1,42,1],"granate":[0,256,1,108,1]},"h":{"blitz":[0,46,1,300,1],"granate":[0,46,1,368,1],"stell":[0,112,1,300,1]}}'];
-// Fruehere Standard-Anordnungen (bis 0.113.0 und 0.113.1): Wer in einem Format nie etwas verschoben hat, bekommt dort die neue
+// Fruehere Standard-Anordnungen (bis 0.113.0, 0.113.1 und 0.114.0): Wer in einem Format nie etwas verschoben hat, bekommt dort die neue
 const FRUEHER=[{q:{ziel:[1,57,1,114,.7],blitz:[0,294,1,59,.9],granate:[0,245,1,78,.7],waffe:[1,66,1,38,.8],laden_:[1,134,1,41,.7],stell:[0,245,1,35,.7],kauf:[1,220,1,57,.8]},h:{blitz:[1,172,1,76,.8],granate:[0,170,1,99,.7],stell:[0,170,1,56,.7]}},{q:{ziel:[1,52,1,105,.7],blitz:[0,224,1,52,.9,1],granate:[0,163,1,79,.7,1],waffe:[1,66,1,28,.8],laden_:[1,131,1,29,.7],panzer:[1,34,1,185,.7],stell:[0,163,1,28,.7,1],feldk:[1,130,1,89,.7],kauf:[1,221,1,52,.8],kamk:[1,36,0,71,.7],pause:[1,34,0,31,.7],links:[0,-1,1,-1,.8],runde:[1,60,0,12,.9],perks:[0,-1,1,-1,.6]},
- h:{ziel:[1,50,1,135,.7],blitz:[1,193,1,76,.8],granate:[0,150,1,99,.7],waffe:[1,58,1,61,.8],laden_:[1,120,1,59,.7],panzer:[1,27,1,210,.7],stell:[0,150,1,56,.7],feldk:[1,115,1,112,.7],kauf:[1,64,1,298,.8],kamk:[1,55,0,155,.7],pause:[1,22,0,156,.7],links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]}}];
+ h:{ziel:[1,50,1,135,.7],blitz:[1,193,1,76,.8],granate:[0,150,1,99,.7],waffe:[1,58,1,61,.8],laden_:[1,120,1,59,.7],panzer:[1,27,1,210,.7],stell:[0,150,1,56,.7],feldk:[1,115,1,112,.7],kauf:[1,64,1,298,.8],kamk:[1,55,0,155,.7],pause:[1,22,0,156,.7],links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]}},{q:{ziel:[1,52,1,105,.7],blitz:[0,224,1,52,.9,1],granate:[0,163,1,79,.7,1],waffe:[1,66,1,28,.8],laden_:[1,131,1,29,.7],panzer:[1,34,1,185,.7],stell:[0,163,1,28,.7,1],feldk:[1,130,1,89,.7],kauf:[1,221,1,52,.8],kamk:[1,162,0,64,.5],pause:[1,162,0,31,.7],links:[0,-1,1,-1,.8],runde:[1,25,0,19,1],perks:[1,20,0,91,.6]},
+ h:{ziel:[1,50,1,135,.7],blitz:[0,180,1,83,.7],granate:[0,134,1,113,.7],waffe:[1,58,1,61,.8],laden_:[1,120,1,59,.7],panzer:[1,27,1,210,.7],stell:[0,134,1,63,.7],feldk:[1,115,1,112,.7],kauf:[1,64,1,298,.8],kamk:[1,136,0,110,.5],pause:[1,137,0,77,.7],links:[0,-1,1,-1,.7],runde:[1,8,0,67,1],perks:[1,11,0,138,.5]}}];
 const unberuehrt=(f,o)=>!!o.pause&&Object.keys(LINKS[f]).every(k=>[LINKS,...FRUEHER].some(l=>String(l[f][k])===String(o[k])));
 const kopie=o=>JSON.parse(JSON.stringify(o));
 let L;
