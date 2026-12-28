@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.113.1';
-export const NEU=[{v:'0.113.1',d:'28.12.2026',neu:[],besser:[
+export const VERSION='0.114.0';
+export const NEU=[{v:'0.114.0',d:'28.12.2026',neu:[
+ ['Du kannst einstellen, in welche Richtung deine Perk-Leiste wächst: nach rechts, links, unten oder oben','You can choose which way your perk bar grows: right, left, down or up']],besser:[
+ ['Neue Standard-Anordnung für die Knöpfe am Handy, im Hoch- und Querformat','New default button layout on phones, in portrait and landscape']],fix:[]},
+ {v:'0.113.1',d:'28.12.2026',neu:[],besser:[
  ['Dash, Granate und Geschütz sitzen am Handy jetzt dicht neben deiner Anzeige','Dash, grenade and turret now sit right next to your status display on phones']],fix:[]},
  {v:'0.113.0',d:'28.12.2026',neu:[
  ['Die Perks der Mitspieler und Bots siehst du als kleine runde Zeichen unter ihrem Namen in der Liste und über ihrem Kopf','You can see the perks of teammates and bots as small round icons below their name in the list and above their head'],
