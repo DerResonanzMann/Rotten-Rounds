@@ -26,8 +26,9 @@ Buy doors open, switch the power on, board up windows and survive round after ro
 
 ## What's in it
 
-- **Around 30 guns you aim yourself,** with upgrades, ammo mods and skins
-- **Grenades, mines, turrets, perks, armor plates and power-ups** like Insta-Kill
+- **50 guns you aim yourself,** with overdrive levels, ammo mods and animated camos
+- **Grenades, mines, turrets, 12 perks, armor plates and power-ups** like Insta-Kill
+- **Build your own kits:** character upgrades, perks and ammo mods each have six improvements to unlock, three active at a time
 - **Boss rounds and special zombies** that come through windows, walls and shafts in the floor
 - **20 random missions and daily tasks**
 - **Levels, prestige, more than 200 achievements** and a leaderboard

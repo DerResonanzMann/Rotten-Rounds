@@ -1,14 +1,14 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=ca92c668';
-import{lokal,welt,drin,weg,umriss}from'./form.js?v=ca92c668';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=ca92c668';
+import*as Pr from'./prof.js?v=b6dcdd9e';
+import{lokal,welt,drin,weg,umriss}from'./form.js?v=b6dcdd9e';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=b6dcdd9e';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
 let WAND=[],X0=0,Z0=0,GX=1,GZ=1,Q=new Int32Array(1);
 export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saat||''):'');if(k===NR)return;NR=k;const K=art==='arena'?arena(nr,duell,saat):zombieKarte(nr);RAUM=K.raum;TUER=K.tuer;/* Niemand faellt mehr mitten im Raum aus der Luft: Diese Stellen sind jetzt Schaechte im Boden */EIN=K.ein.map(e=>e.art==='decke'?{...e,art:'gully'}:e);PROP=K.prop;FASS=K.fass;KISTENORT=K.kiste;DECKUNG=K.deckung||[];SAEULE=K.saeulen||[];
  for(const p of PROP)p.r=raumVon(p.x,p.z);
- STATION=[...K.stat.map(([art,id,x,z,q])=>({art,id,x,z,q,e:art==='perk'||art==='turm'||art==='verst'||art==='ding'&&id!=='melder'?1:0})),...KISTENORT.map(([x,z,q],i)=>({art:'kiste',id:'kiste',x,z,q,nr:i}))].map(q=>({...q,r:raumVon(q.x,q.z)}));
+ STATION=[...K.stat.map(([art,id,x,z,q])=>({art,id,x,z,q,e:art==='perk'||art==='bar'||art==='turm'||art==='verst'||art==='ding'&&id!=='melder'?1:0})),...KISTENORT.map(([x,z,q],i)=>({art:'kiste',id:'kiste',x,z,q,nr:i}))].map(q=>({...q,r:raumVon(q.x,q.z)}));
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;Q=new Int32Array(GX*GZ);
  // Waende: Kanten aller Raeume in Ein-Meter-Stuecken sammeln, damit gemeinsame Waende nur einmal vorkommen
  const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}

@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=ca92c668';
-import*as K from'./karte.js?v=ca92c668';
-import*as Wa from'./waffen.js?v=ca92c668';
-import*as Mo from'./mods.js?v=ca92c668';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=ca92c668';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=b6dcdd9e';
+import*as K from'./karte.js?v=b6dcdd9e';
+import*as Wa from'./waffen.js?v=b6dcdd9e';
+import*as Mo from'./mods.js?v=b6dcdd9e';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=b6dcdd9e';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -31,7 +31,7 @@ function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.rund
  for(const q of Wa.STATION){if(!Z.da.has(q.r)||q.e&&!Z.strom||!Wa.da_(s,q))continue;
   if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id),W=Wa.WAFFE[q.id];if(da){if(da.res<W.res*.28)dazu(q,(m.w===da||wert(da)>=beste?5:2.5)+(1-da.res/W.res)*3.5,Wa.muniP(q.id,da.up))}
    else if(STUFE[q.id]>beste-.5||m.l.length<2||rest<20&&STUFE[q.id]>=2)dazu(q,4+(STUFE[q.id]-Math.min(beste,8))*.7+(C.l.includes(W.typ)?1.8:0)-(m.l.length<2&&W.preis>1600?2:0)-andere.filter(b=>b.l.some(w=>w.id===q.id)).length*1.4,W.preis)}
-  if(q.art==='perk'&&!m.perk[q.id]&&q.id!=='tasche'){const n=C.p.indexOf(q.id);dazu(q,6.5-n*.7+(m.stuerze&&(q.id==='tonic'||q.id==='wind')?1.2*Math.min(2,m.stuerze):0)+(q.id==='tonic'&&m.hp<m.max*.5?.8:0)-(beste<2?2:0),Wa.PERK[q.id].preis)}
+  if(q.art==='perk'&&!m.perk[q.id]&&C.p.includes(q.id)){const n=C.p.indexOf(q.id);dazu(q,6.5-n*.7+(m.stuerze&&(q.id==='tonic'||q.id==='wind')?1.2*Math.min(2,m.stuerze):0)+(q.id==='tonic'&&m.hp<m.max*.5?.8:0)-(beste<2?2:0),Wa.PERK[q.id].preis)}
   if(q.art==='verst'&&m.w.id!=='pistole'){if(m.w.up<5)dazu(q,6.4-m.w.up*.4+Math.min(1.8,(r-4)*.35),Mo.vPreis(m.w)+300);if(m.w.mods.length<2)dazu(q,4.4+m.w.up*.5,Mo.MPREIS+300)}
   if(q.art==='platte'&&m.pz+m.plI<3&&r>2)dazu(q,4+(m.stuerze?1:0)+(m.hp<m.max*.5?.8:0)-(m.pz+m.plI)*.5-(m.plR===r?1.6:0),Math.max(1200,Wa.PREIS.platte));
   if(q.art==='turm'&&!m.bau&&r>3&&s.turm.length<1)dazu(q,3.6+m.fleiss*3,Wa.PREIS.turm+900);if(q.art==='minen'&&!m.bau&&r>3&&s.minen.length<3)dazu(q,3.2+m.fleiss*2.6,Wa.PREIS.minen+900);
@@ -47,7 +47,7 @@ function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m
  m.launeW={};m.kT=s.zeit+(5+s.rnd()*16)/(1+m.geld/9000);E(s,'botKauft',{was:q.id||'',k:m.name,x:q.x,z:q.z,art_:q.art})}
 const A_mis=s=>s.auftrag?.art==='zboeller';
 function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
-function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).length,nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
+function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).reduce((a,q)=>a+(q===s.h?Ki.helf(s):q.fu?.[5]||1),0),nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
  if(ZO){if(!nah)m.blut=(m.blut??Wa.BLUT)-dt;if(m.blut<=0&&!m.geist){m.geist=1;m.gr=s.z.runde;E(s,'botGeist',{name:m.name})}if(m.geist){m.hilfe=0;if(s.z.runde!==m.gr){const g=Math.floor(m.geld/20)*10,alt=m.max-(m.perk.tonic?3:0);neu(m,s);m.geld=g;m.max=alt;m.geist=0;m.gr=m.blut=undefined;m.unten=false;m.hp=m.max;m.x=s.h.x+.6;m.z=s.h.z;Wa.drueck(s,m,.42);m.schutz=3}return}}
  if(m.hilfe>=1){m.blut=undefined;m.unten=false;m.hilfe=0;m.hp=3;m.schutz=2;m.sagT=0;sag(s,m,'danke');E(s,'botAuf',{x:m.x,z:m.z,name:m.name})}}
 // Vor einer zu Tuer: der Punkt auf der offenen Seite. Mitten im Rahmen zeigt das Wegfeld sonst manchmal in den verschlossenen Raum

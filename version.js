@@ -1,6 +1,15 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.90.0';
-export const NEU=[{v:'0.90.0',d:'28.12.2026',neu:[
+export const VERSION='0.91.0';
+export const NEU=[{v:'0.91.0',d:'28.12.2026',neu:[
+ ['Komplett neues Upgrades-Menü mit drei Bereichen: Charakter-Upgrades, Perks und Munition. Jedes Teil hat 6 Verbesserungen, die du durch Spielen freischaltest. 3 davon sind gleichzeitig aktiv','Completely new Upgrades menu with three sections: character upgrades, perks and ammo. Each item has 6 improvements that you unlock by playing. 3 of them are active at once'],
+ ['Drei Kits zum Speichern. In jedem Bereich levelst du immer nur das Teil, das du auswählst','Three kits to save. In each section you only level the item you pick'],
+ ['10 Charakter-Upgrades, die sich durch Kills aufladen: Feueraura, Frostschild, Schockwelle, Geisterform, Heilkreis, Kampfdrohne, Zeitlupe, Bassbox, Doppelgänger und Goldregen','10 character upgrades that charge with kills: Fire Aura, Frost Shield, Shockwave, Ghost Form, Healing Circle, Combat Drone, Slow Motion, Bass Speaker, Double and Gold Rain'],
+ ['7 neue Perks, jetzt 12 insgesamt. Bass Tonic, Turbo Mate und Double Drop stehen auf jeder Karte, die anderen passen zur Karte','7 new perks, now 12 in total. Bass Tonic, Turbo Mate and Double Drop are on every map, the others match the map'],
+ ['Die Bar: Ab Runde 25 gibt es auf jeder Karte einen Automaten mit allen Perks zur Auswahl','The Bar: from round 25 every map has a machine with all perks to choose from'],
+ ['3 neue Munitions-Mods (Streubombe, Goldfieber, Sägeblätter) und 4 neue Fusionen','3 new ammo mods (Cluster Bomb, Gold Fever, Saw Blades) and 4 new fusions'],
+ ['6 bewegte Tarnungen, die es nur für sehr schwere Erfolge gibt: Magma, Lasergitter, Geisterfeuer, Supernova, Blackout und Strobe Riot','6 animated camos that only come from very hard achievements: Magma, Laser grid, Ghost fire, Supernova, Blackout and Strobe Riot']],
+besser:[['Marken, die du im alten Upgrade-Menü ausgegeben hast, bekommst du zurück','Tokens you spent in the old upgrade menu are refunded']],fix:[]},
+{v:'0.90.0',d:'28.12.2026',neu:[
  ['19 neue Waffen, zum Beispiel Kettenbogen, Bassbrecher, Raketenorgel, Kreissäge 42 und Muskete 1812. Einige hängen an der Wand, die meisten kommen aus der Fundkiste','19 new guns, such as Chain Arc, Bass Breaker, Rocket Organ, Buzz Saw 42 and Musket 1812. Some hang on walls, most come from the box'],
  ['20 neue Waffen-Lackierungen und 66 neue Kleidungsstücke','20 new gun skins and 66 new pieces of clothing'],
  ['Über 170 neue Erfolge. Manche schalten Lackierungen oder Kleidung frei, das steht jetzt direkt dabei','More than 170 new achievements. Some unlock skins or clothing, which is now shown right there'],

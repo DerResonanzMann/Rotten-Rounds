@@ -1,5 +1,5 @@
 // Erfolge: viele Ziele in Stufen, jede Stufe gibt Marken und Erfahrung. Gezaehlt wird in profil.st, erreichte Stufen stehen in profil.erf.
-import{W,zahl,lang}from'./sprache.js?v=ca92c668';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=ca92c668';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=ca92c668';import{MODS}from'./mods.js?v=ca92c668';import*as K from'./karte.js?v=ca92c668';import*as Tag from'./tag.js?v=ca92c668';import{GEH}from'./geheim.js?v=ca92c668';import{SKINS}from'./modelle.js?v=ca92c668';import{NAMEN,preis}from'./look.js?v=ca92c668';
+import{W,zahl,lang}from'./sprache.js?v=b6dcdd9e';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=b6dcdd9e';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=b6dcdd9e';import{MODS}from'./mods.js?v=b6dcdd9e';import*as K from'./karte.js?v=b6dcdd9e';import*as Tag from'./tag.js?v=b6dcdd9e';import{GEH}from'./geheim.js?v=b6dcdd9e';import{SKINS}from'./modelle.js?v=b6dcdd9e';import{NAMEN,preis}from'./look.js?v=b6dcdd9e';
 // Besondere Belohnung (Lackierung oder Kleidung), die an einer Stufe haengt
 const EXTRA=(()=>{const m=new Map(),d=(p,n)=>{if(Array.isArray(p)){const k=p[0]+'/'+p[1];(m.get(k)||m.set(k,[]).get(k)).push(n)}};for(const q of SKINS)d(q[3],[q[1],q[2],1]);for(const n in NAMEN)d(preis(n),[...NAMEN[n],0]);return m})();
 export const extra=(e,i)=>(EXTRA.get(e.k+'/'+e.st[i])||[]).map(q=>(q[2]?W('Lackierung ','Skin ')+W('„'+q[0]+'“',q[1]):W(q[0],q[1]))).join(', ');
@@ -49,7 +49,11 @@ const L=[
  ['tuer','team','Hausmeister','Janitor',[5,25,100,300,1000],n=>`${Z(n)} Türen öffnen`,n=>`Open ${Z(n)} doors`],
  ['brett','team','Handwerker','Carpenter',[50,250,1000,3000],n=>`${Z(n)} Bretter annageln`,n=>`Nail up ${Z(n)} boards`],
  ['perk','team','Stammgast','Regular',[5,25,75,200,500],n=>`${n} Perks kaufen`,n=>`Buy ${n} perks`],
- ['alleperk','team','Volle Bar','Full Bar',[1,5,20],n=>s_(n,'Alle fünf Perks gleichzeitig haben',`${n}-mal alle fünf Perks gleichzeitig haben`),n=>s_(n,'Own all five perks at once',`Own all five perks at once ${n} times`),3],
+ ['alleperk','team','Volle Bar','Full Bar',[1,5,20],n=>s_(n,'Fünf Perks gleichzeitig haben',`${n}-mal fünf Perks gleichzeitig haben`),n=>s_(n,'Own five perks at once',`Own five perks at once ${n} times`),3],
+ ['kitv','team','Bastler','Tinkerer',[5,25,60,120,204],n=>`${n} Verbesserungen im Upgrades-Menü freischalten`,n=>`Unlock ${n} improvements in the Upgrades menu`],
+ ['kitk','team','Meisterstück','Masterpiece',[1,3,10,20,34],n=>s_(n,'Ein Upgrade komplett ausbauen (alle 6 Verbesserungen)',`${n} Upgrades komplett ausbauen (alle 6 Verbesserungen)`),n=>s_(n,'Max out one upgrade (all 6 improvements)',`Max out ${n} upgrades (all 6 improvements)`),2],
+ ['feldn','team','Voll aufgeladen','Fully Charged',[25,150,600,2500],n=>`${Z(n)}-mal dein Charakter-Upgrade einsetzen`,n=>`Use your character upgrade ${Z(n)} times`],
+ ['bark','team','Barfliege','Barfly',[1,10,50,200],n=>s_(n,'Einen Perk an der Bar kaufen (ab Runde 25)',`${n} Perks an der Bar kaufen (ab Runde 25)`),n=>s_(n,'Buy a perk at the bar (from round 25)',`Buy ${n} perks at the bar (from round 25)`),2],
  ['platte','team','Dickes Fell','Thick Skin',[5,25,100,300],n=>`${n} Panzerplatten kaufen`,n=>`Buy ${n} armor plates`],
  ['drop','team','Sammler','Collector',[10,50,200,600,1500],n=>`${Z(n)} Power-ups einsammeln`,n=>`Collect ${Z(n)} power-ups`],
  ['verd','team','Großverdiener','Big Earner',[1e4,5e4,2e5,5e5,1e6,5e6],n=>`Insgesamt ${Z(n)} Punkte verdienen`,n=>`Earn ${Z(n)} points in total`],
