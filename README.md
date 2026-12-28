@@ -11,8 +11,8 @@
 | | |
 |---|---|
 | ![Fighting zombies on the club floor](bilder/club.jpg) **Club** | ![Holding out in the hospital](bilder/hospital.jpg) **Hospital** |
-| ![Zombies closing in at the military base, isometric camera](bilder/base.jpg) **Military base** | ![A boss attacks in the subway station](bilder/subway.jpg) **Subway station** |
-| ![Shooting between supermarket shelves](bilder/supermarket.jpg) **Supermarket** | ![The prison yard, isometric camera](bilder/prison.jpg) **Prison** |
+| ![Zombies closing in at the military base](bilder/base.jpg) **Military base** | ![Holding the platform while a boss closes in](bilder/subway.jpg) **Subway station** |
+| ![Shooting between supermarket shelves](bilder/supermarket.jpg) **Supermarket** | ![A firefight in the prison yard](bilder/prison.jpg) **Prison** |
 
 Buy doors open, switch the power on, board up windows and survive round after round. Every map hides a secret with several steps and its own boss at the end.
 
@@ -20,7 +20,7 @@ Buy doors open, switch the power on, board up windows and survive round after ro
 
 | | |
 |---|---|
-| ![Endless mode with a high combo](bilder/endless.jpg) **Endless and Tour:** roguelite runs with 18 abilities and 6 evolutions, or six waves up to the boss | ![First-person view of zombies in the club](bilder/first-person.jpg) **First person:** or play from above, angled or isometric |
+| ![Endless mode with a high combo](bilder/endless.jpg) **Endless and Tour:** roguelite runs with 18 abilities and 6 evolutions, or six waves up to the boss | ![First-person view of zombies in the club](bilder/first-person.jpg) **First person:** or play isometric, angled or from above, as close as you like |
 
 **Duel:** 1v1 or free-for-all with cover, first to five wins.
 
@@ -28,17 +28,20 @@ Buy doors open, switch the power on, board up windows and survive round after ro
 
 - **Around 30 guns you aim yourself,** with upgrades, ammo mods and skins
 - **Grenades, mines, turrets, perks, armor plates and power-ups** like Insta-Kill
-- **Boss rounds and special zombies** that come through windows, walls, manholes and the ceiling
+- **Boss rounds and special zombies** that come through windows, walls and shafts in the floor
 - **20 random missions and daily tasks**
 - **Levels, prestige, more than 200 achievements** and a leaderboard
 - **Your own character** with clothes, hair, hats and backpacks
-- **Smart bots** that buy guns, open doors and revive you
+- **Fair hordes:** zombies spread across the team, then suddenly hunt the best player of the round
+- **Shoot over low cover** like tables, counters and sandbags
+- **Smart bots** that buy guns, open doors, unlock abilities and get you back up
+- **Settings for weak and strong devices:** resolution in percent, 30 or 60 FPS limit, camera distance, number of zombies
 - **Lights that react to the music:** techno, drum and bass, electro and rap
 - **Your progress on every device:** register with a name and password, sign in anywhere
 - **Playable offline** once you have downloaded it in the settings
 - **English and German**
 
-> ⚠️ Contains blood and flashing lights. You can turn off the strobe in the settings.
+> ⚠️ Contains blood and flashing lights. You can turn off the strobe on the start screen or in the settings.
 
 **Tip for iPhone:** Share → Add to Home Screen, and it opens in full screen like an app.
 

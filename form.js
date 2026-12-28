@@ -4,7 +4,7 @@ export const wandK=(x0,z0,x1,z1,d=.44)=>{const l=Math.hypot(x1-x0,z1-z0),c=(x1-x
 // Abstand eines Punktes zum Kasten in dessen eigenen Achsen
 export const lokal=(k,x,z)=>{const X=x-k.x,Z=z-k.z;return k.s===undefined?[X,Z]:[X*k.c-Z*k.s,X*k.s+Z*k.c]};
 export const welt=(k,X,Z)=>k.s===undefined?[k.x+X,k.z+Z]:[k.x+X*k.c+Z*k.s,k.z+Z*k.c-X*k.s];
-export const drin=(k,x,z,ax,az=ax)=>{const[X,Z]=lokal(k,x,z);return Math.abs(X)<k.w/2+ax&&Math.abs(Z)<k.d/2+az};
+export const drin=(k,x,z,ax,az=ax)=>{const u=x-k.x,v=z-k.z,s=k.s,X=s===undefined?u:u*k.c-v*s,Z=s===undefined?v:u*s+v*k.c;return Math.abs(X)<k.w/2+ax&&Math.abs(Z)<k.d/2+az};
 // Naechster Punkt am Kasten
 export const amRand=(k,x,z)=>{const[X,Z]=lokal(k,x,z);return welt(k,Math.max(-k.w/2,Math.min(k.w/2,X)),Math.max(-k.d/2,Math.min(k.d/2,Z)))};
 const seite=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);

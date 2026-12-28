@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=efc19e22';
-import{lokal,welt}from'./form.js?v=efc19e22';
-import{E,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=efc19e22';
-import*as K from'./karte.js?v=efc19e22';
-import*as Geh from'./geheim.js?v=efc19e22';import*as Auf from'./auftrag.js?v=efc19e22';
-import*as Bots from'./bots.js?v=efc19e22';
-import*as Mo from'./mods.js?v=efc19e22';
-import*as Du from'./duell.js?v=efc19e22';
+import*as Pr from'./prof.js?v=70416f17';
+import{lokal,welt}from'./form.js?v=70416f17';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=70416f17';
+import*as K from'./karte.js?v=70416f17';
+import*as Geh from'./geheim.js?v=70416f17';import*as Auf from'./auftrag.js?v=70416f17';
+import*as Bots from'./bots.js?v=70416f17';
+import*as Mo from'./mods.js?v=70416f17';
+import*as Du from'./duell.js?v=70416f17';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -53,7 +53,7 @@ export const DAUER_={insta:20,doppelt:30,tempo:20,verkauf:30,endlos:15},PU=Objec
 export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:200,ab:40},radio:{name:'Radio',text:'Lockt Zombies zehn Sekunden an',preis:300,ab:60},melder:{name:'Feuermelder',text:'Wasser von der Decke: Zombies in der Nähe erstarren',preis:0,ab:75}};
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=efc19e22';import{STATION}from'./karte.js?v=efc19e22';
+export{STATION}from'./karte.js?v=70416f17';import{STATION}from'./karte.js?v=70416f17';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -72,13 +72,17 @@ export function frei_(s,x,z,w,L,autos,geh,o1=-1,o2=-1,nurHoch=0){if(!Pr.P.an)ret
 function strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch){const vx=Math.sin(w),vz=Math.cos(w);let b=L,a=null;
  const kreis=(cx,cz,r)=>{const dx=cx-x,dz=cz-z,t=dx*vx+dz*vz;if(t<0)return 1e9;const q=dx*dx+dz*dz-t*t;return q>r*r?1e9:Math.max(0,t-Math.sqrt(r*r-q))};
  for(const p of SAEULEN){const t=kreis(p[0],p[1],SR);if(t<b)b=t}
- const D_=s.deckung||[];for(let i=0;i<D_.length;i++){const k=D_[i],hx=k.w/2,hz=k.d/2;let ox=x-k.x,oz=z-k.z;{/* Grobtest mit Umkreis: die meisten Kisten liegen weit neben der Linie */const R2=hx*hx+hz*hz,t=-(ox*vx+oz*vz),q=ox*ox+oz*oz;if(q-t*t>R2||q>R2&&(t<0||t>b&&(t-b)*(t-b)>R2))continue}if(i===o1||i===o2||nurHoch&&!k.hoch&&!k.wand||(k.fen||k.nied)&&!geh)continue;let t0=0,t1=b,ux=vx,uz=vz;if(k.s!==undefined){[ox,oz]=lokal(k,x,z);ux=vx*k.c-vz*k.s;uz=vx*k.s+vz*k.c}for(const[o,v,h]of[[ox,ux,hx],[oz,uz,hz]]){if(Math.abs(v)<1e-6){if(Math.abs(o)>h){t0=1e9;break}}else{let p=(-h-o)/v,q=(h-o)/v;if(p>q)[p,q]=[q,p];t0=Math.max(t0,p);t1=Math.min(t1,q)}}if(t0<=t1&&t0<b)b=t0}
+ const D_=s.deckung;if(D_){const F=D_.n_===D_.length?D_.F_:flachD(D_);for(let i=0,o=0,n=D_.length;i<n;i++,o+=8){const hx=F[o+2],hz=F[o+3],dx=x-F[o],dz=z-F[o+1],/* Grobtest mit Umkreis: die meisten Kisten liegen weit neben der Linie */R2=hx*hx+hz*hz,tt=-(dx*vx+dz*vz),qq=dx*dx+dz*dz;if(qq-tt*tt>R2||qq>R2&&(tt<0||tt>b&&(tt-b)*(tt-b)>R2))continue;const fl=F[o+7];if(i===o1||i===o2||nurHoch&&!(fl&2)||(fl&1)&&!geh)continue;let ox=dx,oz=dz,ux=vx,uz=vz;if(F[o+6]>0){const c=F[o+4],g=F[o+5];ox=dx*c-dz*g;oz=dx*g+dz*c;ux=vx*c-vz*g;uz=vx*g+vz*c}
+  let t0=0,t1=b;if(Math.abs(ux)<1e-6){if(Math.abs(ox)>hx)continue}else{let p=(-hx-ox)/ux,q=(hx-ox)/ux;if(p>q){const w=p;p=q;q=w}if(p>t0)t0=p;if(q<t1)t1=q}if(Math.abs(uz)<1e-6){if(Math.abs(oz)>hz)continue}else{let p=(-hz-oz)/uz,q=(hz-oz)/uz;if(p>q){const w=p;p=q;q=w}if(p>t0)t0=p;if(q<t1)t1=q}if(t0<=t1&&t0<b)b=t0}}
  if(s.arena)for(const[a_,b_,d]of K.KANTE){const v=vx*a_+vz*b_;if(v>1e-4){const t=(d+.9-x*a_-z*b_)/v;if(t>=0&&t<b)b=t}}
  if(autos)for(const k of s.autos)if(k.zust===0){const t=kreis(k.x,k.z,.95);if(t<b){b=t;a=k}}
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
 // Schiebt eine Figur aus der Deckung heraus
-export function drueck(s,p,r){if(s.arena)K.klemm(p);for(const k of s.deckung||[]){{const ax=p.x-k.x,az=p.z-k.z,m=(k.w+k.d)/2+r;if(ax>m||ax<-m||az>m||az<-m)continue}if(k.s!==undefined){const[X,Z]=lokal(k,p.x,p.z),ox=k.w/2+r-Math.abs(X),oz=k.d/2+r-Math.abs(Z);if(ox>0&&oz>0){const q=ox<oz?welt(k,X+ox*(X<0?-1:1),Z):welt(k,X,Z+oz*(Z<0?-1:1));p.x=q[0];p.z=q[1]}continue}const dx=p.x-k.x,dz=p.z-k.z,ox=k.w/2+r-Math.abs(dx),oz=k.d/2+r-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)p.x+=ox*(dx<0?-1:1);else p.z+=oz*(dz<0?-1:1)}}}
+// Laeuft fuer jede Figur in jedem Schritt: darum ohne neue Objekte
+// Alle Hindernisse einmal als flache Zahlenliste: x, z, halbe Breite, halbe Tiefe, Kosinus, Sinus, schraeg?, durchschiessbar/hoch
+const flachD=D=>{const F=new Float64Array(D.length*8);D.forEach((k,i)=>{const o=i*8,sch=k.s!==undefined;F[o]=k.x;F[o+1]=k.z;F[o+2]=k.w/2;F[o+3]=k.d/2;F[o+4]=sch?k.c:1;F[o+5]=sch?k.s:0;F[o+6]=sch?1:0;F[o+7]=(k.fen||k.nied?1:0)|(k.hoch||k.wand?2:0)});D.F_=F;D.n_=D.length;return F};
+export function drueck(s,p,r){if(s.arena)K.klemm(p);const D=s.deckung;if(!D)return;const F=D.n_===D.length?D.F_:flachD(D);let x=p.x,z=p.z;for(let o=0,n=F.length;o<n;o+=8){const dx=x-F[o],dz=z-F[o+1],hw=F[o+2],hd=F[o+3],m=hw+hd+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const c=F[o+4],g=F[o+5],sch=F[o+6]>0;let X=sch?dx*c-dz*g:dx,Z=sch?dx*g+dz*c:dz;const ox=hw+r-Math.abs(X),oz=hd+r-Math.abs(Z);if(ox>0&&oz>0){if(ox<oz)X+=ox*(X<0?-1:1);else Z+=oz*(Z<0?-1:1);if(sch){x=F[o]+X*c+Z*g;z=F[o+1]+Z*c-X*g}else if(ox<oz)x=F[o]+X;else z=F[o+1]+Z}}p.x=x;p.z=z}
 
 export function nachladen(s){const w=aktiv(s);if(s.w.lad>0||w.mag>=magGr(w)||!(w.res>0||w.ewig))return false;s.w.lad=WAFFE[w.id].lade*(s.perk?.mate?.5:1);s.w.ladG=s.w.lad;E(s,'laden',{});return true}
 export function wechsle(s,i){const n=s.w.l.length;if(n<2)return false;s.w.i=i===undefined?(s.w.i+1)%n:Math.min(i,n-1);s.w.lad=0;s.w.cd=.22;E(s,'wechsel',{});return true}
@@ -172,7 +176,7 @@ export const gerade=(s,m,q)=>breit(s,m,q.x,q.z,.43)&&!fassWeg(s,m,q.x,q.z);
 // Liegt eine Tonne im Weg? Man muss mit etwas Abstand vorbei, sonst laeuft man sich an ihr fest
 const fassWeg=(s,m,x,z)=>{const dx=x-m.x,dz=z-m.z,l=dx*dx+dz*dz||1;for(const a of s.autos){const t=((a.x-m.x)*dx+(a.z-m.z)*dz)/l;if(t<=0)continue;const u=Math.min(1,t);if(hyp(m.x+dx*u-a.x,m.z+dz*u-a.z)<1.27)return true}return false};
 export const wegBreit=(s,m,f)=>K.wegpunkt(s,f,m.x,m.z,(x,z)=>breit(s,m,x,z,.44)&&!fassWeg(s,m,x,z));
-export function weg(s,e,Z,gx,gz,d){const F=Z.obj?s.z.feldO||s.z.feld:s.z.feld;
+export function weg(s,e,Z,gx,gz,d){const F=Z.obj?s.z.feldO||s.z.feld:Z===s.z.lock?s.z.feldO||s.z.feld:e.zF||s.z.feld;
  if((e.skT=(e.skT||0)-1)<0){e.skT=8+(e.id%6);e.sieht=d<13&&sicht(s,e,Z);e.frei=e.sieht&&!(e.umweg>s.zeit)&&(d<1.4||breit(s,e,Z.x,Z.z,.36));e.wp=!e.frei&&F?K.wegpunkt(s,F,e.x,e.z,(x,z)=>breit(s,e,x,z,.36)):null}
  if(e.frei||!F)return[gx,gz];if(!e.wp)return e.sieht?[gx,gz]:K.richtung(s,F,e.x,e.z)||[gx,gz];
  const x=e.wp[0]-e.x,z=e.wp[1]-e.z,l=hyp(x,z);if(l<.3){e.skT=0;return K.richtung(s,F,e.x,e.z)||[gx,gz]}return[x/l,z/l]}
@@ -181,11 +185,14 @@ export function zZiel(s,e,Z){if(e.hirn>0){const o=Mo.opfer(s,e);if(o)return o}co
 export function zHau(s,Z,e){if(Z.opfer){if(s.koop?.rolle!=='gast')Mo.beiss(s,Z);return}if(!Z.obj||s.koop?.rolle==='gast')return;Z.f=Math.max(0,Z.f-(dickZ(e)?.09:.03));E(s,'objAua',{x:Z.x,z:Z.z})}
 const dickZ=e=>e.art==='zfett'||e.art==='boss';
 export function vorrat(w){w.mag=magGr(w);w.res=Math.round(WAFFE[w.id].res*(1+.3*w.up))}
+// Ab und zu wird der Beste der Runde gejagt: etwa 14 Sekunden lang, danach mindestens 30 Sekunden Ruhe
+function jagd(s){const Z=s.z,l=lebende(s);if(s.koop?.rolle==='gast')return;if(l.length<2||Z.runde<2){Z.best='';return}if(Z.best){if(s.zeit>Z.bestT||!l.includes(Z.best)){Z.best='';Z.bestT=s.zeit+30+s.rnd()*25}return}if(Z.bestR!==Z.runde){Z.bestR=Z.runde;Z.stand={};for(const k of l)Z.stand[k]=punkte_(s,k);Z.bestT=Math.max(Z.bestT||0,s.zeit+15);return}if(s.zeit<Z.bestT)return;let b='',g=149;for(const k of l){const p=punkte_(s,k)-(Z.stand[k]||0);if(p>g){g=p;b=k}}Z.best=b;Z.bestT=s.zeit+(b?14:8);if(b)E(s,'jagd',{k:b})}
+const punkte_=(s,k)=>k===(s.ichId||'host')?s.verd||0:s.koop.mit[k]?.verd??s.koop.mit[k]?.tb?.[1]??0;
 const kistenNr=s=>(Math.floor(Math.max(0,s.z.runde-1)/3)*2)%Math.max(1,K.KISTENORT.length);
 export const da_=(s,q)=>q.art!=='kiste'||q.nr===kistenNr(s);
 export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruhe+=dt;
  if(Z.runde!==Z.alt){Z.alt=Z.runde;const p=s.w.l.find(w=>w.id==='pistole');if(p)p.res=Math.max(p.res,WAFFE.pistole.res);if(Z.runde>1)s.eq.gran=Math.min(6,s.eq.gran+2);s.repG=0;if(s.geist)zurueck(s)}
- if((Z.feT=(Z.feT||0)-dt)<=0){Z.feT=.34;const l=leute(s);if(l.length)Z.feld=K.feld(s,l);Z.feldO=s.auftrag?.art==='zschutz'?K.feld(s,s.auftrag.p):Z.lock?K.feld(s,[Z.lock]):null}if(Z.lock&&(Z.lock.t-=dt)<=0)Z.lock=null;
+ if((Z.feT=(Z.feT||0)-dt)<=0){Z.feT=.34;const l=leute(s);if(l.length)Z.feld=K.feld(s,l,Z.feld);/* Fuer jeden Spieler ein eigenes Wegfeld, damit Zombies auch zu ihm finden, wenn ein anderer naeher steht. Je Durchgang eins */if(s.koop&&l.length>1){const L_=lebende(s),F_=Z.felder??={},i=Z.feN=((Z.feN||0)+1)%L_.length;for(const k of L_)if(!F_[k]||k===L_[i]){const m=k===(s.ichId||'host')?h:s.koop.mit[k];F_[k]=K.feld(s,[m],F_[k])}for(const k in F_)if(!L_.includes(k))delete F_[k]}else Z.felder=null;jagd(s);Z.feldO=s.auftrag?.art==='zschutz'?K.feld(s,s.auftrag.p):Z.lock?K.feld(s,[Z.lock]):null}if(Z.lock&&(Z.lock.t-=dt)<=0)Z.lock=null;
  if(s.ruhe>(s.z.runde>7?6:4.5)&&h.hp<h.max&&!s.unten){s.reg=(s.reg||0)+dt;if(s.reg>1.3){s.reg=0;h.hp++}}
  for(const k in s.macht)if(s.macht[k]>0)s.macht[k]-=dt;
  if(!gast){if(Z.pause>0){Z.pause-=dt;if(Z.pause<=0){Z.runde++;if(Z.zu)Z.zu=Z.zu.filter(q=>q[1]>Z.runde);Z.wild=0;Z.ges=Z.rest=Math.min(160,Math.round(anzahl(Z.runde,spieler(s))*(s.spl?1.25:1)));Z.fett=Z.runde>5&&Z.runde%3===0?Math.ceil(Z.runde/8)+(spieler(s)>2?1:0):0;Z.boss=BOSSRUNDE(Z.runde)?1:0;Z.spT=.5;E(s,'runde',{n:Z.runde,boss:Z.boss})}}

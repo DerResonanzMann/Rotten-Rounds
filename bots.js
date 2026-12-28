@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=efc19e22';
-import*as K from'./karte.js?v=efc19e22';
-import*as Wa from'./waffen.js?v=efc19e22';
-import*as Mo from'./mods.js?v=efc19e22';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=efc19e22';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=70416f17';
+import*as K from'./karte.js?v=70416f17';
+import*as Wa from'./waffen.js?v=70416f17';
+import*as Mo from'./mods.js?v=70416f17';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=70416f17';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -86,7 +86,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
   if(!z_||!m.fz||hyp(m.fz[0]-z_.x,m.fz[1]-z_.z)>.8||s.zeit-m.fz[2]>2.5||m.fz[3]!==s.z?.fassung){m.feld=null;m.fT=0;m.fz=z_?[z_.x,z_.z,s.zeit,s.z?.fassung]:null}}
  const Q=m.ziel,q0=Q?.q||Q;let gx=0,gz=0;
  if(Q){const dx=q0.x-m.x,dz=q0.z-m.z,d=hyp(dx,dz),da0=Q.art==='hilfe'?1.1:Q.art==='kauf'?1.85:Q.art==='ecke'?1.1:.45,da=da0+(m.dort?(Q.art==='ecke'?1.6:.35):0);m.dort=d<=da;
-  if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=d<7&&Wa.sicht(s,m,q0)&&Wa.gerade(s,m,q0)?0:K.feld(s,[q0])}if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.45){m.wpT=.22;const w=m.feld?Wa.wegBreit(s,m,m.feld):null;if(!w||!m.wp||hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5||m.feld[K.zelle(...w)]<m.feld[K.zelle(...m.wp)]||(m.wpA=(m.wpA||0)+1)>4){m.wp=w;m.wpA=0}}const w=m.feld?m.wp:null;if(w){const e=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/e;gz=(w[1]-m.z)/e}else if(m.feld===0){gx=dx/d;gz=dz/d}else if(m.feld&&d<2.5){gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
+  if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=d<7&&Wa.sicht(s,m,q0)&&Wa.gerade(s,m,q0)?0:m.fB=K.feld(s,[q0],m.fB)}if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.45){m.wpT=.22;const w=m.feld?Wa.wegBreit(s,m,m.feld):null;if(!w||!m.wp||hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5||m.feld[K.zelle(...w)]<m.feld[K.zelle(...m.wp)]||(m.wpA=(m.wpA||0)+1)>4){m.wp=w;m.wpA=0}}const w=m.feld?m.wp:null;if(w){const e=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/e;gz=(w[1]-m.z)/e}else if(m.feld===0){gx=dx/d;gz=dz/d}else if(m.feld&&d<2.5){gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
   else if(Q.art==='kauf'){m.rast+=dt;if(m.rast>.45){m.rast=0;kaufe(s,m,Q.st);Q.fertig=1;m.ziel=null;m.zT=.3+s.rnd()*.5}}
   else if(Q.art==='mission'&&Q.dr>=0){const A=s.auftrag,q=A?.p[Q.dr];const vb=verb(A,Q.dr,k);if((m.drT=(m.drT||0)+dt)>.5&&q&&vb&&vb!=='leer'){const o=A.p[1-Q.dr],los=A.art!=='kdoppel'||!(q.t>1)&&(o.t>0||!alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<3)&&bots.some(p=>p!==m&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<1.6));if(los){m.drT=0;druecke(s,Q.dr,k);m.zT=Math.min(m.zT,.15)}}}
   else if(Q.art==='bau'){if(m.bau&&(m.bT=(m.bT||0)+dt)>.5){m.bT=0;Wa.baue(s,m.bau.art,m.x,m.z,Q.w);if(--m.bau.n<1)m.bau=null;m.ziel=null;m.zT=0}}

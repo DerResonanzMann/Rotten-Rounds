@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.86.2';
-export const NEU=[{v:'0.86.2',d:'28.12.2026',neu:[],besser:[],fix:[
+export const VERSION='0.87.0';
+export const NEU=[{v:'0.87.0',d:'28.12.2026',neu:[
+ ['Wiederbelebt! Großer Schriftzug, eigener Ton, grünes Aufleuchten und der Name von dem, der dir geholfen hat','Revived! Big banner, its own sound, a green glow and the name of whoever helped you'],
+ ['Mehr Rückmeldung: Herzschlag bei wenig Leben und am Boden, Klicken bei fast leerem Magazin, Hinweis beim letzten Zombie, Wackeln bei zu wenig Punkten, dazu passende Vibration','More feedback: heartbeat when you are low or down, clicks when the magazine runs low, a hint for the last zombie, a shake when you lack points, all with matching vibration'],
+ ['Ab und zu jagen die Zombies den besten Spieler der Runde. Du wirst gewarnt','Now and then the zombies hunt the best player of the round. You get a warning']],
+besser:[['Zombies verteilen sich gleichmäßig auf alle Spieler','Zombies spread evenly across all players'],
+ ['Zombies und Geschosse kommen aus einem festen Vorrat, dazu fällt insgesamt ein Drittel weniger Speichermüll an','Zombies and bullets come from fixed pools, and the game creates a third less memory garbage overall'],
+ ['Die Kamera ist näher dran: Standard sind 65 %, einstellbar von 25 bis 100 %','The camera is closer: 65% is the default, adjustable from 25 to 100%']],fix:[]},
+{v:'0.86.2',d:'28.12.2026',neu:[],besser:[],fix:[
  ['Online: Wer in der Pause war, als das Spiel endete, hing danach ohne Menü fest','Online: if you were in the pause menu when the game ended, you got stuck without any menu']]},
 {v:'0.86.1',d:'28.12.2026',neu:[],besser:[],fix:[
  ['Leistung messen: Das Spiel kann dabei nicht mehr stehen bleiben. Vorher kamen so zu gute Werte heraus','Performance test: the game can no longer stand still during the test, which made the numbers look too good']]},
