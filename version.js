@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.120.0';
-export const NEU=[{v:'0.120.0',d:'28.12.2026',neu:[
+export const VERSION='0.121.0';
+export const NEU=[{v:'0.121.0',d:'28.12.2026',neu:[
+ ['Dash nach vorn beim Laufen: ein kurzer Ruck am Stick reicht, der Finger bleibt liegen. Zur Seite geht es auch','Dash forward while running: a short flick of the stick is enough, keep your finger down. Sideways works too'],
+ ['Meldungen anpassen: Breite und Höhe lassen sich jetzt einzeln einstellen','Customize messages: width and height can now be set separately'],
+ ['Das Fenster beim Anpassen lässt sich ausblenden','The customize window can be hidden']],besser:[
+ ['Ohne Zielen und Schießen läufst du jetzt 30 % schneller, und die Kamera geht dabei etwas zurück','Without aiming or shooting you now run 30% faster, and the camera pulls back a little'],
+ ['Neue Standardplätze für Mission, Erfolg, Ansage und Tipp','New default positions for mission, award, big news and tip']],
+ fix:[['Fahne, Ballon, Umhang und Schal zittern beim Laufen nicht mehr','Flag, balloon, cape and scarf no longer shake while running'],['Beim Anpassen war der Beispieltext vom Tipp leer','The example text of the tip was empty while customizing']]},
+ {v:'0.120.0',d:'28.12.2026',neu:[
  ['Du hast jetzt drei Dashes statt zwei und kannst sie schnell hintereinander benutzen. Sie laden auch etwas schneller nach','You now have three dashes instead of two and can chain them quickly. They also recharge a bit faster'],
  ['Der Dash schiebt Zombies zur Seite und betäubt sie ganz kurz','Dashing pushes zombies aside and stuns them for a moment']],besser:[],fix:[]},
  {v:'0.119.1',d:'28.12.2026',neu:[],besser:[

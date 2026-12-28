@@ -1,8 +1,8 @@
 // Duell: Schaden, Deckung nehmen, Sicht (Fog of War, Taschenlampe), Bots mit Wegfindung. Wer zuletzt steht, holt den Punkt.
-import{E,FELD,SAEULEN,SR}from'./logik.js?v=0dc811aa';
-import*as K from'./karte.js?v=0dc811aa';
-import{lokal,welt,amRand,drin}from'./form.js?v=0dc811aa';
-import*as Wa from'./waffen.js?v=0dc811aa';
+import{E,FELD,SAEULEN,SR}from'./logik.js?v=7706b928';
+import*as K from'./karte.js?v=7706b928';
+import{lokal,welt,amRand,drin}from'./form.js?v=7706b928';
+import*as Wa from'./waffen.js?v=7706b928';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // Schaden je Kugel bei 100 Leben. Jede Waffe braucht rund eine Sekunde Treffer, niemand faellt durch einen einzigen Schuss.
 export const PV={pistole:16,magnum:36,wueste:26,smg:8,uzi:6.5,pdw:7,schrot:9,kurz:7,auto:6,sturm:11,ak:12.5,stakk:11,dmr:28,sniper:72,mg:8,rotor:5.5,tesla:30,rohr:60,flamme:4,reihe:7,kanone:50,keller:9.5,vektor:6,hebel:34,brecher:8,fal:19,bull:9,riegel:10,donner:75,schiene:60,werfer:45},HOECHST={kurz:58,schrot:62,auto:34,brecher:50};
@@ -72,7 +72,7 @@ export function bot(s,m,dt,ich){if(m.unten)return;const D=s.d;m.laut=Math.max(0,
   else{let gx=0,gz=0;const r=e<.7?[z.x,z.z]:richtung(s,m);if(!r||e<.3){if(!los)m.denk=Math.min(m.denk,.12)}else{const x=r[0]-m.x,q=r[1]-m.z,l=hyp(x,q)||1;gx=x/l;gz=q/l}
    // Im offenen Feuergefecht nie stehen bleiben: seitlich pendeln
    if(los&&!(z.i>=0)){if((m.strT=(m.strT||0)-dt)<=0){m.strT=.45+s.rnd()*.8;m.str=s.rnd()<.5?-1:1}const w=Math.atan2(h.x-m.x,h.z-m.z),sx=Math.cos(w)*m.str,sz=-Math.sin(w)*m.str,fern_=d>wunsch+1.5?.6:d<2.4?-.8:0;gx=gx*.45+sx*.9+Math.sin(w)*fern_;gz=gz*.45+sz*.9+Math.cos(w)*fern_;const l=hyp(gx,gz)||1;gx/=l;gz/=l;if(Wa.frei_(s,m.x,m.z,Math.atan2(gx,gz),.9)[0]<.85||Math.abs(m.x+gx)>10.8||Math.abs(m.z+gz)>14.8){m.str=-m.str;gx=-sx;gz=-sz}}
-   const v=los&&!(z.i>=0)?3.5:h?4.4:4.95;m.vx+=(gx*v-m.vx)*Math.min(1,dt*10);m.vz+=(gz*v-m.vz)*Math.min(1,dt*10)}}
+   const v=los&&!(z.i>=0)?3.5:h?4.4:5.5;m.vx+=(gx*v-m.vx)*Math.min(1,dt*10);m.vz+=(gz*v-m.vz)*Math.min(1,dt*10)}}
  if(m.sauer>0){m.sauer-=dt;if(!(m.dk>=0)&&m.dash<=0&&s.rnd()<k*.12){m.dash=4.5-k*1.5;const w=Math.atan2(m.vz,-m.vx);m.spr=.13;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=.2}}if(m.spr>0){m.spr-=dt;if(m.spr<=0){m.vx*=.15;m.vz*=.15}}m.sprung=m.spr>0;
  Wa.koerper(s,m,dt);
  const f=h||m.letzt,soll=f&&(h||m.letzt.t<1.5)?Math.atan2(f.x+(f.vx||0)*.05-m.x,f.z+(f.vz||0)*.05-m.z):hyp(m.vx,m.vz)>.8?Math.atan2(m.vx,m.vz)+Math.sin(s.zeit*1.7+m.x)*.5:m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*(3.6+k*4.4));
