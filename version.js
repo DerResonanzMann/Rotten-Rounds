@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.96.0';
-export const NEU=[{v:'0.96.0',d:'28.12.2026',neu:[
+export const VERSION='0.97.0';
+export const NEU=[{v:'0.97.0',d:'28.12.2026',neu:[
+ ['Deine Figur legt die Waffe beim Zielen und Schießen richtig an der Schulter an und senkt sie danach wieder. Raketenwerfer liegen auf der Schulter, Rotor und Feuerzunge an der Hüfte','Your character shoulders the gun while aiming and firing and lowers it afterwards. Rocket launchers rest on the shoulder, Rotor and Flame Tongue sit at the hip'],
+ ['Im Look geht die Kamera genau auf das, was du gerade aussuchst. Mit zwei Fingern, Mausrad, + und − oder LT und RT kannst du zoomen','In Look the camera moves to exactly what you are choosing. Zoom with two fingers, the mouse wheel, + and − or LT and RT']],
+besser:[['Charakter-Upgrade mit C oder X auf der Tastatur und mit RB am Controller. Geschütz und Mine liegen jetzt auf T und Steuerkreuz unten','Character upgrade with C or X on the keyboard and RB on a controller. Turret and mine are now on T and D-pad down'],
+ ['Waffen sind im Look nach Klasse sortiert, Tarnungen nach Deine, Waffen-Meisterung, Erfolge, Prestige und Kaufen','In Look guns are sorted by class, camos by yours, weapon mastery, achievements, prestige and buy']],
+fix:[['Waffen gehen nicht mehr mitten durch den Körper','Guns no longer stick through the middle of the body']]},
+{v:'0.96.0',d:'28.12.2026',neu:[
  ['Du siehst jetzt am Zombie, womit er getroffen wird: Er brennt, friert ein, steht unter Strom, wird vergoldet, vergiftet und mehr. Das gilt für alle Charakter-Upgrades, Perks und Munitions-Mods','You can now see on the zombie what is hitting it: it burns, freezes, gets electrified, gilded, poisoned and more. This covers all character upgrades, perks and ammo mods'],
  ['Am PC kannst du in den Einstellungen unter Ton das Ausgabegerät wählen, falls du nichts hörst','On PC you can choose the output device under Sound in the settings if you hear nothing']],
 besser:[['Im Look kannst du die Farbe schon beim Anprobieren ändern, bevor du etwas kaufst','In Look you can change colors while trying things on, before buying'],
