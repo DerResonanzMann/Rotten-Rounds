@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.93.0';
-export const NEU=[{v:'0.93.0',d:'28.12.2026',neu:[
+export const VERSION='0.94.0';
+export const NEU=[{v:'0.94.0',d:'28.12.2026',neu:[],besser:[
+ ['Mehr Bilder pro Sekunde: Das Licht am Boden wird je Bild nur noch einmal auf einer kleinen Karte gerechnet, Wände nur noch einmal je Raum, Zombies sind einfacher beleuchtet','More frames per second: floor light is now calculated once per frame on a small map, walls only once per room, and zombies use simpler lighting'],
+ ['Waffen-Tarnungen brauchen deutlich mehr Kills. Die erste gibt es ab 100, Gold ab 12.000, Diamant ab 35.000','Gun camos need far more kills. The first unlocks at 100, gold at 12,000, diamond at 35,000']],fix:[]},
+{v:'0.93.0',d:'28.12.2026',neu:[
  ['Waffen-Tarnungen wie Silber, Gold, Platin und Diamant schaltest du jetzt frei, indem du mit genau dieser Waffe spielst','Gun camos such as silver, gold, platinum and diamond are now unlocked by playing with that exact gun'],
  ['Im Look hat jedes Teil seine eigene Farbreihe mit Namen, auch Skateboard, Leuchtstäbe, Teddy und Co.','In Look every item has its own color row with its name, including skateboard, glow sticks, teddy and more'],
  ['Kleidung mit Muster lässt sich komplett umfärben, zum Beispiel Tarn, Leopard, Galaxie und Lava','Patterned clothes can be fully recolored, for example camo, leopard, galaxy and lava']],
