@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=916f4742';import*as Mo from'./mods.js?v=916f4742';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=916f4742';import*as Pr from'./prof.js?v=916f4742';
-import*as Du from'./duell.js?v=916f4742';import*as Soz from'./sozial.js?v=916f4742';import*as Rang from'./rang.js?v=916f4742';import*as Erf from'./erfolge.js?v=916f4742';import*as Tag from'./tag.js?v=916f4742';import*as Geh from'./geheim.js?v=916f4742';import*as Off from './offline.js?v=916f4742';import*as Kt from'./konto.js?v=916f4742';import*as Led from'./led.js?v=916f4742';
-import*as Pad from'./pad.js?v=916f4742';
-import{VERSION,NEU}from'./version.js?v=916f4742';import*as Me from'./messung.js?v=916f4742';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=ae96d56a';import*as Mo from'./mods.js?v=ae96d56a';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=ae96d56a';import*as Pr from'./prof.js?v=ae96d56a';
+import*as Du from'./duell.js?v=ae96d56a';import*as Soz from'./sozial.js?v=ae96d56a';import*as Rang from'./rang.js?v=ae96d56a';import*as Erf from'./erfolge.js?v=ae96d56a';import*as Tag from'./tag.js?v=ae96d56a';import*as Geh from'./geheim.js?v=ae96d56a';import*as Off from './offline.js?v=ae96d56a';import*as Kt from'./konto.js?v=ae96d56a';import*as Led from'./led.js?v=ae96d56a';import*as Rei from'./reiter.js?v=ae96d56a';
+import*as Pad from'./pad.js?v=ae96d56a';
+import{VERSION,NEU}from'./version.js?v=ae96d56a';import*as Me from'./messung.js?v=ae96d56a';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=916f4742';
-import * as Ton from './ton.js?v=916f4742';
-import * as Netz from './netz.js?v=916f4742';
-import * as Sp from './sprache.js?v=916f4742';
-import * as Wa from './waffen.js?v=916f4742';
-import * as K_ from './karte.js?v=916f4742';
-import * as Ra from './raum.js?v=916f4742';
-import * as Look from './look.js?v=916f4742';
-import * as Mod from './modelle.js?v=916f4742';
-import * as Auf from './auftrag.js?v=916f4742';
+import * as L from './logik.js?v=ae96d56a';
+import * as Ton from './ton.js?v=ae96d56a';
+import * as Netz from './netz.js?v=ae96d56a';
+import * as Sp from './sprache.js?v=ae96d56a';
+import * as Wa from './waffen.js?v=ae96d56a';
+import * as K_ from './karte.js?v=ae96d56a';
+import * as Ra from './raum.js?v=ae96d56a';
+import * as Look from './look.js?v=ae96d56a';
+import * as Mod from './modelle.js?v=ae96d56a';
+import * as Auf from './auftrag.js?v=ae96d56a';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -93,7 +93,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=916f4742')),fetch('figuren/spieler.bin?v=916f4742').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=ae96d56a')),fetch('figuren/spieler.bin?v=ae96d56a').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -559,8 +559,7 @@ function farben(){kartNeu();const f=CLUB[s.club],eng=s.art==='zombie'||s.arena;i
 // Ton pruefen: sagt, ob das Spiel wirklich etwas ausgibt oder ob es am Browser oder an Windows liegt
 $('tontest').onclick=async()=>{const t=$('tontx');t.hidden=false;t.textContent=W('Hör hin …','Listen …');const r=await Ton.testen();t.textContent=!tonAn?W('Der Ton ist hier im Spiel ausgeschaltet.','Sound is turned off in the game.'):r==='zu'?W('Der Browser blockiert den Ton. Klick links neben der Adresse auf das Symbol und erlaube Ton für diese Seite.','The browser is blocking sound. Click the icon left of the address and allow sound for this page.'):r==='datei'?W('Die Töne konnten nicht geladen werden. Lade die Seite neu.','Sounds could not be loaded. Reload the page.'):r==='leise'?W('Die Regler für Musik und Effekte stehen auf 0.','The music and effects sliders are at 0.'):r==='gut'?W('Das Spiel gibt Ton aus. Hörst du nichts? Rechtsklick auf den Tab: Ist er stummgeschaltet? Sonst wähle darunter dein Ausgabegerät.','The game is playing sound. Hear nothing? Right-click the tab: is it muted? Otherwise choose your output device below.'):W('Es kommt kein Signal an. Lade die Seite neu und teste noch einmal.','No signal. Reload the page and test again.')};
 // Jede Eingabe darf den Ton wecken, nicht nur Knoepfe
-$('ausz').hidden=!Ton.kannGeraet();const ausZeig=async()=>{const b=$('ausl');b.hidden=false;b.textContent=W('Erlaube kurz das Mikrofon. Nur so verrät der Browser die Namen deiner Geräte, aufgenommen wird nichts.','Allow the microphone for a moment. Only then does the browser reveal your device names. Nothing is recorded.');let l;try{l=await Ton.geraete()}catch{b.textContent=W('Ohne die Freigabe geht es nicht. Klick links neben der Adresse auf das Symbol und erlaube das Mikrofon.','This needs the permission. Click the icon left of the address and allow the microphone.');return}
- b.textContent='';for(const[id,n]of[['',W('Standard von Windows','System default')],...l]){const k=document.createElement('button');k.textContent=n;k.setAttribute('aria-pressed',id===Ton.geraetId());k.onclick=async()=>{const ok=await Ton.setzGeraet(id);for(const q of b.children)q.setAttribute('aria-pressed',q===k&&ok);if(ok){K('kauf',{laut:1});setTimeout(()=>K('stufe',{laut:.8}),500)}else k.textContent=n+W(' (geht gerade nicht)',' (not available)')};b.append(k)}};$('ausk').onclick=ausZeig;
+
 for(const a of['pointerup','keydown','touchend'])addEventListener(a,()=>Ton.wecken(),{capture:true,passive:true});setInterval(()=>{if(!document.hidden)Ton.wacht()},1000);
 const titelStart=()=>{Ton.vorhoeren(modus==='start');Ton.start();Ton.spiele(wahlTitel[s.club])};
 function sag(id,t,d=4){if(gesagt[id])return;gesagt[id]=1;$('tipp').textContent=t;tippBis=zeit+d*1.5+.8}
@@ -725,7 +724,7 @@ const taster=(i,f)=>$(i).onpointerdown=e=>{e.preventDefault();e.stopPropagation(
 {const k=$('kauf');let q=null,da=0;new MutationObserver(()=>{if(!k.hidden)da=performance.now()}).observe(k,{attributes:true,attributeFilter:['hidden']});k.onpointerdown=e=>{e.preventDefault();e.stopPropagation();q=s.nah?.art==='mis'||performance.now()-da>350?[e.pointerId,e.clientX,e.clientY]:null};k.onpointerup=e=>{e.stopPropagation();if(q&&q[0]===e.pointerId&&Math.hypot(e.clientX-q[1],e.clientY-q[2])<18&&modus==='spiel'){Ton.start();Wa.kaufe(s)}q=null};k.onpointercancel=()=>q=null}
 taster('deckk',()=>{if(!Du.decke(s))K('leer',{laut:.3})});taster('panzer',()=>{if(!Wa.platte(s))K('leer',{laut:.35})});taster('granate',()=>{if(s.art==='zombie'&&!Wa.granate(s))K('leer',{laut:.4})});taster('stell',()=>{if(s.art==='zombie')Wa.stelle(s)});
 try{const r=localStorage.getItem('sr-zruhe'),h=localStorage.getItem('sr-zhilf');if(r!==null)Wa.ZIELEN.ruhe=clamp(+r||0,0,1);if(h!==null)Wa.ZIELEN.hilfe=clamp(h|0,0,3)}catch{}
-const zielOpt=()=>{$('gruhe').value=Math.round(Wa.ZIELEN.ruhe*100);$('gruhew').textContent=Math.round(Wa.ZIELEN.ruhe*100)+' %';for(const b of $('gzhilf').children)b.setAttribute('aria-pressed',+b.dataset.s===Wa.ZIELEN.hilfe)};
+Rei.fest($('optr'),$('optionen').querySelector('.inhalt'),'opt',Kt.da()?'bild':'profil');const zielOpt=()=>{$('gruhe').value=Math.round(Wa.ZIELEN.ruhe*100);$('gruhew').textContent=Math.round(Wa.ZIELEN.ruhe*100)+' %';for(const b of $('gzhilf').children)b.setAttribute('aria-pressed',+b.dataset.s===Wa.ZIELEN.hilfe)};
 $('gruhe').oninput=e=>{Wa.ZIELEN.ruhe=+e.target.value/100;merke('sr-zruhe',Wa.ZIELEN.ruhe);zielOpt()};$('gzhilf').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;Wa.ZIELEN.hilfe=+q;merke('sr-zhilf',q);zielOpt()};
 let zMax_=24;try{zMax_=clamp(+localStorage.getItem('sr-zmax')||24,10,40)}catch{}let EMPF=1;try{EMPF=+localStorage.getItem('sr-empf')||1}catch{}function egoZiel(){s.ziel.ego=1;s.ziel.x=Math.sin(egoW);s.ziel.z=Math.cos(egoW);s.ziel.maus=0;const m=document.pointerLockElement===c;s.ziel.an=Pad.p.an&&!zs?Pad.p.feuer:m?maus.d:!!zs;s.ziel.hilf=!m}
 function egoAn(v){if(ego===v)return;ego=v;if(v){egoW=s?.h?.blick??0;egoP=0}else{document.exitPointerLock?.();if(s?.ziel){s.ziel.x=s.ziel.z=0;s.ziel.an=false}}zielLos();document.body.classList.toggle('ego',v);hz.ego_=0;merke('sr-ego',v?'1':'0')}
@@ -1074,7 +1073,7 @@ let lookTab='koerper',lookW=0,lookNeu='';const LT=()=>W({koerper:'Körper',haar:
 const LSYM={koerper:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 13c1-2 3-2.500 6-2.500s5 .5 6 2.500l-1 3h-2l-.5 5h-5L9 16H7z',haar:'M5 14C4 7 7 3 12 3s8 4 7 11c-1-3-3-5-5-6-2 2-6 2-7 2-1 1-2 2-2 4zM8 13c0 5 2 7 4 7s4-2 4-7',hut:'M5 15a7 7 0 0 1 14 0M3 15h18c-1 3-4 3-9 3s-8 0-9-3z',brille:'M3 10h18M4 10c0 4 1 6 3.500 6S11 14 11 11h2c0 3 1 5 3.500 5s3.500-2 3.500-6',ohr:'M8 16c-3-4-3-13 4-13 6 0 7 7 4 10-2 2-2 3-2 5s-4 4-5 1M10 9c0-3 5-3 5 0',schmuck:'M4 4c0 8 4 11 8 11s8-3 8-11M12 15l3 3-3 3-3-3z',top:'M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z',hose:'M7 3h10l1 18h-4l-2-11-2 11H6z',guertel:'M2 9h20v6H2zM9 7h6v10H9zM12 12h4',hand:'M7 21v-6L4 11l2-1 2 2V4h2v7h1V3h2v8h1V4h2v8h1V7h2v8l-2 6z',schuh:'M3 7v9h18c0-3-2-4-5-5l-4-4-3 2zM3 19h18',ruecken:'M7 8c0-6 10-6 10 0v12H7zM9 14h6v6M4 12h3M17 12h3',waffen:'M2 7h20v4h-8l-1 3H9l-1 6H4l1-9H2z'};
 let lookFi='alle',lookAuf='',BI=null,biL=0;const lookRoll=new Map();
 // Vorschaubilder: ein Bogen je Bereich, wird erst geladen, wenn man den Bereich oeffnet
-const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=916f4742').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=916f4742);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
+const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=ae96d56a').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=ae96d56a);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 function lookMenue(){const a=Look.lies(profil.ou),sp=Sp.lang==='de'?0:1,N=n=>Look.NAMEN[n]?.[sp]||n,T_=LT(),tl=$('ltabs');if(tl.dataset.s!==Sp.lang){tl.dataset.s=Sp.lang;tl.innerHTML=Object.entries(T_).map(([k,v])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${LSYM[k]}"/></svg><span>${v}</span></button>`).join('')}for(const b of tl.children)b.setAttribute('aria-pressed',b.dataset.t===lookTab);
@@ -1307,7 +1306,7 @@ U.lmo.value.set(ZM?Math.round(kx/.1875)*.1875:0,ZM?Math.round(kz/.1875)*.1875-2:
  if(s.evo.laser&&s.rotor!==undefined&&modus==='spiel'&&!tot)rotor=1;else rotor=0;
  zeichneBlitze(dt);TS.ende(aus.teilchen?0:Math.min(180,nsp));TS.los();TP.los();flachLos();sgM.visible=SG.los()>0;
  ab=Math.max(0,ab-dt*.05);const f=fertig.uniforms;f.ab.value=still?0:ab;f.not.value=modus!=='spiel'||s.geist?0:s.unten&&s.art==='zombie'?.42+.45*(1-clamp((s.blut??Wa.BLUT)/Wa.BLUT,0,1))+.12*Math.sin(zeit*7):h.hp===1?.35+.15*Math.sin(zeit*6):0;f.satt.value=1.08;f.zeit_.value=zeit%7;f.gift&&0;
- Led.male(dt,beat,!strobo||wenigB.matches);
+ Led.male(dt,beat,!strobo||wenigB.matches);hilfBild(dt);
  if(modus==='start'&&!$('start').hidden){document.documentElement.style.setProperty('--puls',!strobo?0:beat.toFixed(2));const u=$('teq').children;for(let i=0;i<3;i++)u[i].style.transform=`scaleY(${(.15+.85*[beat,TK.hoch*Math.exp(-(TK.p*2%1)*3),Ton.impuls('l',7)][i]).toFixed(2)})`}
  male(dt);if((modus==='spiel'||modus==='pause')&&!aus.hud){Pr.auf('hud');hud(beat);Pr.zu('hud')}
 }
@@ -1318,7 +1317,11 @@ const xpJetzt=fertig=>{const du=s.art==='duell',zo=s.art==='zombie',sp=du?s.d?.s
 const tb_=m=>{const du=s.art==='duell',zo=s.art==='zombie';return m===s?[s.ek||0,Math.round(du?s.scha||0:zo?s.verd||0:s.ep||0),s.hk||0,s.tode||0,xpEnde||xpJetzt()]:[m.kills||0,Math.round(du?m.scha||0:m.verd||0),m.hk||0,m.tode||0,0]};
 // Wer wen umgehauen und wer wem aufgeholfen hat, ergibt sich aus den Uebergaengen
 // ---------- Rueckmeldungen, die man nicht uebersehen soll: grosser Schriftzug, Ton, Rand und Vibration
-let fbT=0;function fb(gross,klein,farbe='#3ddc6a',ton_='',st=.5,dauer=2.4){const e=$('fb');e.children[0].textContent=gross;e.children[1].textContent=klein||'';e.style.setProperty('--f',farbe);e.hidden=false;e.style.animation='none';void e.offsetWidth;e.style.animation=`fbe ${dauer}s ease-out both`;clearTimeout(fbT);fbT=setTimeout(()=>{e.hidden=true},dauer*1e3);if(ton_)Ton.syn(ton_);if(st)Pad.rumms(st,260)}
+// Solange dir jemand aufhilft: grosser Text mit dem Namen und wie weit es ist
+let hbV=0,hbT=0,hbAn='';function hilfBild(dt){const u=modus==='spiel'&&s.unten&&!s.geist&&s.koop,v=u?s.hilfe||0:0;if(u&&v>hbV+1e-4)hbT=.45;else hbT-=dt;hbV=v;if(!u||hbT<=0||v>=1){if(hbAn){hbAn='';$('fb').hidden=true}return}
+ const l=Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist).map(m=>[Math.hypot(m.x-s.h.x,m.z-s.h.z),m.name.replace(/ \(BOT\)$/,'')]).filter(q=>q[0]<L.HILFNAH+.6).sort((a,b)=>a[0]-b[0]).map(q=>q[1]),n=l.length>1?l.slice(0,-1).join(', ')+W(' und ',' and ')+l.at(-1):l[0]||'',e=$('fb'),t=n?W(n+(l.length>1?' helfen dir auf':' hilft dir auf'),n+(l.length>1?' are reviving you':' is reviving you')):W('Du wirst wiederbelebt','You are being revived');
+ if(!hbAn){clearTimeout(fbT);e.style.setProperty('--f','#59e6ff');e.style.animation='none';e.hidden=false;Ton.syn('gesund');Pad.rumms(.35,180)}if(hbAn!==t){hbAn=t;e.children[0].textContent=t}e.children[1].textContent=W('Halte durch, ','Hang on, ')+Math.round(v*100)+' %'}
+let fbT=0;function fb(gross,klein,farbe='#3ddc6a',ton_='',st=.5,dauer=2.4){hbAn='';const e=$('fb');e.children[0].textContent=gross;e.children[1].textContent=klein||'';e.style.setProperty('--f',farbe);e.hidden=false;e.style.animation='none';void e.offsetWidth;e.style.animation=`fbe ${dauer}s ease-out both`;clearTimeout(fbT);fbT=setTimeout(()=>{e.hidden=true},dauer*1e3);if(ton_)Ton.syn(ton_);if(st)Pad.rumms(st,260)}
 const RM_={};function rueck(dt){if(modus!=='spiel'){return}const h=s.h,ZO=s.art==='zombie',DU=s.art==='duell',tot=s.modus==='tot';
  // Aufhelfen: Ton steigt mit dem Fortschritt, fuer beide
  {let p=-1;if(!DU&&!tot&&s.koop){if(s.unten&&!s.geist){if(L.helfer(s,h)>0)p=s.hilfe||0}else if(!s.unten)for(const k in s.koop.mit){const m=s.koop.mit[k];if(m.unten&&!m.geist&&Math.hypot(m.x-h.x,m.z-h.z)<L.HILFNAH)p=Math.max(p,m.hilfe||0)}}if(p>=0){if((RM_.hT=(RM_.hT||0)-dt)<=0){RM_.hT=.42-.2*p;Ton.syn('hilfe',p)}}else RM_.hT=0}
