@@ -1,7 +1,7 @@
 // PVP auf den grossen Karten: Team Deathmatch, Jeder gegen jeden und Schwarzmarkt (Waffen, Perks und Munitions-Mods kaufen, ohne Stufen).
 // Laeuft auf dem Unterbau der Zombie-Karten (s.art='zombie', s.pv gesetzt), nur ohne Zombies. Jeder rechnet sich selbst, der Gastgeber fuehrt Teams, Punkte und Bots.
-import{E}from'./logik.js?v=bfd9ca1b';
-import*as K from'./karte.js?v=bfd9ca1b';import*as Wa from'./waffen.js?v=bfd9ca1b';import*as Du from'./duell.js?v=bfd9ca1b';import*as Mo from'./mods.js?v=bfd9ca1b';
+import{E}from'./logik.js?v=73813683';
+import*as K from'./karte.js?v=73813683';import*as Wa from'./waffen.js?v=73813683';import*as Du from'./duell.js?v=73813683';import*as Mo from'./mods.js?v=73813683';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 export const MODI=['tdm','ffa','markt'],GROESSE=[2,4,8,12,16,24],MENSCHEN=8,ZEIT=600,TOTT=3.5;
 export const zielVon=(m,g)=>m==='ffa'?clamp(10+g,12,30):clamp(Math.round((g*3.6+8)/5)*5,15,100);
@@ -125,7 +125,7 @@ export function bot(s,m,dt,ich){const D=s.d;if(!teams(s)||D.tm[ich]!==undefined)
   const q=m.ziel;if(!m.feld&&(m.fT-=dt)<=0)m.feld=m.fB=K.feld(s,[q],m.fB);if(m.feld){if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5){m.wpT=.25;m.wp=Wa.wegBreit(s,m,m.feld)}const st_=m.steht;m.steht=0;const w=st_?null:m.wp||(hyp(q.x-m.x,q.z-m.z)<3?[q.x,q.z]:null);if(st_){/* Posten halten, mit kleinen Schritten */const u=s.zeit*.9+m.st0*20;if(Math.sin(u)>.55){gx=Math.cos(u*3)*.4;gz=Math.sin(u*2.3)*.4}m.ax=1e3;m.hT=0}else if(w){const l=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/l;gz=(w[1]-m.z)/l}else m.denk=Math.min(m.denk,.2)}}
  // Haengt er fest, neu planen
  if(hyp(m.x-(m.ax??1e3),m.z-(m.az??1e3))<.3){if((m.hT=(m.hT||0)+dt)>1.1){m.hT=0;m.ziel=null;m.denk=0;m.seitT=.4;const w=s.rnd()*TAU;m.sX=Math.sin(w);m.sZ=Math.cos(w)}}else{m.hT=0;m.ax=m.x;m.az=m.z}if(m.seitT>0){m.seitT-=dt;gx=m.sX;gz=m.sZ}
- const v=(h&&!(m.fluc>0)?3.7:m.rolle==='flanke'?4.6:4.4)*(m.perk.mate?1.1:1)*(A.lahm||1)*(m.pvL>s.zeit?.45:1);if(m.spr>0){if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}}else{m.vx+=(gx*v-m.vx)*Math.min(1,dt*9);m.vz+=(gz*v-m.vz)*Math.min(1,dt*9);if(m.sauer>1.2&&m.dash<=0&&s.rnd()<k*.2){m.dash=5-k*2;const w=Math.atan2(m.vx,m.vz);m.spr=.13;m.vx=Math.sin(w)*21;m.vz=Math.cos(w)*21;m.schutz=Math.max(m.schutz,.18)}}m.sprung=m.spr>0;
+ const v=(h&&!(m.fluc>0)?3.7:m.rolle==='flanke'?5.2:h?4.4:4.95)*(m.perk.mate?1.1:1)*(A.lahm||1)*(m.pvL>s.zeit?.45:1);if(m.spr>0){if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}}else{m.vx+=(gx*v-m.vx)*Math.min(1,dt*9);m.vz+=(gz*v-m.vz)*Math.min(1,dt*9);if(m.sauer>1.2&&m.dash<=0&&s.rnd()<k*.2){m.dash=5-k*2;const w=Math.atan2(m.vx,m.vz);m.spr=.13;m.vx=Math.sin(w)*21;m.vz=Math.cos(w)*21;m.schutz=Math.max(m.schutz,.18)}}m.sprung=m.spr>0;
  {const n=Math.max(1,Math.ceil(hyp(m.vx,m.vz)*dt/.2));for(let i=0;i<n;i++)Wa.koerper(s,m,dt/n)}Wa.haltDrin(s,m);
  const f=h||(m.letzt&&m.letzt.t<2?m.letzt:null),soll=f?Math.atan2(f.x+(f.vx||0)*.06-m.x,f.z+(f.vz||0)*.06-m.z):m.halt>0&&!m.route?.length&&m.schauW!==undefined&&hyp(m.ziel?.x-m.x,m.ziel?.z-m.z)<1.6?m.schauW+Math.sin(s.zeit*1.1+m.st0*9)*.35:hyp(m.vx,m.vz)>.8?Math.atan2(m.vx,m.vz)+Math.sin(s.zeit*1.4+m.st0*9)*.6:m.blick;m.blick+=dreh(soll,m.blick)*Math.min(1,dt*(3.4+k*4.5));
  if(m.mag<1&&m.lad<=0)m.lad=A.lade*(m.perk.mate?.5:1);else if(!h&&m.mag<Wa.magGr(m.w)*.5&&m.lad<=0&&!m.letzt)m.lad=A.lade*(m.perk.mate?.5:1);if(m.lad>0||!h||!ok)return;

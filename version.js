@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.117.0';
-export const NEU=[{v:'0.117.0',d:'28.12.2026',neu:[
+export const VERSION='0.118.0';
+export const NEU=[{v:'0.118.0',d:'28.12.2026',neu:[
+ ['Wer nicht zielt und nicht schießt, läuft 15 % schneller. Das gilt auch für Bots','You run 15% faster when you are not aiming or shooting. Bots do too']],besser:[
+ ['Dash durch Umlenken am Stick: Du musst jetzt deutlich schneller reißen. Ein normaler schneller Richtungswechsel löst keinen Dash mehr aus','Dash by flicking the stick: you now need a much faster flick. A normal quick turn no longer triggers a dash']],fix:[]},
+ {v:'0.117.0',d:'28.12.2026',neu:[
  ['Anpassen: Auch Missionen, Erfolge und Freischaltungen, große Ansagen und Tipps lassen sich verschieben und in der Größe ändern','Customize: missions, achievements and unlocks, big messages and tips can now be moved and resized too'],
  ['Das Fenster beim Anpassen kannst du oben anfassen und wegschieben','You can grab the customize window at the top and move it away']],besser:[
  ['Neue Standard-Anordnung am Handy, im Hoch- und Querformat gleich aufgebaut: Fähigkeit, Dash, Granate und Geschütz sitzen als Gruppe neben deiner Anzeige','New default phone layout, built the same way in portrait and landscape: ability, dash, grenade and turret sit together next to your status display'],
