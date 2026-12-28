@@ -1,14 +1,18 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=dc97c688';
-import*as K from'./karte.js?v=dc97c688';
-import*as Wa from'./waffen.js?v=dc97c688';
-import*as Mo from'./mods.js?v=dc97c688';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=dc97c688';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=fa88f42b';
+import*as K from'./karte.js?v=fa88f42b';
+import*as Wa from'./waffen.js?v=fa88f42b';
+import*as Mo from'./mods.js?v=fa88f42b';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=fa88f42b';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
-export function neu(m,s){Object.assign(m,{geld:500,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:1,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
+// Jeder Bot hat einen eigenen Geschmack: Lieblingswaffen, Reihenfolge der Extras, Geduld beim Sparen
+const ART=[{l:['sturm','mg'],p:['doppel','tonic','mate','wind']},{l:['schrot'],p:['tonic','mate','wind','doppel']},{l:['mp'],p:['mate','doppel','wind','tonic']},{l:['sniper','sturm'],p:['wind','mate','tonic','doppel']},{l:['spezial','mg'],p:['tonic','wind','doppel','mate']}];
+function charakter(m,s){const weg=Object.values(s.bots||{}).map(b=>b.kart),frei=ART.map((_,i)=>i).filter(i=>!weg.includes(i)),l=frei.length?frei:ART.map((_,i)=>i);m.kart=l[Math.floor(s.rnd()*l.length)];m.geduld=.35+s.rnd()*.65;m.zock=s.rnd();m.modL=[...Mo.BASIS].sort(()=>s.rnd()-.5);m.launeW={};m.stuerze=0}
+const laune=(s,m,k)=>m.launeW[k]??=s.rnd()*2-1;
+export function neu(m,s){if(m.kart===undefined)charakter(m,s);Object.assign(m,{kT:s.zeit+3+s.rnd()*12,wunsch:null,geld:500,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:1,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
 export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.verd=(m.verd||0)+v};
 const sag=(s,m,k)=>{if(m.sagT>0)return;m.sagT=9+s.rnd()*12;E(s,'botSagt',{x:m.x,z:m.z,k})};
 const tempoLade=m=>m.perk.mate?.5:1;
@@ -18,21 +22,29 @@ export const REGEL={tuer:0};
 function darfTuer(s,m,i){if(REGEL.tuer===2)return false;if(!REGEL.tuer)return true;if((s.tuerJa?.[i]||0)>s.zeit)return true;if(!s.frage&&(s.tuerNein?.[i]||0)<s.zeit&&(s.frageT||0)<s.zeit){s.frage={i,name:m.name,bis:s.zeit+14};E(s,'botFragt',{x:m.x,z:m.z,i,name:m.name})}return false}
 export function antwort(s,ja){const f=s.frage;if(!f)return;s.frage=null;s.frageT=s.zeit+(ja?3:20);if(ja)(s.tuerJa??={})[f.i]=s.zeit+60;else(s.tuerNein??={})[f.i]=s.zeit+100}
 // Was lohnt sich als Naechstes? Liefert Station oder Tuer, die bezahlbar und erreichbar ist
-function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.runde,rest=m.l.reduce((a,w)=>a+(w.id==='pistole'?0:w.res),0),dazu=(q,g)=>{const p={x:q.x,z:q.z};l.push([g-hyp(p.x-m.x,p.z-m.z)*.06,q])};
+// Was braucht dieser Bot gerade am meisten? Er schaut auf Munition, Leben, Stuerze, Waffe und seinen Geschmack. Ist das Beste noch zu teuer, spart er darauf.
+function einkauf(s,m){const Z=s.z,l=[],beste=Math.max(...m.l.map(wert)),r=Z.runde,rest=m.l.reduce((a,w)=>a+(w.id==='pistole'?0:w.res),0),C=ART[m.kart]||ART[0],andere=Object.values(s.bots||{}).filter(b=>b!==m&&b.l),
+  knapp=m.l.length>1&&rest<Wa.WAFFE[m.l[1].id].res*.2||m.l.length<2&&r>2;if(s.zeit<m.kT&&!knapp)return null;
+  const dazu=(q,g,preis=0)=>{const k=q.art+(q.id||'');if(andere.some(b=>b.ziel?.art==='kauf'&&b.ziel.st.id===q.id&&b.ziel.st.art===q.art))g-=5;l.push([g+laune(s,m,k)*1.1-hyp(q.x-m.x,q.z-m.z)*.06,q,preis])};
  // Strom ist Sache der Menschen. Erst wenn laenger niemand hingeht, machen es die Bots
  if(!Z.strom){const q=Wa.STATION.find(q=>q.art==='strom');if(Z.da.has(q.r)){Z.stT??=s.zeit;if(Z.runde>=4&&s.zeit-Z.stT>120)dazu(q,7)}}
  for(const q of Wa.STATION){if(!Z.da.has(q.r)||q.e&&!Z.strom||!Wa.da_(s,q))continue;
-  if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da){const p=Wa.muniP(q.id,da.up);if(m.geld>=p&&da.res<Wa.WAFFE[q.id].res*.2)dazu(q,8)}else if(m.geld>=Wa.WAFFE[q.id].preis&&(STUFE[q.id]>beste||m.l.length<2||rest<20&&STUFE[q.id]>=2))dazu(q,5+(STUFE[q.id]-beste)*.8)}
-  if(q.art==='perk'&&!m.perk[q.id]&&q.id!=='tasche'&&m.geld>=Wa.PERK[q.id].preis)dazu(q,q.id==='tonic'?6.5:5);
-  if(q.art==='verst'&&m.w.id!=='pistole'&&(m.w.up<5&&m.geld>=Mo.vPreis(m.w)+400||(m.w.mods.length<2&&m.geld>=Mo.MPREIS+400)))dazu(q,7);if(q.art==='platte'&&m.pz+m.plI<3&&m.geld>=1200&&r>2)dazu(q,4.5);
-  if(q.art==='turm'&&!m.bau&&r>3&&s.turm.length<1&&m.geld>=Wa.PREIS.turm+900)dazu(q,6.6);if(q.art==='minen'&&!m.bau&&r>3&&s.minen.length<3&&m.geld>=Wa.PREIS.minen+900)dazu(q,6);
-  if(q.art==='kiste'&&!s.kiste&&!(s.z.kd>0)&&m.geld>=Wa.PREIS.kiste+400&&beste<6)dazu(q,3.6)}
- K.TUER.forEach((t,i)=>{if(K.offen(s,i)||t.e&&!Z.strom||!Z.da.has(t.a)&&!Z.da.has(t.b))return;if(m.geld>=t.preis+(beste>2?0:900)&&r>1&&Z.da.size<3+r*.9&&darfTuer(s,m,i))dazu({art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis},(s.tuerJa?.[i]||0)>s.zeit?12:3.2+m.fleiss*1.5)});
- l.sort((a,b)=>b[0]-a[0]);return l[0]&&l[0][0]>1?l[0][1]:null}
+  if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id),W=Wa.WAFFE[q.id];if(da){if(da.res<W.res*.28)dazu(q,(m.w===da||wert(da)>=beste?5:2.5)+(1-da.res/W.res)*3.5,Wa.muniP(q.id,da.up))}
+   else if(STUFE[q.id]>beste-.5||m.l.length<2||rest<20&&STUFE[q.id]>=2)dazu(q,4+(STUFE[q.id]-Math.min(beste,8))*.7+(C.l.includes(W.typ)?1.8:0)-(m.l.length<2&&W.preis>1600?2:0)-andere.filter(b=>b.l.some(w=>w.id===q.id)).length*1.4,W.preis)}
+  if(q.art==='perk'&&!m.perk[q.id]&&q.id!=='tasche'){const n=C.p.indexOf(q.id);dazu(q,6.5-n*.7+(m.stuerze&&(q.id==='tonic'||q.id==='wind')?1.2*Math.min(2,m.stuerze):0)+(q.id==='tonic'&&m.hp<m.max*.5?.8:0)-(beste<2?2:0),Wa.PERK[q.id].preis)}
+  if(q.art==='verst'&&m.w.id!=='pistole'){if(m.w.up<5)dazu(q,6.4-m.w.up*.4+Math.min(1.8,(r-4)*.35),Mo.vPreis(m.w)+300);if(m.w.mods.length<2)dazu(q,4.4+m.w.up*.5,Mo.MPREIS+300)}
+  if(q.art==='platte'&&m.pz+m.plI<3&&r>2)dazu(q,4+(m.stuerze?1:0)+(m.hp<m.max*.5?.8:0)-(m.pz+m.plI)*.5-(m.plR===r?1.6:0),Math.max(1200,Wa.PREIS.platte));
+  if(q.art==='turm'&&!m.bau&&r>3&&s.turm.length<1)dazu(q,3.6+m.fleiss*3,Wa.PREIS.turm+900);if(q.art==='minen'&&!m.bau&&r>3&&s.minen.length<3)dazu(q,3.2+m.fleiss*2.6,Wa.PREIS.minen+900);
+  if(q.art==='kiste'&&!s.kiste&&!(s.z.kd>0)&&beste<6)dazu(q,2.4+m.zock*3.2,Wa.PREIS.kiste+300)}
+ K.TUER.forEach((t,i)=>{if(K.offen(s,i)||t.e&&!Z.strom||!Z.da.has(t.a)&&!Z.da.has(t.b))return;if(r>1&&Z.da.size<3+r*.9&&darfTuer(s,m,i))dazu({art:'tuer',id:'t'+i,i,x:t.x,z:t.z,preis:t.preis},(s.tuerJa?.[i]||0)>s.zeit?12:3.2+m.fleiss*2.2,t.preis+(beste>2?0:900))});
+ l.sort((a,b)=>b[0]-a[0]);const kann=l.find(q=>m.geld>=q[2]&&q[0]>1),traum=l[0];m.wunsch=traum?.[1].art+(traum?.[1].id||'');
+ // Sparen: nur wenn das Ziel in Reichweite liegt und deutlich besser ist. Sonst nimmt er, was jetzt hilft.
+ if(traum&&kann&&traum!==kann&&!knapp&&m.geld>=traum[2]*(1-m.geduld*.55)&&traum[0]-kann[0]>1.4-m.geduld&&kann[1].art!=='tuer'){m.kT=s.zeit+4+s.rnd()*6;return null}
+ if(!kann)m.kT=s.zeit+2+s.rnd()*3;return kann?kann[1]:null}
 function kaufe(s,m,q){const nimm=id=>{const w=Wa.neueWaffe(id);if(m.l.length<3)m.l.push(w);else{let b=1;for(let i=1;i<m.l.length;i++)if(wert(m.l[i])<wert(m.l[b]))b=i;m.l[b]=w;if(m.wi_===b)m.wi_=0;m.w=m.l[m.wi_]}wechsel(m,m.l.indexOf(w));m.w=w;m.mag=w.mag;m.wi_=m.l.indexOf(w)};
  const p=q.art==='tuer'?q.preis:q.art==='waffe'?(m.l.some(w=>w.id===q.id)?Wa.muniP(q.id,m.l.find(w=>w.id===q.id).up):Wa.WAFFE[q.id].preis):q.art==='perk'?Wa.PERK[q.id].preis:q.art==='verst'?0:q.art==='platte'?Wa.PREIS.platte:q.art==='kiste'?Wa.PREIS.kiste:q.art==='turm'?Wa.PREIS.turm:q.art==='minen'?Wa.PREIS.minen:0;if(q.art==='kiste'&&(!Wa.da_(s,q)||s.z.kd>0))return;if(m.geld<p||q.art==='tuer'&&REGEL.tuer&&!((s.tuerJa?.[q.i]||0)>s.zeit&&REGEL.tuer===1))return;m.geld-=p;
- if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte')m.plI++;if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=Mo.MK.filter(k=>!w.mods.includes(k));w.mods.push(l[Math.floor(s.rnd()*l.length)])}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const ted=!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt,l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));Wa.kisteBenutzt(s);if(ted){m.geld+=p;E(s,'teddy',{x:q.x,z:q.z})}else nimm(l[Math.floor(s.rnd()*l.length)])}
- E(s,'botKauft',{x:q.x,z:q.z,art_:q.art})}
+ if(q.art==='tuer')Wa.oeffne(s,q.i);if(q.art==='turm')m.bau={art:'turm',n:1};if(q.art==='minen')m.bau={art:'mine',n:3};if(q.art==='strom')Wa.stromAn(s);if(q.art==='waffe'){const da=m.l.find(w=>w.id===q.id);if(da)da.res=Wa.WAFFE[q.id].res;else nimm(q.id)}if(q.art==='perk'){m.perk[q.id]=1;if(q.id==='tonic'){m.max+=3;m.hp=m.max}}if(q.art==='platte'){m.plI++;m.plR=s.z.runde}if(q.art==='verst'){const p=Mo.vPreis(m.w),w=m.w;if(w.mods.length<2&&m.geld>=Mo.MPREIS&&(w.up>w.mods.length||w.up>=5||m.geld<p)){m.geld-=Mo.MPREIS;const l=m.modL.filter(k=>Mo.danach(w.mods,k)),x=s.rnd()<.6&&l.find(k=>w.mods.some(q=>Mo.fusion(q,k)))||l[0];w.mods=Mo.danach(w.mods,x).mods}else if(w.up<5&&m.geld>=p){m.geld-=p;w.up++;Wa.vorrat(w);m.mag=Wa.magGr(w)}}if(q.art==='kiste'){const ted=!(s.macht?.verkauf>0)&&s.z.ku+1>=s.z.kt,l=Wa.WL.filter(k=>k!=='pistole'&&!m.l.some(w=>w.id===k));Wa.kisteBenutzt(s);if(ted){m.geld+=p;E(s,'teddy',{x:q.x,z:q.z})}else nimm(l[Math.floor(s.rnd()*l.length)])}
+ m.launeW={};m.kT=s.zeit+(5+s.rnd()*16)/(1+m.geld/9000);E(s,'botKauft',{was:q.id||'',k:m.name,x:q.x,z:q.z,art_:q.art})}
 const A_mis=s=>s.auftrag?.art==='zboeller';
 function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);Wa.drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
 function erholt(s,m,dt,alle){const nh=alle.filter(q=>q!==m&&!q.unten&&!q.geist&&hyp(q.x-m.x,q.z-m.z)<1.9).length,nah=nh>0,ZO=s.art==='zombie';m.hilfe=clamp(m.hilfe+(nah?dt*(1+.6*(nh-1))/6:-dt*.15),0,1);m.vx=m.vz=0;
@@ -89,7 +101,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
   if(d>da){if(ZO){if(!m.feld&&(m.fT-=dt)<=0){m.fT=.25;m.feld=d<7&&Wa.sicht(s,m,q0)&&Wa.gerade(s,m,q0)?0:m.fB=K.feld(s,[q0],m.fB)}if((m.wpT=(m.wpT||0)-dt)<=0||m.wp&&hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.45){m.wpT=.22;const w=m.feld?Wa.wegBreit(s,m,m.feld):null;if(!w||!m.wp||hyp(m.wp[0]-m.x,m.wp[1]-m.z)<.5||m.feld[K.zelle(...w)]<m.feld[K.zelle(...m.wp)]||(m.wpA=(m.wpA||0)+1)>4){m.wp=w;m.wpA=0}}const w=m.feld?m.wp:null;if(w){const e=hyp(w[0]-m.x,w[1]-m.z)||1;gx=(w[0]-m.x)/e;gz=(w[1]-m.z)/e}else if(m.feld===0){gx=dx/d;gz=dz/d}else if(m.feld&&d<2.5){gx=dx/d;gz=dz/d}}else{gx=dx/d;gz=dz/d}}
   else if(Q.art==='kauf'){m.rast+=dt;if(m.rast>.45){m.rast=0;kaufe(s,m,Q.st);Q.fertig=1;m.ziel=null;m.zT=.3+s.rnd()*.5}}
   else if(Q.art==='mission'&&Q.dr>=0){const A=s.auftrag,q=A?.p[Q.dr];const vb=verb(A,Q.dr,k);if((m.drT=(m.drT||0)+dt)>.5&&q&&vb&&vb!=='leer'){const o=A.p[1-Q.dr],los=A.art!=='kdoppel'||!(q.t>1)&&(o.t>0||!alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<3)&&bots.some(p=>p!==m&&!p.unten&&hyp(p.x-o.x,p.z-o.z)<1.6));if(los){m.drT=0;druecke(s,Q.dr,k);m.zT=Math.min(m.zT,.15)}}}
-  else if(Q.art==='bau'){if(m.bau&&(m.bT=(m.bT||0)+dt)>.5){m.bT=0;Wa.baue(s,m.bau.art,m.x,m.z,Q.w);if(--m.bau.n<1)m.bau=null;m.ziel=null;m.zT=0}}
+  else if(Q.art==='bau'){if(m.bau&&(m.bT=(m.bT||0)+dt)>.5){m.bT=0;Wa.baue(s,m.bau.art,m.x,m.z,Q.w,m);if(--m.bau.n<1)m.bau=null;m.ziel=null;m.zT=0}}
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}
   else if(Q.art==='ecke'){// nicht herumstehen wie eine Statue: umsehen, kleine Schritte
    if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4}gx=m.tx||0;gz=m.tz||0}}

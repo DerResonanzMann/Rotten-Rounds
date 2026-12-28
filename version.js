@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.88.0';
-export const NEU=[{v:'0.88.0',d:'28.12.2026',neu:[
+export const VERSION='0.89.0';
+export const NEU=[{v:'0.89.0',d:'28.12.2026',neu:[
+ ['Drei neue Munitions-Mods: Schallwelle, Schwarzes Loch und Blutdurst','Three new ammo mods: Shockwave, Black Hole and Bloodlust'],
+ ['Mod-Fusionen: Bestimmte Paare verschmelzen in einer Waffe zu einer neuen Mod mit beiden Wirkungen und einem Extra. Acht gibt es. Danach passt noch eine weitere Mod dazu','Mod fusions: certain pairs in one gun fuse into a new mod with both effects plus an extra. There are eight. After that, one more mod still fits'],
+ ['Verstärkte Waffen haben für jede der fünf Stufen einen eigenen Schusston, eigene Geschosse und eigene Spuren. Die Farben: Grün, Blau, Lila, Gold, Rot','Upgraded guns have their own shot sound, bullets and trails for each of the five levels. The colors: green, blue, purple, gold, red'],
+ ['Regler für Bewegungsunschärfe, Standard 15 %. Wirkt ab der Grafikstufe Mittel','Motion blur slider, 15% by default. Works from the Medium graphics level up']],
+besser:[['Bots entscheiden selbst: Jeder hat Lieblingswaffen, spart auf etwas und kauft, was er gerade am meisten braucht','Bots decide for themselves: each has favorite guns, saves up and buys what it needs most right now'],
+ ['Missionen starten erst, wenn der Strom an ist, höchstens eine pro Runde und nicht in jeder Runde','Missions only start once the power is on, one per round at most and not every round'],
+ ['Kamera-Abstand: Standard 75 %, einstellbar von 50 bis 100 %','Camera distance: 75% by default, adjustable from 50 to 100%']],fix:[
+ ['Erfolge zählen nur noch, was du selbst gemacht hast. Granaten, Geschütze und Minen von Bots zählen nicht mehr für dich','Achievements only count what you did yourself. Grenades, turrets and mines from bots no longer count for you'],
+ ['Beim Wechsel der Grafikstufe sprang die Auflösung auf Werte wie 28 %','Switching the graphics level could set the resolution to values like 28%']]},
+{v:'0.88.0',d:'28.12.2026',neu:[
  ['Die Fundkiste steht in jeder Runde woanders. Nach einigen Benutzungen kommt der Teddy: Du bekommst deine Punkte zurück, die Kiste hebt ab und landet an einem neuen Platz','The Lost & Found box starts somewhere new every game. After a few uses the teddy shows up: you get your points back, the box takes off and lands in a new spot'],
  ['Eigene Töne für die Fundkiste: Melodie beim Öffnen, Lachen vom Teddy, Abheben und Landen','New sounds for the box: a melody when it opens, the teddy laughing, take-off and landing']],besser:[],fix:[
  ['In der Pause standen oben 10 FPS, obwohl das Spiel nur gespart hat. Jetzt steht dort Pause oder Menü','While paused the display showed 10 FPS although the game was only saving power. It now says paused or menu']]},
