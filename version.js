@@ -1,6 +1,14 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.94.0';
-export const NEU=[{v:'0.94.0',d:'28.12.2026',neu:[],besser:[
+export const VERSION='0.95.0';
+export const NEU=[{v:'0.95.0',d:'28.12.2026',neu:[
+ ['Die Tanzflächen wechseln im Takt ihre Farben, sobald der Strom an ist','The dance floors change color to the beat once the power is on'],
+ ['Ab und zu steigt ein Zombie auf die Tanzfläche und tanzt, zwei andere schauen zu und werfen Geld. Kommst du zu nah oder schießt, ist die Party vorbei','Now and then a zombie gets on the dance floor and dances while two others watch and throw money. Get too close or shoot and the party is over'],
+ ['Neuer Regler für die Schärfe in den Grafik-Einstellungen, von 0 bis 200 Prozent. 100 Prozent ist so scharf wie bisher','New sharpness slider in the graphics settings, from 0 to 200 percent. 100 percent is as sharp as before']],
+besser:[['Upgrades leveln jetzt vor allem durch das Teil selbst: Feueraura zum Beispiel durch Kills in der Aura, Munition durch ihre eigenen Kills. Runden, Missionen und Bosse geben nur noch etwa ein Zehntel dazu','Upgrades now level mainly through the item itself: Fire Aura for example through kills in the aura, ammo through its own kills. Rounds, missions and bosses only add about a tenth'],
+ ['Höhere Standard-Auflösung auf Handys: auf Gut 70 statt 55 Prozent','Higher default resolution on phones: 70 instead of 55 percent on Good']],
+fix:[['Frische Blutlachen sahen grau und rosa aus und spiegeln jetzt dunkelrot','Fresh blood puddles looked gray and pink and now reflect dark red'],
+ ['Messer-Verbesserungen wie Blutspur und Anlauf wirkten bei Mitspielern nicht','Knife upgrades such as Blood Trail and Run-Up did not work for players who joined']]},
+{v:'0.94.0',d:'28.12.2026',neu:[],besser:[
  ['Mehr Bilder pro Sekunde: Das Licht am Boden wird je Bild nur noch einmal auf einer kleinen Karte gerechnet, Wände nur noch einmal je Raum, Zombies sind einfacher beleuchtet','More frames per second: floor light is now calculated once per frame on a small map, walls only once per room, and zombies use simpler lighting'],
  ['Waffen-Tarnungen brauchen deutlich mehr Kills. Die erste gibt es ab 100, Gold ab 12.000, Diamant ab 35.000','Gun camos need far more kills. The first unlocks at 100, gold at 12,000, diamond at 35,000']],fix:[]},
 {v:'0.93.0',d:'28.12.2026',neu:[
@@ -182,7 +190,7 @@ besser:[],fix:[['Warnkreise am Boden sind jetzt zu sehen: Du erkennst, wo ein Bo
 {v:'0.73.0',d:'27.12.2026',neu:[
  ['Jeden Tag drei Aufgaben mit Marken und Erfahrung, dazu ein Bonus für alle drei. Er wächst, wenn du mehrere Tage in Folge alles schaffst. Zu finden unter Erfolge','Three daily tasks with tokens and XP, plus a bonus for all three that grows with your streak. Find them under Achievements'],
  ['Die Tour geht jetzt auch online: gemeinsam durch alle vier Clubs, ohne Pause dazwischen','The Tour now works online: play through all four clubs together without a break'],
- ['Übungsrunde unter „Spielen“: Laufen, Schießen, Türen, Strom, Perks und Overdrive Schritt für Schritt','Training under “Play”: moving, shooting, doors, power, perks and Overdrive step by step']],
+ ['Übungsrunde unter „Spielen“: Laufen,Schießen, Türen, Strom, Perks und Overdrive Schritt für Schritt','Training under “Play”: moving, shooting, doors, power, perks and Overdrive step by step']],
 besser:[],fix:[]},
 {v:'0.72.0',d:'27.12.2026',neu:[
  ['215 Erfolge mit 865 Stufen: für jede Waffe, jeden Boss, jede Karte, jede Mission, jedes Power-up und jede Fähigkeit','215 achievements with 865 tiers: for every gun, boss, map, mission, power-up and ability'],
@@ -333,7 +341,7 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  besser:[['Wer vorzeitig aufhört, behält Marken, Kills und Erfahrung aus der Runde','If you leave early you keep the tokens, kills and XP from that run'],['Freunde lassen sich direkt aus der Lobby einladen','Invite friends straight from the lobby']],fix:[]},
 
 {v:'0.4.0',d:'27.12.2026',
- neu:[['Duell: Deckung nehmen. Geduckt schützt dich das Stück vor dir, zum Schießen schaust du drüber','Duel: take cover. Ducked, the piece in front protects you, aim to shoot over it'],['Neue Duell-Karte „Der Keller“: enge Gänge, viele Räume, Gegner siehst du nur im Licht deiner Taschenlampe','New duel map “The Basement”: tight corridors, many rooms, you only see enemies in your flashlight beam'],['Fog of War als Option im Duell','Fog of War as a duel option'],['Deckung und Keller werden jede Runde neu ausgewürfelt','Cover and basement are rearranged every round'],['„Spielen“ öffnet die Lobby: Modus, Karte, Bots und Freunde an einem Ort','“Play” opens the lobby: mode, map, bots and friends in one place']],
+ neu:[['Duell: Deckung nehmen. Geduckt schützt dich das Stück vor dir, zumSchießen schaust du drüber','Duel: take cover. Ducked, the piece in front protects you, aim to shoot over it'],['Neue Duell-Karte „Der Keller“: enge Gänge, viele Räume, Gegner siehst du nur im Licht deiner Taschenlampe','New duel map “The Basement”: tight corridors, many rooms, you only see enemies in your flashlight beam'],['Fog of War als Option im Duell','Fog of War as a duel option'],['Deckung und Keller werden jede Runde neu ausgewürfelt','Cover and basement are rearranged every round'],['„Spielen“ öffnet die Lobby: Modus, Karte, Bots und Freunde an einem Ort','“Play” opens the lobby: mode, map, bots and friends in one place']],
  besser:[['Treffer im Duell: roter Rand, Pfeil zum Schützen, Blut, Ton und Schadenszahlen','Duel hits: red edge, arrow to the shooter, blood, sound and damage numbers'],['Du siehst, wer dich erwischt hat, womit und mit wie viel Restleben','You see who got you, with what and how much health they have left'],['Bots im Duell gehen in Deckung, tauchen auf und kommen von der Seite','Duel bots take cover, peek and flank']],
  fix:[['Schaden im Duell ist jetzt gleichmäßig: Jede Waffe braucht zwei oder mehr Treffer','Duel damage is now consistent: every gun needs two hits or more']]},
 {v:'0.3.1',d:'27.12.2026',neu:[],besser:[['Läuft flüssiger: Mitspieler kosten deutlich weniger Rechenzeit, die Auflösung passt sich von selbst an','Runs smoother: teammates cost far less, resolution adapts by itself'],['Waffen liegen vor dem Umriss, Tarnungen sind besser zu sehen','Guns are drawn in front of the outline, camos are easier to see'],['Schräge Kamera ist jetzt Standard und steht etwas höher','The angled camera is now the default and sits a little higher']],fix:[['FPS-Anzeige verdeckt nicht mehr die Runde','The FPS display no longer covers the round']]},

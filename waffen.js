@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=3d155474';
-import{lokal,welt}from'./form.js?v=3d155474';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=3d155474';
-import*as K from'./karte.js?v=3d155474';
-import*as Geh from'./geheim.js?v=3d155474';import*as Auf from'./auftrag.js?v=3d155474';
-import*as Bots from'./bots.js?v=3d155474';
-import*as Mo from'./mods.js?v=3d155474';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=3d155474';
+import*as Pr from'./prof.js?v=45bcae6d';
+import{lokal,welt}from'./form.js?v=45bcae6d';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=45bcae6d';
+import*as K from'./karte.js?v=45bcae6d';
+import*as Geh from'./geheim.js?v=45bcae6d';import*as Auf from'./auftrag.js?v=45bcae6d';
+import*as Bots from'./bots.js?v=45bcae6d';
+import*as Mo from'./mods.js?v=45bcae6d';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=45bcae6d';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -79,7 +79,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=3d155474';import{STATION}from'./karte.js?v=3d155474';
+export{STATION}from'./karte.js?v=45bcae6d';import{STATION}from'./karte.js?v=45bcae6d';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -170,7 +170,7 @@ export function geldFuer(s,n){n=Ki.geld(s,n);s.geld+=n*(s.macht.doppelt>0?2:1);s
 const SERIE={25:'gran',50:'turm',90:'minen',140:'bombe'};
 // Powerups wie beim Vorbild: wenige je Runde. Nach jedem braucht es mehr Kills bis zum naechsten, nur selten kommt eins einfach so
 export function beute(s){const Z=s.z,n=spieler(s),mx=Z.runde<10?2:3;s.puS=(s.puS||0)+(s.perk?.glueck?1.4:1);if(Z.puR!==Z.runde){Z.puR=Z.runde;Z.puN=0}if(Z.puN>=mx||s.drops.length||s.zeit-(Z.puT??-99)<18)return false;Z.puM??=22+9*(n-1);if(!(s.puS>=Z.puM||s.puS>8&&s.rnd()<.012))return false;s.puS=0;Z.puN++;Z.puT=s.zeit;Z.puM=Math.min(110+20*(n-1),Z.puM*1.11);return true}
-export function zTod(s,e,q){Ki.kill(s,e,q);geldFuer(s,e.art==='boss'?800:e.art==='zfett'?250:50);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(beute(s)){// Aus einem gemischten Beutel, damit nicht dreimal dasselbe kommt
+export function zTod(s,e,q,qu){Ki.kill(s,e,q,qu);geldFuer(s,e.art==='boss'?800:e.art==='zfett'?250:50);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(beute(s)){// Aus einem gemischten Beutel, damit nicht dreimal dasselbe kommt
   if(!s.puB?.length){s.puB=PU.map(k=>[s.rnd(),k]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])}let i=s.puB.findIndex(k=>k!=='zimmer'||s.z.bretter.some((b,j)=>b<4&&(K.EIN[j].art==='fenster'||K.EIN[j].art==='loch')));if(i<0)i=0;s.drops.push({art:s.puB.splice(i,1)[0],x:e.x,z:e.z,t:0})}
  if(e.art==='zknall')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.18})}
 function gib(s,p){if(p==='gran')s.eq.gran=Math.min(6,s.eq.gran+2);if(p==='turm')s.eq.turm=Math.min(3,s.eq.turm+1);if(p==='minen')s.eq.mine=Math.min(9,s.eq.mine+3);if(p==='bombe')bombe(s)}
@@ -191,6 +191,18 @@ export const zHPn=s=>zHP(s.z.runde)*(1+.2*(spieler(s)-1))*splH(s);
 export function zNeu(s,art){const i=einstieg(s,art),n=K.EIN[i],b=n.art==='fenster'||n.art==='loch',e=spawn(s,art,n.x-(b?n.nx*.8:0),n.z-(b?n.nz*.8:0));e.ein=i;e.hp=e.max=Math.round(zHPn(s)*(art==='zfett'?8:art==='zkrabb'?.6:art==='zknall'?.8:art==='zpanzer'?2.6:art==='zschrei'?1.4:.78+.5*(zGr(e)-.86)/.36)*(s.z.wild?1.2:1));e.zust=b?s.z.bretter[i]>0?'reiss':'klett':n.art==='gully'?'steigt':'faellt';e.t=EINT[e.zust];return e}
 const EINT={reiss:1.2,klett:.9,steigt:1.2,faellt:.75};
 // Hereinkommen: Bretter abreissen, klettern, aus dem Gully steigen, von der Decke fallen
+// Selten: Ein Zombie steigt aufs Podest und tanzt, zwei andere schauen zu und werfen Geld. Der Host fuehrt, Gaeste sehen es ueber den Zustand
+const naechst=(s,x,z)=>{let d=1e9;for(const m of[...(s.unten||s.geist?[]:[s.h]),...Object.values(s.koop?.mit||{}).filter(m=>!m.unten&&!m.geist)])d=Math.min(d,hyp(m.x-x,m.z-z));return d};
+export function tanzStart(s,dt,sofort){const Z=s.z;if(!Z.strom||Z.tz||s.koop?.rolle==='gast'||!sofort&&(Z.tzT=(Z.tzT??35+s.rnd()*45)-dt)>0)return false;Z.tzT=3;if(s.auftrag?.art==='zschutz'||s.boss)return false;
+ for(const p of K.PROP){if(p.o!=='podest'||!Z.da.has(p.r))continue;const a=naechst(s,p.x,p.z);if(a<5.2||a>19)continue;
+  const l=s.g.filter(e=>e.art==='zombie'&&e.hp>0&&e.zust==='komm'&&e.alter>1.5&&!(e.starr>0)&&!(e.hirn>0)&&!e.elite&&hyp(e.x-p.x,e.z-p.z)<11&&naechst(s,e.x,e.z)>3.5&&sicht(s,e,p)).sort((a,b)=>hyp(a.x-p.x,a.z-p.z)-hyp(b.x-p.x,b.z-p.z));if(l.length<3)continue;
+  const o=[[0,2.2],[2,0],[-2,0],[0,-2]].map(([x,z])=>[[p.x+x+(x?0:.8),p.z+z+(z?0:.8)],[p.x+x-(x?0:.8),p.z+z-(z?0:.8)]]).find(q=>q.every(([x,z])=>K.frei(s,x,z,.25)));if(!o)continue;
+  Z.tz={bis:s.zeit+20,da:0};Z.tzT=110+s.rnd()*120;l.slice(0,3).forEach((e,i)=>{e.zust=i?'schau':'tanz';e.t=30;e.tzH=e.hp;e.tzX=i?o[i-1][0]:p.x+.05;e.tzZ=i?o[i-1][1]:p.z+.42});return true}return false}
+export function tanzEnde(s){s.z.tz=null;for(const e of s.g)if(e.zust==='tanz'||e.zust==='schau'){e.zust='komm';e.t=0;e.skT=0;e.wp=null}}
+export function tanzen(s,e,dt){let p=null,b=1e9;for(const q of K.PROP)if(q.o==='podest'){const d=hyp(q.x-e.x,q.z-e.z);if(d<b){b=d;p=q}}const tz=s.z.tz;e.t=0;/* sonst uebernimmt der Gast das Ende nicht */
+ if(s.koop?.rolle!=='gast'){if(!tz||!p||s.zeit>tz.bis||e.hp<e.tzH-.01||naechst(s,e.x,e.z)<3.6||(tz.n=(tz.n||0)+1)%20===0&&(!s.g.some(q=>q.hp>0&&q.zust==='tanz')||!s.g.some(q=>q.hp>0&&q.zust==='schau')))return tanzEnde(s);
+  const x=e.tzX-e.x,z=e.tzZ-e.z,d=hyp(x,z);if(d>.12){const v=Math.min(d,dt*Math.min(2.2,zTempo(e.id,s.z.runde)));e.x+=x/d*v;e.z+=z/d*v;e.blick=Math.atan2(x,z);e.lauf=1;if(e.zust==='schau')drueck(s,e,.3);if(b>1.5||e.zust==='schau')return}else if(e.zust==='tanz'&&!tz.da){tz.da=1;tz.bis=s.zeit+13}}
+ if(!p)return;e.lauf=0;const w=e.zust==='tanz'?s.zeit*1.3+Math.sin(s.zeit*2.1)*.7:Math.atan2(p.x-e.x,p.z-e.z);if(e.zust==='tanz'||b<3.2)e.blick=Math.atan2(Math.sin(w),Math.cos(w))}
 export function zEin(s,e){const z=e.zust;if(!(z in EINT))return false;const pas=n=>z==='steigt'?n.art==='gully':z==='faellt'?n.art==='decke':n.nx!==undefined;if(e.ein===undefined||!K.EIN[e.ein]||!pas(K.EIN[e.ein])){let b=1e9;e.ein=0;K.EIN.forEach((n,i)=>{if(!pas(n))return;const d=hyp(n.x-e.x,n.z-e.z);if(d<b){b=d;e.ein=i}})}
  const n=K.EIN[e.ein],gast=s.koop?.rolle==='gast';e.lauf=0;if(n.nx!==undefined)e.blick=Math.atan2(n.nx,n.nz);
  if(z==='klett'&&n.nx!==undefined){const k=1-clamp(e.t/EINT.klett,0,1),d=-.8+1.9*k;e.x=n.x+n.nx*d;e.z=n.z+n.nz*d}
@@ -236,6 +248,7 @@ export function zombie(s,dt){const h=s.h,Z=s.z,gast=s.koop?.rolle==='gast';s.ruh
    const pf_=s.auftrag?.pf;if(Z.rest>0&&s.g.length<(pf_?Math.min(mx*.45,7+2*n_):mx)&&(Z.spT-=dt)<=0&&Z.feld){Z.spT=pf_?1.5/(1+.25*(n_-1)):Math.max(.1,(1.1-r*.09)/(1+.4*(n_-1)));const q=s.rnd(),art=Z.fett>0&&Z.rest<Z.ges*.7?'zfett':r>2&&q<.13+.02*n_?'zkrabb':r>4&&q<.22+.03*n_?'zknall':r>5&&q<.32+.04*n_?'zspuck':r>6&&q>.93?'zpanzer':r>7&&q>.885&&!s.g.some(e=>e.art==='zschrei')?'zschrei':'zombie';if(art==='zfett')Z.fett--;zNeu(s,art);Z.rest--}
    // Wer festhaengt oder zu weit weg ist, kommt an einer anderen Stelle neu herein
    for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){e.fT=(e.fT||0)+dt;if(e.fT>1.6){const w=hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3)),f=Z.feld?.[K.zelle(e.x,e.z)]??0;e.fT=0;e.klemm=w<.45&&f>2&&!(e.pause>0)?(e.klemm||0)+1:0;if(e.klemm===1||e.klemm===2){e.umweg=s.zeit+2.5;e.skT=0}else if(e.klemm>3||f>46)neuRein(s,e);e.fx=e.x;e.fz=e.z}}
+   tanzStart(s,dt);
    if(s.boss&&s.warte<=0){const e=s.boss;e.fT=(e.fT||0)+dt;if(e.fT>5){e.fT=0;if(hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3))<.6&&hyp(e.x-h.x,e.z-h.z)>5){[e.x,e.z]=K.ort(s,4,9,.6);E(s,'plumps',{x:e.x,z:e.z})}e.fx=e.x;e.fz=e.z}}
    if(Z.rest<1&&!s.g.length&&!Z.boss&&!s.auftrag?.pf){Z.pause=PAUSE(r);Z.wild=0;E(s,'rundeEnde',{n:r})}}Auf.schritt(s,dt)}Geh.schritt(s,dt);
  for(const p of s.drops){p.t+=dt;if(!s.unten&&p.t<90&&hyp(p.x-h.x,p.z-h.z)<1.1){sammle(s,p);Ki.beute(s,p)}}s.drops=s.drops.filter(p=>p.t<(s.perk?.magnet?32:20));
