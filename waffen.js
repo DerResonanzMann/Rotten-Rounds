@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=c600319a';
-import{lokal,welt}from'./form.js?v=c600319a';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=c600319a';
-import*as K from'./karte.js?v=c600319a';
-import*as Geh from'./geheim.js?v=c600319a';import*as Auf from'./auftrag.js?v=c600319a';
-import*as Bots from'./bots.js?v=c600319a';
-import*as Mo from'./mods.js?v=c600319a';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=c600319a';import{SKINS}from'./modelle.js?v=c600319a';
+import*as Pr from'./prof.js?v=09590284';
+import{lokal,welt}from'./form.js?v=09590284';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=09590284';
+import*as K from'./karte.js?v=09590284';
+import*as Geh from'./geheim.js?v=09590284';import*as Auf from'./auftrag.js?v=09590284';
+import*as Bots from'./bots.js?v=09590284';
+import*as Mo from'./mods.js?v=09590284';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=09590284';import{SKINS}from'./modelle.js?v=09590284';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=c600319a';import{STATION}from'./karte.js?v=c600319a';
+export{STATION}from'./karte.js?v=09590284';import{STATION}from'./karte.js?v=09590284';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=c600319a';
+import*as Pv from'./pvp.js?v=09590284';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -115,7 +115,7 @@ export function haltDrin(s,p){if(s.art!=='zombie'||!s.deckung)return;const gut=K
 // Laeuft fuer jede Figur in jedem Schritt: darum ohne neue Objekte
 // Alle Hindernisse einmal als flache Zahlenliste: x, z, halbe Breite, halbe Tiefe, Kosinus, Sinus, schraeg?, durchschiessbar/hoch
 const flachD=D=>{const F=new Float64Array(D.length*8);D.forEach((k,i)=>{const o=i*8,sch=k.s!==undefined;F[o]=k.x;F[o+1]=k.z;F[o+2]=k.w/2;F[o+3]=k.d/2;F[o+4]=sch?k.c:1;F[o+5]=sch?k.s:0;F[o+6]=sch?1:0;F[o+7]=(k.fen||k.nied?1:0)|(k.hoch||k.wand?2:0)});D.F_=F;D.n_=D.length;return F};
-export function drueck(s,p,r){if(s.arena)K.klemm(p);const D=s.deckung;if(!D)return;const F=D.n_===D.length?D.F_:flachD(D);let x=p.x,z=p.z;for(let o=0,n=F.length;o<n;o+=8){const dx=x-F[o],dz=z-F[o+1],hw=F[o+2],hd=F[o+3],m=hw+hd+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const c=F[o+4],g=F[o+5],sch=F[o+6]>0;let X=sch?dx*c-dz*g:dx,Z=sch?dx*g+dz*c:dz;const ox=hw+r-Math.abs(X),oz=hd+r-Math.abs(Z);if(ox>0&&oz>0){if(ox<oz)X+=ox*(X<0?-1:1);else Z+=oz*(Z<0?-1:1);if(sch){x=F[o]+X*c+Z*g;z=F[o+1]+Z*c-X*g}else if(ox<oz)x=F[o]+X;else z=F[o+1]+Z}}p.x=x;p.z=z}
+export function drueck(s,p,r){if(s.arena)K.klemm(p);const D=s.deckung;if(!D)return;const F=D.n_===D.length?D.F_:flachD(D);let x=p.x,z=p.z;for(let o=0,n=F.length;o<n;o+=8){const dx=x-F[o],dz=z-F[o+1],hw=F[o+2],hd=F[o+3],m=hw+hd+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const c=F[o+4],g=F[o+5],sch=F[o+6]>0;let X=sch?dx*c-dz*g:dx,Z=sch?dx*g+dz*c:dz;const ox=hw+r-Math.abs(X),oz=hd+r-Math.abs(Z);if(ox>0&&oz>0){if(ox<oz)X+=ox*(X<0?-1:1);else Z+=oz*(Z<0?-1:1);if(sch){x=F[o]+X*c+Z*g;z=F[o+1]+Z*c-X*g}else if(ox<oz)x=F[o]+X;else z=F[o+1]+Z}}if(p===s.h&&s.stat&&!s.pv)for(const q of s.stat){const R=q.art==='perk'||q.art==='verst'||q.id==='automat'?.95:q.art==='bar'?1.05:0;if(!R)continue;const X=x-q.x,Z=z-q.z,e=hyp(X,Z);if(e<R&&e>.01){x=q.x+X/e*R;z=q.z+Z/e*R}}p.x=x;p.z=z}
 
 export function nachladen(s){const w=aktiv(s);if(s.w.lad>0||w.mag>=magGr(w)||!(w.res>0||w.ewig))return false;s.w.lad=WAFFE[w.id].lade*(s.perk?.mate?.5:1);s.w.ladG=s.w.lad;E(s,'laden',{});return true}
 export function wechsle(s,i){const n=s.w.l.length;if(n<2)return false;s.w.i=i===undefined?(s.w.i+1)%n:Math.min(i,n-1);s.w.lad=0;s.w.cd=.22;E(s,'wechsel',{});return true}
