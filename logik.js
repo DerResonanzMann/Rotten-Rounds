@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=ec3807ba';
-import{drin}from'./form.js?v=ec3807ba';import*as K_ from'./karte.js?v=ec3807ba';
-import*as Wa from'./waffen.js?v=ec3807ba';import*as Geh from'./geheim.js?v=ec3807ba';
+import*as Pr from'./prof.js?v=4493aee7';
+import{drin}from'./form.js?v=4493aee7';import*as K_ from'./karte.js?v=4493aee7';
+import*as Wa from'./waffen.js?v=4493aee7';import*as Geh from'./geheim.js?v=4493aee7';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -361,5 +361,5 @@ export function schritt(s,dt){
   // Waffenkiste in Endlos und Tour: ein Magazin zum Austoben, danach wieder die Pistole
   if(!NM){Wa.aktiv(s).ewig??=s.w.i===0;if(!s.kisten.length&&(s.kisteT-=dt)<=0){const[x,z]=platz(s,3,6.5),l=['smg','schrot','sturm','magnum','mg','sniper','tesla','brecher','fal','werfer','vektor'];s.kisten.push({x,z,t:0,id:l[Math.floor(s.rnd()*l.length)]});s.kisteT=34;E(s,'kisteDa',{x,z})}
    for(const p of s.kisten){p.t+=dt;if(!s.unten&&hyp(p.x-h.x,p.z-h.z)<1.05){p.t=99;Wa.nimm(s,p.id,false);const w=Wa.aktiv(s);w.res=Math.round(Wa.WAFFE[p.id].mag*2);E(s,'waffeDa',{x:p.x,z:p.z,id:p.id})}}s.kisten=s.kisten.filter(p=>p.t<18)}
-  if((!NM||s.spl)&&(s.xp>=s.xpZiel||s.truhe>0)&&(s.modus==='welle'||s.modus==='boss'||s.modus==='pause')&&!s.sprung&&!s.karten){if(s.truhe>0)s.truhe--;else{s.xp-=s.xpZiel;s.stufen++;if(s.art==='endlos'&&s.stufen%5===0)s.h.hp=Math.min(s.h.max,s.h.hp+1);s.xpZiel=s.art==='endlos'||s.spl?Math.round((s.art==='zombie'?1.5:1)*(6+s.stufen*5+s.stufen**1.75*.75)):Math.round(11+s.stufen*5.2)}const k=gibKarten(s);if(k.length){s.vorher=s.modus;s.karten=k;if(s.koop&&!s.koop.lokal&&!s.solo)s.wahlT=WAHLT;else s.modus='wahl';E(s,'wahl')}}
+  if((!NM||s.spl)&&(s.xp>=s.xpZiel||s.truhe>0)&&(s.modus==='welle'||s.modus==='boss'||s.modus==='pause')&&!s.sprung&&!s.karten){if(s.truhe>0)s.truhe--;else{s.xp-=s.xpZiel;s.stufen++;if(s.art==='endlos'&&s.stufen%5===0)s.h.hp=Math.min(s.h.max,s.h.hp+1);s.xpZiel=s.art==='endlos'||s.spl?Math.round((s.art==='zombie'?1.8:1)*(6+s.stufen*5+s.stufen**1.75*.75)):Math.round(11+s.stufen*5.2)}const k=gibKarten(s);if(k.length){s.vorher=s.modus;s.karten=k;if(s.koop&&!s.koop.lokal&&!s.solo)s.wahlT=WAHLT;else s.modus='wahl';E(s,'wahl')}}
 }

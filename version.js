@@ -1,6 +1,19 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.84.1';
-export const NEU=[{v:'0.84.1',d:'28.12.2026',neu:[],
+export const VERSION='0.85.0';
+export const NEU=[{v:'0.85.0',d:'28.12.2026',neu:[
+ ['Neue Ansagen für Power-ups: tief, laut und mit Wucht','New power-up announcer: deep, loud and heavy'],
+ ['Die Kamera ist näher dran. In den Einstellungen kannst du den Abstand selbst wählen','The camera is closer. You can set the distance yourself in the settings'],
+ ['FPS-Grenze 30 oder 60 und höchste Zahl gleichzeitiger Zombies zum Einstellen','Settings for a 30 or 60 FPS limit and the maximum number of zombies at once'],
+ ['Wer mitten im Spiel aufhört, sieht jetzt Ergebnis, Erfahrung und Marken','Leaving in the middle of a game now shows your results, XP and tokens']],
+besser:[['Hochkant: Die Mitspieler stehen in einer schmalen Zeile und verdecken viel weniger','Portrait: teammates sit in one slim row and cover much less'],
+ ['Zombies kommen gleichmäßig aus allen Eingängen und fallen nicht mehr mitten im Raum herunter','Zombies come evenly from all entrances and no longer drop into the middle of a room'],
+ ['Weniger Power-ups und langsamer Punkte','Fewer power-ups and slower points'],
+ ['Splitter und Upgrades im Zombie-Modus: Die Zombies halten mehr aus und es kommen mehr','Shards and upgrades in Zombies: tougher zombies and more of them'],
+ ['Automaten leuchten und wackeln erst, wenn der Strom an ist. Durchbrüche sind frei','Machines only light up and shake once the power is on. Breaches are clear'],
+ ['Menü und Pause schonen Akku und Handy. Wird es zu heiß, senkt das Spiel kurz die Grafik','Menus and pause go easy on battery and phone. If it gets too hot, the game lowers graphics for a while']],
+fix:[['Controller: Leicht gedrückter Stick zielt auf den Boden vor dir, voller Ausschlag in die Ferne','Controller: a slight stick push aims at the ground near you, a full push aims far'],
+ ['Nach einem Wechsel zwischen Controller und Finger konnte die Waffe von allein weiterschießen','After switching between controller and touch the weapon could keep firing by itself']]},
+{v:'0.84.1',d:'28.12.2026',neu:[],
 besser:[['Bots laufen dich am Boden an und bleiben, bis du wieder stehst, statt vor den Zombies wegzurennen','Bots come to you when you are down and stay until you are back up instead of running from the zombies'],
  ['Türen öffnen ohne kurzen Hänger, und die Anzeige belastet das Gerät weniger','Doors open without a brief hitch, and the on-screen display is lighter on your device'],
  ['Leistung messen zeigt zwei neue Werte: ohne Anzeige und nur den Takt des Bildschirms','The performance test has two new results: without the on-screen display, and screen refresh only']],

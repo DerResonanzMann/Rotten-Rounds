@@ -31,4 +31,4 @@ Zombiestimmen, Schritte und Wetter, alle CC0 von OpenGameArt: „Zombies Sound P
 
 - meshoptimizer 1.3 (Arseny Kapoulkine), MIT License: https://github.com/zeux/meshoptimizer
 
-- Ansagen: deutsche Stimme Thorsten-Voice (CC0, Modell „thorsten high“ fuer Piper), englische Stimme Kokoro-82M (Apache 2.0). Mit eigenen Effekten bearbeitet
+- Ansagen: deutsche Stimme Thorsten-Voice (CC0, Modell „thorsten high“ fuer Piper), englische Stimme Kokoro-82M (Apache 2.0), auch fuer Insta-Kill, Nuke und Double Tap in der deutschen Fassung. Mit eigenen Effekten bearbeitet

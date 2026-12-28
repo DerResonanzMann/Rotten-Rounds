@@ -5,7 +5,7 @@ export const p={an:false,geh:{x:0,z:0},ziel:{x:0,z:0,k:0},feuer:false,lx:0,ly:0}
 export let da=false,name='';
 const KN={xbox:['A','B','X','Y','LB','RB','LT','RT'],ps:['✕','○','□','△','L1','R1','L2','R2']};
 export const taste=i=>KN[ps?'ps':'xbox'][i];
-const stick=(x,y)=>{const l=h(x,y);if(l<TOT)return[0,0,0];const k=Math.min(1,(l-TOT)/(.94-TOT));return[x/l*k,y/l*k,k]};
+const stick=(x,y)=>{const l=h(x,y);if(l<TOT)return[0,0,0];const k=Math.min(1,(l-TOT)/(.97-TOT));return[x/l*k,y/l*k,k]};
 const lebt=g=>g&&g.connected!==false&&g.buttons.length>=8&&g.axes.length>=2;
 function lies(){let l=[];try{l=[...(navigator.getGamepads?.()||[])]}catch{}l=l.filter(lebt);if(!l.length)return null;return l.find(g=>g.index===G)||l.find(g=>g.mapping==='standard')||l[0]}
 export function tick(dt,O){const g=lies();if(!g){if(da){da=false;name='';aus(O);O.weg?.()}return}
