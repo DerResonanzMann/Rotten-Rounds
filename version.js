@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.109.0';
-export const NEU=[{v:'0.109.0',d:'28.12.2026',neu:[
+export const VERSION='0.110.0';
+export const NEU=[{v:'0.110.0',d:'28.12.2026',neu:[
+ ['Einstellungen, Grafik: Akku sparen. 30 Bilder pro Sekunde und etwas weniger Auflösung, dafür hält das Handy länger durch und wird nicht so warm','Settings, graphics: save battery. 30 frames per second and a slightly lower resolution, so your phone lasts longer and stays cooler']],besser:[
+ ['Auf dem Handy werden Licht- und Schattenkarten nur noch in jedem zweiten Bild gerechnet. Das spart Akku und man sieht keinen Unterschied','On phones, light and shadow maps are now computed every other frame. That saves battery with no visible difference'],
+ ['Lampen, die gerade aus sind, kosten keine Rechenzeit mehr','Lights that are off no longer cost any computing time'],
+ ['Spieler am Boden brauchen für ihren Umriss nur noch halb so viel Leistung','The outline of downed players needs only half as much performance']],fix:[]},
+ {v:'0.109.0',d:'28.12.2026',neu:[
  ['Neue Karte: Grand Hotel. 15 Bereiche auf 3 Etagen, von der Lobby über den Ballsaal bis zur Dachterrasse mit Pool','New map: Grand Hotel. 15 areas on 3 floors, from the lobby through the ballroom to the rooftop terrace with a pool'],
  ['Echte Etagen mit Treppenhäusern. Im Krankenhaus geht es hoch zum Landeplatz auf dem Dach, in der U-Bahn hoch zu Straße, Stadtpark und Baustelle','Real floors with stairwells. The hospital now leads up to a rooftop helipad, the subway up to the street, the city park and the building site'],
  ['Einstellungen, Grafik: Spiegelungen am Boden. Automaten, Figuren und Wände spiegeln sich dann. Am Anfang aus, weil es Leistung kostet','Settings, graphics: floor reflections. Machines, characters and walls are mirrored. Off at first because it costs performance'],
