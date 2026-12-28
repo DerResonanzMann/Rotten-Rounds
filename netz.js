@@ -1,4 +1,4 @@
-import{W}from'./sprache.js?v=a6698ec9';
+import{W}from'./sprache.js?v=cb220fff';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;
