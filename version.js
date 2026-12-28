@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.116.0';
-export const NEU=[{v:'0.116.0',d:'28.12.2026',neu:[
+export const VERSION='0.117.0';
+export const NEU=[{v:'0.117.0',d:'28.12.2026',neu:[
+ ['Anpassen: Auch Missionen, Erfolge und Freischaltungen, große Ansagen und Tipps lassen sich verschieben und in der Größe ändern','Customize: missions, achievements and unlocks, big messages and tips can now be moved and resized too'],
+ ['Das Fenster beim Anpassen kannst du oben anfassen und wegschieben','You can grab the customize window at the top and move it away']],besser:[
+ ['Neue Standard-Anordnung am Handy, im Hoch- und Querformat gleich aufgebaut: Fähigkeit, Dash, Granate und Geschütz sitzen als Gruppe neben deiner Anzeige','New default phone layout, built the same way in portrait and landscape: ability, dash, grenade and turret sit together next to your status display'],
+ ['Erfolge erscheinen im Querformat unter den Perks und verdecken die Runde nicht mehr','In landscape, achievements appear below the perks and no longer cover the round']],fix:[['Im Hochformat standen Tipps und Runden-Ansagen ganz unten statt oben','In portrait, tips and round messages were at the very bottom instead of the top']]},
+ {v:'0.116.0',d:'28.12.2026',neu:[
  ['Knöpfe anpassen: Beim Verschieben rasten die Teile an der Bildschirmmitte und aneinander ein, eine Linie zeigt es dir','Customize buttons: parts snap to the middle of the screen and to each other while you drag, a line shows you where']],besser:[
  ['Das Fenster beim Anpassen ist kleiner und beim Verschieben fast durchsichtig','The customize window is smaller and nearly transparent while you drag']],fix:[]},
  {v:'0.115.1',d:'28.12.2026',neu:[],besser:[
