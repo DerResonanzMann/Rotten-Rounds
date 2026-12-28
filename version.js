@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.121.0';
-export const NEU=[{v:'0.121.0',d:'28.12.2026',neu:[
+export const VERSION='0.121.1';
+export const NEU=[{v:'0.121.1',d:'28.12.2026',neu:[],besser:[
+ ['Mehr FPS: Blutflecken, Müll, Rauch, Funken und Explosionen brauchen nur noch etwa die Hälfte der Rechenleistung und sehen gleich aus','More FPS: blood, litter, smoke, sparks and explosions need only about half the processing power and look the same']],fix:[]},
+ {v:'0.121.0',d:'28.12.2026',neu:[
  ['Dash nach vorn beim Laufen: ein kurzer Ruck am Stick reicht, der Finger bleibt liegen. Zur Seite geht es auch','Dash forward while running: a short flick of the stick is enough, keep your finger down. Sideways works too'],
  ['Meldungen anpassen: Breite und Höhe lassen sich jetzt einzeln einstellen','Customize messages: width and height can now be set separately'],
  ['Das Fenster beim Anpassen lässt sich ausblenden','The customize window can be hidden']],besser:[
