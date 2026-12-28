@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.112.0';
-export const NEU=[{v:'0.112.0',d:'28.12.2026',neu:[
+export const VERSION='0.112.1';
+export const NEU=[{v:'0.112.1',d:'28.12.2026',neu:[
+ ['Einstellungen, Steuern, „Anpassen“: Auch die Anzeige unten links und die Rundenzahl lassen sich verschieben und größer oder kleiner machen','Settings, controls, "Customize": the status display and the round number can now be moved and resized too']],besser:[
+ ['Neue Standard-Anordnung der Knöpfe am Handy, mit mehr Platz zum Sehen','New default button layout on phones with more room to see'],
+ ['Die Anzeige ist etwas kleiner und sitzt im Querformat dichter am Rand','The status display is a bit smaller and sits closer to the edge in landscape']],fix:[]},
+ {v:'0.112.0',d:'28.12.2026',neu:[
  ['Einstellungen, Steuerung: Knöpfe auf dem Handy verschieben. Jeden Knopf dahin ziehen, wo du ihn willst, und größer oder kleiner machen. Hochformat und Querformat haben je eine eigene Anordnung','Settings, controls: move the touch buttons. Drag every button where you want it and make it bigger or smaller. Portrait and landscape each have their own layout'],
  ['Deine Perks siehst du jetzt als große bunte Symbole über deinem Namen','Your perks now show as big coloured icons above your name']],besser:[
  ['Dash und Granate liegen auf dem Handy jetzt links. Mit „Alles rechts“ ist es wieder wie vorher','Dash and grenade are now on the left on phones. "All right" brings back the old layout'],
