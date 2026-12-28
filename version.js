@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.112.1';
-export const NEU=[{v:'0.112.1',d:'28.12.2026',neu:[
+export const VERSION='0.113.0';
+export const NEU=[{v:'0.113.0',d:'28.12.2026',neu:[
+ ['Die Perks der Mitspieler und Bots siehst du als kleine runde Zeichen unter ihrem Namen in der Liste und über ihrem Kopf','You can see the perks of teammates and bots as small round icons below their name in the list and above their head'],
+ ['Hast du einen Perk schon, zeigt das Schild am Automaten, was er macht und dass er gekauft ist','If you already own a perk, the sign at the machine shows what it does and that you bought it']],besser:[
+ ['Deine Perk-Leiste ist kleiner und lässt sich einzeln verschieben und größer oder kleiner machen','Your perk bar is smaller and can be moved and resized on its own'],
+ ['Panzerplatte und Geschütz sind immer zu sehen. Hast du keine, steht eine 0 dran','Armor plate and turret are always visible. If you have none, they show a 0']],fix:[]},
+ {v:'0.112.1',d:'28.12.2026',neu:[
  ['Einstellungen, Steuern, „Anpassen“: Auch die Anzeige unten links und die Rundenzahl lassen sich verschieben und größer oder kleiner machen','Settings, controls, "Customize": the status display and the round number can now be moved and resized too']],besser:[
  ['Neue Standard-Anordnung der Knöpfe am Handy, mit mehr Platz zum Sehen','New default button layout on phones with more room to see'],
  ['Die Anzeige ist etwas kleiner und sitzt im Querformat dichter am Rand','The status display is a bit smaller and sits closer to the edge in landscape']],fix:[]},
