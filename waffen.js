@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=edd366dc';
-import{lokal,welt}from'./form.js?v=edd366dc';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=edd366dc';
-import*as K from'./karte.js?v=edd366dc';
-import*as Geh from'./geheim.js?v=edd366dc';import*as Auf from'./auftrag.js?v=edd366dc';
-import*as Bots from'./bots.js?v=edd366dc';
-import*as Mo from'./mods.js?v=edd366dc';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=edd366dc';import{SKINS}from'./modelle.js?v=edd366dc';
+import*as Pr from'./prof.js?v=be304c3c';
+import{lokal,welt}from'./form.js?v=be304c3c';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=be304c3c';
+import*as K from'./karte.js?v=be304c3c';
+import*as Geh from'./geheim.js?v=be304c3c';import*as Auf from'./auftrag.js?v=be304c3c';
+import*as Bots from'./bots.js?v=be304c3c';
+import*as Mo from'./mods.js?v=be304c3c';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=be304c3c';import{SKINS}from'./modelle.js?v=be304c3c';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=edd366dc';import{STATION}from'./karte.js?v=edd366dc';
+export{STATION}from'./karte.js?v=be304c3c';import{STATION}from'./karte.js?v=be304c3c';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=edd366dc';
+import*as Pv from'./pvp.js?v=be304c3c';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 

@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.115.0';
-export const NEU=[{v:'0.115.0',d:'28.12.2026',neu:[
+export const VERSION='0.115.1';
+export const NEU=[{v:'0.115.1',d:'28.12.2026',neu:[],besser:[
+ ['Standard-Anordnung am Handy verfeinert: Der Kaufen-Knopf sitzt im Hochformat größer in der Mitte, die Perks sind quer etwas kleiner','Default phone layout refined: the buy button is bigger and centered in portrait, perks are a bit smaller in landscape']],fix:[]},
+ {v:'0.115.0',d:'28.12.2026',neu:[
  ['Dash am Handy: Reiß den Stick beim Laufen schnell in die andere Richtung, der Finger bleibt dabei liegen. In den Einstellungen unter Steuern kannst du es leichter stellen oder ausschalten','Dash on phones: flick the stick quickly the other way while running, no need to lift your finger. Make it easier or turn it off under Settings, Controls']],besser:[
  ['Deine Perks sind jetzt rund, genau wie die der Mitspieler','Your perks are now round, just like those of your teammates']],fix:[]},
  {v:'0.114.1',d:'28.12.2026',neu:[],besser:[

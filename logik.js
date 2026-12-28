@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=edd366dc';
-import{drin}from'./form.js?v=edd366dc';import*as K_ from'./karte.js?v=edd366dc';
-import*as Wa from'./waffen.js?v=edd366dc';import*as Pv from'./pvp.js?v=edd366dc';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=edd366dc';
+import*as Pr from'./prof.js?v=be304c3c';
+import{drin}from'./form.js?v=be304c3c';import*as K_ from'./karte.js?v=be304c3c';
+import*as Wa from'./waffen.js?v=be304c3c';import*as Pv from'./pvp.js?v=be304c3c';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=be304c3c';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
