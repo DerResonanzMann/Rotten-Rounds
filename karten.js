@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=4493aee7';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=4493aee7';
+import{W}from'./sprache.js?v=a0926e6d';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=a0926e6d';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -82,7 +82,10 @@ function baue(P){sd=P.sd;const raum=P.raum,tuer=[],ein=[],prop=[],schon=new Set(
   // Raeume ohne Aussenwand bekommen ein Loch zum Nachbarn
   if(!l.length)for(let v=0,k=0;v<40&&k<2;v++){const s=rn()<.5,m=s?r.z0+2+Math.floor(rn()*(r.z1-r.z0-3)):r.x0+2+Math.floor(rn()*(r.x1-r.x0-3)),e=rn()<.5,q=s?{x:e?r.x0:r.x1,z:m,nx:e?1:-1,nz:0}:{x:m,z:e?r.z0:r.z1,nx:0,nz:e?1:-1};if(tz(q,3)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4)||!formFrei(r,[q.x+q.nx-.9,q.x+q.nx+.9,q.z+q.nz-.9,q.z+q.nz+.9],.4))continue;ein.push({r:i,art:'loch',...q});k++}
   // Gullys und Deckenloecher nur am Rand, dicht an einer Wand, nie mitten im Raum
-  const n=r.aussen?Math.min(2,Math.round(F/160)):1;for(let k=0,v=0;k<n&&v<60;v++){const s_=rn()<.5,e_=rn()<.5,u=rn(),q=s_?{x:e_?r.x0+1.5:r.x1-1.5,z:Math.round(r.z0+2+u*(r.z1-r.z0-4))+.5}:{x:Math.round(r.x0+2+u*(r.x1-r.x0-4))+.5,z:e_?r.z0+1.5:r.z1-1.5};if(tz(q,3)||!formFrei(r,[q.x-.7,q.x+.7,q.z-.7,q.z+.7],.5)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4)||(r.fest||[]).some(f=>Math.abs(f[1]-q.x)<f[3]/2+1.3&&Math.abs(f[2]-q.z)<f[4]/2+1.3))continue;ein.push({r:i,art:r.aussen||r.id==='gleise'||r.id==='wasch'?'gully':'decke',...q});k++}});
+  const n=r.aussen?Math.min(2,Math.round(F/160)):1;for(let k=0,v=0;k<n&&v<60;v++){const s_=rn()<.5,e_=rn()<.5,u=rn(),q=s_?{x:e_?r.x0+1.5:r.x1-1.5,z:Math.round(r.z0+2+u*(r.z1-r.z0-4))+.5}:{x:Math.round(r.x0+2+u*(r.x1-r.x0-4))+.5,z:e_?r.z0+1.5:r.z1-1.5};if(tz(q,3)||!formFrei(r,[q.x-.7,q.x+.7,q.z-.7,q.z+.7],.5)||ein.some(o=>hyp(o.x-q.x,o.z-q.z)<4)||(r.fest||[]).some(f=>Math.abs(f[1]-q.x)<f[3]/2+1.3&&Math.abs(f[2]-q.z)<f[4]/2+1.3))continue;ein.push({r:i,art:r.aussen||r.id==='gleise'||r.id==='wasch'?'gully':'decke',...q});k++}
+  // Jeder Raum braucht mehrere Einstiege, der Startraum am meisten. Fehlen welche, kommen Schaechte am Rand dazu, immer moeglichst weit weg von den anderen
+  const mind=i===0?6:Math.max(3,Math.min(5,Math.round(F/45))),orte_=[];for(let x=r.x0+1.5;x<=r.x1-1.5;x+=.5)for(let z=r.z0+1.5;z<=r.z1-1.5;z+=.5){if(Math.min(x-r.x0,r.x1-x,z-r.z0,r.z1-z)>2.6)continue;if(tz({x,z},2.4)||!formFrei(r,[x-.7,x+.7,z-.7,z+.7],.35)||(r.fest||[]).some(f=>Math.abs(f[1]-x)<f[3]/2+1.3&&Math.abs(f[2]-z)<f[4]/2+1.3))continue;orte_.push({x,z})}
+  for(let n_=ein.filter(o=>o.r===i).length;n_<mind;n_++){let b=3.4,g=null;for(const o of orte_){const d=Math.min(...ein.map(e=>hyp(e.x-o.x,e.z-o.z)),99);if(d>b){b=d;g=o}}if(!g)break;ein.push({r:i,art:'gully',...g})}});
  const frei=(p,r,i,ab)=>{const a=[p.x-p.w/2,p.x+p.w/2,p.z-p.d/2,p.z+p.d/2];if(a[0]<r.x0+.1||a[1]>r.x1-.1||a[2]<r.z0+.1||a[3]>r.z1-.1||!formFrei(r,a,.95,p.an===undefined?0:p))return false;for(const t of tuer)if(a[1]>t.x-(t.v?2.3:1.9)&&a[0]<t.x+(t.v?2.3:1.9)&&a[3]>t.z-(t.v?1.9:2.3)&&a[2]<t.z+(t.v?1.9:2.3))return false;/* Durchbrueche bleiben auf beiden Seiten frei, man kann ja hindurchgehen */for(const e of ein)if((e.r===i||e.art==='loch')&&hyp(Math.max(a[0]-e.x,0,e.x-a[1]),Math.max(a[2]-e.z,0,e.z-a[3]))<(e.art==='loch'?2.3:e.nx!==undefined?1.7:1.3))return false;
   for(const o of prop)if(o.r===i){const dx=Math.abs(o.x-p.x)-(o.w+p.w)/2,dz=Math.abs(o.z-p.z)-(o.d+p.d)/2;if(Math.max(dx,dz)<ab)return false}return true};
  // Drehung in Vierteln: 0 = Ruecken an der Nordwand

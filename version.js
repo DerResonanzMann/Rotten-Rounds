@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.85.0';
-export const NEU=[{v:'0.85.0',d:'28.12.2026',neu:[
+export const VERSION='0.86.0';
+export const NEU=[{v:'0.86.0',d:'28.12.2026',neu:[
+ ['Name und Lebensleiste der Bosse schweben jetzt über ihrem Kopf','Boss names and health bars now float above their heads'],
+ ['Am PC startet die App im Vollbild, sobald du klickst oder eine Taste drückst. Abschalten unter Einstellungen, Grafik','On PC the app goes fullscreen as soon as you click or press a key. Turn it off in the settings under Graphics']],
+besser:[['Zombie-Modus: Über Tische, Tresen, Kisten und Sandsäcke kann man jetzt schießen und zielen','Zombies: you can now aim and shoot over tables, counters, crates and sandbags'],
+ ['Der Startraum jeder Karte hat mindestens fünf Eingänge für Zombies, im Krankenhaus war es nur einer','The first room of every map has at least five zombie entrances, the hospital had just one']],
+fix:[['Mit dem Controller ist der Mauszeiger am PC ausgeblendet','The mouse pointer is hidden while you play with a controller on PC']]},
+{v:'0.85.0',d:'28.12.2026',neu:[
  ['Neue Ansagen für Power-ups: tief, laut und mit Wucht','New power-up announcer: deep, loud and heavy'],
  ['Die Kamera ist näher dran. In den Einstellungen kannst du den Abstand selbst wählen','The camera is closer. You can set the distance yourself in the settings'],
  ['FPS-Grenze 30 oder 60 und höchste Zahl gleichzeitiger Zombies zum Einstellen','Settings for a 30 or 60 FPS limit and the maximum number of zombies at once'],

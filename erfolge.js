@@ -1,5 +1,5 @@
 // Erfolge: viele Ziele in Stufen, jede Stufe gibt Marken und Erfahrung. Gezaehlt wird in profil.st, erreichte Stufen stehen in profil.erf.
-import{W,zahl,lang}from'./sprache.js?v=4493aee7';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=4493aee7';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=4493aee7';import{MODS}from'./mods.js?v=4493aee7';import*as K from'./karte.js?v=4493aee7';import*as Tag from'./tag.js?v=4493aee7';import{GEH}from'./geheim.js?v=4493aee7';
+import{W,zahl,lang}from'./sprache.js?v=a0926e6d';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=a0926e6d';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=a0926e6d';import{MODS}from'./mods.js?v=a0926e6d';import*as K from'./karte.js?v=a0926e6d';import*as Tag from'./tag.js?v=a0926e6d';import{GEH}from'./geheim.js?v=a0926e6d';
 const Z=n=>zahl(n),s_=(n,a,b)=>n===1?a:b,min=n=>n%3600?n/60+' min':n/3600+' h';
 const LOHN=[10,20,35,60,100,160,250,400];
 export const GRUPPE={zombie:['Zombies','Zombies'],waffe:['Waffen','Weapons'],meister:['Waffenmeister','Weapon mastery'],karte:['Karten','Maps'],mis:['Missionen','Missions'],geh:['Geheimnisse','Secrets'],kraft:['Fähigkeiten','Abilities'],team:['Ausrüstung und Team','Gear and team'],hart:['Harte Tour','The hard way'],duell:['Duell','Duel'],mehr:['Allgemein','General']};

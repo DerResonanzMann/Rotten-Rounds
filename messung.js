@@ -1,5 +1,5 @@
 // Leistungsmessung: eine feste Zombie-Szene, jede Grafikstufe einzeln, dazu Rechenzeit, Zeichenlast, Geraet und Netzwerk.
-import{W}from'./sprache.js?v=4493aee7';import{VERSION}from'./version.js?v=4493aee7';import*as Pr from'./prof.js?v=4493aee7';
+import{W}from'./sprache.js?v=a0926e6d';import{VERSION}from'./version.js?v=a0926e6d';import*as Pr from'./prof.js?v=a0926e6d';
 export const lauf={an:false};
 const med=l=>{const m=[...l].sort((a,b)=>a-b);return m[m.length>>1]||0},proz=(l,p)=>{const m=[...l].sort((a,b)=>a-b);return m[Math.min(m.length-1,Math.floor(m.length*p))]||0};
 export function plan(){return[[W('Aufwärmen','Warm-up'),1,{},1],...[3,2,1,0].map(i=>[W(['Sparsam','Mittel','Gut','Maximal'],['Low','Medium','High','Ultra'])[i],i,{}]),[W('Mittel ohne Schatten','Medium, no shadows'),1,{schatten:1}],[W('Mittel ohne Figuren','Medium, no characters'),1,{figuren:1}],[W('Mittel ohne Effekte','Medium, no effects'),1,{teilchen:1}],[W('Ego-Ansicht','First person'),1,{ego:1}],[W('Gut ohne Kantenglättung','High, no antialiasing'),2,{kanten:1}],[W('Gut ohne Anzeige','High, HUD hidden'),2,{hud:1}],[W('Nur der Bildschirm-Takt','Screen refresh only'),2,{hud:1,takt:1}]]}

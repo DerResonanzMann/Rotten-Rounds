@@ -12,6 +12,7 @@ export function tick(dt,O){const g=lies();if(!g){if(da){da=false;name='';aus(O);
  if(!da){da=true;G=g.index;name=String(g.id||'Controller').replace(/\(.*?\)/g,'').trim().slice(0,40)||'Controller';ps=/054c|dualsense|dualshock|playstation|ps4|ps5/i.test(g.id)||/^wireless controller/i.test(g.id);alt=g.buttons.map(()=>true);O.neu?.(name)}
  const b=g.buttons.map((q,i)=>i===6||i===7?q.value>.28||q.pressed:q.pressed),neu=i=>b[i]&&!alt[i],[x,y,k]=stick(g.axes[0]||0,g.axes[1]||0),[rx,ry,rk]=stick(g.axes[2]||0,g.axes[3]||0);
  if(!p.an&&(k>.3||rk>.3||b.some((v,i)=>v&&!alt[i])))ein();
+ if(k>.3||rk>.3||b.some((v,i)=>v&&!alt[i]))document.body.classList.add('steu');
  p.lx=rx;p.ly=ry;const spiel=O.spiel();
  if(p.an&&spiel){if(fok)markiere(null);p.geh.x=x;p.geh.z=y;if(rk>.12){const l=h(rx,ry);p.ziel.x=rx/l;p.ziel.z=ry/l;p.ziel.k=rk}else p.ziel.k=0;p.feuer=b[7];
   for(let i=0;i<b.length;i++)if(neu(i)&&i!==7)O.druck(i)}
@@ -19,7 +20,9 @@ export function tick(dt,O){const g=lies();if(!g){if(da){da=false;name='';aus(O);
  alt=b}
 function ein(){p.an=true;const c=document.body;c.classList.add('pad');c.classList.remove('tast');[['ba',0],['bb',1],['bx',2],['by',3],['bl',4],['br',5],['bz',7]].forEach(([n,i])=>c.style.setProperty('--'+n,'"'+taste(i)+'"'))}
 export function aus(){p.an=false;p.geh.x=p.geh.z=0;p.ziel.k=0;p.feuer=false;document.body.classList.remove('pad');markiere(null)}
-addEventListener('pointerdown',e=>{if(p.an&&e.isTrusted)aus()},true);
+addEventListener('pointerdown',e=>{if(e.isTrusted)document.body.classList.remove('steu');if(p.an&&e.isTrusted)aus()},true);
+// Mauszeiger: weg, solange man mit dem Controller spielt, wieder da, sobald sich die Maus wirklich bewegt
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>3)document.body.classList.remove('steu')},true);
 // ---------- Menues
 const sichtbar=e=>{if(e.disabled||e.closest('[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'};
 function markiere(e){if(fok===e)return;fok?.classList.remove('pf_ok');fok=e;if(e){e.classList.add('pf_ok');e.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}}

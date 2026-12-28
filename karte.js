@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=4493aee7';
-import{lokal,welt,drin,weg,umriss}from'./form.js?v=4493aee7';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=4493aee7';
+import*as Pr from'./prof.js?v=a0926e6d';
+import{lokal,welt,drin,weg,umriss}from'./form.js?v=a0926e6d';
+import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=a0926e6d';
 export{ZK,AK_,TB,grundriss};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
@@ -24,7 +24,9 @@ function linie(v,c,a,b){const da=t=>Math.abs((v?t.x:t.z)-c)<.1&&(v?t.z:t.x)>a&&(
 export const raumVon=(x,z)=>{for(let i=0;i<RAUM.length;i++){const r=RAUM[i];if(x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1&&!weg(r,x,z))return i}return -1};
 export const tuerBox=t=>t.v?{x:t.x,z:t.z,w:.5,d:TB,wand:1}:{x:t.x,z:t.z,w:TB,d:.5,wand:1};
 export const offen=(s,i)=>(s.z.tuer>>i&1)===1;
-export const kasten=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
+// Was niedriger ist als eine Waffe im Anschlag: Drueber schauen und schiessen geht, durchlaufen nicht
+const NIEDRIG=new Set(('schaukel korb bank podest stuhldoppel stuhlreihe hantel brunnen bett boller tisch sandsack ltisch schmink obst mkiste fassp wkorb kasse trage sofa feuer karte sperre kuehlt becken pflanze labor wagen werkbank optisch drehkreuz hecke bude theke wtisch tresen reifen klima palette geraet schreibtisch schrank2 schrank3 ausgabe tonne case case2 kisten pult laterne mast').split(' '));
+export const kasten=p=>{const k=kasten_(p);if(NIEDRIG.has(p.o))k.nied=1;return k},kasten_=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
 // Loecher zwischen zwei Raeumen: Sind beide offen, kommt dort kein Zombie mehr herein, und jeder kann hindurchgehen
 export const durch=(s,i)=>!!s.z.durch?.has(i);
 let leer=null,leerN='';
