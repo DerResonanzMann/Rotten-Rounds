@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=817f54bc';
-import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=817f54bc';
+import{W}from'./sprache.js?v=371aa125';
+import{schneide,weg,kurz,wandK,umriss}from'./form.js?v=371aa125';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=2.6;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -129,9 +129,33 @@ function missOrte(k){const l=[];sd=(k.sd||4711)*7+13;for(let i=0;i<4;i++)rn();co
  k.miso=l;return stromTueren(k)}
 // Stromtueren gehen erst auf, wenn der Strom an ist. Nie so viele, dass der Schalterraum oder zu viel der Karte unerreichbar wird
 function stromTueren(k){const q=k.stat.find(q=>q[0]==='strom');if(!q)return k;const S_=k.raum.findIndex(r=>q[2]>r.x0&&q[2]<r.x1&&q[3]>r.z0&&q[3]<r.z1),n=k.raum.length,weit=()=>{const d=new Set([0]);for(let v=0;v<n;v++)for(const t of k.tuer)if(!t.e){if(d.has(t.a))d.add(t.b);if(d.has(t.b))d.add(t.a)}return d},nr=[...k.raum.keys()].filter(r=>r&&r!==S_&&!k.tuer.some(t=>t.a===0&&t.b===r||t.b===0&&t.a===r)).map(r=>[rn(),r]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);let m=0;for(const r of nr){if(m>=Math.round(n*.28))break;const l=k.tuer.filter(t=>!t.e&&(t.a===r||t.b===r));l.forEach(t=>t.e=1);const d=weit();if(!d.has(S_)||d.size<Math.floor(n*.65))l.forEach(t=>delete t.e);else m++}return k}
-const fertig=[missOrte(CLUB)];
+// ---------- Stationen dorthin, wo man sie sieht: Die Kamera schaut von Suedosten (isometrisch) oder Sueden. Was an der Sued- oder Ostwand haengt,
+// steckt hinter der Wand. Darum kommt alles an Nord-, West- oder passende schraege Waende. Dazu nie zu viele Automaten in einem Raum oder dicht an dicht
+const SICHT=q=>Math.sin(q*Math.PI/2)+Math.cos(q*Math.PI/2);
+function ordne(k){const wo=(x,z)=>k.raum.findIndex(r=>x>=r.x0&&x<=r.x1&&z>=r.z0&&z<=r.z1),seite=(x,z)=>{const r=k.raum[wo(x,z)];return!r?0:Math.abs(x-r.x0)<1.4?1:Math.abs(x-r.x1)<1.4?3:z>(r.z0+r.z1)/2?2:0};
+ const l=[...k.stat.map(s=>({s,art:s[0],x:s[2],z:s[3],q:s[4]??seite(s[2],s[3])})),...k.kiste.map(s=>({s,art:'kiste',k:1,x:s[0],z:s[1],q:s[2]??seite(s[0],s[1])}))];for(const o of l)o.r=wo(o.x,o.z);
+ const AT=new Set(['perk','bar']),eng=i=>{const r=k.raum[i];return Math.min(r.x1-r.x0,r.z1-r.z0)<8.5},voll=(i,o)=>l.filter(p=>p!==o&&p.r===i&&AT.has(p.art)).length>=(eng(i)?1:2);
+ // Freie Plaetze an sichtbaren Waenden eines Raums, m = Luft zu Moebeln, a = Abstand zu anderen Stationen
+ const plaetze=(i,o,m,a)=>{const r=k.raum[i],O=[],h=.8;for(let x=r.x0+1.15;x<=r.x1-1.15;x+=.5)O.push([x,r.z0+h,0]);for(let z=r.z0+1.15;z<=r.z1-1.15;z+=.5)O.push([r.x0+h,z,1]);for(const w of[...(r.kant||[]),...(r.innen||[])]){const L_=hyp(w[2]-w[0],w[3]-w[1]),ux=(w[2]-w[0])/L_,uz=(w[3]-w[1])/L_;for(const v of[1,-1]){const nx=-uz*v,nz=ux*v;let q=(Math.atan2(nx,nz)/(Math.PI/2)+4)%4;if(Math.abs(q-Math.round(q))<.001)q=Math.round(q)%4;for(let d=.95;d<=L_-.95;d+=.4){const x=w[0]+ux*d+nx*h,z=w[1]+uz*d+nz*h;if(!weg(r,x+nx*.3,z+nz*.3)&&wo(x,z)===i)O.push([x,z,q,1])}}}
+  return O.filter(([x,z,q,sch])=>{if(SICHT(q)<.35)return false;const g=q*Math.PI/2,nx=Math.sin(g),nz=Math.cos(g),lx=nz,lz=-nx,E=[];for(const u of[-.85,0,.85])for(const v of[-.35,.45])E.push([x+lx*u+nx*v,z+lz*u+nz*v]);if(E.some(([X,Z])=>X<r.x0+.05||X>r.x1-.05||Z<r.z0+.05||Z>r.z1-.05||weg(r,X,Z)))return false;
+   // davor muss man stehen koennen
+   const vx=x+nx*1.35,vz=z+nz*1.35;if(vx<r.x0+.5||vx>r.x1-.5||vz<r.z0+.5||vz>r.z1-.5||weg(r,vx,vz))return false;const bx=[Math.min(...E.map(e=>e[0])),Math.max(...E.map(e=>e[0])),Math.min(...E.map(e=>e[1])),Math.max(...E.map(e=>e[1]))];
+   for(const p of k.prop)if(p.w){const dx=Math.max(bx[0]-(p.x+p.w/2),p.x-p.w/2-bx[1]),dz=Math.max(bx[2]-(p.z+p.d/2),p.z-p.d/2-bx[3]);if(Math.max(dx,dz)<m)return false;if(Math.abs(p.x-vx)<p.w/2+.45&&Math.abs(p.z-vz)<p.d/2+.45)return false}
+   if(k.tuer.some(t=>hyp(t.x-x,t.z-z)<2.5)||k.ein.some(e=>hyp(e.x-x,e.z-z)<(e.nx!==undefined?2.1:1.5))||(k.fass||[]).some(f=>hyp(f[0]-x,f[1]-z)<2))return false;
+   for(const w of r.eigen||[]){if(sch&&hyp(w.x-x,w.z-z)<w.l/2+1)continue;const n=Math.ceil(w.l/.3);for(let j=0;j<=n;j++){const u=(j/n-.5)*w.l,c=w.s===undefined?(w.w>w.d?[1,0]:[0,1]):[w.c,-w.s];if(hyp(w.x+c[0]*u-x,w.z+c[1]*u-z)<1.15)return false}}
+   return l.every(p=>p===o||hyp(p.x-x,p.z-z)>=(AT.has(p.art)&&AT.has(o.art)?Math.max(a,4.2):a))}).map(p=>({x:p[0],z:p[1],q:p[2],a:Math.min(...l.filter(q=>q!==o).map(q=>hyp(q.x-p[0],q.z-p[1])))}))};
+ const setz=(o,i)=>{for(const[m,a]of[[.25,2.9],[.12,2.4],[.02,2.05]]){const f=plaetze(i,o,m,a).sort((p,q)=>hyp(p.x-o.x,p.z-o.z)*(i===o.r?.25:0)-p.a-(hyp(q.x-o.x,q.z-o.z)*(i===o.r?.25:0)-q.a));if(f.length){Object.assign(o,f[0],{r:i,neu:1});return true}}
+  // Kein Platz: ein kleines Wandmoebel weicht
+  const r=k.raum[i];for(const p of k.prop.filter(p=>p.w&&p.w*p.d<3.2&&(Math.abs(p.z-p.d/2-r.z0)<.6||Math.abs(p.x-p.w/2-r.x0)<.6)&&wo(p.x,p.z)===i)){const j=k.prop.indexOf(p);k.prop.splice(j,1);const f=plaetze(i,o,.05,2.1);if(f.length){Object.assign(o,f.sort((a,b)=>b.a-a.a)[0],{r:i,neu:1});return true}k.prop.splice(j,0,p)}return false};
+ const T=k.tuer.map(t=>[t.a,t.b]),d=tiefe(k.raum.length,T),nahR=(i)=>[...k.raum.keys()].filter(j=>j>0).sort((a,b)=>Math.abs(d[a]-d[i])-Math.abs(d[b]-d[i])||l.filter(p=>p.r===a).length-l.filter(p=>p.r===b).length);
+ // Erst Automaten, die zu dicht stehen, dann alles, was man nicht sieht. Der Wandplatz ist knapp: Fundkisten zuletzt
+ const rang={perk:0,verst:1,waffe:2,bar:3,platte:4,turm:4,minen:4,strom:5,ding:6,kiste:7};for(const o of[...l].sort((a,b)=>rang[a.art]-rang[b.art])){if(o.r<0)continue;const zuV=AT.has(o.art)&&(voll(o.r,o)||l.some(p=>p!==o&&AT.has(p.art)&&hyp(p.x-o.x,p.z-o.z)<4.2));const kv=o.k&&l.some(p=>p!==o&&p.k&&p.r===o.r&&!p.weg);if(!zuV&&!kv&&SICHT(o.q)>=.35)continue;
+  if(zuV||kv||!setz(o,o.r)){let ok=0;for(const j of nahR(o.r)){if(j===o.r&&zuV||AT.has(o.art)&&voll(j,o)||o.k&&l.some(p=>p!==o&&p.k&&p.r===j))continue;if(setz(o,j)){ok=1;break}}if(!ok&&kv&&l.filter(p=>p.k&&!p.weg).length>4){o.weg=1;o.x=o.z=1e4;o.r=-2}else if(!ok&&(zuV||kv))setz(o,o.r)}}
+ k.kiste=k.kiste.filter(s=>!l.some(o=>o.s===s&&o.weg));
+ for(const o of l)if(o.neu){if(o.k){o.s[0]=o.x;o.s[1]=o.z;o.s[2]=o.q}else{o.s[2]=o.x;o.s[3]=o.z;o.s[4]=o.q}}return k}
+const fertig=[missOrte(ordne(CLUB))];
 export const ZK=[CLUB,...PLAN].map(k=>({id:k.id,get name(){return W(...k.name)},get text(){return W(...k.text)}}));
-export const zombieKarte=i=>fertig[i]??=missOrte(baue({...PLAN[i-1],nr:i}));
+export const zombieKarte=i=>fertig[i]??=missOrte(ordne(baue({...PLAN[i-1],nr:i})));
 
 // ---------- Arenen fuer Endlos, Tour und Duell: ein grosser Platz mit Saeulen (Endlos) oder Deckung (Duell)
 const spiegel=l=>[...l,...l.map(([o,x,z,l_,d,q])=>[o,-x,-z,l_,d,q])];
