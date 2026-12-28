@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.119.0';
-export const NEU=[{v:'0.119.0',d:'28.12.2026',neu:[
+export const VERSION='0.119.1';
+export const NEU=[{v:'0.119.1',d:'28.12.2026',neu:[],besser:[
+ ['Granate, Panzerplatte, Geschütz und Dash sind jetzt voll zu sehen, sobald du sie benutzen kannst. Geht deine Munition zur Neige, leuchtet auch Nachladen auf','Grenade, armor plate, turret and dash are now fully visible as soon as you can use them. Reload lights up too when your magazine runs low']],fix:[]},
+ {v:'0.119.0',d:'28.12.2026',neu:[
  ['Übungsrunde erweitert: Dash durch Umlenken, Fähigkeit, Panzerplatte, Türkosten teilen, Munition mischen, Wiederbeleben und alle Arten von Upgrades','Training expanded: dashing by flicking the stick, ability, armor, splitting door costs, mixing ammo, reviving and every kind of upgrade'],
  ['In der Übungsrunde kannst du einzelne Schritte überspringen','You can skip single steps in training']],besser:[],fix:[]},
  {v:'0.118.0',d:'28.12.2026',neu:[
