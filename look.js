@@ -1,5 +1,5 @@
 // Garderobe (Version 2, mit echten Stoffbildern): setzt aus einzelnen Koerperteilen eine Figur zusammen und beschreibt sie als kurze Zeichenkette
-import{denkbar}from'./rang.js?v=10fd9b2b';
+import{denkbar}from'./rang.js?v=823fa1b2';
 export const FARBEN=['#17181d','#3c404a','#8a8f9c','#e4e6ec','#6b4a2c','#b8976a','#7d1420','#ff3b30','#ff7a1f','#ffc93f','#4c5b2e','#3dff8a','#0f6b66','#59e6ff','#2458c8','#1b2340','#7a3cff','#ff4a9e'];
 export const HAUT=['#f3cfae','#e0ac82','#c68a5e','#a06a42','#74492c','#4a2d1c'];
 export const HAARF=['#17120f','#3a2517','#6b4423','#a8743a','#d9b36a','#ece4d2','#8f8f98','#8c2b16','#ff3b30','#ff4a9e','#7a3cff','#2458ff','#59e6ff','#3dff8a'];
@@ -75,7 +75,7 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // ---------- Laden: jedes Teil ist eine kleine Datei, Stoffe sind Bilder. Beides bleibt im Speicher.
 const DAT=new Map(),BIL=new Map(),da=(M,k,f)=>{let e=M.get(k);if(!e){e={v:null};e.p=f().then(v=>e.v=v).catch(()=>{M.delete(k);return null});M.set(k,e)}return e};
 const bin=d=>da(DAT,d,async()=>{const a=await fetch(ORT+'teile/'+d+'.bin');if(!a.ok)throw 0;return new DataView(await a.arrayBuffer())});
-const stoff=n=>da(BIL,n,async()=>{const a=await fetch(ORT+'stoff/'+n+'.webp?v=10fd9b2b');if(!a.ok)throw 0;const b=await createImageBitmap(await a.blob(),{premultiplyAlpha:'none'}),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,b.width,b.height)});
+const stoff=n=>da(BIL,n,async()=>{const a=await fetch(ORT+'stoff/'+n+'.webp?v=823fa1b2');if(!a.ok)throw 0;const b=await createImageBitmap(await a.blob(),{premultiplyAlpha:'none'}),c=new OffscreenCanvas(b.width,b.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(b,0,0);return x.getImageData(0,0,b.width,b.height)});
 const UNTER=new Set(['zylinder','wikinger','kappe','kappe_rueck','muetze','bauhelm','hexe','fedora','fischer','tropen','einsatz']),KAHL=new Set(['kapuze','vollhelm','katzenhelm','diskokopf']),ZU=new Set(['vollhelm','katzenhelm','diskokopf']);
 function liste_(ou){const a=lies(ou),g=a[0]?'w':'m',T=J.teile[g],hut=wahl(a,'hut'),l=[['haut','k',0,'haut_'+g],['augen','k',0,'augen'],['braue','k',0,'braue']],top=T.top[wahl(a,'top')];for(const s of SLOTS){if(s==='schmuck'||s==='guertel')continue;let n=wahl(a,s);if(n==='ohne'||s==='haar'&&KAHL.has(hut)||s==='hose'&&top.z||s==='brille'&&ZU.has(hut)||s==='ohr'&&KAHL.has(hut))continue;if(s==='hand')n=n.slice(2);l.push([s,n,SLOT[s][1]>=0?a[SLOT[s][1]]:0,T[s][n].t])}for(const n of alle(a,'anbau'))if(T.anbau?.[n])l.push(['anbau',n,a[anbauF(n)]]);return{a,g,T,hut,l}}
 export const bereit=ou=>liste_(ou).l.every(([s,n,,t])=>{const L=liste_(ou);return DAT.get(L.T[s][n].d)?.v&&(!t||BIL.get(t)?.v)});
