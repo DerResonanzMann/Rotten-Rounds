@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=74532757';
-import{lokal,welt,waende}from'./form.js?v=74532757';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=74532757';
-import*as K from'./karte.js?v=74532757';import{denkbar,botRang}from'./rang.js?v=74532757';
-import*as Geh from'./geheim.js?v=74532757';import*as Auf from'./auftrag.js?v=74532757';
-import*as Bots from'./bots.js?v=74532757';
-import*as Mo from'./mods.js?v=74532757';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=74532757';import{SKINS}from'./modelle.js?v=74532757';
+import*as Pr from'./prof.js?v=0ac40363';
+import{lokal,welt,waende}from'./form.js?v=0ac40363';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=0ac40363';
+import*as K from'./karte.js?v=0ac40363';import{denkbar,botRang}from'./rang.js?v=0ac40363';
+import*as Geh from'./geheim.js?v=0ac40363';import*as Auf from'./auftrag.js?v=0ac40363';
+import*as Bots from'./bots.js?v=0ac40363';
+import*as Mo from'./mods.js?v=0ac40363';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=0ac40363';import{SKINS}from'./modelle.js?v=0ac40363';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=74532757';import{STATION}from'./karte.js?v=74532757';
+export{STATION}from'./karte.js?v=0ac40363';import{STATION}from'./karte.js?v=0ac40363';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=74532757';
+import*as Pv from'./pvp.js?v=0ac40363';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -159,7 +159,7 @@ export function feuer(s,x,z,wi,w,echt,streu=0,rw=0,eig=-1,bo=0){const A=WAFFE[w.
  if(A.expl&&st){const x1=x+Math.sin(wi)*ende_,z1=z+Math.cos(wi)*ende_;if(s.pv){E(s,'explosionG',{x:x1,z:z1,r:2.9});if(echt)Pv.bumm(s,x1,z1,2.9,Pv.ichK(s),60)}else if(echt){s.bummW=1;bumm(s,x1,z1,2.9,A.expl*(1+.75*(Mo.VF[w.up||0]-1))*kraft(s)*Ki.kraft(s));s.bummW=0}else E(s,'explosionG',{x:x1,z:z1,r:2.9})}
  if(!st||!echt)return;const dmg=A.dmg*Mo.VF[w.up||0];if(treff.length&&!s.pv)Mo.treff(s,w,treff[0][0]);
  if(PVP(s)){const z=new Map();for(const[e]of treff)z.set(e.k,[e,(z.get(e.k)?.[1]||0)+1]);for(const[e,n]of z.values()){let v=s.pv?Pv.treffer(w.id,n):Du.treffer(w.id,n);if(s.pv){if(s.perk.echo&&(s.pvE=((s.pvE||0)+1)%5)===0)v*=2;Pv.hau(s,Pv.ichK(s),e.k,v);s.scha=(s.scha||0)+v;Pv.trefferGeld(s,v);Pv.mod(s,w,e.k,e.x,e.z,Pv.ichK(s))}else if(e.m.bot&&s.koop.rolle==='host')botTreffer(s,e.m,v,s.ichId);else s.pd[e.k]=Math.round(((s.pd[e.k]||0)+v)*10)/10;E(s,'pvpTreffer',{x:e.x,z:e.z,n:v,k:e.k})}return}
- for(const[e,n]of treff){if(e.hp>0){{const v=dmg*(n>1?.75:1)*kraft(s)*Ki.kraft(s,e);schaden(s,e,v*(s.macht?.insta>0&&e.art!=='zfett'?999:1),'kugelw');Ki.echo(s,e,v)}if(A.kette){let a=e;const schon=new Set([e.id]);for(let i=0;i<A.kette;i++){let b=3.4,q=null;for(const g of s.g)if(g.hp>0&&!schon.has(g.id)){const d=hyp(g.x-a.x,g.z-a.z);if(d<b){b=d;q=g}}if(!q)break;schon.add(q.id);E(s,'blitz',{x0:a.x,z0:a.z,x1:q.x,z1:q.z,q:i});schaden(s,q,dmg*.7*kraft(s)*Ki.kraft(s,q),'kugelw');a=q}}}}}
+ for(const[e,n]of treff){if(e.hp>0){{const v=dmg*(n>1?.75:1)*kraft(s)*Ki.kraft(s,e);schaden(s,e,v*(s.macht?.insta>0&&e.art!=='zfett'?999:1),'kugelw');Ki.echo(s,e,v)}if(A.kette){let a=e;const schon=new Set([e.id]);for(let i=0;i<A.kette;i++){let b=3.4,q=null;for(const g of s.g)if(g.hp>0&&!schon.has(g.id)){const d=hyp(g.x-a.x,g.z-a.z);if(d<b){b=d;q=g}}if(!q)break;schon.add(q.id);E(s,'blitz',{x0:a.x,z0:a.z,x1:q.x,z1:q.z,q:i,te:1});schaden(s,q,dmg*.7*kraft(s)*Ki.kraft(s,q),'kugelw');a=q}}}}}
 
 // Nahkampf im Zombie-Modus: geht von selbst, wenn einer direkt vor dir steht
 export function messer(s){const h=s.h;let b=Ki.messerR(s),z=null;for(const e of s.g)if(e.hp>0&&e.alter>.4){const d=hyp(e.x-h.x,e.z-h.z)-e.r;if(d<b&&(s.w.zielt<=0||Math.abs(dreh(Math.atan2(e.x-h.x,e.z-h.z),h.blick))<1.2)){b=d;z=e}}if(!z)return false;if(s.mz)s.mz[0]++;E(s,'messer',{x:h.x,z:h.z,w:Math.atan2(z.x-h.x,z.z-h.z)});schaden(s,z,(s.macht.insta>0?999:(9+s.z.runde)*(s.perk?.klinge?2:1)*Ki.kraft(s,z)),'messer');Ki.messer(s,z);return true}

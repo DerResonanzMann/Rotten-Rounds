@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.129.0';
-export const NEU=[{v:'0.129.0',d:'29.12.2026',neu:[
+export const VERSION='0.129.1';
+export const NEU=[{v:'0.129.1',d:'29.12.2026',neu:[],besser:[],fix:[
+['Mehrspieler: Du siehst und hörst jetzt die Effekte der anderen. Dash, Laser, Blitze, Raketen, Schallplatten, Drohnen, Kreiskugeln, Messer, Panzerplatten und mehr','Multiplayer: you now see and hear everyone’s effects. Dash, laser, lightning, rockets, records, drones, orbs, knife, armor plates and more'],
+['Mehrspieler: Die Punktetafel zeigt auch die Fähigkeiten der Mitspieler','Multiplayer: the scoreboard also shows your teammates’ abilities']]},{v:'0.129.0',d:'29.12.2026',neu:[
 ['Overdrive zeigt genau, was woraus entsteht: Eis + Feuer = Thermoschock. Dazu eine Liste mit allen Rezepten','Overdrive shows exactly what is made from what: Ice + Fire = Thermal Shock. Plus a list of all recipes'],
 ['In der Spieleranzeige siehst du von allen die Waffe, ihre Stufe und die Munitions-Mods','The player status shows everyone’s gun, its level and ammo mods'],
 ['Übungsrunde überarbeitet: Bilder der Knöpfe, neue Schritte für Nachladen, Waffenwechsel und deine Anzeige','Training reworked: pictures of the buttons, new steps for reloading, switching guns and your status']],besser:[
