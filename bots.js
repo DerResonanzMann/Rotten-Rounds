@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=e3b593ac';
-import*as K from'./karte.js?v=e3b593ac';
-import*as Wa from'./waffen.js?v=e3b593ac';
-import*as Mo from'./mods.js?v=e3b593ac';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=e3b593ac';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=909557a2';
+import*as K from'./karte.js?v=909557a2';
+import*as Wa from'./waffen.js?v=909557a2';
+import*as Mo from'./mods.js?v=909557a2';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=909557a2';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -114,7 +114,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
  const hilf=Q?.art==='hilfe'&&(m.hp>2||m.max<3||m.hp>1&&nah<4)&&(!Q.q.bot||nah<3),beiihm=hilf&&hyp(q0.x-m.x,q0.z-m.z)<1.8;
  const halte=ZO&&Q?.art==='mission'&&s.auftrag?.art==='kalle'&&m.dort,k_=halte?0:hilf?(beiihm?0:.08):Q?.fest||Q?.art==='hilfe'?(b<1.4?.55:.1):Q?.art==='wache'&&m.hp>1?(dz_<1.6?.6:.2):1.05;m.fxs=(m.fxs||0)+(fx-(m.fxs||0))*Math.min(1,dt*6);m.fzs=(m.fzs||0)+(fz-(m.fzs||0))*Math.min(1,dt*6);if(hyp(m.fxs,m.fzs)>.12){let ax=m.fxs*k_,az=m.fzs*k_;/* Auf dem Weg zur Mission nicht rueckwaerts draengen lassen, sonst kommt er nie durch eine enge Tuer */if(Q?.fest&&!m.dort&&(gx||gz)&&m.hp>1){const g_=hyp(gx,gz),o=(ax*gx+az*gz)/g_;if(o<0){ax-=o*.85*gx/g_;az-=o*.85*gz/g_}const a_=hyp(ax,az);if(a_>.7){ax*=.7/a_;az*=.7/a_}}gx+=ax;gz+=az}if(!hilf&&!halte&&(!Q?.fest||m.dort)&&nah>3&&hyp(fx,fz)>.4){const s_=m.mut>.6?1:-1;gx+=fz*.35*s_;gz-=fx*.35*s_}const l=hyp(gx,gz);if(l>1){gx/=l;gz/=l}
  if(m.seitT>0){m.seitT-=dt;gx=m.seitX;gz=m.seitZ}
- m.renn=Math.max(0,Math.min(1,(m.renn||0)+(m.zielt_?-dt*6:dt*3)));const v=4.7*(1+.3*m.renn)*(1+.06*bk(m,'tempo'))*(m.perk.mate?1.1:1)*(Wa.WAFFE[m.w.id].lahm||1);{const l_=hyp(gx,gz);if(l_<.16){gx=gz=0}m.dxs+=(gx-m.dxs)*Math.min(1,dt*7);m.dzs+=(gz-m.dzs)*Math.min(1,dt*7);if(!gx&&!gz&&hyp(m.dxs,m.dzs)<.07)m.dxs=m.dzs=0}if(!(m.spr>0)){m.vx=m.dxs*v;m.vz=m.dzs*v}else if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}
+ m.renn=Math.max(0,Math.min(1,(m.renn||0)+(m.zielt_?-dt*6:dt*3)));const v=4.7*(1+.38*m.renn)*(m.zielt_?.92:1)*(1+.06*bk(m,'tempo'))*(m.perk.mate?1.1:1)*(Wa.WAFFE[m.w.id].lahm||1);{const l_=hyp(gx,gz);if(l_<.16){gx=gz=0}m.dxs+=(gx-m.dxs)*Math.min(1,dt*7);m.dzs+=(gz-m.dzs)*Math.min(1,dt*7);if(!gx&&!gz&&hyp(m.dxs,m.dzs)<.07)m.dxs=m.dzs=0}if(!(m.spr>0)){m.vx=m.dxs*v;m.vz=m.dzs*v}else if((m.spr-=dt)<=0){m.vx*=.15;m.vz*=.15}
  // Dash im letzten Moment
  if(!beiihm&&!halte&&dz_<1.35&&m.dash<=0&&nah>2&&s.rnd()<dt*5){m.dash=5+s.rnd()*3;m.spr=.13;const w=hilf?Math.atan2(q0.x-m.x,q0.z-m.z):Math.atan2(fx,fz)+(s.rnd()-.5)*.8;m.vx=Math.sin(w)*22;m.vz=Math.cos(w)*22;m.schutz=Math.max(m.schutz,.2);E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.5,z1:m.z+Math.cos(w)*2.5,fremd:1})}m.sprung=m.spr>0;
  // Kommt der Bot seinem Ziel laenger nicht naeher, geht er kurz zur Seite und versucht es von dort neu

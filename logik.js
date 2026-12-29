@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=e3b593ac';
-import{drin}from'./form.js?v=e3b593ac';import*as K_ from'./karte.js?v=e3b593ac';
-import*as Wa from'./waffen.js?v=e3b593ac';import*as Pv from'./pvp.js?v=e3b593ac';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=e3b593ac';
+import*as Pr from'./prof.js?v=909557a2';
+import{drin}from'./form.js?v=909557a2';import*as K_ from'./karte.js?v=909557a2';
+import*as Wa from'./waffen.js?v=909557a2';import*as Pv from'./pvp.js?v=909557a2';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=909557a2';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -309,8 +309,8 @@ export function schritt(s,dt){
       const w=sp.leer?0:stufe(s,'welle');if(w){const r=1.6+w*.38;E(s,'schock',{x:h.x,z:h.z,r});flaeche(s,h.x,h.z,r,1+Math.floor(w/2),'welle')}
       const f=sp.leer?0:stufe(s,'spur');if(f)s.spuren.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.8+f*.45,tick:0,n:f>3?2:1});
       if(!sp.leer&&stufe(s,'echo'))s.echos.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.42})}
-  }else{/* Wer weder zielt noch schiesst, laeuft nach einem Moment 30 % schneller. In der Ego-Ansicht zaehlt nur Anvisieren und Schiessen */{const z=s.ziel,an=z&&(z.an||z.fest||(z.x||z.z)&&!z.ego)||s.w?.cd>0;s.rennW=an?.15:Math.max(0,(s.rennW??0)-dt);s.renn=clamp((s.renn||0)+(an?-dt*10:s.rennW>0?0:dt*4),0,1)}
-   const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.3*(s.renn||0))*(s.ziel?.fest&&!s.unten?.82:1)*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*Ki.tempo(s)*Ki.lahm(s,Wa.WAFFE[Wa.aktiv(s).id].lahm)*(s.d?.pause>0?0:1)*(s.pvL>s.zeit?.5:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
+  }else{/* Wer weder zielt noch schiesst, laeuft nach einem Moment knapp 40 % schneller, beim Zielen 15 % langsamer. In der Ego-Ansicht zaehlt nur Anvisieren und Schiessen */{const z=s.ziel,an=z&&(z.an||z.fest||(z.x||z.z)&&!z.ego)||s.w?.cd>0;const zi=z&&!s.unten&&(z.fest||(z.x||z.z)&&!z.ego&&!z.maus)?1:an?.45:0;s.zlg=clamp((s.zlg||0)+clamp(zi-(s.zlg||0),-dt*7,dt*9),0,1);s.rennW=an?.12:Math.max(0,(s.rennW??0)-dt);s.renn=clamp((s.renn||0)+(an?-dt*10:s.rennW>0?0:dt*6),0,1)}
+   const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.38*(s.renn||0))*(1-.15*(s.zlg||0))*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*Ki.tempo(s)*Ki.lahm(s,Wa.WAFFE[Wa.aktiv(s).id].lahm)*(s.d?.pause>0?0:1)*(s.pvL>s.zeit?.5:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
     for(const a of s.autos){const x=h.x-a.x,z=h.z-a.z,d=hyp(x,z);if(d<1.25&&d>1e-3){h.x=a.x+x/d*1.25;h.z=a.z+z/d*1.25}}}
   for(const p of SAEULEN){const x=h.x-p[0],z=h.z-p[1],d=hyp(x,z),m=SR+.36;if(d<m&&d>1e-3){h.x=p[0]+x/d*m;h.z=p[1]+z/d*m}}
   if(!sp)Wa.drueck(s,h,.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);if(!sp||s.art==='zombie')Wa.haltDrin(s,h);

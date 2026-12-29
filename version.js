@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.124.0';
-export const NEU=[{v:'0.124.0',d:'29.12.2026',neu:[
+export const VERSION='0.125.0';
+export const NEU=[{v:'0.125.0',d:'29.12.2026',neu:[
+ ['Neue Laufbewegungen: vorwärts, seitlich, schräg und schnelles Rennen. Die Füße rutschen nicht mehr, der Oberkörper schwingt mit und Übergänge sind weich','New running animations: forward, sideways, diagonal and sprinting. Feet no longer slide, the upper body moves along and transitions are smooth'],
+ ['Bittest du jemanden, eine Tür zu kaufen, kannst du sie nicht mehr aus Versehen selbst kaufen. Auf dem Knopf steht, wer unterwegs ist','When you ask someone to buy a door, you can no longer buy it yourself by accident. The button shows who is on the way'],
+ ['Neue Standard-Anordnung: großes Fadenkreuz unten rechts, Waffe und Nachladen oben rechts, quer und hoch gleich aufgebaut','New default layout: large crosshair at the bottom right, weapon and reload at the top right, same structure in landscape and portrait']],besser:[
+ ['Der Unterschied zwischen Zielen und Rennen ist viel größer: Beim Zielen läufst du langsamer, ohne Zielen rennst du gut 60 % schneller','Much bigger difference between aiming and running: you move slower while aiming and run about 60% faster when not aiming']],fix:[]},
+ {v:'0.124.0',d:'29.12.2026',neu:[
  ['Neue Standard-Anordnung für Hoch- und Querformat: Erfolge erscheinen links bei der Mission, Tipps in der Bildmitte','New default layout for portrait and landscape: awards appear next to the mission on the left, tips in the middle of the screen'],
  ['Am PC und mit Controller ist alles so angeordnet wie im Querformat am Handy, Mission und Erfolge 50 % größer','On PC and with a controller everything is arranged like on a phone in landscape, mission and awards 50% larger']],besser:[
  ['Beim Anpassen sind die Hilfslinien zu anderen Knöpfen blau und die zur Bildschirmmitte pink','While customizing, guide lines to other buttons are blue and those to the screen center are pink']],fix:[]},
