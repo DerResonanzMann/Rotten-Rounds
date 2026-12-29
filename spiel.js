@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=a47db7b8';import*as Mo from'./mods.js?v=a47db7b8';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=a47db7b8';import*as Pr from'./prof.js?v=a47db7b8';
-import*as Du from'./duell.js?v=a47db7b8';import*as Mini from'./mini.js?v=a47db7b8';import*as Bl from'./blase.js?v=a47db7b8';import*as Pv from'./pvp.js?v=a47db7b8';import*as Gg from'./gang.js?v=a47db7b8';import*as Soz from'./sozial.js?v=a47db7b8';import*as Rang from'./rang.js?v=a47db7b8';import*as Erf from'./erfolge.js?v=a47db7b8';import*as Tag from'./tag.js?v=a47db7b8';import*as Geh from'./geheim.js?v=a47db7b8';import*as Off from './offline.js?v=a47db7b8';import*as Kt from'./konto.js?v=a47db7b8';import*as Led from'./led.js?v=a47db7b8';import*as Rei from'./reiter.js?v=a47db7b8';import*as Bit from'./bitte.js?v=a47db7b8';import*as Lay from'./layout.js?v=a47db7b8';
-import*as Pad from'./pad.js?v=a47db7b8';
-import{VERSION,NEU}from'./version.js?v=a47db7b8';import*as Me from'./messung.js?v=a47db7b8';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=ce2999f1';import*as Mo from'./mods.js?v=ce2999f1';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=ce2999f1';import*as Pr from'./prof.js?v=ce2999f1';
+import*as Du from'./duell.js?v=ce2999f1';import*as Mini from'./mini.js?v=ce2999f1';import*as Bl from'./blase.js?v=ce2999f1';import*as Pv from'./pvp.js?v=ce2999f1';import*as Gg from'./gang.js?v=ce2999f1';import*as Soz from'./sozial.js?v=ce2999f1';import*as Rang from'./rang.js?v=ce2999f1';import*as Erf from'./erfolge.js?v=ce2999f1';import*as Tag from'./tag.js?v=ce2999f1';import*as Geh from'./geheim.js?v=ce2999f1';import*as Off from './offline.js?v=ce2999f1';import*as Kt from'./konto.js?v=ce2999f1';import*as Led from'./led.js?v=ce2999f1';import*as Rei from'./reiter.js?v=ce2999f1';import*as Bit from'./bitte.js?v=ce2999f1';import*as Lay from'./layout.js?v=ce2999f1';
+import*as Pad from'./pad.js?v=ce2999f1';
+import{VERSION,NEU}from'./version.js?v=ce2999f1';import*as Me from'./messung.js?v=ce2999f1';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=a47db7b8';
-import * as Ton from './ton.js?v=a47db7b8';
-import * as Netz from './netz.js?v=a47db7b8';
-import * as Sp from './sprache.js?v=a47db7b8';
-import * as Wa from './waffen.js?v=a47db7b8';
-import * as K_ from './karte.js?v=a47db7b8';
-import * as Ra from './raum.js?v=a47db7b8';
-import * as Look from './look.js?v=a47db7b8';
-import * as Mod from './modelle.js?v=a47db7b8';
-import * as Auf from './auftrag.js?v=a47db7b8';
+import * as L from './logik.js?v=ce2999f1';
+import * as Ton from './ton.js?v=ce2999f1';
+import * as Netz from './netz.js?v=ce2999f1';
+import * as Sp from './sprache.js?v=ce2999f1';
+import * as Wa from './waffen.js?v=ce2999f1';
+import * as K_ from './karte.js?v=ce2999f1';
+import * as Ra from './raum.js?v=ce2999f1';
+import * as Look from './look.js?v=ce2999f1';
+import * as Mod from './modelle.js?v=ce2999f1';
+import * as Auf from './auftrag.js?v=ce2999f1';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -105,7 +105,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=a47db7b8')),fetch('figuren/spieler.bin?v=a47db7b8').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);Wa.setzStufe(()=>[profil.stufe||1,profil.pr||0]);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=ce2999f1')),fetch('figuren/spieler.bin?v=ce2999f1').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);Wa.setzStufe(()=>[profil.stufe||1,profil.pr||0]);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -721,7 +721,7 @@ $('lart').onclick=e=>{const q=e.target.dataset.la;if(q){koop.art=q;merke('sr-lar
 let neuGelesen='';try{neuGelesen=localStorage.getItem('sr-neu')||''}catch{}
 $('rundek').onclick=()=>{menue();zeige('runde')};$('kartenw').onclick=e=>{const b=e.target.closest('button');if(!b)return;karten_[art==='zombie'?'z':'a']=+b.dataset.k;merke('sr-karten',JSON.stringify(karten_));menue();lobbyB()};
 const HSYM={blitz:'<svg viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9L19 9h-7z"/></svg>',klinge:'<svg viewBox="0 0 24 24"><path d="M21 2c-7 1-12 6-14 11l4 4C16 15 21 10 21 2zM6 14l4 4-2 1 1 2-2 1-2-2-2 2-1-1 2-2-2-2 1-2 2 1z"/></svg>',nova:'<svg viewBox="0 0 24 24"><path d="m12 0 2.500 7 6.500-4-4 6.500 7 2.500-7 2.500 4 6.500-6.500-4L12 24l-2.500-7L3 21l4-6.500L0 12l7-2.500L3 3l6.500 4z"/></svg>'};Led.anlegen();const wenigB=matchMedia('(prefers-reduced-motion:reduce)');
-$('neuk').onclick=()=>{neuGelesen=VERSION;merke('sr-neu',VERSION);const i=Sp.lang==='de'?0:1,l=(t,a)=>a?.length?`<h4>${t}</h4><ul>${a.map(q=>`<li>${q[i]}</li>`).join('')}</ul>`:'';$('neuinh').innerHTML=NEU.map((n,j)=>{const gr=n.gross;return`<details class="nv${gr?' gr_':''}"${j?'':' open'}><summary><b>${n.v}</b><small>${n.d}${n.z?W(', '+n.z+' Uhr',', '+n.z):''}</small>${gr?`<em>${W('Großes Update','Big update')}</em>`:''}</summary>${l(W('Was ist neu','What\'s new'),n.neu)}${l(W('Verbesserungen','Improvements'),n.besser)}${l(W('Behoben','Fixed'),n.fix)}</details>`}).join('');menue();zeige('neues')};
+$('neuk').onclick=()=>{neuGelesen=VERSION;merke('sr-neu',VERSION);const i=Sp.lang==='de'?0:1,l=(t,a)=>a?.length?`<h4>${t}</h4><ul>${a.map(q=>`<li>${q[i]}</li>`).join('')}</ul>`:'';$('neuinh').innerHTML=NEU.map((n,j)=>{const gr=n.gross||(n.neu||[]).length+(n.besser||[]).length>7;return`<details class="nv${gr?' gr_':''}"${j?'':' open'}><summary><b>${n.v}</b><small>${n.d}${n.z?W(', '+n.z+' Uhr',', '+n.z):''}</small>${gr?`<em>${W('Großes Update','Big update')}</em>`:''}</summary>${l(W('Was ist neu','What\'s new'),n.neu)}${l(W('Verbesserungen','Improvements'),n.besser)}${l(W('Behoben','Fixed'),n.fix)}</details>`}).join('');menue();zeige('neues')};
 let meinF=[];let geh7=0,geh7T=0;$('neuinh').addEventListener('click',e=>{if(!e.target.closest('details.nv:first-child summary b'))return;e.preventDefault();const j=Date.now();geh7=j-geh7T<1500?geh7+1:1;geh7T=j;if(geh7<7)return;geh7=0;ALLES=!ALLES;merke('sr-alles',ALLES?'1':'0');Erf.ruhe.an=!ALLES;if(RUHT(art)){art='zombie';merke('kurzschluss-art',art)}K('evo',{laut:.6});e.target.closest('b').insertAdjacentHTML('afterend',`<small class="g7">${ALLES?W('Endlos und Tour sind für dich offen','Endless and Tour are open for you'):W('Endlos und Tour sind wieder zu','Endless and Tour are locked again')}</small>`);menue();lobbyB()});
 // ---------- Clubwahl
 function menue(){Soz.karte();const c=CLUB[club];$('mk').textContent=zahl(profil.marken);document.documentElement.style.setProperty('--club',c.a);$('cname').textContent=c.name;$('cart').textContent=c.art;
@@ -1234,7 +1234,7 @@ let lookTab='koerper',lookW=0,lookNeu='';const LT=()=>W({koerper:'Körper',haar:
 const LSYM={koerper:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 13c1-2 3-2.500 6-2.500s5 .5 6 2.500l-1 3h-2l-.5 5h-5L9 16H7z',haar:'M5 14C4 7 7 3 12 3s8 4 7 11c-1-3-3-5-5-6-2 2-6 2-7 2-1 1-2 2-2 4zM8 13c0 5 2 7 4 7s4-2 4-7',hut:'M5 15a7 7 0 0 1 14 0M3 15h18c-1 3-4 3-9 3s-8 0-9-3z',brille:'M3 10h18M4 10c0 4 1 6 3.500 6S11 14 11 11h2c0 3 1 5 3.500 5s3.500-2 3.500-6',ohr:'M8 16c-3-4-3-13 4-13 6 0 7 7 4 10-2 2-2 3-2 5s-4 4-5 1M10 9c0-3 5-3 5 0',schmuck:'M4 4c0 8 4 11 8 11s8-3 8-11M12 15l3 3-3 3-3-3z',top:'M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z',hose:'M7 3h10l1 18h-4l-2-11-2 11H6z',guertel:'M2 9h20v6H2zM9 7h6v10H9zM12 12h4',hand:'M7 21v-6L4 11l2-1 2 2V4h2v7h1V3h2v8h1V4h2v8h1V7h2v8l-2 6z',schuh:'M3 7v9h18c0-3-2-4-5-5l-4-4-3 2zM3 19h18',ruecken:'M7 8c0-6 10-6 10 0v12H7zM9 14h6v6M4 12h3M17 12h3',waffen:'M2 7h20v4h-8l-1 3H9l-1 6H4l1-9H2z'};
 let lookNah=1,lookFi='alle',lookAuf='',BI=null,biL=0;const lookRoll=new Map();
 // Vorschaubilder: ein Bogen je Bereich, wird erst geladen, wenn man den Bereich oeffnet
-const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=a47db7b8').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=a47db7b8);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
+const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=ce2999f1').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=ce2999f1);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 function lookMenue(){const a=Look.lies(profil.ou),sp=Sp.lang==='de'?0:1,N=n=>Look.NAMEN[n]?.[sp]||n,T_=LT(),tl=$('ltabs');if(tl.dataset.s!==Sp.lang){tl.dataset.s=Sp.lang;tl.innerHTML=Object.entries(T_).map(([k,v])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${LSYM[k]}"/></svg><span>${v}</span></button>`).join('')}for(const b of tl.children)b.setAttribute('aria-pressed',b.dataset.t===lookTab);

@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=a47db7b8';
-import*as K from'./karte.js?v=a47db7b8';
-import*as Wa from'./waffen.js?v=a47db7b8';
-import*as Mo from'./mods.js?v=a47db7b8';import*as Ki from'./kits.js';
-import{platzFuer,wegOD,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=a47db7b8';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=ce2999f1';
+import*as K from'./karte.js?v=ce2999f1';
+import*as Wa from'./waffen.js?v=ce2999f1';
+import*as Mo from'./mods.js?v=ce2999f1';import*as Ki from'./kits.js';
+import{platzFuer,wegOD,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=ce2999f1';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.ak?3:0)+(w.mods?.length||0);
