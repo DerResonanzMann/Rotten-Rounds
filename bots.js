@@ -1,16 +1,16 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=0ac40363';
-import*as K from'./karte.js?v=0ac40363';
-import*as Wa from'./waffen.js?v=0ac40363';
-import*as Mo from'./mods.js?v=0ac40363';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=0ac40363';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=bf6da580';
+import*as K from'./karte.js?v=bf6da580';
+import*as Wa from'./waffen.js?v=bf6da580';
+import*as Mo from'./mods.js?v=bf6da580';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=bf6da580';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
 // Jeder Bot hat einen eigenen Geschmack: Lieblingswaffen, Reihenfolge der Extras, Geduld beim Sparen
 const ART=[{l:['sturm','mg'],p:['doppel','tonic','mate','wind']},{l:['schrot'],p:['tonic','mate','wind','doppel']},{l:['mp'],p:['mate','doppel','wind','tonic']},{l:['sniper','sturm'],p:['wind','mate','tonic','doppel']},{l:['spezial','mg'],p:['tonic','wind','doppel','mate']}];
-function charakter(m,s){const weg=Object.values(s.bots||{}).map(b=>b.kart),frei=ART.map((_,i)=>i).filter(i=>!weg.includes(i)),l=frei.length?frei:ART.map((_,i)=>i);m.kart=l[Math.floor(s.rnd()*l.length)];m.geduld=.35+s.rnd()*.65;m.zock=s.rnd();m.modL=[...Mo.BASIS].sort(()=>s.rnd()-.5);m.launeW={};m.stuerze=0;/* Koennen: aus dem Level, dazu etwas Tagesform. Manche bleiben gern beim Spieler, andere ziehen allein los */const E_=(m.lv??20)+50*(m.pr||0);m.kon=clamp(.4+E_/140+(s.rnd()-.5)*.3,.12,1);m.treu=s.rnd();m.zappel=s.rnd()}
+function charakter(m,s){const weg=Object.values(s.bots||{}).map(b=>b.kart),frei=ART.map((_,i)=>i).filter(i=>!weg.includes(i)),l=frei.length?frei:ART.map((_,i)=>i);m.kart=l[Math.floor(s.rnd()*l.length)];m.geduld=.35+s.rnd()*.65;m.zock=s.rnd();m.modL=[...Mo.BASIS].sort(()=>s.rnd()-.5);m.launeW={};m.stuerze=0;/* Koennen: aus dem Level, dazu etwas Tagesform. Manche bleiben gern beim Spieler, andere ziehen allein los */const E_=(m.lv??20)+50*(m.pr||0);m.kon=clamp(.36+E_/150+(s.rnd()-.5)*.3,.12,1);m.treu=s.rnd();m.zappel=s.rnd()}
 const laune=(s,m,k)=>m.launeW[k]??=s.rnd()*2-1;
 export function neu(m,s){if(m.kart===undefined)charakter(m,s);Object.assign(m,{kT:s.zeit+3+s.rnd()*12,wunsch:null,geld:1000,l:[Wa.neueWaffe('pistole')],wi_:0,perk:{},gran:1,pz:0,plI:0,plT:0,mut:.35+s.rnd()*.6,fleiss:.3+s.rnd()*.7,ziel:null,zT:0,feld:null,fT:0,reak:0,zielE:0,dxs:0,dzs:0,sagT:4+s.rnd()*8,not_:0,notP:0,rast:0,kills:0,mz:[0,0,0,0]});m.w=m.l[0];m.mag=m.w.mag}
 export const verdiene=(s,m,n)=>{const v=n*(s.macht.doppelt>0?2:1);m.geld+=v;m.verd=(m.verd||0)+v};
@@ -86,12 +86,19 @@ function inNot(s,m,dt,alle){const wenig=m.hp<=Math.max(1,Math.round(m.max*.2)),f
 function zuflucht(s,m){const ZO=s.art==='zombie',l=s.g.filter(e=>e.hp>0),wert_=(x,z)=>{const L=hyp(x-m.x,z-m.z)||1,ux=(x-m.x)/L,uz=(z-m.z)/L;let w=99;for(const e of l){w=Math.min(w,hyp(e.x-x,e.z-z));const dx=e.x-m.x,dz=e.z-m.z,t=dx*ux+dz*uz;if(t>0&&t<Math.min(L,7)&&Math.abs(dx*uz-dz*ux)<1.7)w-=4/(1+t*.3)}return Math.min(w,16)-L*.12};
  const Z=m.ziel;if(Z?.art==='flucht'&&(Z.t-=.5)>0&&hyp(Z.x-m.x,Z.z-m.z)>1.5&&wert_(Z.x,Z.z)>3)return Z;let b=null,g=-1e9;for(let i=0;i<16;i++){let x,z;if(ZO)[x,z]=K.ort(s,0,60,.4);else{x=clamp(m.x+(s.rnd()-.5)*16,-9,9);z=clamp(m.z+(s.rnd()-.5)*18,-13,13);if(SAEULEN.some(p=>hyp(p[0]-x,p[1]-z)<SR+.7))continue}const w=wert_(x,z);if(w>g){g=w;b={art:'flucht',x,z,t:3}}}return b}
 // Wenn gerade nichts los ist, machen Bots, was Spieler eben machen: im Kreis drehen, hin und her zappeln, aus Spass dashen, Waffen durchschalten, nachladen, zu jemandem hinlaufen
-function spass(s,m,dt,alle,gx,gz){let q=m.sp_;if(!q){if((m.spT=(m.spT??2+s.rnd()*6)-dt)>0)return[gx,gz];m.spT=(3+s.rnd()*11)*(1.5-m.zappel);const l=['dreh','zappel','dash','waffe','lade','hin','hin'];q=m.sp_={k:l[Math.floor(s.rnd()*l.length)],t:0,d:.8+s.rnd()*1.3,s:s.rnd()<.5?-1:1,w0:m.blick};
+function spass(s,m,dt,alle,gx,gz){let q=m.sp_;if(!q){if((m.spT=(m.spT??2+s.rnd()*6)-dt)>0)return[gx,gz];m.spT=(3+s.rnd()*11)*(1.5-m.zappel);const u=alle.find(p=>!p.bot&&!p.unten&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<13&&Wa.sicht(s,m,p)&&Wa.gerade(s,m,p)),frei=u&&!(s.spZ>s.zeit)&&(s.art!=='zombie'||s.z.pause>3.5),l=frei?[...(m.l.length>1?['zeig','zeig']:[]),'kreis','kreis','tanz','runde']:['dreh','zappel','dash','waffe','lade','hin'];if(frei)s.spZ=s.zeit+3+s.rnd()*4;q=m.sp_={k:l[Math.floor(s.rnd()*l.length)],t:0,d:.8+s.rnd()*1.3,s:s.rnd()<.5?-1:1,w0:m.blick};
+  if(frei){q.z=u;q.d=9;q.n=0;q.nT=0;if(s.rnd()<.45)E(s,'botSagt',{x:m.x,z:m.z,k:'quatsch'})}
   if(q.k==='hin'){q.z=alle.filter(p=>p!==m&&!p.unten&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<9&&Wa.sicht(s,m,p)).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];q.d=3}
   if(q.k==='waffe'&&m.l.length>1&&m.lad<=0){q.i=m.wi_;wechsel(m,(m.wi_+1)%m.l.length)}
   if(q.k==='lade'&&m.lad<=0&&m.mag<Wa.magGr(m.w)&&(m.w.res>0||m.w.id==='pistole'))m.lad=Wa.WAFFE[m.w.id].lade*tempoLade(m);
   if(q.k==='dash'&&m.dash<=0){m.dash=3;m.spr=.13;const w=m.blick+(s.rnd()-.5)*2;m.vx=Math.sin(w)*20;m.vz=Math.cos(w)*20;E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.4,z1:m.z+Math.cos(w)*2.4,fremd:1})}}
  q.t+=dt;if(q.t>q.d){if(q.i!==undefined&&m.l[q.i])wechsel(m,q.i);m.sp_=null;return[gx,gz]}
+ // Quatsch direkt bei dir: erst hinlaufen, dann Waffen durchschalten, um dich herum dashen, vor dir tanzen oder Runden um dich drehen
+ if(q.z&&'zeig kreis tanz runde'.includes(q.k)){const u=q.z,dx=u.x-m.x,dz=u.z-m.z,d=hyp(dx,dz)||1,zu=Math.atan2(dx,dz);if(u.unten||d>15){m.sp_=null;return[gx,gz]}m.um=zu;if(!q.da){if(d>2.3)return[dx/d,dz/d];q.da=1;q.t=0;q.d=q.k==='zeig'?1.9:q.k==='kreis'?2.6:3;q.w=Math.atan2(m.x-u.x,m.z-u.z)}
+  q.nT-=dt;if(q.k==='zeig'){if(q.nT<=0&&m.lad<=0){q.nT=.26;q.i??=m.wi_;wechsel(m,(m.wi_+1)%m.l.length)}return d>3?[dx/d*.8,dz/d*.8]:[0,0]}
+  if(q.k==='kreis'){if(q.nT<=0&&!(m.spr>0)&&q.n<6){q.nT=.4;q.n++;q.w+=q.s*1.05;const x=u.x+Math.sin(q.w)*2.5,z=u.z+Math.cos(q.w)*2.5,w=Math.atan2(x-m.x,z-m.z),l_=Math.min(2.9,hyp(x-m.x,z-m.z));if(l_>.5&&Wa.gerade(s,m,{x,z})){m.spr=.13;m.dash=3;m.vx=Math.sin(w)*l_/.13;m.vz=Math.cos(w)*l_/.13;E(s,'sprung',{x0:m.x,z0:m.z,x1:x,z1:z,fremd:1})}}return[0,0]}
+  if(q.k==='tanz'){const v=Math.sin(q.t*15)>0?.8:-.8;return[Math.cos(zu)*v+(d>2.8?dx/d*.5:0),-Math.sin(zu)*v+(d>2.8?dz/d*.5:0)]}
+  q.w+=q.s*dt*2.6;const x=u.x+Math.sin(q.w)*2.1-m.x,z=u.z+Math.cos(q.w)*2.1-m.z,l_=hyp(x,z)||1;m.um=Math.atan2(x,z);return[x/l_,z/l_]}
  if(q.k==='dreh'){m.um=q.w0+q.s*q.t*7;return[0,0]}
  if(q.k==='zappel'){const v=Math.sin(q.t*13)>0?.75:-.75;return[Math.cos(q.w0)*v,-Math.sin(q.w0)*v]}
  if(q.k==='hin'&&q.z){const dx=q.z.x-m.x,dz=q.z.z-m.z,d=hyp(dx,dz)||1;m.um=Math.atan2(dx,dz);return d>1.7?[dx/d*.8,dz/d*.8]:[0,0]}
@@ -110,6 +117,8 @@ function plane(s,m,alle,bots){if(m.not_)return zuflucht(s,m);const ZO=s.art==='z
  // Geschuetz oder Minen dahin, wo Zombies hereinkommen, nahe bei einem Menschen
  if(m.bau&&(ruhig||nahG<4)){if(m.ziel?.art==='bau'&&m.ziel.n===m.bau.n)return m.ziel;let b=null,g=1e9;const o=alle.find(q=>!q.bot&&!q.unten&&!q.geist)||m;K.EIN.forEach((e,i)=>{if(e.nx===undefined||!s.z.da.has(e.r)||Wa.zuF(s,i)||K.durch(s,i))return;const f=m.bau.art==='turm'?5.5:3.4,x=e.x+e.nx*f,z=e.z+e.nz*f,w=hyp(x-o.x,z-o.z)+hyp(x-m.x,z-m.z)*.4;if(w<g&&K.frei(s,x,z)&&!s.minen.some(q=>hyp(q.x-x,q.z-z)<2.2)&&!s.turm.some(q=>hyp(q.x-x,q.z-z)<5)){g=w;b={art:'bau',n:m.bau.n,x,z,w:Math.atan2(-e.nx,-e.nz)}}});if(b)return b}
  if(s.z.pause>0&&m.fleiss>.55){let b=null,g=13;K.EIN.forEach((e,i)=>{if(e.art!=='fenster'&&e.art!=='loch'||K.durch(s,i)||s.z.bretter[i]>3||!s.z.da.has(e.r))return;const x=e.x+e.nx*.9,z=e.z+e.nz*.9,w=hyp(x-m.x,z-m.z)*(1.4-m.fleiss*.6)+(bots.some(b=>b!==m&&b.ziel?.i===i)?9:0);if(w<g){g=w;b={art:'brett',i,x,z,fest:1}}});if(b)return b}
+ // Niemand in Sicht, aber es laufen noch welche herum: hingehen statt warten
+ if(!(s.z.pause>0)&&nahG<1&&!m.siehtN?.size&&s.zeit>(m.jagT||0)){let b=null,g=30;const u=alle.find(q=>!q.bot&&!q.unten&&!q.geist);for(const e of s.g){if(e.hp<=0||e.zust==='reiss'||e.art==='boss')continue;const w=hyp(e.x-m.x,e.z-m.z)+(u?Math.max(0,hyp(e.x-u.x,e.z-u.z)-14):0);if(w<g){g=w;b=e}}if(b){m.jagT=s.zeit+1.5+s.rnd()*2;return{art:'ecke',x:b.x,z:b.z,t:2.5}}}
  // Eigene Stellung in einem offenen Bereich, nicht am Rockzipfel. Spaet im Spiel rueckt man zusammen.
  if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const mensch=m.treu>.6&&alle.find(q=>!q.bot&&!q.unten&&!q.geist),weit=mensch?8:clamp(26-s.z.runde,12,24),p=alle.filter(q=>q!==m&&!q.unten),t=mensch||p[Math.floor(s.rnd()*p.length)]||s.h;let b=null,g=-1e9;for(let i=0;i<10;i++){const[x,z]=K.ort(s,1,40,.5),d=hyp(x-t.x,z-t.z),n=Math.min(...p.map(q=>hyp(q.x-x,q.z-z)),30),w=-Math.max(0,d-weit)*2+Math.min(n,7)-hyp(x-m.x,z-m.z)*.15+s.rnd()*3-(K.EIN.some((e,i)=>e.nx!==undefined&&!K.durch(s,i)&&hyp(e.x-x,e.z-z)<5.5)?6:0);if(w>g){g=w;b={art:'ecke',x,z,t:7+s.rnd()*14}}}return b}
 export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(s.h,{unten:s.unten,geist:s.geist,blut:s.unten?s.blut:undefined,ich:1}),...Object.values(s.koop.mit)],bots=Object.values(s.bots);if(!m.l)neu(m,s);m.sagT-=dt;

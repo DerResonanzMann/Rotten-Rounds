@@ -1,6 +1,6 @@
 // Sprechblasen der Bots: kurze Sprueche passend zum Geschehen und ab und zu ein kleines Gespraech.
 // Der Gastgeber waehlt aus und schreibt m.sb=[nr,thema,satz,name]. Das reist mit der Sendung, jedes Geraet zeigt den Satz in seiner eigenen Sprache.
-import{W}from'./sprache.js?v=0ac40363';
+import{W}from'./sprache.js?v=bf6da580';
 // {n} = Name eines Mitspielers, {r} = Runde
 export const T={
 komme:[['Bin unterwegs!','On my way!'],['Halt durch, {n}!','Hang on, {n}!'],['Ich hol dich da raus!','I am getting you out!'],['Nicht einschlafen, {n}!','Do not fall asleep, {n}!'],['Liegen bleiben! Na ja, was auch sonst.','Stay down! Well, what else.'],['Erste Hilfe kommt. Zertifikat auch, irgendwann.','First aid incoming. Certificate too, someday.'],['Moment, ich muss noch durch zehn von denen durch.','One sec, ten of them in the way.'],['Ich komme! Rühr nichts an!','Coming! Do not touch anything!'],['Ich seh dich, {n}!','I see you, {n}!'],['Der Boden ist kalt, ich beeil mich.','The floor is cold, I will hurry.'],["Ich komme, nicht weglaufen!","Coming, do not run off!"],["Zähl bis zehn, {n}, dann bin ich da.","Count to ten, {n}, and I will be there."],["Pflaster hab ich keins, aber gute Laune!","No band-aids, but plenty of good mood!"],["Wer liegt, der zahlt die nächste Runde.","Whoever is down buys the next round."]],
@@ -49,7 +49,9 @@ a_pause:[["Kurz? Ich brauche eine Woche.","Briefly? I need a week."],["Nicht set
 a_runde:[["Muss das sein?","Do we have to?"],["Los, {n}, zeig mal was!","Come on, {n}, show me something!"],["Diesmal zähle ich mit.","I am counting this time."],["Bin wach, bin wach!","I am awake, I am awake!"]],
 a_granate:[["Fast hätte ich gefangen!","I almost caught that!"],["Sag das doch vorher!","Say that earlier!"],["Schöner Wurf, {n}.","Nice throw, {n}."]],
 a_hallo:[["Der {n} schon wieder.","{n} again."],["Na, {n}? Ausgeschlafen?","Well, {n}? Slept well?"],["Hallo zusammen!","Hello everyone!"]],
-a_stufe:[["Mach mal das Licht aus, {n}.","Turn your light off, {n}."],["Ich will auch!","I want that too!"],["Streber.","Teacher's pet."]]};
+a_stufe:[["Mach mal das Licht aus, {n}.","Turn your light off, {n}."],["Ich will auch!","I want that too!"],["Streber.","Teacher's pet."]],
+quatsch:[["Guck mal, {n}!","Look at this, {n}!"],["Kannst du das auch?","Can you do this too?"],["Mir ist langweilig.","I am bored."],["Wer fängt mich?","Who can catch me?"],["Das hab ich im Internet gelernt.","Learned this on the internet."],["{n}, mach mit!","Join in, {n}!"],["Ich kann nicht stillstehen.","I cannot stand still."],["Zu viel Koffein. Viel zu viel.","Too much caffeine. Way too much."],["Das ist mein Aufwärmprogramm.","This is my warm-up routine."],["Beeindruckt?","Impressed?"]],
+a_quatsch:[["{n}, hast du nichts zu tun?","{n}, do you have nothing to do?"],["Kindergarten.","Kindergarten."],["Zehn von zehn Punkten.","Ten out of ten."],["Mir wird schon vom Zugucken schlecht.","I get dizzy just watching."]]};
 // Gespraeche: wer (0/1), Deutsch, Englisch
 export const G=[
 [[0,'Was machst du eigentlich beruflich?','What do you do for a living?'],[1,'Das hier.','This.'],[0,'Und davor?','And before?'],[1,'Auch das hier. Nur ohne Zombies.','Also this. Just without zombies.']],
@@ -124,15 +126,15 @@ let B={};try{B=JSON.parse(localStorage.getItem('sr-blasen')||'{}')||{}}catch{}
 function zieh(k,n){let l=Array.isArray(B[k])?B[k].filter(i=>i>=0&&i<n):[];if(!l.length){const alt=B[k+'!'];l=[...Array(n).keys()].map(i=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);if(n>1&&l[0]===alt)l.push(l.shift())}const i=l.shift();B[k]=l;B[k+'!']=i;try{localStorage.setItem('sr-blasen',JSON.stringify(B))}catch{}return i}
 let akt=null,frei_=0,Q=[],naT=30,gsT=55,still=[0,0,0];export const start=()=>{frei_=4;Q=[];naT=18+Math.random()*14;gsT=35+Math.random()*30;still=[0,0,0];HOER.length=0;for(const k in TZ)delete TZ[k];letzt=0;jetzt=0};let jetzt=0,letzt=0;const TZ={},NIE=/^(tuerja|spar|komme|danke|a_)/;/* So lange ist nach einem Satz Pause: Mit nur einem Bot darf er mehr reden */const ruh=s=>Object.keys(s.bots||{}).length<2?6.5:9;
 const HOER=[];const lebt=m=>m&&!m.unten&&!m.geist;const nam=n=>(n||'').replace(/ \(BOT\)$/,'').slice(0,16);
-const setz=(s,m,t,i,n)=>{m.sb=[(m.sb?.[0]||0)+1,t,i,nam(n),s.z?.runde||0];return 2+text(m.sb).length*.055};
+/* So lange bleibt ein Satz stehen, gemuetlich lesbar */export const DAU=t=>2.4+t.length*.07;const setz=(s,m,t,i,n)=>{m.sb=[(m.sb?.[0]||0)+1,t,i,nam(n),s.z?.runde||0];return DAU(text(m.sb))};
 // Ein Satz zum Thema. ab = so lange muss es vorher still gewesen sein
 export function sag(s,m,k,n='',ch=1,ab=6){if(!m||!T[k]||m.geist||!NIE.test(k)&&TZ[k]>jetzt||Math.random()>ch||frei_>12-ab||Q.length&&ab)return false;if(!ab)Q=[];let i=zieh(k,T[k].length);if(!n&&T[k][i][0].includes('{n}')){const j=T[k].findIndex(q=>!q[0].includes('{n}'));i=j<0?-1:j}if(i<0)return false;frei_=ruh(s);/* Dasselbe Thema nicht gleich noch mal */TZ[k]=jetzt+(/^(lade|hilfe|granate|drop|kiste|serie)$/.test(k)?80:35);const d=setz(s,m,TK.indexOf(k),i,n);/* Oft antwortet ein anderer Bot darauf */if(T['a_'+k]&&Math.random()<.6){const o=einer(s,m);if(o&&Math.hypot(o.x-m.x,o.z-m.z)<16)HOER.push([d*.85,()=>lebt(o)&&sag(s,o,'a_'+k,m.name,1,0)])}return true}
 const einer=(s,um)=>{const l=Object.values(s.bots||{}).filter(m=>lebt(m)&&m!==um);return l[Math.random()*l.length|0]};
 export const text=q=>{const t=q[1]>=1000?G[q[1]-1000]?.[q[2]]:T[TK[q[1]]]?.[q[2]];return t?W(...(q[1]>=1000?t.slice(1):t)).replaceAll('{n}',q[3]||W('du','you')).replaceAll('{r}',String(q[4]??'')):''};
 // Was gerade passiert ist, nur beim Gastgeber
 export function ereignis(s,e,ich){if(!s.bots||s.lern)return;const a=e.art,b=()=>einer(s);
- if(a==='botSagt'){const m=Object.values(s.bots).find(m=>Math.abs(m.x-e.x)+Math.abs(m.z-e.z)<.9);const wer=e.k==='komme'?Object.entries(s.koop?.mit||{}).map(q=>q[1]).concat(s.unten?[{...s.h,name:ich,unten:1}]:[]).filter(q=>q.unten&&q!==m).sort((p,q)=>Math.hypot(p.x-e.x,p.z-e.z)-Math.hypot(q.x-e.x,q.z-e.z))[0]?.name:'';sag(s,m,e.k,wer,/^(danke|komme|tuerja|spar)$/.test(e.k)?1:.55,/^(tuerja|spar)$/.test(e.k)?0:7)}
- else if(a==='rundeEnde')HOER.push([1.6,()=>sag(s,b(),'pause','',.55)]);
+ if(a==='botSagt'){const m=Object.values(s.bots).find(m=>Math.abs(m.x-e.x)+Math.abs(m.z-e.z)<.9);const wer=e.k==='komme'?Object.entries(s.koop?.mit||{}).map(q=>q[1]).concat(s.unten?[{...s.h,name:ich,unten:1}]:[]).filter(q=>q.unten&&q!==m).sort((p,q)=>Math.hypot(p.x-e.x,p.z-e.z)-Math.hypot(q.x-e.x,q.z-e.z))[0]?.name:'';sag(s,m,e.k,e.k==='quatsch'?ich:wer,/^(danke|komme|tuerja|spar|quatsch)$/.test(e.k)?1:.55,/^(tuerja|spar)$/.test(e.k)?0:7)}
+ else if(a==='rundeEnde'){/* Unterhaltungen gehoeren in die Pause, da hat man Zeit zum Lesen */gsT=Math.min(gsT,5+Math.random()*3);HOER.push([1.6,()=>sag(s,b(),'pause','',.4)])}
  else if(a==='runde')e.boss?0:HOER.push([1.4,()=>sag(s,b(),'runde','',.4)]);
  else if(a==='boss')HOER.push([1.5,()=>sag(s,b(),'boss','',.9,10)]);
  else if(a==='bossTot')HOER.push([1.8,()=>sag(s,b(),'bossTot','',.9,10)]);
@@ -153,7 +155,7 @@ export function takt(s,dt,ich){if(!s.bots||s.lern||s.modus==='tot'){Q=[];return}
  for(let i=HOER.length;i--;)if((HOER[i][0]-=dt)<=0)HOER.splice(i,1)[0][1]();
  if(Q.length){const q=Q[0];if((q.t-=dt)<=0){Q.shift();if(!lebt(q.m)||!Object.values(s.bots).includes(q.m)){Q=[];return}const d=setz(s,q.m,1000+q.g,q.i,ich);if(Q[0])Q[0].t=d*.82;else frei_=ruh(s)}return}
  if(s.art==='duell'||s.art==='pvp')return;
- const eng=s.g.filter(e=>e.hp>0&&e.art!=='boss').length>13||s.boss||s.unten||s.auftrag,l=Object.values(s.bots).filter(lebt);
+ const eng=s.g.filter(e=>e.hp>0&&e.art!=='boss').length>7||s.boss||s.unten||s.auftrag,l=Object.values(s.bots).filter(lebt);
  {const d=Math.hypot(s.h.x-still[0],s.h.z-still[1]);if(d>1.2)still=[s.h.x,s.h.z,0];else if((still[2]+=dt)>32&&!s.unten&&!s.geist){if(sag(s,l[0],'idle',ich))still[2]=-60}}
  if((gsT-=dt)<=0){if(eng||!l.length||frei_>4){gsT=3;return}/* Selbstgespraeche sind fuer einen, die anderen fuer zwei */const eins=l.length<2||Math.random()<.15,[a,b]=[...l].sort((p,q)=>Math.hypot(p.x-s.h.x,p.z-s.h.z)-Math.hypot(q.x-s.h.x,q.z-s.h.z)+Math.random()*6-3);if(!eins&&Math.hypot(a.x-b.x,a.z-b.z)>17){gsT=3;return}gsT=(l.length<2?26:34)+Math.random()*26;naT=Math.max(naT,14);const wahl_=eins?GE:GZ,g=wahl_[zieh(eins?'GE':'GZ',wahl_.length)];Q=G[g].map((z,i)=>({m:z[0]?b:a,g,i,t:0}));return}
  if((naT-=dt)<=0){naT=eng?9:(l.length<2?13:20)+Math.random()*16;if(!eng)sag(s,l[Math.random()*l.length|0],s.art==='zombie'?'allein':Math.random()<.5?'endlos':'allein',ich)}}
@@ -161,5 +163,5 @@ export function takt(s,dt,ich){if(!s.bots||s.lern||s.modus==='tot'){Q=[];return}
 let an=true;try{an=localStorage.getItem('sr-blase')!=='0'}catch{}
 export const ist=()=>an,setzAn=v=>{an=v;try{localStorage.setItem('sr-blase',v?'1':'0')}catch{}};
 export function zeig(o,m,dt,X,B_){const q=m.sb;if(o.bN===undefined){o.bN=q?q[0]:0;if(!q)o.bN=0}
- if(q&&q[0]!==o.bN){o.bN=q[0];const t=text(q);if(an&&t){if(!o.bl){o.bl=document.createElement('div');o.bl.className='bls';o.bl.innerHTML='<span></span><i></i>';o.e.append(o.bl)}o.bl.firstChild.textContent=t;o.bT=2+t.length*.055;o.bl.hidden=false;o.bl.style.animation='none';void o.bl.offsetWidth;o.bl.style.animation='';o.bW=o.bl.firstChild.offsetWidth/2}}
+ if(q&&q[0]!==o.bN){o.bN=q[0];const t=text(q);if(an&&t){if(!o.bl){o.bl=document.createElement('div');o.bl.className='bls';o.bl.innerHTML='<span></span><i></i>';o.e.append(o.bl)}o.bl.firstChild.textContent=t;o.bT=DAU(t);o.bl.hidden=false;o.bl.style.animation='none';void o.bl.offsetWidth;o.bl.style.animation='';o.bW=o.bl.firstChild.offsetWidth/2}}
  if(o.bT>0){o.bT-=dt;const w=(o.bW||60)+8,sx=o.ra_?0:Math.round(Math.max(0,w-X)-Math.max(0,X+w-B_));if(o.bX!==sx){o.bX=sx;o.bl.firstChild.style.marginLeft=sx*2+'px'}const zu=o.bT<=0||m.geist||!!o.ra_||!an;if(o.bZ!==zu){o.bZ=zu;o.bl.style.visibility=zu?'hidden':''}if(o.bT<=0)o.bl.hidden=true}}

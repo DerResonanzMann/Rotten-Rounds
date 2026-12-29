@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.129.1';
-export const NEU=[{v:'0.129.1',d:'29.12.2026',neu:[],besser:[],fix:[
+export const VERSION='0.130.0';
+export const NEU=[{v:'0.130.0',d:'29.12.2026',neu:[
+['Was die Bots sagen, steht jetzt auch über der Spieleranzeige, mit Namen in ihrer Farbe. Unterhaltungen führen sie vor allem in der Pause','What the bots say now also shows above the player status, with names in their colour. They mostly chat during breaks'],
+['Bots machen in der Pause Quatsch bei dir: Waffen durchschalten, um dich herum dashen, tanzen, im Kreis laufen','Bots fool around with you during breaks: cycling guns, dashing around you, dancing, running in circles'],
+['Bots sind gemischt: Neulinge, Leute auf deinem Stand und alte Hasen mit mehr Prestige','Bots are a mixed crowd: beginners, people at your level and veterans with more prestige']],besser:[
+['Sieht ein Bot keinen Zombie mehr, geht er suchen, statt zu warten','When a bot sees no zombies it goes looking instead of waiting']],fix:[]},{v:'0.129.1',d:'29.12.2026',neu:[],besser:[],fix:[
 ['Mehrspieler: Du siehst und hörst jetzt die Effekte der anderen. Dash, Laser, Blitze, Raketen, Schallplatten, Drohnen, Kreiskugeln, Messer, Panzerplatten und mehr','Multiplayer: you now see and hear everyone’s effects. Dash, laser, lightning, rockets, records, drones, orbs, knife, armor plates and more'],
 ['Mehrspieler: Die Punktetafel zeigt auch die Fähigkeiten der Mitspieler','Multiplayer: the scoreboard also shows your teammates’ abilities']]},{v:'0.129.0',d:'29.12.2026',neu:[
 ['Overdrive zeigt genau, was woraus entsteht: Eis + Feuer = Thermoschock. Dazu eine Liste mit allen Rezepten','Overdrive shows exactly what is made from what: Ice + Fire = Thermal Shock. Plus a list of all recipes'],

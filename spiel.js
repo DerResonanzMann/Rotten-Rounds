@@ -1,18 +1,18 @@
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=0ac40363';import*as Mo from'./mods.js?v=0ac40363';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=0ac40363';import*as Pr from'./prof.js?v=0ac40363';
-import*as Du from'./duell.js?v=0ac40363';import*as Bl from'./blase.js?v=0ac40363';import*as Pv from'./pvp.js?v=0ac40363';import*as Gg from'./gang.js?v=0ac40363';import*as Soz from'./sozial.js?v=0ac40363';import*as Rang from'./rang.js?v=0ac40363';import*as Erf from'./erfolge.js?v=0ac40363';import*as Tag from'./tag.js?v=0ac40363';import*as Geh from'./geheim.js?v=0ac40363';import*as Off from './offline.js?v=0ac40363';import*as Kt from'./konto.js?v=0ac40363';import*as Led from'./led.js?v=0ac40363';import*as Rei from'./reiter.js?v=0ac40363';import*as Bit from'./bitte.js?v=0ac40363';import*as Lay from'./layout.js?v=0ac40363';
-import*as Pad from'./pad.js?v=0ac40363';
-import{VERSION,NEU}from'./version.js?v=0ac40363';import*as Me from'./messung.js?v=0ac40363';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=bf6da580';import*as Mo from'./mods.js?v=bf6da580';import*as Ki from'./kits.js';import*as Bots_ from'./bots.js?v=bf6da580';import*as Pr from'./prof.js?v=bf6da580';
+import*as Du from'./duell.js?v=bf6da580';import*as Bl from'./blase.js?v=bf6da580';import*as Pv from'./pvp.js?v=bf6da580';import*as Gg from'./gang.js?v=bf6da580';import*as Soz from'./sozial.js?v=bf6da580';import*as Rang from'./rang.js?v=bf6da580';import*as Erf from'./erfolge.js?v=bf6da580';import*as Tag from'./tag.js?v=bf6da580';import*as Geh from'./geheim.js?v=bf6da580';import*as Off from './offline.js?v=bf6da580';import*as Kt from'./konto.js?v=bf6da580';import*as Led from'./led.js?v=bf6da580';import*as Rei from'./reiter.js?v=bf6da580';import*as Bit from'./bitte.js?v=bf6da580';import*as Lay from'./layout.js?v=bf6da580';
+import*as Pad from'./pad.js?v=bf6da580';
+import{VERSION,NEU}from'./version.js?v=bf6da580';import*as Me from'./messung.js?v=bf6da580';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=0ac40363';
-import * as Ton from './ton.js?v=0ac40363';
-import * as Netz from './netz.js?v=0ac40363';
-import * as Sp from './sprache.js?v=0ac40363';
-import * as Wa from './waffen.js?v=0ac40363';
-import * as K_ from './karte.js?v=0ac40363';
-import * as Ra from './raum.js?v=0ac40363';
-import * as Look from './look.js?v=0ac40363';
-import * as Mod from './modelle.js?v=0ac40363';
-import * as Auf from './auftrag.js?v=0ac40363';
+import * as L from './logik.js?v=bf6da580';
+import * as Ton from './ton.js?v=bf6da580';
+import * as Netz from './netz.js?v=bf6da580';
+import * as Sp from './sprache.js?v=bf6da580';
+import * as Wa from './waffen.js?v=bf6da580';
+import * as K_ from './karte.js?v=bf6da580';
+import * as Ra from './raum.js?v=bf6da580';
+import * as Look from './look.js?v=bf6da580';
+import * as Mod from './modelle.js?v=bf6da580';
+import * as Auf from './auftrag.js?v=bf6da580';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -105,7 +105,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
  vec3 L=lichter(p,N,v,sh,g,vec3(1.),b.r);vec3 c=al*L+L*g*.05;c*=1.-e.y*.85;c=mix(c,vec3(1.5,.4,.12),clamp(e.x,0.,1.)*.7);gl_FragColor=vec4(ton(c),1.);}`});
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=0ac40363')),fetch('figuren/spieler.bin?v=0ac40363').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);Wa.setzStufe(()=>[profil.stufe||1,profil.pr||0]);
+const[OJ,FJ,FD,GJ,SPB]=await Promise.all([...['objekte','figuren','daten','garderobe'].map(n=>holJ('figuren/'+n+'.json?v=bf6da580')),fetch('figuren/spieler.bin?v=bf6da580').then(a=>a.arrayBuffer())]);const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);OJ.b=null;Look.lade(GJ);Wa.setzAussehen(Look.zufallBot);Wa.setzStufe(()=>[profil.stufe||1,profil.pr||0]);
 function objGeo(n,l){const[a,b,c,k,i,m]=OJ.teile[n][l],g=new T.BufferGeometry(),q=new Float32Array(OB,a,k*5),P=new Float32Array(k*3),V=new Float32Array(k*2),N0=new Int8Array(OB,b,k*3),C0=new Uint8Array(OB,c,k*4),N=new Int8Array(k*4);for(let j=0;j<k;j++){P[j*3]=q[j*5];P[j*3+1]=q[j*5+1];P[j*3+2]=q[j*5+2];V[j*2]=q[j*5+3];V[j*2+1]=q[j*5+4];N[j*4]=N0[j*3];N[j*4+1]=N0[j*3+1];N[j*4+2]=N0[j*3+2]}
  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('uv',new T.BufferAttribute(V,2));g.setAttribute('normal',new T.BufferAttribute(N,4,true));g.setAttribute('farbe',new T.BufferAttribute(new Uint8Array(C0),4,true));g.setIndex(new T.BufferAttribute(new Uint16Array(OB,i,m),1));return g}
 const RB={};
@@ -1004,7 +1004,7 @@ const knaelle=[];
 let tode=0;const klagen=new Set();
 function ereignis(e){const a=e.art;if(a==='schubs'){funken(e.x,1.1,e.z,CY,5,3.2,.35);if(zeit-schubT>.09){schubT=zeit;K('schlag',{laut:.32,rate:1.25})}return}erfEreignis(a,e);if(s.bots&&koop.rolle!=='gast')Bl.ereignis(s,e,name0());if(a==='erf')return;if(e.x!==undefined&&(e.fremd||s.art==='zombie'))hoer(e.x,e.z);else Ton.ort();
  if(a==='sprung'&&e.leer){K('dash',{laut:.22,rate:1.5});funken(e.x0,.4,e.z0,WE,5,2)}
- if(a==='sprung'&&!e.leer){K('dash',{laut:.55,rate:zuf(.92,1.1)});strich(e,CY,.3);for(let i=0;i<9;i++){const t=i/8;TP.neu(lerp(e.x0,e.x1,t),.7,lerp(e.z0,e.z1,t),zuf(-.6,.6),zuf(.2,1),zuf(-.6,.6),.35,CY,.24,0,-1.5,-.7)}blitz(e.x0,.8,e.z0,e.x1,.8,e.z1,.30,CY,.26,.2);blitz(e.x0,.5,e.z0,e.x1,.9,e.z1,.12,WE,.3,.42);ring(e.x0,e.z0,1.5,CY,.3);leucht(e.x1,1,e.z1,CY,1.6,.2);wackel=Math.max(wackel,.09);funken(e.x0,.6,e.z0,CY,8,3);if(gesagt.a&&!gesagt.b)tippBis=Math.min(tippBis,zeit+1.2)}
+ if(a==='sprung'&&!e.leer){K('dash',{laut:.55,rate:zuf(.92,1.1)});strich(e,CY,.3);for(let i=0;i<9;i++){const t=i/8;TP.neu(lerp(e.x0,e.x1,t),.7,lerp(e.z0,e.z1,t),zuf(-.6,.6),zuf(.2,1),zuf(-.6,.6),.35,CY,.24,0,-1.5,-.7)}blitz(e.x0,.8,e.z0,e.x1,.8,e.z1,.30,CY,.26,.2);blitz(e.x0,.5,e.z0,e.x1,.9,e.z1,.12,WE,.3,.42);ring(e.x0,e.z0,1.5,CY,.3);leucht(e.x1,1,e.z1,CY,1.6,.2);if(!e.fremd)wackel=Math.max(wackel,.09);funken(e.x0,.6,e.z0,CY,8,3);if(gesagt.a&&!gesagt.b)tippBis=Math.min(tippBis,zeit+1.2)}
  if(a==='laser'){K('laser',{laut:.34,rate:zuf(.94,1.06),min:.08});blitz(e.x0,1.1,e.z0,e.x1,.9,e.z1,.24,[2.2,.25,.15],.18,0);strich(e,[1.8,.2,.1],.18);stern(e.x0,1.1,e.z0,RO,.7,.1)}
  if(a==='wurf')K('dash',{laut:.25,rate:1.7});if(a==='raketen')K('schuss',{laut:.45,rate:.75});if(a==='drohne')K('laser',{laut:.09,rate:1.5,min:.07});if(a==='bass')K('welle',{laut:.42,rate:.8});
  if(a==='knall'){K('explosion',{laut:.55,rate:1.25,min:.04});feuer(e.x,e.z,1.6);ring(e.x,e.z,e.r,OR,.4);wackel=Math.max(wackel,.2)}
@@ -1180,7 +1180,7 @@ let lookTab='koerper',lookW=0,lookNeu='';const LT=()=>W({koerper:'Körper',haar:
 const LSYM={koerper:'M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM6 13c1-2 3-2.500 6-2.500s5 .5 6 2.500l-1 3h-2l-.5 5h-5L9 16H7z',haar:'M5 14C4 7 7 3 12 3s8 4 7 11c-1-3-3-5-5-6-2 2-6 2-7 2-1 1-2 2-2 4zM8 13c0 5 2 7 4 7s4-2 4-7',hut:'M5 15a7 7 0 0 1 14 0M3 15h18c-1 3-4 3-9 3s-8 0-9-3z',brille:'M3 10h18M4 10c0 4 1 6 3.500 6S11 14 11 11h2c0 3 1 5 3.500 5s3.500-2 3.500-6',ohr:'M8 16c-3-4-3-13 4-13 6 0 7 7 4 10-2 2-2 3-2 5s-4 4-5 1M10 9c0-3 5-3 5 0',schmuck:'M4 4c0 8 4 11 8 11s8-3 8-11M12 15l3 3-3 3-3-3z',top:'M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z',hose:'M7 3h10l1 18h-4l-2-11-2 11H6z',guertel:'M2 9h20v6H2zM9 7h6v10H9zM12 12h4',hand:'M7 21v-6L4 11l2-1 2 2V4h2v7h1V3h2v8h1V4h2v8h1V7h2v8l-2 6z',schuh:'M3 7v9h18c0-3-2-4-5-5l-4-4-3 2zM3 19h18',ruecken:'M7 8c0-6 10-6 10 0v12H7zM9 14h6v6M4 12h3M17 12h3',waffen:'M2 7h20v4h-8l-1 3H9l-1 6H4l1-9H2z'};
 let lookFi='alle',lookAuf='',BI=null,biL=0;const lookRoll=new Map();
 // Vorschaubilder: ein Bogen je Bereich, wird erst geladen, wenn man den Bereich oeffnet
-const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=0ac40363').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=0ac40363);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
+const bogenVon=(n,k)=>{if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=bf6da580').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0)return'';const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=bf6da580);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 function lookMenue(){const a=Look.lies(profil.ou),sp=Sp.lang==='de'?0:1,N=n=>Look.NAMEN[n]?.[sp]||n,T_=LT(),tl=$('ltabs');if(tl.dataset.s!==Sp.lang){tl.dataset.s=Sp.lang;tl.innerHTML=Object.entries(T_).map(([k,v])=>`<button data-t="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${LSYM[k]}"/></svg><span>${v}</span></button>`).join('')}for(const b of tl.children)b.setAttribute('aria-pressed',b.dataset.t===lookTab);
@@ -1646,8 +1646,12 @@ const perkI=l=>l.map(k=>`<i style="--f:${Wa.PERK[k].farbe}" title="${Wa.PERK[k].
 // Perks der anderen: Bots tragen sie beim Gastgeber als Liste, ueber das Netz kommt eine Zahl mit einem Bit je Perk
 const PKL=Object.keys(Wa.PERK),pkZ=p=>PKL.reduce((a,k,i)=>p?.[k]?a|1<<i:a,0),pkL=m=>{const z=s.art!=='zombie'||m.geist?0:m.perk?pkZ(m.perk):m.pk|0;return[z,()=>PKL.filter((_,i)=>z>>i&1)]};
 const markenWeg=()=>{for(const k in mk){mk[k].e.remove();delete mk[k]}};
-const tz_={};const teamZ=()=>{const l=s.koop&&!s.pv?s.koop.mit:{},DU=s.art==='duell';for(const k in tz_)if(!l[k]){tz_[k].d.remove();delete tz_[k]}
- for(const k in l){const m=l[k];let q=tz_[k];if(!q){const d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('u'),i=lbN(),w=document.createElement('span'),p=document.createElement('span');w.className='tw_';p.className='pk_';d.append(b,u,i,w,p);$('team').append(d);q=tz_[k]={d,b,u,i,w,p}}{const[z,f]=pkL(m);if(q.pk!==z){q.pk=z;q.p.innerHTML=perkI(f())}}
+// Was die Bots sagen, steht zusaetzlich ueber der Spieleranzeige: Name in Farbe, bis zu drei Zeilen. So geht nichts verloren, auch wenn der Bot nicht im Bild ist
+const chL=[];function chat(k,m){const t=Bl.ist()&&Bl.text(m.sb);if(!t)return;const d=document.createElement('p'),b=document.createElement('b');b.textContent=nurN(m.name)+': ';b.style.color=Look.RANDF[randVon(k)];d.append(b,t);$('chat').append(d);chL.push({d,t:zeit+Bl.DAU(t)+2.5});while(chL.length>3)chL.shift().d.remove();K('wahl',{laut:.13,rate:1.5+(randVon(k)%4)*.17,min:.1})}
+const chatWeg=()=>{for(let i=chL.length;i--;)if(chL[i].t<zeit||chL[i].t>zeit+30||modus==='start'){chL[i].d.remove();chL.splice(i,1)}};
+const tz_={};const teamZ=()=>{chatWeg();const l=s.koop&&!s.pv?s.koop.mit:{},DU=s.art==='duell';for(const k in tz_)if(!l[k]){tz_[k].d.remove();delete tz_[k]}
+ for(const k in l){const m=l[k];let q=tz_[k];if(!q){const d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('u'),i=lbN(),w=document.createElement('span'),p=document.createElement('span');w.className='tw_';p.className='pk_';d.append(b,u,i,w,p);$('team').append(d);q=tz_[k]={d,b,u,i,w,p}}{const[z,f]=pkL(m);if(q.pk!==z){q.pk=z;const l=f();q.p.className='pk_'+(l.length>5?' viel_':'');q.p.innerHTML=perkI(l)}}
+  if(m.sb&&m.bot!==0){if(q.sb===undefined)q.sb=m.sb[0]>1?m.sb[0]:0;if(m.sb[0]!==q.sb){q.sb=m.sb[0];chat(k,m)}}else q.sb??=0;
   const sl_=slV(m)?.n||0,z=m.name+'/'+sl_+'/'+m.lv+'/'+m.pr+'/'+randVon(k)+'/'+(m.geist?-1:m.unten?-2:s.art==='zombie'?m.geld|0:DU?'d'+(s.d?.st[k]||0):'')+Sp.lang;if(q.z!==z){q.z=z;q.d.style.setProperty('--f',Look.RANDF[randVon(k)]);q.b.innerHTML=(m.lv>=0?Rang.abz(m.lv,m.pr,'klein'):'')+(sl_?`<em class="sl_">▲${sl_}</em> `:'')+m.name.replace(/ \(BOT\)$/,' <s>(BOT)</s>');q.u.textContent=DU?s.d?.st[k]||0:m.geist?W('Raus','Out'):m.unten?W('Am Boden','Down'):s.art==='zombie'?zahl(m.geld|0):'';q.d.className=!DU&&(m.geist||m.unten)?'weg':''}if(s.art==='zombie'){const id=m.w?.id||Wa.WL[m.f?.[1]]||'pistole',up=m.w?.up??m.f?.[3]??0,mo=m.w?m.w.mods||[]:Mo.ausCode(m.f?.[5]||0),c=id+up+mo+(m.pz||0);if(q.c!==c){q.c=c;q.w.innerHTML=`<svg class="tg_" viewBox="0 0 62 34" style="color:${Mo.SFARBE[up]}"><path fill="currentColor" d="${WP[id]}"/></svg>${up?`<b style="color:${Mo.SFARBE[up]}">${up}</b>`:''}${mo.map(x=>modI(x)).join('')}<i class="tp_">${'<s></s>'.repeat(m.pz||0)}</i>`}}lbS(q.i,m.geist||m.unten?0:m.hp/(m.max||1))}};
 let hz={};const setze=(k,v,f)=>{if(hz[k]!==v){hz[k]=v;f(v)}};
 // ---------- Duell: Sichtfeld, Ducken, Treffer
