@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=909557a2';
-import*as K from'./karte.js?v=909557a2';
-import*as Wa from'./waffen.js?v=909557a2';import*as Geh from'./geheim.js?v=909557a2';
+import{E,spieler}from'./logik.js?v=c42afbc7';
+import*as K from'./karte.js?v=c42afbc7';
+import*as Wa from'./waffen.js?v=c42afbc7';import*as Geh from'./geheim.js?v=c42afbc7';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -46,7 +46,7 @@ export function starte(s,art,pf=0){const M=MIS[art],n=leute(s).length,A={art,t:M
  A.b=[0,1,2,3].map(i=>summe(s,i));s.auftrag=A;s.z.misAlt=art;if(art==='zjagd'){const e=Wa.zNeu(s,'zfett');e.elite=1;e.hp=e.max=Math.round(e.hp*1.6);A.id=e.id}E(s,'auftrag',{name:art,pf:A.pf});return A}
 // Ein Gegner ist gefallen: zaehlt in der Sperrzone
 export function tot(s,e){const A=s.auftrag;if(A?.art==='zsperr'&&hyp(e.x-A.p[0].x,e.z-A.p[0].z)<radius('zsperr')+.6)A.n++}
-function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.3).length;q.f=nah>=mind?1:nah/mind*.99;if(nah<mind)return false;if((A.fT=(A.fT||0)-dt)<=0){A.fT=.6;A.feld=K.feld(s,[z])}const r=K.richtung(s,A.feld,q.x,q.z),d=hyp(z.x-q.x,z.z-q.z),v=(mind>1?1.2:1.05)*(1+.25*Math.min(2,nah-mind));if(d<1.2)return true;const g=r||[(z.x-q.x)/d,(z.z-q.z)/d];q.x+=g[0]*v*dt;q.z+=g[1]*v*dt;z.f=clamp(1-d/20,0,.99);return false}
+function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.3).length;q.f=nah>=mind?1:nah/mind*.99;if(nah<mind)return false;if((A.fT=(A.fT||0)-dt)<=0){A.fT=.6;A.feld=K.feld(s,[z],A.feld)}const r=K.richtung(s,A.feld,q.x,q.z),d=hyp(z.x-q.x,z.z-q.z),v=(mind>1?1.2:1.05)*(1+.25*Math.min(2,nah-mind));if(d<1.2)return true;const g=r||[(z.x-q.x)/d,(z.z-q.z)/d];q.x+=g[0]*v*dt;q.z+=g[1]*v*dt;z.f=clamp(1-d/20,0,.99);return false}
 export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(!A){if(Z.pause>0||Z.runde<2||!Z.strom)return;const n=spieler(s);
   // Je Runde wird einmal gewuerfelt: nie zwei Runden hintereinander, im Schnitt etwa jede dritte, spaetestens nach vier ohne
@@ -75,7 +75,7 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  case'kdoppel':{for(const q of A.p){q.t=Math.max(0,(q.t||0)-dt);q.f=q.t>0?.1+.85*q.t/5:0}ok=A.p.every(q=>q.t>0);break}
  case'kalle':{/* kurzer Nachlauf: Wer gerade erst runter ist, zaehlt noch */const l=A.p.map(q=>{if(da(q,1.25).length)q.n=1.1;else q.n=Math.max(0,(q.n||0)-dt);return q.n>0}),n=Math.min(A.p.length,alle.length),b=l.filter(Boolean).length>=n;A.p.forEach((q,i)=>{q.f=b?clamp(q.f+dt/1.6,0,1):l[i]?.25:0});ok=b&&A.p.every(q=>q.f>=1);break}
  case'kteil':for(const q of A.p)if(q.f<1)fuell(q,da(q,2.8).length,11,.05);ok=A.p.every(q=>q.f>=1);break;
- case'kkreis':{const q=A.p[0];if((A.wT=(A.wT||0)-dt)<=0||!A.feld){A.wT=7;const[x,z]=K.ort(s,4,16,.6);A.feld=K.feld(s,[{x,z}])}const r=K.richtung(s,A.feld,q.x,q.z);if(r){q.x+=r[0]*1.35*dt;q.z+=r[1]*1.35*dt}const b=da(q,3.4).length>=Math.max(1,Math.ceil(alle.length*.75));A.q=(A.q||0)+(b?dt:-dt*.3);A.q=Math.max(0,A.q);A.n=Math.floor(A.q);q.f=clamp(A.q/A.z,0,1);ok=A.q>=A.z;break}
+ case'kkreis':{const q=A.p[0];if((A.wT=(A.wT||0)-dt)<=0||!A.feld){A.wT=7;const[x,z]=K.ort(s,4,16,.6);A.feld=K.feld(s,[{x,z}],A.feld)}const r=K.richtung(s,A.feld,q.x,q.z);if(r){q.x+=r[0]*1.35*dt;q.z+=r[1]*1.35*dt}const b=da(q,3.4).length>=Math.max(1,Math.ceil(alle.length*.75));A.q=(A.q||0)+(b?dt:-dt*.3);A.q=Math.max(0,A.q);A.n=Math.floor(A.q);q.f=clamp(A.q/A.z,0,1);ok=A.q>=A.z;break}
  case'kkette':{const[a,z]=A.p,l=[a],r=[...alle];let o=a,g=false;for(;;){if(hyp(z.x-o.x,z.z-o.z)<=4.3&&l.length>1){g=true;break}const w=r.filter(m=>hyp(m.x-o.x,m.z-o.z)<=4.3).sort((p,q)=>hyp(p.x-z.x,p.z-z.z)-hyp(q.x-z.x,q.z-z.z))[0];if(!w)break;r.splice(r.indexOf(w),1);l.push(w);o=w}A.kette=g?[...l,z].map(m=>[m.x,m.z]):null;for(const q of A.p)q.f=clamp(q.f+(g?dt/5:-dt*.15),0,1);ok=a.f>=1;break}}
  // Pflicht: Es kommen Zombies nach, bis es geschafft ist
  if(A.pf){A.dauer=(A.dauer||0)+dt;if(!ok)Z.rest=Math.max(Z.rest,1);if(!ok&&A.dauer>100){const l=Object.keys(MIS).filter(k=>MIS[k].pf&&k!==A.art&&(MIS[k].team||1)<=alle.length);starte(s,l[Math.floor(s.rnd()*l.length)],1);return}}

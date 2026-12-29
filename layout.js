@@ -1,6 +1,6 @@
 // Eigene Anordnung der Knoepfe auf dem Handy, getrennt fuer Hochformat (h) und Querformat (q).
 // Gespeichert wird je Knopf der Mittelpunkt als Abstand zur naechsten Ecke: [von rechts?, x, von unten?, y, Groesse]. So passt es auch auf andere Bildschirme.
-import{W}from'./sprache.js?v=909557a2';
+import{W}from'./sprache.js?v=c42afbc7';
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),KEY='sr-layout';
 // Granate, Ueberladung und Deckung teilen sich einen Platz: Es ist immer nur einer davon zu sehen
 const TEILE={ziel:['#ziel'],blitz:['#blitz'],granate:['#granate','#ult','#deckk'],waffe:['#waffe'],laden_:['#laden_'],panzer:['#panzer'],stell:['#stell'],feldk:['#feldk'],kauf:['#kauf'],kamk:['#kamk'],pause:['#pause'],links:['#links'],runde:['#mitte'],perks:['#perks'],mis:['#mis'],toast:['#toast'],fb:['#fb'],tipp:['#tipp','.ruf.g']};
@@ -10,7 +10,7 @@ const MELD={mis:1,toast:230,fb:560,tipp:480},meld=o=>Object.fromEntries(Object.e
 const ECKE={links:1,runde:1,perks:1};
 const GRUND={blitz:.62},V='body:not(.pad):not(.tast) #hud#hud#hud#hud#hud#hud ';
 /* Einheitlich: Nachbarn sitzen auf einer Linie und haben 12 Punkte Abstand. p = Meldungen am PC und mit Controller */const LINKS={q:{ziel:[1,99,1,101,1.2],blitz:[0,247,1,43,.6],granate:[0,187,1,101,.7],waffe:[1,100,0,100,.8],laden_:[1,29,0,97,.7],panzer:[1,31,1,176,.7],stell:[0,233,1,88,.7],feldk:[0,187,1,43,1],kauf:[1,257,1,49,1.1],kamk:[1,143,0,62,.5],pause:[1,143,0,27,.7],links:[0,14,1,14,.8],runde:[1,14,0,14,1],perks:[1,14,0,125,.5],mis:[0,14,0,20,1],toast:[0,14,0,20,1],fb:[0,0,0,43,1,1],tipp:[0,0,0,179,1,1]},
- h:{ziel:[1,99,1,120,1.2],blitz:[0,199,1,57,.6],granate:[0,144,1,135,.7],waffe:[1,100,0,153,.8],laden_:[1,29,0,150,.7],panzer:[1,31,1,195,.7],stell:[0,190,1,102,.7],feldk:[0,144,1,69,1],kauf:[1,82,1,265,1],kamk:[1,140,0,116,.5],pause:[1,140,0,88,.7],links:[0,14,1,40,.7],runde:[1,14,0,67,1],perks:[1,14,0,178,.5],mis:[0,14,0,287,.8],toast:[0,14,0,287,.8],fb:[0,0,0,196,1,1],tipp:[0,0,0,407,1,1]},
+ h:{ziel:[1,99,1,120,1.2],blitz:[0,199,1,57,.6],granate:[0,144,1,135,.7],waffe:[1,100,0,153,.8],laden_:[1,29,0,150,.7],panzer:[1,31,1,195,.7],stell:[0,190,1,110,.7],feldk:[0,144,1,69,1],kauf:[1,82,1,265,1],kamk:[1,140,0,116,.5],pause:[1,140,0,88,.7],links:[0,14,1,40,.7],runde:[1,14,0,67,1],perks:[1,14,0,178,.5],mis:[0,14,0,287,.8],toast:[0,14,0,287,.8],fb:[0,0,0,196,1,1],tipp:[0,0,0,407,1,1]},
  p:{mis:[0,14,0,20,1.5],toast:[0,14,0,20,1.5],fb:[0,0,0,60,1.3,1],tipp:[0,0,0,250,1.2,1]}};
 const RECHTS={q:{links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]},h:{links:[0,-1,1,-1,.8],runde:[1,-1,0,-1,.9],perks:[0,-1,1,-1,.6]}},ALT=['{"q":{"blitz":[0,256,1,42,1],"granate":[0,256,1,108,1]},"h":{"blitz":[0,46,1,300,1],"granate":[0,46,1,368,1],"stell":[0,112,1,300,1]}}'];
 // Fruehere Standard-Anordnungen (alle bis 0.116.0): Wer in einem Format nie etwas verschoben hat, bekommt dort die neue

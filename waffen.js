@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=909557a2';
-import{lokal,welt}from'./form.js?v=909557a2';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=909557a2';
-import*as K from'./karte.js?v=909557a2';
-import*as Geh from'./geheim.js?v=909557a2';import*as Auf from'./auftrag.js?v=909557a2';
-import*as Bots from'./bots.js?v=909557a2';
-import*as Mo from'./mods.js?v=909557a2';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=909557a2';import{SKINS}from'./modelle.js?v=909557a2';
+import*as Pr from'./prof.js?v=c42afbc7';
+import{lokal,welt,waende}from'./form.js?v=c42afbc7';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=c42afbc7';
+import*as K from'./karte.js?v=c42afbc7';
+import*as Geh from'./geheim.js?v=c42afbc7';import*as Auf from'./auftrag.js?v=c42afbc7';
+import*as Bots from'./bots.js?v=c42afbc7';
+import*as Mo from'./mods.js?v=c42afbc7';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=c42afbc7';import{SKINS}from'./modelle.js?v=c42afbc7';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=909557a2';import{STATION}from'./karte.js?v=909557a2';
+export{STATION}from'./karte.js?v=c42afbc7';import{STATION}from'./karte.js?v=c42afbc7';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=909557a2';
+import*as Pv from'./pvp.js?v=c42afbc7';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -109,7 +109,7 @@ function strahl_(s,x,z,w,L,autos,geh,o1,o2,nurHoch){const vx=Math.sin(w),vz=Math
  return[b,a]}
 export const sicht=(s,a,b)=>{const d=hyp(b.x-a.x,b.z-a.z);return frei_(s,a.x,a.z,Math.atan2(b.x-a.x,b.z-a.z),d)[0]>=d-.05};
 // Niemand kommt durch eine Wand oder aus der Karte: Bei schnellen Schritten (Sprung, Rueckstoss) zaehlt der letzte gute Platz
-const inWand=(s,x,z)=>{for(const k of s.deckung)if(k.wand&&Math.abs(x-k.x)<k.w/2+.6&&Math.abs(z-k.z)<k.d/2+.6&&K.drin_(k,x,z,-.03))return true;return false};
+const inWand=(s,x,z)=>{const W_=waende(s.deckung);for(let i=0;i<W_.length;i++){const k=W_[i];if(Math.abs(x-k.x)<k.w/2+.6&&Math.abs(z-k.z)<k.d/2+.6&&K.drin_(k,x,z,-.03))return true}return false};
 export function haltDrin(s,p){if(s.art!=='zombie'||!s.deckung)return;const gut=K.raumVon(p.x,p.z)>=0&&!inWand(s,p.x,p.z),a=p.gx,b=p.gz;if(a!==undefined&&hyp(p.x-a,p.z-b)<3){const d=hyp(p.x-a,p.z-b);if(gut&&d<.16){p.gx=p.x;p.gz=p.z;return}let zu=!gut;const n=Math.ceil(d/.18);for(let i=1;i<n&&!zu;i++)zu=inWand(s,a+(p.x-a)*i/n,b+(p.z-b)*i/n);if(zu){p.x=a;p.z=b;return}}if(gut){p.gx=p.x;p.gz=p.z}else if(a!==undefined&&K.raumVon(a,b)>=0){p.x=a;p.z=b}}
 // Schiebt eine Figur aus der Deckung heraus
 // Laeuft fuer jede Figur in jedem Schritt: darum ohne neue Objekte

@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.125.0';
-export const NEU=[{v:'0.125.0',d:'29.12.2026',neu:[
+export const VERSION='0.126.0';
+export const NEU=[{v:'0.126.0',d:'29.12.2026',neu:[
+ ['Bots sammeln mit „Splitter und Upgrades“ jetzt ihre eigenen Splitter und steigen wie du auf. Ihre Stufe steht neben dem Namen, ihre Fähigkeiten in der Punktetafel','With “Shards and upgrades” bots now collect their own shards and level up like you. Their level is next to the name, their abilities are on the scoreboard'],
+ ['Der Bildschirmrand wird grün, wenn dir jemand aufhilft oder du jemandem aufhilfst','The screen edge turns green when someone revives you or you revive someone']],besser:[
+ ['Weniger Rechenarbeit: Grafikprogramme werden schon beim Laden gebaut, Schatten außerhalb des Lichts und doppelte Wandprüfungen fallen weg, viel weniger Speichermüll','Less work: graphics programs are built while loading, shadows outside the light and duplicate wall checks are gone, far less memory garbage'],
+ ['„Splitter und Upgrades“ ist nach jedem Öffnen des Spiels erst einmal aus. Ist es an, steht das beim Start da','“Shards and upgrades” is off every time you open the game. If it is on, the start of the round tells you'],
+ ['Hochformat: Der Geschütz-Knopf sitzt an seinem neuen Platz','Portrait: the turret button sits in its new spot']],fix:[]},
+ {v:'0.125.0',d:'29.12.2026',neu:[
  ['Neue Laufbewegungen: vorwärts, seitlich, schräg und schnelles Rennen. Die Füße rutschen nicht mehr, der Oberkörper schwingt mit und Übergänge sind weich','New running animations: forward, sideways, diagonal and sprinting. Feet no longer slide, the upper body moves along and transitions are smooth'],
  ['Bittest du jemanden, eine Tür zu kaufen, kannst du sie nicht mehr aus Versehen selbst kaufen. Auf dem Knopf steht, wer unterwegs ist','When you ask someone to buy a door, you can no longer buy it yourself by accident. The button shows who is on the way'],
  ['Neue Standard-Anordnung: großes Fadenkreuz unten rechts, Waffe und Nachladen oben rechts, quer und hoch gleich aufgebaut','New default layout: large crosshair at the bottom right, weapon and reload at the top right, same structure in landscape and portrait']],besser:[

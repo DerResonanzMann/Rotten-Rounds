@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=909557a2';
-import*as K from'./karte.js?v=909557a2';
-import*as Wa from'./waffen.js?v=909557a2';
-import*as Mo from'./mods.js?v=909557a2';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=909557a2';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=c42afbc7';
+import*as K from'./karte.js?v=c42afbc7';
+import*as Wa from'./waffen.js?v=c42afbc7';
+import*as Mo from'./mods.js?v=c42afbc7';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=c42afbc7';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -57,9 +57,10 @@ function entladen(s,m,dt,nah){m.en=Math.min(100,(m.en||0)+Math.max(0,(m.kills||0
  let n=0,n2=0,bo=0;for(const e of s.g)if(e.hp>0){const d=hyp(e.x-m.x,e.z-m.z);if(d<9.5)n++;if(d<4)n2++;if(e.art==='boss'&&d<9)bo=1}if(!(n>=12||n2>=5||m.hp<=2&&n2>=2||bo&&n>=4))return;
  m.en=0;m.ulN=(m.ulN||0)+1;m.schutz=Math.max(m.schutz,1.1);E(s,'kurzschluss',{x:m.x,z:m.z,fremd:1});for(const e of[...s.g])if(e.hp>0&&hyp(e.x-m.x,e.z-m.z)<9.5){const p=s.punkte;schaden(s,e,s.spl?Wa.zHP(s.z.runde)*(e.art==='boss'?1.5:.7):e.art==='boss'?30+s.zeit/6:12+s.zeit/10,'koop');s.punkte=p;if(e.hp<=0){m.kills=(m.kills||0)+1;m.verd=(m.verd||0)+(ARTEN[e.art]?.p||10)*mal(s)}}m.enK=m.kills||0}
 // Splitter und Upgrades: Bots steigen mit ihren eigenen Kills auf und ziehen zufaellige Faehigkeiten, wie die Spieler
-const BK=['laser','gewitter','welle','akku','tempo','herz'];export const bk=(m,k)=>m.st?.[k]||0;
+const BK=['laser','gewitter','welle','akku','tempo','herz'];/* Stufe und Faehigkeiten als kurze Zahlen fuer die Mitspieler */export const stPack=m=>[m.stN|0,BK.reduce((a,k,i)=>a+bk(m,k)*6**i,0)],stLies=a=>a?.[0]?{n:a[0],l:BK.map((k,i)=>[k,Math.floor(a[1]/6**i)%6]).filter(q=>q[1])}:null;export const bk=(m,k)=>m.st?.[k]||0;
 function treffer(s,m,e,n){const hp=e.hp,g=s.geld,p=s.punkte;schaden(s,e,n*Wa.zHP(Math.max(1,s.z.runde))*KOEN*1.6,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){m.kills=(m.kills||0)+1;verdiene(s,m,30)}}
-function aufstieg(s,m,dt){m.st??={};m.stN??=0;m.stK??=m.kills||0;const ks=(m.kills||0)-m.stK,z=5+m.stN*3;if(ks>=z&&m.stN<20){m.stK=m.kills;m.stN++;const l=BK.filter(k=>bk(m,k)<5),k=l[Math.floor(s.rnd()*l.length)];if(k){m.st[k]=bk(m,k)+1;if(k==='herz'){m.max++;m.hp=m.max}E(s,'botStufe',{x:m.x,z:m.z,k,n:m.st[k],name:m.name})}}
+function aufstieg(s,m,dt){m.st??={};m.stN??=0;m.spx??=0;m.spz??=6;const q_=m.spq??=[];/* Splitter: nah genug oder Rundenpause, dann fliegen sie zu ihm. Aufstieg nach derselben Rechnung wie beim Spieler */if(!m.unten&&!m.geist&&q_.length){const alle=s.z.pause>0;let n=0;for(let i=q_.length-1;i>=0;i--){const p=q_[i];if(alle?s.rnd()<dt*4:hyp(p[0]-m.x,p[1]-m.z)<2.3){m.spx+=p[2];if(n++<3)E(s,'botPerle',{x:p[0],z:p[1],b:m});q_[i]=q_[q_.length-1];q_.pop()}}}
+ m.spW=(m.spW||0)-dt;if(m.spx>=m.spz&&m.spW<=0&&m.stN<30){m.spW=.8;m.spx-=m.spz;m.stN++;m.spz=Math.round(1.8*(6+m.stN*5+m.stN**1.75*.75));const l=BK.filter(k=>bk(m,k)<5),k=l[Math.floor(s.rnd()*l.length)];if(k){m.st[k]=bk(m,k)+1;if(k==='herz'){m.max++;m.hp=m.max}E(s,'botStufe',{x:m.x,z:m.z,k,n:m.st[k],name:m.name})}}
  const T=(k,t)=>{const l=bk(m,k);if(!l)return 0;m.stT??={};if((m.stT[k]=(m.stT[k]??t[l])-dt)>0)return 0;m.stT[k]=t[l];return l},da=(r)=>s.g.filter(e=>e.hp>0&&e.alter>.3&&e.zust!=='reiss'&&hyp(e.x-m.x,e.z-m.z)<r);let l;
  if(l=T('laser',[0,3,2.5,2,1.6,1.2])){const q=da(9).filter(e=>m.siehtN?.has(e.id)).sort((a,c)=>hyp(a.x-m.x,a.z-m.z)-hyp(c.x-m.x,c.z-m.z))[0];if(!q)m.stT.laser=.4;else{const w=Math.atan2(q.x-m.x,q.z-m.z),x1=m.x+Math.sin(w)*10,z1=m.z+Math.cos(w)*10;E(s,'laser',{x0:m.x,z0:m.z,x1,z1});for(const e of da(10)){const a=dreh(Math.atan2(e.x-m.x,e.z-m.z),w),d=hyp(e.x-m.x,e.z-m.z);if(Math.abs(a)<1.5&&Math.abs(Math.sin(a))*d<e.r+.25)treffer(s,m,e,1+l*.5)}}}
  if(l=T('gewitter',[0,3,2.4,1.9,1.5,1.1])){const q=da(12);if(!q.length)m.stT.gewitter=.4;else{const o=q[Math.floor(s.rnd()*q.length)];E(s,'einschlag',{x:o.x,z:o.z});for(const e of s.g.filter(e=>e.hp>0&&hyp(e.x-o.x,e.z-o.z)<1+e.r))treffer(s,m,e,2)}}

@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=909557a2';
-import{drin}from'./form.js?v=909557a2';import*as K_ from'./karte.js?v=909557a2';
-import*as Wa from'./waffen.js?v=909557a2';import*as Pv from'./pvp.js?v=909557a2';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=909557a2';
+import*as Pr from'./prof.js?v=c42afbc7';
+import{drin}from'./form.js?v=c42afbc7';import*as K_ from'./karte.js?v=c42afbc7';
+import*as Wa from'./waffen.js?v=c42afbc7';import*as Pv from'./pvp.js?v=c42afbc7';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=c42afbc7';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -116,7 +116,7 @@ export function schaden(s,e,n,q=''){
   return true;
 }
 export const mal=s=>Math.min(s.art==='endlos'?10:99,1+Math.floor(s.combo/10));
-function perle(s,x,z,v){if(s.perlen.length>60){s.perlen[Math.floor(s.rnd()*60)].v+=v;return}s.perlen.push({x:x+(s.rnd()-.5)*.5,z:z+(s.rnd()-.5)*.5,v,t:0,an:0})}
+function perle(s,x,z,v){/* Jeder Bot sammelt seine eigenen Splitter (bots.js aufstieg) */if(s.spl&&s.bots)for(const k in s.bots){const l=s.bots[k].spq??=[];if(l.length>60)l[Math.floor(s.rnd()*60)][2]+=v;else l.push([x,z,v])}if(s.perlen.length>60){s.perlen[Math.floor(s.rnd()*60)].v+=v;return}s.perlen.push({x:x+(s.rnd()-.5)*.5,z:z+(s.rnd()-.5)*.5,v,t:0,an:0})}
 // Endlos: der Laden wird immer voller. Alle halbe Minute passiert etwas, alle zwei Minuten kommt ein Boss.
 export const MAXGEGNER=58,BOSSTAKT=105,ZIELZEIT=300;
 const EREIG=['moshpit','ansturm','security','bomben','flaschen','schuetzen'];
