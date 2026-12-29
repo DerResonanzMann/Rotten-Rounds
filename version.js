@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.128.2';
-export const NEU=[{v:'0.128.2',d:'29.12.2026',neu:[],besser:[
+export const VERSION='0.129.0';
+export const NEU=[{v:'0.129.0',d:'29.12.2026',neu:[
+['Overdrive zeigt genau, was woraus entsteht: Eis + Feuer = Thermoschock. Dazu eine Liste mit allen Rezepten','Overdrive shows exactly what is made from what: Ice + Fire = Thermal Shock. Plus a list of all recipes'],
+['In der Spieleranzeige siehst du von allen die Waffe, ihre Stufe und die Munitions-Mods','The player status shows everyone’s gun, its level and ammo mods'],
+['Übungsrunde überarbeitet: Bilder der Knöpfe, neue Schritte für Nachladen, Waffenwechsel und deine Anzeige','Training reworked: pictures of the buttons, new steps for reloading, switching guns and your status']],besser:[
+['Waffe und Nachladen haben einen farbigen Rand. Unter der Waffe steht, zu welcher du wechselst','Gun and reload now have a coloured edge. Below the gun you see which one comes next'],
+['Hochformat neu sortiert: Waffe, Nachladen und Platte sitzen beim Daumen','Portrait rearranged: gun, reload and plate sit near your thumb']],fix:[]},{v:'0.128.2',d:'29.12.2026',neu:[],besser:[
 ['PC und Controller: neue Standard-Anordnung, kompakter und mit mehr freier Sicht','PC and controller: new default layout, more compact with a clearer view'],
 ['Perks stehen nur noch in der Spieleranzeige, nicht mehr über den Köpfen','Perks only show in the player status, no longer above heads']],fix:[
 ['Das Tastenschild an der Waffe sieht jetzt aus wie alle anderen','The key badge on the weapon now looks like all the others']]},{v:'0.128.1',d:'29.12.2026',neu:[],besser:[
