@@ -1,62 +1,62 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=c5db04da';
-import{lokal,welt,waende}from'./form.js?v=c5db04da';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=c5db04da';
-import*as K from'./karte.js?v=c5db04da';import{denkbar,botRang}from'./rang.js?v=c5db04da';
-import*as Geh from'./geheim.js?v=c5db04da';import*as Auf from'./auftrag.js?v=c5db04da';
-import*as Bots from'./bots.js?v=c5db04da';
-import*as Mo from'./mods.js?v=c5db04da';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=c5db04da';import{SKINS}from'./modelle.js?v=c5db04da';
+import*as Pr from'./prof.js?v=2b1f9b74';
+import{lokal,welt,waende}from'./form.js?v=2b1f9b74';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=2b1f9b74';
+import*as K from'./karte.js?v=2b1f9b74';import{denkbar,botRang}from'./rang.js?v=2b1f9b74';
+import*as Geh from'./geheim.js?v=2b1f9b74';import*as Auf from'./auftrag.js?v=2b1f9b74';
+import*as Bots from'./bots.js?v=2b1f9b74';
+import*as Mo from'./mods.js?v=2b1f9b74';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=2b1f9b74';import{SKINS}from'./modelle.js?v=2b1f9b74';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
- pistole:{name:'P9',typ:'pistole',dmg:4,t:.2,mag:12,res:96,lade:1,streu:.03,n:1,w:11,durch:0,preis:500},
- smg:{name:'MX5',typ:'mp',dmg:4.1,t:.075,mag:30,res:180,lade:1.5,streu:.08,n:1,w:9.5,durch:0,preis:3000},
- schrot:{name:'Pumpe',typ:'schrot',dmg:4.2,t:.72,mag:6,res:42,lade:1.9,streu:.26,n:8,w:7,durch:1,preis:3200},
- sturm:{name:'AR-4',typ:'sturm',dmg:7.2,t:.1,mag:30,res:210,lade:1.8,streu:.04,n:1,w:12.5,durch:1,preis:5500},
- magnum:{name:'Magnum .44',typ:'pistole',dmg:18,t:.4,mag:6,res:54,lade:1.6,streu:.012,n:1,w:12.5,durch:2,preis:2600},
- sniper:{name:'Nordwind',typ:'sniper',dmg:80,t:1.05,mag:5,res:40,lade:2.2,streu:0,n:1,w:16,durch:7,preis:6000},
- mg:{name:'MG-5',typ:'mg',dmg:8,t:.085,mag:100,res:300,lade:3.6,streu:.09,n:1,w:12,durch:1,preis:9000,lahm:.84},
+ pistole:{name:'P9',typ:'pistole',dmg:4.5,t:.2,mag:12,res:96,lade:1,streu:.03,n:1,w:11,durch:0,preis:500},
+ smg:{name:'MX5',typ:'mp',dmg:5.2,t:.075,mag:30,res:180,lade:1.5,streu:.08,n:1,w:9.5,durch:0,preis:2600},
+ schrot:{name:'Pumpe',typ:'schrot',dmg:5.3,t:.72,mag:6,res:42,lade:1.9,streu:.26,n:8,w:7,durch:1,preis:2600},
+ sturm:{name:'AR-4',typ:'sturm',dmg:7.2,t:.1,mag:30,res:210,lade:1.8,streu:.04,n:1,w:12.5,durch:1,preis:4800},
+ magnum:{name:'Magnum .44',typ:'pistole',dmg:18,t:.4,mag:6,res:54,lade:1.6,streu:.012,n:1,w:12.5,durch:2,preis:2300},
+ sniper:{name:'Nordwind',typ:'sniper',dmg:80,t:1.05,mag:5,res:40,lade:2.2,streu:0,n:1,w:16,durch:7,preis:5500},
+ mg:{name:'MG-5',typ:'mg',dmg:9,t:.085,mag:100,res:300,lade:3.6,streu:.09,n:1,w:12,durch:1,preis:8500,lahm:.84},
  tesla:{name:'Tesla-Kanone',typ:'spezial',dmg:32,t:.42,mag:14,res:70,lade:2,streu:0,n:1,w:10,durch:0,preis:0,kette:6},
  wueste:{name:'Sandsturm .50',typ:'pistole',dmg:11,t:.27,mag:8,res:64,lade:1.3,streu:.03,n:1,w:11.5,durch:1,preis:1000},
- uzi:{name:'Micro-9',typ:'mp',dmg:2.8,t:.055,mag:32,res:224,lade:1.3,streu:.13,n:1,w:8,durch:0,preis:2200},
- pdw:{name:'PX90',typ:'mp',dmg:4.1,t:.062,mag:50,res:250,lade:1.9,streu:.09,n:1,w:9.5,durch:0,preis:0},
+ uzi:{name:'Micro-9',typ:'mp',dmg:3.4,t:.055,mag:32,res:224,lade:1.3,streu:.13,n:1,w:8,durch:0,preis:1800},
+ pdw:{name:'PX90',typ:'mp',dmg:4.9,t:.062,mag:50,res:250,lade:1.9,streu:.09,n:1,w:9.5,durch:0,preis:0},
  kurz:{name:'Doppellauf',typ:'schrot',dmg:4.8,t:.32,mag:2,res:48,lade:1.35,streu:.36,n:10,w:5.6,durch:2,preis:2400},
  auto:{name:'Trommel-12',typ:'schrot',dmg:3.6,t:.24,mag:20,res:80,lade:2.7,streu:.28,n:7,w:7,durch:1,preis:0},
- ak:{name:'AK-T',typ:'sturm',dmg:8.6,t:.12,mag:30,res:180,lade:2,streu:.06,n:1,w:12,durch:1,preis:5000},
+ ak:{name:'AK-T',typ:'sturm',dmg:8.6,t:.12,mag:30,res:180,lade:2,streu:.06,n:1,w:12,durch:1,preis:4500},
  stakk:{name:'Stakkato F1',typ:'sturm',dmg:8,t:.06,salve:3,mag:27,res:189,lade:1.8,streu:.035,n:1,w:12.5,durch:1,preis:0},
  dmr:{name:'DMR-7',typ:'sniper',dmg:24,t:.3,mag:12,res:84,lade:2,streu:.008,n:1,w:15,durch:3,preis:4500},
  rotor:{name:'Rotor',typ:'mg',dmg:5.8,t:.042,mag:200,res:400,lade:4.4,streu:.13,n:1,w:11.5,durch:1,preis:0,lahm:.74},
- rohr:{name:'Raketenrohr',typ:'spezial',dmg:14,t:1.25,mag:1,res:16,lade:1.7,streu:0,n:1,w:13,durch:0,preis:0,expl:95},
- flamme:{name:'Feuerzunge',typ:'spezial',dmg:2.8,t:.055,mag:110,res:330,lade:2.8,streu:.2,n:1,w:5.4,durch:6,preis:0,lahm:.92},
+ rohr:{name:'Raketenrohr',typ:'spezial',dmg:14,t:1.25,mag:1,res:16,lade:1.7,streu:0,n:1,w:13,durch:0,preis:0,expl:125},
+ flamme:{name:'Feuerzunge',typ:'spezial',dmg:3.4,t:.055,mag:110,res:330,lade:2.8,streu:.2,n:1,w:5.4,durch:6,preis:0,lahm:.92},
  // Neue Waffen immer hinten anhaengen: die Reihenfolge geht uebers Netz. ton = [Klang, Tonhoehe]
  reihe:{name:'Reihe 18',typ:'pistole',dmg:3.3,t:.07,mag:18,res:162,lade:1.1,streu:.1,n:1,w:9,durch:0,preis:1400,ton:['uzi',1.15]},
  kanone:{name:'Kanone .500',typ:'pistole',dmg:42,t:.62,mag:5,res:40,lade:1.9,streu:.01,n:1,w:13,durch:4,preis:0,ton:['magnum',.78]},
- keller:{name:'Kellerkind 40',typ:'mp',dmg:4.6,t:.115,mag:32,res:192,lade:1.6,streu:.06,n:1,w:10,durch:0,preis:2400,ton:['smg',.82]},
- vektor:{name:'Vektor .45',typ:'mp',dmg:3.9,t:.048,mag:28,res:252,lade:1.35,streu:.075,n:1,w:9,durch:0,preis:0,ton:['pdw',1.12]},
+ keller:{name:'Kellerkind 40',typ:'mp',dmg:5.8,t:.115,mag:32,res:192,lade:1.6,streu:.06,n:1,w:10,durch:0,preis:2200,ton:['smg',.82]},
+ vektor:{name:'Vektor .45',typ:'mp',dmg:4.6,t:.048,mag:28,res:252,lade:1.35,streu:.075,n:1,w:9,durch:0,preis:0,ton:['pdw',1.12]},
  hebel:{name:'Unterhebel 94',typ:'sniper',dmg:21,t:.58,mag:8,res:64,lade:1.9,streu:.01,n:1,w:13.5,durch:2,preis:2000,ton:['dmr',.9]},
- brecher:{name:'Brecher 8',typ:'schrot',dmg:5,t:.42,mag:8,res:56,lade:2.2,streu:.24,n:8,w:7.5,durch:2,preis:6500,ton:['schrot',1.1]},
+ brecher:{name:'Brecher 8',typ:'schrot',dmg:5,t:.42,mag:8,res:56,lade:2.2,streu:.24,n:8,w:7.5,durch:2,preis:5800,ton:['schrot',1.1]},
  fal:{name:'FL-58',typ:'sturm',dmg:15,t:.165,mag:20,res:140,lade:2,streu:.03,n:1,w:14,durch:2,preis:7000,ton:['ak',.82]},
  bull:{name:'BP-90',typ:'sturm',dmg:6.6,t:.072,mag:36,res:252,lade:2.1,streu:.05,n:1,w:12.5,durch:1,preis:0,ton:['sturm',1.1]},
- riegel:{name:'Riegel 75',typ:'mg',dmg:11.5,t:.115,mag:75,res:300,lade:3.9,streu:.075,n:1,w:13,durch:2,preis:10500,lahm:.8,ton:['mg',.84]},
+ riegel:{name:'Riegel 75',typ:'mg',dmg:11.5,t:.115,mag:75,res:300,lade:3.9,streu:.075,n:1,w:13,durch:2,preis:10000,lahm:.8,ton:['mg',.84]},
  donner:{name:'Donner .50',typ:'sniper',dmg:190,t:1.5,mag:4,res:28,lade:2.8,streu:0,n:1,w:18,durch:14,preis:0,lahm:.86,ton:['sniper',.76]},
  schiene:{name:'Schienenkanone',typ:'spezial',dmg:120,t:.95,mag:6,res:36,lade:2.4,streu:0,n:1,w:18,durch:20,preis:0,ton:['tesla',.7]},
  werfer:{name:'Werfer 6',typ:'spezial',dmg:8,t:.5,mag:6,res:30,lade:2.9,streu:.02,n:1,w:10.5,durch:0,preis:0,expl:48,ton:['rohr',1.35]},
  schlange:{name:'Schlange .357',typ:'pistole',dmg:13,t:.24,mag:6,res:60,lade:1.35,streu:.018,n:1,w:12,durch:1,preis:1800,ton:['magnum',1.18]},
  zwilling:{name:'Zwilling',typ:'pistole',dmg:3.6,t:.12,mag:24,res:192,lade:1.6,streu:.11,n:2,w:9.5,durch:0,preis:0,ton:['pistole',1.08]},
  nagler:{name:'Nagler',typ:'pistole',dmg:7,t:.15,mag:20,res:140,lade:1.4,streu:.02,n:1,w:11,durch:5,preis:0,ton:['pdw',.72]},
- trommel:{name:'Trommel 45',typ:'mp',dmg:4.4,t:.085,mag:60,res:240,lade:2.4,streu:.085,n:1,w:9.5,durch:0,preis:3400,ton:['smg',.9]},
- walze:{name:'Walze 64',typ:'mp',dmg:3.7,t:.07,mag:64,res:256,lade:1.9,streu:.07,n:1,w:10,durch:0,preis:0,ton:['pdw',.94]},
- stachel:{name:'Stachel 61',typ:'mp',dmg:3.1,t:.045,mag:22,res:264,lade:1,streu:.1,n:1,w:8.5,durch:0,preis:2000,ton:['uzi',1.22]},
+ trommel:{name:'Trommel 45',typ:'mp',dmg:5.5,t:.085,mag:60,res:240,lade:2.4,streu:.085,n:1,w:9.5,durch:0,preis:3300,ton:['smg',.9]},
+ walze:{name:'Walze 64',typ:'mp',dmg:4.6,t:.07,mag:64,res:256,lade:1.9,streu:.07,n:1,w:10,durch:0,preis:0,ton:['pdw',.94]},
+ stachel:{name:'Stachel 61',typ:'mp',dmg:3.8,t:.045,mag:22,res:264,lade:1,streu:.1,n:1,w:8.5,durch:0,preis:2000,ton:['uzi',1.22]},
  vierling:{name:'Vierling',typ:'schrot',dmg:5.2,t:.26,mag:4,res:52,lade:1.7,streu:.33,n:11,w:6,durch:3,preis:0,ton:['kurz',.92]},
- tuersteher:{name:'Türsteher 10',typ:'schrot',dmg:6.4,t:.62,mag:5,res:45,lade:1.8,streu:.17,n:7,w:9.5,durch:3,preis:4200,ton:['schrot',.88]},
- alpin:{name:'Alpin A1',typ:'sturm',dmg:7.4,t:.092,mag:40,res:240,lade:1.9,streu:.035,n:1,w:13,durch:1,preis:5800,ton:['sturm',1.06]},
- marine:{name:'Marine 16',typ:'sturm',dmg:10.5,t:.055,salve:3,mag:30,res:210,lade:1.7,streu:.02,n:1,w:14,durch:1,preis:0,ton:['stakk',.92]},
+ tuersteher:{name:'Türsteher 10',typ:'schrot',dmg:6.4,t:.62,mag:5,res:45,lade:1.8,streu:.17,n:7,w:9.5,durch:3,preis:3800,ton:['schrot',.88]},
+ alpin:{name:'Alpin A1',typ:'sturm',dmg:7.4,t:.092,mag:40,res:240,lade:1.9,streu:.035,n:1,w:13,durch:1,preis:5200,ton:['sturm',1.06]},
+ marine:{name:'Marine 16',typ:'sturm',dmg:9.4,t:.055,salve:3,mag:30,res:210,lade:1.7,streu:.02,n:1,w:14,durch:1,preis:0,ton:['stakk',.92]},
  bison:{name:'Büffel 17',typ:'sturm',dmg:12.5,t:.135,mag:25,res:175,lade:2,streu:.04,n:1,w:13,durch:2,preis:6500,ton:['ak',.9]},
- fluester:{name:'Flüsterer',typ:'sniper',dmg:19,t:.16,mag:20,res:120,lade:1.8,streu:.015,n:1,w:13,durch:2,preis:5200,ton:['pdw',.6]},
+ fluester:{name:'Flüsterer',typ:'sniper',dmg:17,t:.16,mag:20,res:120,lade:1.8,streu:.015,n:1,w:13,durch:2,preis:5200,ton:['pdw',.6]},
  muskete:{name:'Muskete 1812',typ:'sniper',dmg:260,t:1.3,mag:1,res:30,lade:1.5,streu:.02,n:1,w:15,durch:8,preis:0,ton:['kurz',.75]},
  kreissaege:{name:'Kreissäge 42',typ:'mg',dmg:6.6,t:.046,mag:120,res:360,lade:4,streu:.1,n:1,w:12,durch:1,preis:0,lahm:.8,ton:['rotor',.92]},
- schnecke:{name:'Schnecke 95',typ:'mg',dmg:9.4,t:.1,mag:75,res:300,lade:3.2,streu:.065,n:1,w:12.5,durch:1,preis:9500,lahm:.86,ton:['mg',1.08]},
+ schnecke:{name:'Schnecke 95',typ:'mg',dmg:10.2,t:.1,mag:75,res:300,lade:3.2,streu:.065,n:1,w:12.5,durch:1,preis:9000,lahm:.86,ton:['mg',1.08]},
  bogen:{name:'Kettenbogen',typ:'spezial',dmg:9,t:.12,mag:40,res:200,lade:2.1,streu:.03,n:1,w:9,durch:0,preis:0,kette:3,ton:['tesla',1.5]},
  lichter:{name:'Lichtschneider',typ:'spezial',dmg:6.2,t:.05,mag:90,res:270,lade:2.4,streu:0,n:1,w:12,durch:4,preis:0,ton:['uzi',1.5]},
  bass:{name:'Bassbrecher',typ:'spezial',dmg:9,t:.7,mag:8,res:48,lade:2.2,streu:.42,n:14,w:6.5,durch:8,preis:0,ton:['rohr',.8]},
@@ -67,8 +67,8 @@ export const muniP=(id,up)=>Math.round(WAFFE[id].preis*(up?.7:.35)/50)*50;
 export const TYP={pistole:'Pistole',mp:'Maschinenpistole',schrot:'Schrotflinte',sturm:'Sturmgewehr',sniper:'Scharfschütze',mg:'Maschinengewehr',spezial:'Spezialwaffe'};
 export const istPistole=id=>WAFFE[id].typ==='pistole';
 export const WL=Object.keys(WAFFE);
-export const PERK={tonic:{name:'Bass Tonic',text:'Drei Batterien mehr',preis:3000,farbe:'#ff3b52'},mate:{name:'Turbo Mate',text:'Lädt doppelt so schnell nach, läuft schneller',preis:2500,farbe:'#3dff8a'},doppel:{name:'Double Drop',text:'Schießt viel schneller',preis:4000,farbe:'#ffc93f'},wind:{name:'After Hour',text:'Steht einmal von selbst wieder auf',preis:2000,farbe:'#59e6ff'},tasche:{name:'Backline',text:'Trägt eine dritte Langwaffe',preis:5000,farbe:'#ff7a1f'},
- echo:{name:'Echo Cola',text:'Jeder fünfte Treffer wiederholt sich',preis:3500,farbe:'#b46bff'},magnet:{name:'Magnet Fizz',text:'Power-ups fliegen zu dir und liegen länger',preis:2000,farbe:'#ff4a9e'},dorn:{name:'Stachel Spritz',text:'Wer dich trifft, wird schwer verletzt und betäubt',preis:2500,farbe:'#8fd13f'},glueck:{name:'Lucky Lemon',text:'Mehr Power-ups, bessere Waffen aus der Fundkiste',preis:3000,farbe:'#e8ff4a'},strobe:{name:'Strobe Shot',text:'Dein Blitzsprung verletzt und betäubt Zombies',preis:2500,farbe:'#f4f6ff'},kasse:{name:'Cash Splash',text:'15 % mehr Punkte',preis:3000,farbe:'#2fd6a0'},klinge:{name:'Klingen Brause',text:'Dein Messer trifft doppelt so hart und weiter',preis:2000,farbe:'#c9d2de'}};
+export const PERK={tonic:{name:'Bass Tonic',text:'Drei Batterien mehr',preis:2500,farbe:'#ff3b52'},mate:{name:'Turbo Mate',text:'Lädt doppelt so schnell nach, läuft schneller',preis:2000,farbe:'#3dff8a'},doppel:{name:'Double Drop',text:'Schießt viel schneller',preis:3500,farbe:'#ffc93f'},wind:{name:'After Hour',text:'Steht einmal von selbst wieder auf',preis:2000,farbe:'#59e6ff'},tasche:{name:'Backline',text:'Trägt eine dritte Langwaffe',preis:4000,farbe:'#ff7a1f'},
+ echo:{name:'Echo Cola',text:'Jeder fünfte Treffer wiederholt sich',preis:3000,farbe:'#b46bff'},magnet:{name:'Magnet Fizz',text:'Power-ups fliegen zu dir und liegen länger',preis:1500,farbe:'#ff4a9e'},dorn:{name:'Stachel Spritz',text:'Wer dich trifft, wird schwer verletzt und betäubt',preis:2000,farbe:'#8fd13f'},glueck:{name:'Lucky Lemon',text:'Mehr Power-ups, bessere Waffen aus der Fundkiste',preis:2500,farbe:'#e8ff4a'},strobe:{name:'Strobe Shot',text:'Dein Blitzsprung verletzt und betäubt Zombies',preis:2000,farbe:'#f4f6ff'},kasse:{name:'Cash Splash',text:'20 % mehr Punkte',preis:2500,farbe:'#2fd6a0'},klinge:{name:'Klingen Brause',text:'Dein Messer trifft doppelt so hart und weiter',preis:1500,farbe:'#c9d2de'}};
 const WUNDER=new Set(['tesla','rotor','rohr','flamme','schiene','werfer','donner','riegel','bogen','lichter','orgel','kreissaege','bass','muskete']);
 // Die Bar: ab dieser Runde gibt es dort jeden Perk
 export const BARAB=25;export function barKauf(s,id){const p=PERK[id]?.preis;if(!p||s.perk[id]||s.nah?.art!=='bar'||s.z.runde<BARAB)return false;if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;perkAn(s,id);E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'perk',id});return true}
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=c5db04da';import{STATION}from'./karte.js?v=c5db04da';
+export{STATION}from'./karte.js?v=2b1f9b74';import{STATION}from'./karte.js?v=2b1f9b74';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=c5db04da';
+import*as Pv from'./pvp.js?v=2b1f9b74';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -168,9 +168,22 @@ export const zTempo=(id,r)=>{const k=((id*7919)%100)/100,q=clamp((r-3)/8,0,1);re
 // Jeder Zombie hat seine eigene Groesse: kleine sind flinker, grosse halten mehr aus
 export const zGr=e=>e.art==='zombie'||e.art==='zkrabb'?.86+.36*(((e.id%46656)*7331%101)/100):1;
 export const zLauf=(s,e)=>(e.art==='zfett'?1.8:e.art==='zkrabb'?3.3:e.art==='zspuck'?2:e.art==='zknall'?2.7:e.art==='zpanzer'?1.75:e.art==='zschrei'?2.4:zTempo(e.id%46656,s.z.runde)*(1.12-.14*(zGr(e)-.86)/.36))*(e.eil>s.zeit?1.4:1)*(s.z.wild?1.25:1)*(s.spl?1.07:1)*(s.z.rest<1&&s.g.length<5?1.35:1);
-export const zHP=r=>r<8?8+(r-1)*6+(r-1)**2*.41:44*1.17**(r-5);
+// Runde 1 bis 9 steigt das Leben gleichmaessig, danach um 17 % je Runde
+export const zHP=r=>r<9?8+(r-1)*5+(r-1)**2*.28:65.9*1.17**(r-9);
+// Wie weit sind die Spieler mit ihren Upgrades? 0 = frisch, 1 = alles ausgebaut. Bots zaehlen wie der Schnitt der Menschen
+export const fort=s=>{const l=[Ki.ausbau(s),...Object.values(s.koop?.mit||{}).filter(m=>!m.bot&&m.fo!==undefined).map(m=>m.fo)];return l.reduce((a,b)=>a+b,0)/l.length};
+// Punkte je Kill: im Team teilt man sich die Zombies, dafuer bringt jeder mehr
+export const killGeld=s=>Math.round(80*(1+.15*(Math.min(4,spieler(s))-1))/5)*5;
+// Rundenbonus fuer alle, auch wer am Boden liegt oder zuschaut
+export const rundBonus=r=>Math.min(1500,100+50*r);
+// Wie viele Batterien ein Treffer kostet: anfangs eine, spaeter und mit mehr Spielern mehr. Bruchteile sammeln sich an
+export const zSchlag=s=>1+Math.min(1.25,clamp((s.z.runde-7)*.09,0,1)+.1*(Math.min(4,spieler(s))-1)*Math.min(1,s.z.runde/8));
+export const aua=(s,o)=>{o.sc_=(o.sc_||0)+zSchlag(s)-1;const x=Math.floor(o.sc_+1e-9);o.sc_-=x;return 1+x};
+// Schuebe: Die Runde kommt in Wellen, jede groesser als die davor. Dazwischen kommen nur einzelne
+export const schuebe=(ges,n)=>{const g=ges<10?1:clamp(Math.round(ges/(7+2*n)),2,6),l=Array.from({length:g},(_,i)=>1+.25*i),q=l.reduce((a,b)=>a+b,0);return l.map(v=>Math.max(1,Math.round(v/q*ges)))};
+export const ATEM=r=>Math.max(4.5,8.5-r*.25);
 export const BOSSRUNDE=r=>r>=6&&(r-6)%5===0;
-export const anzahl=(r,n)=>Math.min(140,Math.round((6+r*3.5+r*r*.16)*Math.min(1,.6+r*.05)*(1+Math.min(.5,.2+r*.03)*(n-1))));
+export const anzahl=(r,n)=>Math.min(140,Math.round((6+r*3.5+r*r*.16)*Math.min(1,.6+r*.05)*(1+Math.min(.6,.25+r*.03)*(n-1))));
 const leute=s=>[...(s.unten?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[])];
 export const ort=K.ort,tuerZahl=()=>K.TUER.length;
 // Treffergeld: hoechstens zehn Punkte je Zombie und Zehntelsekunde. Sonst zahlt jede Schrotkugel einzeln.
@@ -179,7 +192,8 @@ export function geldFuer(s,n){n=Ki.geld(s,n);s.geld+=n*(s.macht.doppelt>0?2:1);s
 const SERIE={25:'gran',50:'turm',90:'minen',140:'bombe'};
 // Powerups wie beim Vorbild: wenige je Runde. Nach jedem braucht es mehr Kills bis zum naechsten, nur selten kommt eins einfach so
 export function beute(s){const Z=s.z,n=spieler(s),mx=Z.runde<10?2:3;s.puS=(s.puS||0)+(s.perk?.glueck?1.4:1);if(Z.puR!==Z.runde){Z.puR=Z.runde;Z.puN=0}if(Z.puN>=mx||s.drops.length||s.zeit-(Z.puT??-99)<18)return false;Z.puM??=22+9*(n-1);if(!(s.puS>=Z.puM||s.puS>8&&s.rnd()<.012))return false;s.puS=0;Z.puN++;Z.puT=s.zeit;Z.puM=Math.min(110+20*(n-1),Z.puM*1.11);return true}
-export function zTod(s,e,q,qu){Ki.kill(s,e,q,qu);geldFuer(s,e.art==='boss'?1000:e.art==='zfett'?300:70);if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(beute(s)){// Aus einem gemischten Beutel, damit nicht dreimal dasselbe kommt
+export function rundeLohn(s,r){const n=rundBonus(r);s.geld+=n;s.punkte+=n;E(s,'rundLohn',{n})}
+export function zTod(s,e,q,qu){Ki.kill(s,e,q,qu);geldFuer(s,e.art==='boss'?1000:e.art==='zfett'?300:killGeld(s));if(q!=='turm'){s.serie++;const p=SERIE[s.serie];if(p){gib(s,p);E(s,'serie',{n:s.serie,art_:p});if(s.serie>=140)s.serie=0}}if(e.art==='boss'){s.drops.push({art:'muni',x:e.x-.8,z:e.z,t:0},{art:'herz',x:e.x+.8,z:e.z,t:0})}else if(beute(s)){// Aus einem gemischten Beutel, damit nicht dreimal dasselbe kommt
   if(!s.puB?.length){s.puB=PU.map(k=>[s.rnd(),k]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])}let i=s.puB.findIndex(k=>k!=='zimmer'||s.z.bretter.some((b,j)=>b<4&&(K.EIN[j].art==='fenster'||K.EIN[j].art==='loch')));if(i<0)i=0;s.drops.push({art:s.puB.splice(i,1)[0],x:e.x,z:e.z,t:0})}
  if(e.art==='zknall')s.linien.push({art:'zuend',x:e.x,z:e.z,t:.18})}
 function gib(s,p){if(p==='gran')s.eq.gran=Math.min(6,s.eq.gran+2);if(p==='turm')s.eq.turm=Math.min(3,s.eq.turm+1);if(p==='minen')s.eq.mine=Math.min(9,s.eq.mine+3);if(p==='bombe')bombe(s)}
@@ -196,7 +210,7 @@ function einstieg(s,art){const i=einstieg_(s,art),M=s.z.ez??=[],q=M[i]||[0,s.zei
 function einstieg_(s,art){const f=s.z.feld,M=s.z.ez||[],last=i=>M[i]?M[i][0]*Math.exp(-Math.max(0,s.zeit-M[i][1])/14):0;if(!f)return 0;let sum=0;const l=[];const an={};for(const e of s.g)if(e.zust==='reiss'||e.zust==='klett')an[e.ein]=(an[e.ein]||0)+1;K.EIN.forEach((e,i)=>{if(!s.z.da.has(e.r)||zuF(s,i)||K.durch(s,i)||art!=='zkrabb'&&art!=='zombie'&&e.art==='decke'||(art==='zfett')&&e.art!=='loch'&&e.art!=='fenster')return;const d=f[K.zelle(e.x+(e.nx||0),e.z+(e.nz||0))];if(d>38||d<2)return;const nah_=Math.min(...leute(s).map(p=>hyp(p.x-e.x,p.z-e.z)));if(e.nx===undefined&&nah_<4)return;const g=(e.nx!==undefined?1:art==='zkrabb'?1.2:s.z.runde>4?.6:.35)/((1+last(i)*1.6)**2*(1+(an[i]||0)*1.5)*(1+d*.035));l.push([i,g]);sum+=g});let q=s.rnd()*sum;for(const[i,g]of l)if((q-=g)<=0)return i;if(l.length)return l[0][0];let b=-1e9,r=0;K.EIN.forEach((e,i)=>{if(!s.z.da.has(e.r)||K.durch(s,i)||zuF(s,i))return;const d=Math.min(...leute(s).map(p=>hyp(p.x-e.x,p.z-e.z)),30)-last(i)*6;if(d>b){b=d;r=i}});return r}
 // Mit Faehigkeiten wird das Team viel staerker. Dafuer halten die Zombies mehr aus und es kommen mehr
 export const splH=s=>s.spl?Math.min(2.2,1.2+.07*(s.z.runde-1)):1;
-export const zHPn=s=>zHP(s.z.runde)*(1+Math.min(.2,s.z.runde*.025)*(spieler(s)-1))*splH(s);
+export const zHPn=s=>zHP(s.z.runde)*(1+Math.min(.16,s.z.runde*.02)*(spieler(s)-1))*splH(s)*(1+.18*fort(s));
 export function zNeu(s,art){const i=einstieg(s,art),n=K.EIN[i],b=n.art==='fenster'||n.art==='loch',e=spawn(s,art,n.x-(b?n.nx*.8:0),n.z-(b?n.nz*.8:0));e.ein=i;e.hp=e.max=Math.round(zHPn(s)*(art==='zfett'?8:art==='zkrabb'?.6:art==='zknall'?.8:art==='zpanzer'?2.6:art==='zschrei'?1.4:.78+.5*(zGr(e)-.86)/.36)*(s.z.wild?1.2:1));e.zust=b?s.z.bretter[i]>0?'reiss':'klett':n.art==='gully'?'steigt':'faellt';e.t=EINT[e.zust];return e}
 const EINT={reiss:1.2,klett:.9,steigt:1.2,faellt:.75};
 // Hereinkommen: Bretter abreissen, klettern, aus dem Gully steigen, von der Decke fallen
@@ -251,15 +265,15 @@ export function zombie(s,dt){if(s.pv)return Pv.schritt(s,dt);const h=s.h,Z=s.z,g
  if((Z.feT=(Z.feT||0)-dt)<=0){Z.feT=.34;const l=leute(s);if(l.length)Z.feld=K.feld(s,l,Z.feld);/* Fuer jeden Spieler ein eigenes Wegfeld, damit Zombies auch zu ihm finden, wenn ein anderer naeher steht. Je Durchgang eins */if(s.koop&&l.length>1){const L_=lebende(s),F_=Z.felder??={},i=Z.feN=((Z.feN||0)+1)%L_.length;for(const k of L_)if(!F_[k]||k===L_[i]){const m=k===(s.ichId||'host')?h:s.koop.mit[k];F_[k]=K.feld(s,[m],F_[k])}for(const k in F_)if(!L_.includes(k))delete F_[k]}else Z.felder=null;jagd(s);Z.feldO=s.auftrag?.art==='zschutz'?K.feld(s,s.auftrag.p):Z.lock?K.feld(s,[Z.lock]):null}if(Z.lock&&(Z.lock.t-=dt)<=0)Z.lock=null;
  if(s.ruhe>(s.z.runde>7?6:s.z.runde>4?4.5:3.2)-Ki.ruhe(s)&&h.hp<h.max&&!s.unten){s.reg=(s.reg||0)+dt;if(s.reg>1.3){s.reg=0;h.hp++}}
  for(const k in s.macht)if(s.macht[k]>0)s.macht[k]-=dt;
- if(!gast){if(Z.pause>0){Z.pause-=dt;if(Z.pause<=0){Z.runde++;if(Z.zu)Z.zu=Z.zu.filter(q=>q[1]>Z.runde);Z.wild=0;Z.ges=Z.rest=Math.min(160,Math.round(anzahl(Z.runde,spieler(s))*(s.spl?1.25:1)));Z.fett=Z.runde>5&&Z.runde%3===0?Math.ceil(Z.runde/8)+(spieler(s)>2?1:0):0;Z.boss=BOSSRUNDE(Z.runde)?1:0;Z.spT=.5;E(s,'runde',{n:Z.runde,boss:Z.boss})}}
+ if(!gast){if(Z.pause>0){Z.pause-=dt;if(Z.pause<=0){Z.runde++;if(Z.zu)Z.zu=Z.zu.filter(q=>q[1]>Z.runde);Z.wild=0;Z.ges=Z.rest=Math.min(160,Math.round(anzahl(Z.runde,spieler(s))*(s.spl?1.25:1)));Z.fett=Z.runde>5&&Z.runde%3===0?Math.ceil(Z.runde/8)+(spieler(s)>2?1:0):0;Z.boss=BOSSRUNDE(Z.runde)?1:0;Z.spT=.5;Z.sl=schuebe(Z.ges,spieler(s));Z.sk=Z.sl.shift();Z.ph=0;Z.phT=0;E(s,'runde',{n:Z.runde,boss:Z.boss})}}
   else{const r=Z.runde,n_=spieler(s),mx=Math.min(s.zMax||ZMAX,r<8?5+Math.round(r*1.6)+Math.round((1+r*.25)*(n_-1)):10+r+3*(n_-1));
-   if(Z.boss&&!s.boss&&Z.rest<Z.ges*.7&&Z.feld){Z.boss=0;const[x,z]=bossOrt(s);s.bossArt=ZBL[(Math.floor((r-6)/5)+(s.saat||0))%ZBL.length];const ZB=ZBOSS[s.bossArt];s.warte=1.8;const b=s.boss=spawn(s,'boss',x,z);b.r=ZB.r;b.hp=b.max=Math.round(zHP(r)*30*ZB.hp*(1+.75*(spieler(s)-1)));E(s,'boss',{x,z})}
-   const pf_=s.auftrag?.pf;if(Z.rest>0&&s.g.length<(pf_?Math.min(mx*.45,7+2*n_):mx)&&(Z.spT-=dt)<=0&&Z.feld){Z.spT=pf_?1.5/(1+.25*(n_-1)):Math.max(.1,(1.5-Math.min(r,7)*.057-r*.09)/(1+Math.min(.4,.1+r*.04)*(n_-1)));const q=s.rnd(),art=Z.fett>0&&Z.rest<Z.ges*.7?'zfett':r>3&&q<.13+.02*n_?'zkrabb':r>5&&q<.22+.03*n_?'zknall':r>6&&q<.32+.04*n_?'zspuck':r>7&&q>.93?'zpanzer':r>7&&q>.885&&!s.g.some(e=>e.art==='zschrei')?'zschrei':'zombie';if(art==='zfett')Z.fett--;zNeu(s,art);Z.rest--}
+   if(Z.boss&&!s.boss&&Z.rest<Z.ges*.7&&Z.feld){Z.boss=0;const[x,z]=bossOrt(s);s.bossArt=ZBL[(Math.floor((r-6)/5)+(s.saat||0))%ZBL.length];const ZB=ZBOSS[s.bossArt];s.warte=1.8;const b=s.boss=spawn(s,'boss',x,z);b.r=ZB.r;b.hp=b.max=Math.round(zHP(r)*Math.min(30,20+(r-6)*.8)*ZB.hp*(1+.65*(spieler(s)-1))*(1+.18*fort(s)));E(s,'boss',{x,z})}
+   const pf_=s.auftrag?.pf;/* Schub vorbei: durchatmen, waehrend einzelne nachkommen. Dann der naechste, groessere Schub */if(!pf_&&Z.sl?.length&&Z.sk<=0){Z.phT+=dt;if(!Z.ph&&(s.g.length<=3+n_||Z.phT>16)){Z.ph=1;Z.phT=0}else if(Z.ph&&(Z.phT>ATEM(r)||Z.rest<=Z.sl[Z.sl.length-1]*.5)){Z.ph=0;Z.phT=0;Z.sk=Z.sl.shift();if(!Z.sl.length)Z.sk=999;Z.spT=.2;Z.sn=(Z.sn||0)+1;E(s,'schub',{l:Z.sl.length?0:1})}}const ruh_=!pf_&&Z.ph===1;if(Z.rest>0&&s.g.length<(pf_?Math.min(mx*.45,7+2*n_):ruh_?Math.min(mx,2+n_+Math.floor(r/5)):mx)&&(Z.spT-=dt)<=0&&Z.feld){Z.spT=pf_?1.5/(1+.25*(n_-1)):ruh_?1.3:Math.max(.1,.7*(1.5-Math.min(r,7)*.057-r*.09)/(1+Math.min(.4,.1+r*.04)*(n_-1)));if(!ruh_)Z.sk--;const q=s.rnd(),art=Z.fett>0&&Z.rest<Z.ges*.7?'zfett':r>3&&q<.13+.02*n_?'zkrabb':r>5&&q<.22+.03*n_?'zknall':r>6&&q<.32+.04*n_?'zspuck':r>7&&q>.93?'zpanzer':r>7&&q>.885&&!s.g.some(e=>e.art==='zschrei')?'zschrei':'zombie';if(art==='zfett')Z.fett--;zNeu(s,art);Z.rest--}
    // Wer festhaengt oder zu weit weg ist, kommt an einer anderen Stelle neu herein
    for(const e of s.g)if(e.hp>0&&e.art!=='boss'&&e.zust==='komm'){e.fT=(e.fT||0)+dt;if(e.fT>1.6){const w=hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3)),f=Z.feld?.[K.zelle(e.x,e.z)]??0;e.fT=0;e.klemm=w<.45&&f>2&&!(e.pause>0)?(e.klemm||0)+1:0;if(e.klemm===1||e.klemm===2){e.umweg=s.zeit+2.5;e.skT=0}else if(e.klemm>3||f>46)neuRein(s,e);e.fx=e.x;e.fz=e.z}}
    tanzStart(s,dt);
    if(s.boss&&s.warte<=0){const e=s.boss;e.fT=(e.fT||0)+dt;if(e.fT>5){e.fT=0;if(hyp(e.x-(e.fx??1e3),e.z-(e.fz??1e3))<.6&&hyp(e.x-h.x,e.z-h.z)>5){[e.x,e.z]=K.ort(s,4,9,.6);E(s,'plumps',{x:e.x,z:e.z})}e.fx=e.x;e.fz=e.z}}
-   if(Z.rest<1&&!s.g.length&&!Z.boss&&!s.auftrag?.pf){Z.pause=PAUSE(r);Z.wild=0;E(s,'rundeEnde',{n:r})}}Auf.schritt(s,dt)}Geh.schritt(s,dt);
+   if(Z.rest<1&&!s.g.length&&!Z.boss&&!s.auftrag?.pf){Z.pause=PAUSE(r);Z.wild=0;for(const m of Object.values(s.bots||{})){m.geld+=rundBonus(r);m.verd=(m.verd||0)+rundBonus(r)}E(s,'rundeEnde',{n:r});rundeLohn(s,r)}}Auf.schritt(s,dt)}Geh.schritt(s,dt);
  for(const p of s.drops){p.t+=dt;if(!s.unten&&p.t<90&&hyp(p.x-h.x,p.z-h.z)<1.1){sammle(s,p);Ki.beute(s,p)}}s.drops=s.drops.filter(p=>p.t<(s.perk?.magnet?32:20));
  // Was ist in Reichweite? Tueren zuerst, dann Stationen
  if(s.auftrag?.art==='zgen'&&!s.unten){const q=s.auftrag.p[0],x=h.x-q.x,z=(h.z-q.z)*1.35,d=hyp(x,z);if(d<1.3&&d>1e-3){h.x=q.x+x/d*1.3;h.z=q.z+z/d*1.3/1.35;drueck(s,h,.42)}}
@@ -279,8 +293,8 @@ export function granate(s){if(s.unten||s.eq.gran<1||s.wurf.length>2)return false
 export function baue(s,art,x,z,w,von){if(art==='turm'){if(s.turm.length>1)return;s.turm.push({x,z,w,mun:100,cd:.6,n:0,von})}else{s.minen.push({x,z,t:0,von});if(s.minen.length>8)s.minen.shift()}E(s,'gestellt',{x,z,art_:art})}
 export function stelle(s){if(s.unten)return false;const h=s.h,w=s.w.zielt>0?s.w.wi:h.blick,p={x:h.x+Math.sin(w)*1.1,z:h.z+Math.cos(w)*1.1};drueck(s,p,.45);if(!sicht(s,h,p)){p.x=h.x;p.z=h.z}if(s.eq.turm>0){s.eq.turm--;s.turm.push({x:p.x,z:p.z,w,mun:100,cd:.6,n:0});if(s.turm.length>2)s.turm.shift();E(s,'gestellt',{x:p.x,z:p.z,art_:'turm',ich:1});return true}if(s.eq.mine>0){s.eq.mine--;s.minen.push({x:p.x,z:p.z,t:0});if(s.minen.length>8)s.minen.shift();E(s,'gestellt',{x:p.x,z:p.z,art_:'mine',ich:1});return true}return false}
 // von: gehoert die Explosion einem Bot, zaehlen Kills und Punkte fuer ihn und nicht fuer dich
-function fuerBot(s,e,n,von){const hp=e.hp,g=s.geld,p=s.punkte;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){von.kills=(von.kills||0)+1;Bots.verdiene(s,von,70)}}
-function bumm(s,x,z,r,n,von){let tr=0;E(s,'explosionG',{x,z,r});if(s.pv){Pv.bumm(s,x,z,r,von?Object.keys(s.bots||{}).find(k=>s.bots[k]===von):Pv.ichK(s));return 0}for(const e of[...s.g])if(e.hp>0){const d=hyp(e.x-x,e.z-z);if(d<r+e.r&&++tr){const v=n*(1-.45*d/(r+e.r));if(von)fuerBot(s,e,v,von);else schaden(s,e,v,'gran')}}for(const a of s.autos)if(a.zust===0&&hyp(a.x-x,a.z-z)<r)s.triffAuto=a;if(s.mz)s.mz[1]+=tr;return tr}
+function fuerBot(s,e,n,von){const hp=e.hp,g=s.geld,p=s.punkte;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){von.kills=(von.kills||0)+1;Bots.verdiene(s,von,killGeld(s))}}
+function bumm(s,x,z,r,n,von){let tr=0;E(s,'explosionG',{x,z,r});if(s.gh)Geh.knall(s,x,z);if(s.pv){Pv.bumm(s,x,z,r,von?Object.keys(s.bots||{}).find(k=>s.bots[k]===von):Pv.ichK(s));return 0}for(const e of[...s.g])if(e.hp>0){const d=hyp(e.x-x,e.z-z);if(d<r+e.r&&++tr){const v=n*(1-.45*d/(r+e.r));if(von)fuerBot(s,e,v,von);else schaden(s,e,v,'gran')}}for(const a of s.autos)if(a.zust===0&&hyp(a.x-x,a.z-z)<r)s.triffAuto=a;if(s.mz)s.mz[1]+=tr;return tr}
 export function bauten(s,dt){const r=s.z.runde;for(const g of s.wurf){g.t+=dt/.75;if(g.t>=1){g.weg=1;const ge=s.geld,pu=s.punkte,mz=s.mz[1],t=bumm(s,g.x,g.z,3.5,55+17*r,g.von);if(!g.von&&!g.echo&&Ki.granEcho(s))(s.nachG??=[]).push({x0:g.x,z0:g.z,x:g.x+.01,z:g.z,t:.25,echo:1});if(g.von){s.geld=ge;s.punkte=pu;s.mz[1]=mz;g.von.mz[1]+=t;Bots.verdiene(s,g.von,10*t)}}}s.wurf=s.wurf.filter(g=>!g.weg);if(s.nachG){s.wurf.push(...s.nachG);s.nachG=null}
  for(const m of s.minen){m.t+=dt;if(m.t>.7&&s.g.some(e=>e.hp>0&&e.zust==='komm'&&hyp(e.x-m.x,e.z-m.z)<1.25)){m.weg=1;bumm(s,m.x,m.z,3.1,45+16*r,m.von)}}s.minen=s.minen.filter(m=>!m.weg);
  for(const t of s.turm){t.cd-=dt;let b=9.5,z=null;if((t.su=(t.su||0)-dt)<=0||!t.z_||t.z_.hp<=0){t.su=.25;for(const e of s.g)if(e.hp>0&&e.alter>.4){const d=hyp(e.x-t.x,e.z-t.z);if(d<b&&sicht(s,t,e)){b=d;z=e}}t.z_=z}z=t.z_;if(z){const w=Math.atan2(z.x-t.x,z.z-t.z);t.w+=dreh(w,t.w)*Math.min(1,dt*11);if(t.cd<=0&&Math.abs(dreh(w,t.w))<.2){t.cd=.11;t.mun--;t.n++;E(s,'turmSchuss',{x:t.x,z:t.z,w:t.w,x1:z.x,z1:z.z});if(t.von)fuerBot(s,z,(4.5+r*.8)*1.15,t.von);else schaden(s,z,4.5+r*.8,'turm');if(t.mun<1){t.weg=1;E(s,'turmLeer',{x:t.x,z:t.z})}}}}s.turm=s.turm.filter(t=>!t.weg)}
@@ -345,7 +359,7 @@ export function botsNeu(s,n,netz){s.netz=!!netz;s.bots={};const na=[...BN].sort(
 export function botDazu(s){s.bots??={};const i=[...Array(s.pv?24:3).keys()].find(i=>!s.bots['bot'+(i+1)]);if(i===undefined)return'';const weg=new Set(Object.values(s.koop?.mit||{}).map(m=>m.name)),k='bot'+(i+1),m=botBau(s,i,3,(l=>l[Math.floor(s.rnd()*l.length)])((s.pv?[...BN,...BN2]:BN).filter(n=>!weg.has(n+' (BOT)')))||BN[0]);m.schutz=3;if(ZOMBIE(s)&&!s.pv){m.geld=500+Math.max(0,s.z.runde-1)*350}if(DUELL(s)){botRunde(s,m,i+1);if(s.d.nr>0&&!(s.d.pause>0)){m.unten=true;m.hp=0}}return k}
 function botRunde(s,m,i){const p=start(s,i),id=RUNDENWAFFE[(s.d.nr-1)%RUNDENWAFFE.length];Object.assign(m,{x:p[0],z:p[1],vx:0,vz:0,hp:100,max:100,unten:false,sprung:false,blick:p[1]>0?Math.PI:0,ziel:null,denk:0,cd:2.8,sieht:0,schutz:2.2,dash:4,dk:-1,ek:null,auf:0,steh:0,dT:0,dN:0,letzt:null,F:null,laut:0,sauer:0,w:neueWaffe(id),mag:WAFFE[id].mag,lad:0})}
 export function botTreffer(s,m,n,von){if(s.pv)return Pv.botTreffer(s,m,n,von);if(m.unten||m.schutz>0||s.d.pause>0)return;m.hp-=n;m.sauer=1.2;m.auf=0;if(m.dk>=0)m.dT=.5;if(m.hp<=0){m.hp=0;m.unten=true;m.vx=m.vz=0;m.dk=-1;m.ek=null;m.durch=von;E(s,'raus',{x:m.x,z:m.z,bot:1,name:m.name,von})}}
-export function botAua(s,m){if(m.unten||m.schutz>0)return;if(m.pz>0){m.pz--;m.schutz=1;m.ruhe=0;return}m.hp--;m.schutz=1.5;if(m.mz)m.mz[3]++;m.ruhe=0;if(m.hp<=0){m.hp=0;m.unten=true;m.stuerze=(m.stuerze||0)+1;m.hilfe=0;m.vx=m.vz=0;E(s,'botUnten',{x:m.x,z:m.z,name:m.name})}}
+export function botAua(s,m){if(m.unten||m.schutz>0)return;if(m.pz>0){m.pz--;m.schutz=1;m.ruhe=0;return}m.hp-=aua(s,m);m.schutz=1.5;if(m.mz)m.mz[3]++;m.ruhe=0;if(m.hp<=0){m.hp=0;m.unten=true;m.stuerze=(m.stuerze||0)+1;m.hilfe=0;m.vx=m.vz=0;E(s,'botUnten',{x:m.x,z:m.z,name:m.name})}}
 export function gehe(s,m,x,z,v,dt){const dx=x-m.x,dz=z-m.z,q=hyp(dx,dz)||1,k=Math.min(1,q/.6);m.vx+=(dx/q*v*k-m.vx)*Math.min(1,dt*9);m.vz+=(dz/q*v*k-m.vz)*Math.min(1,dt*9)}
 export function koerper(s,m,dt){m.x=clamp(m.x+m.vx*dt,-FELD.x,FELD.x);m.z=clamp(m.z+m.vz*dt,-FELD.z,FELD.z);drueck(s,m,.42);for(const p of SAEULEN){const x=m.x-p[0],z=m.z-p[1],q=hyp(x,z),r=SR+.4;if(q<r&&q>1e-3){m.x=p[0]+x/q*r+z/q*.03;m.z=p[1]+z/q*r-x/q*.03}}for(const a of s.autos){const x=m.x-a.x,z=m.z-a.z,q=hyp(x,z);if(q<1.3&&q>1e-3){m.x=a.x+x/q*1.3+z/q*.03;m.z=a.z+z/q*1.3-x/q*.03}}}
 export function botsSchritt(s,dt){for(const k in s.bots){const m=s.bots[k];m.cd-=dt;m.dash-=dt;m.schutz=Math.max(0,m.schutz-dt);const A=WAFFE[m.w.id];if(m.lad>0&&(m.lad-=dt)<=0){if(ZOMBIE(s)&&m.l){const v=m.w.id==='pistole'?999:m.w.res,n=Math.min(magGr(m.w)-m.mag,v);m.mag+=Math.max(0,n);if(m.w.id!=='pistole')m.w.res-=Math.max(0,n)}else m.mag=A.mag}if(!ZOMBIE(s)&&m.mag<1&&m.lad<=0)m.lad=A.lade;if(s.pv)Pv.bot(s,m,dt,k);else if(DUELL(s))Du.bot(s,m,dt,k);else Bots.schritt(s,m,dt,k)}}

@@ -1,6 +1,15 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.131.0';
-export const NEU=[{v:'0.131.0',d:'29.12.2026',neu:[
+export const VERSION='0.132.0';
+export const NEU=[{v:'0.132.0',d:'29.12.2026',neu:[
+['Zombies kommen in Schüben, jeder größer als der davor. Dazwischen kannst du kurz durchatmen, ein paar kommen aber immer','Zombies come in waves, each bigger than the last. You get a short breather in between, but a few always keep coming'],
+['Rundenbonus für alle, auch wenn du am Boden liegst','Round bonus for everyone, even if you are down'],
+['Freies Bild im Kampf: Anzeige und Sprechblasen machen sich klein, in der Pause ist alles wieder da. Abschaltbar in den Einstellungen','Clear view while fighting: the display and speech bubbles shrink, everything returns during breaks. You can turn it off in the settings'],
+['Jede Zombie-Karte hat jetzt eigene Geheimnis-Aufgaben, passend zum Ort: Lichtfolge auf der Tanzfläche, Rollbett in den OP, Selbstzerstörung stoppen, Geisterzug, Schockfrost, Tunnel freisprengen','Every zombie map now has its own secret tasks that fit the place: light pattern on the dancefloor, gurney to the operating room, stop the self-destruct, ghost train, blast freezer, blow open a tunnel']],besser:[
+['Balance komplett neu: mehr Punkte, vor allem im Team, günstigere Waffen, Perks und Mods, Runde 4 bis 9 leichter','Balance reworked: more points, especially in teams, cheaper guns, perks and mods, rounds 4 to 9 easier'],
+['Mit jedem Spieler wachsen Anzahl, Leben und Schaden der Zombies. Ausgebaute Kits machen sie etwas zäher','Every player raises the number, health and damage of the zombies. Upgraded kits make them a bit tougher'],
+['Maschinenpistolen und schwache Waffen treffen härter, schwache Mods und Fähigkeiten sind öfter bereit','SMGs and weak guns hit harder, weak mods and abilities are ready more often'],
+['Mitspieler außerhalb des Bilds zeigt nur noch ein farbiges Dreieck','Teammates off screen are now just a coloured triangle']],fix:[
+['Bots helfen jetzt beim Boss, auch wenn er in einem anderen Raum ist','Bots now help with the boss even if it is in another room']]},{v:'0.131.0',d:'29.12.2026',neu:[
 ['Bots kommen zum Reden zu dir, stellen sich links und rechts hin und schauen sich an','Bots come to you to talk, stand left and right and look at each other']],besser:[
 ['Sprechblasen sind größer, tragen den Namen, bleiben immer im Bild und weichen Knöpfen aus. Die Chatliste ist weg','Speech bubbles are bigger, show the name, always stay on screen and avoid buttons. The chat list is gone']],fix:[
 ['Bei sehr niedriger Bildrate konnte das Bild kurz hängen bleiben','At very low frame rates the picture could freeze for a moment']]},{v:'0.130.3',d:'29.12.2026',neu:[],besser:[
