@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Pr from'./prof.js?v=e4ac474a';
-import{lokal,welt,waende}from'./form.js?v=e4ac474a';
-import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=e4ac474a';
-import*as K from'./karte.js?v=e4ac474a';
-import*as Geh from'./geheim.js?v=e4ac474a';import*as Auf from'./auftrag.js?v=e4ac474a';
-import*as Bots from'./bots.js?v=e4ac474a';
-import*as Mo from'./mods.js?v=e4ac474a';import*as Ki from'./kits.js';
-import*as Du from'./duell.js?v=e4ac474a';import{SKINS}from'./modelle.js?v=e4ac474a';
+import*as Pr from'./prof.js?v=57e97111';
+import{lokal,welt,waende}from'./form.js?v=57e97111';
+import{E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=57e97111';
+import*as K from'./karte.js?v=57e97111';
+import*as Geh from'./geheim.js?v=57e97111';import*as Auf from'./auftrag.js?v=57e97111';
+import*as Bots from'./bots.js?v=57e97111';
+import*as Mo from'./mods.js?v=57e97111';import*as Ki from'./kits.js';
+import*as Du from'./duell.js?v=57e97111';import{SKINS}from'./modelle.js?v=57e97111';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -81,7 +81,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt zwei Batterien',preis:20
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=e4ac474a';import{STATION}from'./karte.js?v=e4ac474a';
+export{STATION}from'./karte.js?v=57e97111';import{STATION}from'./karte.js?v=57e97111';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -89,7 +89,7 @@ export const RUNDENWAFFE=['pistole','smg','schrot','sturm','magnum','ak','uzi','
 export const neueWaffe=(id,voll=true)=>({id,mag:WAFFE[id].mag,res:voll?WAFFE[id].res:WAFFE[id].mag,up:0,mods:[],mc:{},ewig:id==='pistole'||undefined});
 export const aktiv=s=>s.w.l[s.w.i];
 export const magGr=w=>Math.round(WAFFE[w.id].mag*(1+.3*w.up));
-import*as Pv from'./pvp.js?v=e4ac474a';
+import*as Pv from'./pvp.js?v=57e97111';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 
@@ -132,7 +132,7 @@ export const DREH=7.5;// Kein Schuss geht weiter als zehn Grad an der Ziellinie 
 export const STREU=.17;export const kraft=s=>ZOMBIE(s)?1/1.15:.4*(1+s.zeit/170);
 export function schiesse(s,dt){const W=s.w,h=s.h,z=s.ziel;W.cd-=dt;const w=aktiv(s),A=WAFFE[w.id];
  if(W.lad>0){W.lad-=dt;if(W.lad<=0){const n=Math.min(magGr(w)-w.mag,w.ewig?999:w.res);w.mag+=n;if(!w.ewig)w.res-=n;E(s,'geladen',{})}}
- if(s.unten||!(z.x||z.z)){h.blick0=h.blick;W.dreht=0;W.zielt=0;W.trifft=0;return}
+ if(s.unten||!(z.x||z.z)){/* Nur umschauen: Die Figur dreht sich mit Stick oder Maus, ohne zu zielen */if(!s.unten&&typeof z.schau==='number'){const a=h.blick0??h.blick;h.blick=a+dreh(z.schau,a)*(1-Math.exp(-dt*(z.maus?26:16)))}h.blick0=h.blick;W.dreht=0;W.zielt=0;W.trifft=0;return}
  let wi=Math.atan2(z.x,z.z);
  // Zielhilfe fuer den Daumen: zieht nur sanft mit. Der Zug waechst weich, bleibt klein und wechselt nie sprunghaft das Ziel.
  {const roh=wi;let soll=0,brw=0;if(z.hilf){const l=PVP(s)?GEG(s).map(q=>q[1]):s.g,B=PVP(s)?.27:0;let b=9,ze=null;for(const e of l){if(e.hp<=0||e.alter<.25)continue;const d=hyp(e.x-h.x,e.z-h.z);if(d>A.w+.5||d<.5)continue;const w=dreh(Math.atan2(e.x-h.x,e.z-h.z),roh),Bw=B||clamp(Math.atan2(1.8+(e.r||.4),d),.30,.66),k=(Math.abs(w)-(W.hz===e?.08:0))/Bw+(B?0:d*.02);if(Math.abs(w)<Bw&&k<b&&(PVP(s)?Du.sichtD(s,h,e)&&Du.sieht(s,h,W.wi??h.blick,e):sicht(s,h,e))){b=k;soll=w;ze=e;brw=Bw}}W.hz=ze;const q=Math.abs(soll)/(brw||1);{/* Nah am Gegner zieht sie ganz, weiter weg immer weniger. So gleitet die Waffe, statt einzurasten */const H_=ZIELEN.hilfe,kn=[0,.08,.42,.70][H_],x=clamp((q-kn)/(1-kn),0,1);soll*=!H_?0:(B?[0,.55,.88,.92][H_]:[0,.65,1,1][H_])*(1-x*x*(3-2*x))}W.hd=ze?hyp(ze.x-h.x,ze.z-h.z):0;
