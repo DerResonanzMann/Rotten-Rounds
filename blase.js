@@ -1,6 +1,6 @@
 // Sprechblasen der Bots: kurze Sprueche passend zum Geschehen und ab und zu ein kleines Gespraech.
 // Der Gastgeber waehlt aus und schreibt m.sb=[nr,thema,satz,name]. Das reist mit der Sendung, jedes Geraet zeigt den Satz in seiner eigenen Sprache.
-import{W}from'./sprache.js?v=c217c35d';
+import{W}from'./sprache.js?v=c5db04da';
 // {n} = Name eines Mitspielers, {r} = Runde
 export const T={
 komme:[['Bin unterwegs!','On my way!'],['Halt durch, {n}!','Hang on, {n}!'],['Ich hol dich da raus!','I am getting you out!'],['Nicht einschlafen, {n}!','Do not fall asleep, {n}!'],['Liegen bleiben! Na ja, was auch sonst.','Stay down! Well, what else.'],['Erste Hilfe kommt. Zertifikat auch, irgendwann.','First aid incoming. Certificate too, someday.'],['Moment, ich muss noch durch zehn von denen durch.','One sec, ten of them in the way.'],['Ich komme! Rühr nichts an!','Coming! Do not touch anything!'],['Ich seh dich, {n}!','I see you, {n}!'],['Der Boden ist kalt, ich beeil mich.','The floor is cold, I will hurry.'],["Ich komme, nicht weglaufen!","Coming, do not run off!"],["Zähl bis zehn, {n}, dann bin ich da.","Count to ten, {n}, and I will be there."],["Pflaster hab ich keins, aber gute Laune!","No band-aids, but plenty of good mood!"],["Wer liegt, der zahlt die nächste Runde.","Whoever is down buys the next round."]],
@@ -157,11 +157,8 @@ export function takt(s,dt,ich){if(!s.bots||s.lern||s.modus==='tot'){Q=[];return}
  if(s.art==='duell'||s.art==='pvp')return;
  const eng=s.g.filter(e=>e.hp>0&&e.art!=='boss').length>7||s.boss||s.unten||s.auftrag,l=Object.values(s.bots).filter(lebt);
  {const d=Math.hypot(s.h.x-still[0],s.h.z-still[1]);if(d>1.2)still=[s.h.x,s.h.z,0];else if((still[2]+=dt)>32&&!s.unten&&!s.geist){if(sag(s,l[0],'idle',ich))still[2]=-60}}
- if((gsT-=dt)<=0){if(eng||!l.length||frei_>4){gsT=3;return}/* Selbstgespraeche sind fuer einen, die anderen fuer zwei */const eins=l.length<2||Math.random()<.15,[a,b]=[...l].sort((p,q)=>Math.hypot(p.x-s.h.x,p.z-s.h.z)-Math.hypot(q.x-s.h.x,q.z-s.h.z)+Math.random()*6-3);if(!eins&&Math.hypot(a.x-b.x,a.z-b.z)>17){gsT=3;return}gsT=(l.length<2?26:34)+Math.random()*26;naT=Math.max(naT,14);const wahl_=eins?GE:GZ,g=wahl_[zieh(eins?'GE':'GZ',wahl_.length)];Q=G[g].map((z,i)=>({m:z[0]?b:a,g,i,t:0}));return}
+ if((gsT-=dt)<=0){if(eng||!l.length||frei_>4){gsT=3;return}/* Selbstgespraeche sind fuer einen, die anderen fuer zwei */const eins=l.length<2||Math.random()<.15,[a,b]=[...l].sort((p,q)=>Math.hypot(p.x-s.h.x,p.z-s.h.z)-Math.hypot(q.x-s.h.x,q.z-s.h.z)+Math.random()*6-3);if(!eins&&Math.hypot(a.x-b.x,a.z-b.z)>17){gsT=3;return}gsT=(l.length<2?26:34)+Math.random()*26;naT=Math.max(naT,14);const wahl_=eins?GE:GZ,g=wahl_[zieh(eins?'GE':'GZ',wahl_.length)];Q=G[g].map((z,i)=>({m:z[0]?b:a,g,i,t:i?0:1.8}));/* Zum Reden kommen sie her und schauen sich an */const bis=s.zeit+3+Q.reduce((n,q)=>n+DAU(W(G[g][q.i][1],G[g][q.i][2])),0);a.pl={bis,u:eins?null:b,s:1};if(!eins)b.pl={bis,u:a,s:-1};return}
  if((naT-=dt)<=0){naT=eng?9:(l.length<2?13:20)+Math.random()*16;if(!eng)sag(s,l[Math.random()*l.length|0],s.art==='zombie'?'allein':Math.random()<.5?'endlos':'allein',ich)}}
-// ---------- Anzeige: Die Blase haengt am Namensschild ueber dem Kopf
+// ---------- Anzeige: Die Blasen zeichnet spiel.js (blasen)
 let an=true;try{an=localStorage.getItem('sr-blase')!=='0'}catch{}
 export const ist=()=>an,setzAn=v=>{an=v;try{localStorage.setItem('sr-blase',v?'1':'0')}catch{}};
-export function zeig(o,m,dt,X,B_){const q=m.sb;if(o.bN===undefined){o.bN=q?q[0]:0;if(!q)o.bN=0}
- if(q&&q[0]!==o.bN){o.bN=q[0];const t=text(q);if(an&&t){if(!o.bl){o.bl=document.createElement('div');o.bl.className='bls';o.bl.innerHTML='<span></span><i></i>';o.e.append(o.bl)}o.bl.firstChild.textContent=t;o.bT=DAU(t);o.bl.hidden=false;o.bl.style.animation='none';void o.bl.offsetWidth;o.bl.style.animation='';o.bW=o.bl.firstChild.offsetWidth/2}}
- if(o.bT>0){o.bT-=dt;const w=(o.bW||60)+8,sx=o.ra_?0:Math.round(Math.max(0,w-X)-Math.max(0,X+w-B_));if(o.bX!==sx){o.bX=sx;o.bl.firstChild.style.marginLeft=sx*2+'px'}const zu=o.bT<=0||m.geist||!!o.ra_||!an;if(o.bZ!==zu){o.bZ=zu;o.bl.style.visibility=zu?'hidden':''}if(o.bT<=0)o.bl.hidden=true}}

@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=c217c35d';
-import*as K from'./karte.js?v=c217c35d';
-import*as Wa from'./waffen.js?v=c217c35d';
-import*as Mo from'./mods.js?v=c217c35d';import*as Ki from'./kits.js';
-import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=c217c35d';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=c5db04da';
+import*as K from'./karte.js?v=c5db04da';
+import*as Wa from'./waffen.js?v=c5db04da';
+import*as Mo from'./mods.js?v=c5db04da';import*as Ki from'./kits.js';
+import{platzFuer,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=c5db04da';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.mods?.length||0);
@@ -107,6 +107,8 @@ function spass(s,m,dt,alle,gx,gz){let q=m.sp_;if(!q){if((m.spT=(m.spT??2+s.rnd()
 function plane(s,m,alle,bots){if(m.not_)return zuflucht(s,m);const ZO=s.art==='zombie',nahG=s.g.filter(e=>e.hp>0&&hyp(e.x-m.x,e.z-m.z)<5).length;
  const aufP=ZO&&s.auftrag?.art==='kalle'&&s.auftrag.los&&s.auftrag.p.some(q=>alle.some(p=>!p.bot&&!p.unten&&hyp(p.x-q.x,p.z-q.z)<1.3)),am=aufP?null:rolle(s,m,alle,bots);if(am){if(am.sani===m&&(nahG<9||m.mut>.6||(am.blut??99)<17)){if(m.hilftA!==am.x){m.hilftA=am.x;m.sagT=0;sag(s,m,'komme')}return{art:'hilfe',q:am}}return wache(s,m,am,bots)}
  if(!ZO){if(m.ziel?.art==='ecke'&&(m.ziel.t-=.5)>0)return m.ziel;const w=s.rnd()*TAU,r=3+s.rnd()*5;for(let i=0;i<6;i++){const q={x:clamp(s.h.x+Math.sin(w+i)*r,-9,9),z:clamp(s.h.z+Math.cos(w+i)*r,-13,13)};if(SAEULEN.every(p=>hyp(p[0]-q.x,p[1]-q.z)>SR+.7))return{art:'ecke',x:q.x,z:q.z,t:2.5+s.rnd()*4}}return null}
+ // Unterhaltung: zum Spieler stellen, einer links, einer rechts
+ {const p=m.pl;if(p&&(s.zeit>p.bis||p.u?.unten))m.pl=null;else if(p&&nahG<3){const u=alle.find(q=>!q.bot&&!q.unten&&!q.geist);if(u&&hyp(u.x-m.x,u.z-m.z)<24){/* hinter dem Spieler, damit weder sie noch ihre Blasen ihn verdecken */for(const w of p.s>0?[-1.4,-1,-1.8,-.6,0,.6]:[3.3,2.9,3.7,2.5,4.1,1.9,1.4])for(const r of[2.2,1.6]){const x=u.x+Math.sin(w)*r,z=u.z+Math.cos(w)*r;if(K.frei(s,x,z)&&Wa.sicht(s,{x,z},u))return{art:'ecke',x,z,t:.6,red:1}}}}}
  // Ein Mitspieler hat gebeten, diese Tuer zu kaufen
  if(m.bitte&&!K.offen(s,m.bitte.i)&&m.geld>=m.bitte.p){const t=K.TUER[m.bitte.i],q={art:'tuer',id:'t'+m.bitte.i,i:m.bitte.i,x:t.x,z:t.z,preis:t.preis};return{art:'kauf',st:q,...vorTuer(s,q),fest:1}}
  // Tuer geteilt: Der Partner kommt dazu
@@ -140,8 +142,8 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
   else if(Q.art==='bau'){if(m.bau&&(m.bT=(m.bT||0)+dt)>.5){m.bT=0;Wa.baue(s,m.bau.art,m.x,m.z,Q.w,m);if(--m.bau.n<1)m.bau=null;m.ziel=null;m.zT=0}}
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}
   else if(Q.art==='ecke'){// nicht herumstehen wie eine Statue: umsehen, kleine Schritte
-   if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4;/* Wer neben dir steht, schaut dich auch mal an */const u=alle.find(p=>p!==m&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<6);if(!geh&&u&&s.rnd()<.4)m.um=Math.atan2(u.x-m.x,u.z-m.z)}gx=m.tx||0;gz=m.tz||0}}
- if(b>10&&!m.not_&&(!Q||Q.art==='ecke')&&(ZO?s.z.pause>0||!nah&&b>14:!s.g.some(e=>e.hp>0)))[gx,gz]=spass(s,m,dt,alle,gx,gz);else m.sp_=null;
+   if(Q.red){const u=m.pl?.u||alle.find(q=>!q.bot)||s.h;m.um=Math.atan2(u.x-m.x,u.z-m.z);m.tx=m.tz=0;m.trT=.5}else if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4;/* Wer neben dir steht, schaut dich auch mal an */const u=alle.find(p=>p!==m&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<6);if(!geh&&u&&s.rnd()<.4)m.um=Math.atan2(u.x-m.x,u.z-m.z)}gx=m.tx||0;gz=m.tz||0}}
+ if(b>10&&!m.not_&&!m.pl&&(!Q||Q.art==='ecke')&&(ZO?s.z.pause>0||!nah&&b>14:!s.g.some(e=>e.hp>0)))[gx,gz]=spass(s,m,dt,alle,gx,gz);else m.sp_=null;
  // Ausweichen: je naeher, desto wichtiger. Bei Missionen und beim Helfen wird mehr riskiert.
  // Wer aufhilft, laesst sich nicht wegdraengen: Er geht hin und bleibt da, ausser er ist selbst fast am Boden
  const hilf=Q?.art==='hilfe'&&(m.hp>2||m.max<3||m.hp>1&&nah<4)&&(!Q.q.bot||nah<3),beiihm=hilf&&hyp(q0.x-m.x,q0.z-m.z)<1.8;

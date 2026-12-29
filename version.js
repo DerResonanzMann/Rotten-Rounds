@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.130.3';
-export const NEU=[{v:'0.130.3',d:'29.12.2026',neu:[],besser:[
+export const VERSION='0.131.0';
+export const NEU=[{v:'0.131.0',d:'29.12.2026',neu:[
+['Bots kommen zum Reden zu dir, stellen sich links und rechts hin und schauen sich an','Bots come to you to talk, stand left and right and look at each other']],besser:[
+['Sprechblasen sind größer, tragen den Namen, bleiben immer im Bild und weichen Knöpfen aus. Die Chatliste ist weg','Speech bubbles are bigger, show the name, always stay on screen and avoid buttons. The chat list is gone']],fix:[
+['Bei sehr niedriger Bildrate konnte das Bild kurz hängen bleiben','At very low frame rates the picture could freeze for a moment']]},{v:'0.130.3',d:'29.12.2026',neu:[],besser:[
 ['Hilfst du jemandem auf, ist der Bildschirmrand blau. Grün ist er nur noch, wenn dir jemand aufhilft','When you revive someone the screen edge is blue. It is only green when someone revives you']],fix:[]},{v:'0.130.2',d:'29.12.2026',neu:[],besser:[
 ['Der Rand der Waffe zeigt die Overdrive-Stufe: grau ohne Stufe, dann grün, blau, lila, gold und rot','The gun’s edge shows its Overdrive level: grey without a level, then green, blue, purple, gold and red']],fix:[]},{v:'0.130.1',d:'29.12.2026',neu:[],besser:[
 ['Handy: Der Kaufen-Knopf sitzt im Hoch- und Querformat an einer besseren Stelle','Phone: the buy button has a better place in portrait and landscape']],fix:[]},{v:'0.130.0',d:'29.12.2026',neu:[
