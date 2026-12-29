@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.128.0';
-export const NEU=[{v:'0.128.0',d:'29.12.2026',neu:[
+export const VERSION='0.128.1';
+export const NEU=[{v:'0.128.1',d:'29.12.2026',neu:[],besser:[
+['Hochformat neu sortiert: Mission oben links, große Texte über deiner Figur, Steuerungstipps unten links neben Kaufen','Portrait rearranged: mission top left, big texts above your character, control tips bottom left next to Buy'],
+['Querformat und PC: Texte sitzen auf neuen Plätzen','Landscape and PC: texts have new places'],
+['Perks stehen immer in einer Reihe, bei dir und bei den Mitspielern','Perks always sit in one row, for you and your teammates']],fix:[]},{v:'0.128.0',d:'29.12.2026',neu:[
 ['Mausrad wechselt im Spiel die Waffe','Mouse wheel switches weapons in the game'],
 ['Allein in einer Zombie-Runde stehst du einmal kostenlos wieder auf','Alone in a zombie run you get back up once for free'],
 ['Bots haben jetzt ein Level, ähnlich wie deins. Davon hängt ab, wie gut sie spielen und was sie tragen','Bots now have a level close to yours. It decides how well they play and what they wear'],
