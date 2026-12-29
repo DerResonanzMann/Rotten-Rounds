@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.123.0';
-export const NEU=[{v:'0.123.0',d:'28.12.2026',neu:[
+export const VERSION='0.124.0';
+export const NEU=[{v:'0.124.0',d:'29.12.2026',neu:[
+ ['Neue Standard-Anordnung für Hoch- und Querformat: Erfolge erscheinen links bei der Mission, Tipps in der Bildmitte','New default layout for portrait and landscape: awards appear next to the mission on the left, tips in the middle of the screen'],
+ ['Am PC und mit Controller ist alles so angeordnet wie im Querformat am Handy, Mission und Erfolge 50 % größer','On PC and with a controller everything is arranged like on a phone in landscape, mission and awards 50% larger']],besser:[
+ ['Beim Anpassen sind die Hilfslinien zu anderen Knöpfen blau und die zur Bildschirmmitte pink','While customizing, guide lines to other buttons are blue and those to the screen center are pink']],fix:[]},
+ {v:'0.123.0',d:'28.12.2026',neu:[
  ['Anvisieren am PC: rechte Maustaste halten zum Zielen, linke Maustaste zum Schießen. Nachladen liegt auf R','Aiming on PC: hold the right mouse button to aim, left mouse button to shoot. Reload is on R'],
  ['Anvisieren mit Controller: linker Trigger zielt, rechter Trigger schießt.','Focus with a controller: left trigger aims, right trigger shoots'],
  ['Neue Tasten am Controller: A kaufen, B Dash, X nachladen, Y Waffe wechseln, LB Granate, RB Geschütz, Steuerkreuz runter Panzerplatte, hoch Fähigkeit, links Kamera','New controller buttons: A buy, B dash, X reload, Y switch weapon, LB grenade, RB turret, D-pad down armor plate, up ability, left camera'],

@@ -1,9 +1,9 @@
 // Geheimnisse: auf jeder Zombie-Karte eine Folge von Raetseln mit Endboss. Der Gastgeber rechnet, die anderen bekommen den Stand mit der Sendung.
 // s.gh = {n: Schritt (0 = noch zu, 99 = geloest), p: Orte, v: Fortschritt, z: Ziel}
-import{E,spieler,spawn,ZBOSS}from'./logik.js?v=5ba8bda3';
-import*as K from'./karte.js?v=5ba8bda3';
-import*as Wa from'./waffen.js?v=5ba8bda3';
-import{W}from'./sprache.js?v=5ba8bda3';
+import{E,spieler,spawn,ZBOSS}from'./logik.js?v=e3b593ac';
+import*as K from'./karte.js?v=e3b593ac';
+import*as Wa from'./waffen.js?v=e3b593ac';
+import{W}from'./sprache.js?v=e3b593ac';
 const hyp=Math.hypot;
 // a: finde (Teile suchen), code (Reihenfolge), seelen (Zombies im Kreis), halten, opfer (Punkte), waffe (Overdrive), boss. r = Raum oder Raeume
 export const GEH=[
