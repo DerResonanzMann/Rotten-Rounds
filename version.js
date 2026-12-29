@@ -1,6 +1,6 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
 export const VERSION='0.133.0';
-export const NEU=[{v:'0.133.0',d:'29.12.2026',z:'11:20',gross:1,neu:[
+export const NEU=[{v:'0.133.0',d:'29.12.2026',z:'11:14',gross:1,neu:[
 ['Größere Zombie-Karten mit neuen Räumen. Perks, Kiste und Automaten sind über die ganze Karte verteilt','Bigger zombie maps with new rooms. Perks, box and machines are spread across the whole map'],
 ['Eigener Overdrive-Raum auf jeder Karte. Du musst die Maschine erst mit Teilen aufbauen','Every map has its own Overdrive room. You have to rebuild the machine with parts first'],
 ['Akimbo: zwei Pistolen oder kleine Maschinenpistolen auf einmal','Akimbo: carry two pistols or small submachine guns at once'],
