@@ -1,6 +1,16 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.127.2';
-export const NEU=[{v:'0.127.2',d:'29.12.2026',neu:[],besser:[
+export const VERSION='0.128.0';
+export const NEU=[{v:'0.128.0',d:'29.12.2026',neu:[
+['Mausrad wechselt im Spiel die Waffe','Mouse wheel switches weapons in the game'],
+['Allein in einer Zombie-Runde stehst du einmal kostenlos wieder auf','Alone in a zombie run you get back up once for free'],
+['Bots haben jetzt ein Level, ähnlich wie deins. Davon hängt ab, wie gut sie spielen und was sie tragen','Bots now have a level close to yours. It decides how well they play and what they wear'],
+['Bots verhalten sich mehr wie Spieler: Sie laufen zu dir, zappeln herum, wechseln aus Langeweile die Waffe und schießen auch mal daneben','Bots act more like players: they run up to you, fidget, swap guns out of boredom and miss sometimes'],
+['Über 170 neue Sprüche und Gespräche. Bots antworten sich jetzt gegenseitig','More than 170 new lines and conversations. Bots now reply to each other'],
+['Steuerungstipps, Power-ups und Rundenansage haben je einen eigenen Platz und lassen sich einzeln verschieben','Control tips, power-ups and round text each have their own place and can be moved separately']],besser:[
+['Deine Perks, dein Level und deine Splitter-Stufe stehen jetzt in deiner Anzeige','Your perks, level and shard level are now part of your own status'],
+['Endbildschirm: dunkler Hintergrund, zwei Spalten, alles lässt sich scrollen','End screen: dark background, two columns, everything scrolls'],
+['Missionen sagen dazu, was gezählt wird. Der Generator zeigt, wie weit er ist','Missions say what is being counted. The generator shows its progress']],fix:[
+['„Sie jagen dich“ kommt nicht mehr, wenn kaum noch Zombies da sind','“They are hunting you” no longer shows when hardly any zombies are left']]},{v:'0.127.2',d:'29.12.2026',neu:[],besser:[
  ['Bots mit wenig Leben bringen sich erst in Sicherheit, wenn Zombies nah sind. Danach helfen und kämpfen sie wieder','Bots with low health get to safety first when zombies are close. After that they help and fight again']],fix:[]},
  {v:'0.127.1',d:'29.12.2026',neu:[],besser:[
  ['Umschauen ohne Zielen: Der rechte Stick und die Maus drehen nur die Figur. Gezielt wird erst mit LT oder rechter Maustaste und beim Schießen','Look around without aiming: the right stick and the mouse only turn your character. You aim with LT or the right mouse button and while shooting']],fix:[]},

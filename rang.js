@@ -19,3 +19,9 @@ const Z=['M17 3 7 18h7l-2 11 11-16h-7z','M16 3l4 8.500 9 1.200-6.600 6.300L24 28
 const PF=['#ffc93f','#ff5a3c','#b46bff','#3dff8a'];
 export const zeichen=pr=>pr?`<svg class="pz_" viewBox="0 0 32 32" style="color:${PF[Math.floor((pr-1)/10)%PF.length]}"><path fill="currentColor" fill-rule="evenodd" d="${Z[(pr-1)%10]}"/></svg>`:'';
 export const abz=(lv,pr,gr='')=>`<i class="rg ${gr}" style="--g:${klasse(lv)}">${zeichen(pr)}<em>${lv|0}</em></i>`;
+
+// Bots: Was koennte jemand mit diesem Level und Prestige schon freigeschaltet haben? p ist eine Zahl (Marken) oder [Art, Menge]
+const ERF={runde:.5,boss:.4,mission:.6,toete:150,zk:120,verd:2e4,stueck:.4,kw:120,geheim:.025,ghalle:.04};
+export function denkbar(p,lv,pr=0){const E=lv+PRAB*pr;if(!Array.isArray(p))return(p||0)<=15+E*6;if(p[0]==='lv')return Math.max(lv,pr?PRAB:0)>=p[1];if(p[0]==='pr')return pr>=p[1];return ERF[p[0]]?E*ERF[p[0]]>=p[1]:false}
+// Ein Bot-Level in der Naehe von deinem: meist aehnlich, ab und zu deutlich hoeher oder niedriger
+export function botRang(lv,pr,r){const q=r()<.2?(r()<.5?.45:1.7):.75+r()*.55;return[Math.max(1,Math.min(MAXLV,Math.round(lv*q+(r()-.5)*6))),pr?Math.max(0,pr+Math.floor(r()*3)-1):lv>40&&r()<.12?1:0]}
