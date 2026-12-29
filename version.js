@@ -1,6 +1,7 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.130.2';
-export const NEU=[{v:'0.130.2',d:'29.12.2026',neu:[],besser:[
+export const VERSION='0.130.3';
+export const NEU=[{v:'0.130.3',d:'29.12.2026',neu:[],besser:[
+['Hilfst du jemandem auf, ist der Bildschirmrand blau. Grün ist er nur noch, wenn dir jemand aufhilft','When you revive someone the screen edge is blue. It is only green when someone revives you']],fix:[]},{v:'0.130.2',d:'29.12.2026',neu:[],besser:[
 ['Der Rand der Waffe zeigt die Overdrive-Stufe: grau ohne Stufe, dann grün, blau, lila, gold und rot','The gun’s edge shows its Overdrive level: grey without a level, then green, blue, purple, gold and red']],fix:[]},{v:'0.130.1',d:'29.12.2026',neu:[],besser:[
 ['Handy: Der Kaufen-Knopf sitzt im Hoch- und Querformat an einer besseren Stelle','Phone: the buy button has a better place in portrait and landscape']],fix:[]},{v:'0.130.0',d:'29.12.2026',neu:[
 ['Was die Bots sagen, steht jetzt auch über der Spieleranzeige, mit Namen in ihrer Farbe. Unterhaltungen führen sie vor allem in der Pause','What the bots say now also shows above the player status, with names in their colour. They mostly chat during breaks'],
