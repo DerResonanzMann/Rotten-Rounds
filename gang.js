@@ -31,5 +31,16 @@ function schritt(R,p,w,G,aus){// Becken
 const FL=new Float32Array(1),IN=new Uint32Array(FL.buffer),halb=v=>{FL[0]=v;const b=IN[0],s=b>>>16&32768,e=(b>>>23&255)-112,m=b>>>13&1023;return e<=0?s:e>30?s|31743:s|e<<10|m};
 // Alle Zeilen: vier Knochensaetze mal GZ Bilder mal 60 Bildpunkte
 export function baue(){const z=new Uint16Array(4*GZ*240),t=new Float32Array(240);for(let k=0;k<4;k++)for(let g=0;g<=RI;g++)for(let i=0;i<N;i++){schritt(RUHE[k],i/N,g===RI?0:(g/(RI-1)*2-1)*WMAX,g===RI?RENN:LAUF,t);const o=(k*GZ+g*N+i)*240;for(let q=0;q<240;q++)z[o+q]=halb(t[q])}return z}
+// Trinken: rechter Arm fuehrt eine Dose zum Mund, der Kopf geht mit. Aus dem ruhigen Stand gerechnet, Gelenke aus den vorhandenen Bewegungen bestimmt
+export const TN=24;const voll=v=>{const s=v&32768?-1:1,e=v>>10&31,m=v&1023;return e?s*2**(e-15)*(1+m/1024):s*2**-14*(m/1024)};
+export function trink(Z,z0,zeilen,ziel,auge,mz){const M=(r,b)=>{const o=(z0+r)*240+b*12,a=[];for(let i=0;i<12;i++)a.push(voll(Z[o+i]));return a},an=(m,p)=>[0,1,2].map(i=>m[i*4]*p[0]+m[i*4+1]*p[1]+m[i*4+2]*p[2]+m[i*4+3]);
+ const gelenk=(a,b)=>{const A=[[1e-7,0,0],[0,1e-7,0],[0,0,1e-7]],y=[0,0,0];for(let r=0;r<zeilen;r+=3){const P=M(r,a),Q=M(r,b);for(let i=0;i<3;i++){const d=[P[i*4]-Q[i*4],P[i*4+1]-Q[i*4+1],P[i*4+2]-Q[i*4+2]],c=Q[i*4+3]-P[i*4+3];for(let j=0;j<3;j++){y[j]+=d[j]*c;for(let k=0;k<3;k++)A[j][k]+=d[j]*d[k]}}}const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]),D=det(A);return[0,1,2].map(j=>det(A.map((q,i)=>q.map((v,k)=>k===j?y[i]:v)))/D)};
+ let b=7;if(gelenk(7,8)[0]>0)b=11;const S0=gelenk(b-1,b),E0=gelenk(b,b+1),H0=gelenk(b+1,b+2),l1=len(sub(E0,S0)),l2=len(sub(H0,E0)),a0=no(sub(E0,S0)),b0=no(sub(H0,E0)),vo=[0,0,-1];
+ for(let i=0;i<TN;i++){const t=i/(TN-1),s=sm(Math.min(1,t/.26))*sm(Math.min(1,(1-t)/.24)),nip=s*S(Math.PI*Math.max(0,Math.min(1,(t-.2)/.6))),o=(ziel+i)*240;const B=[];for(let q=0;q<20;q++)B.push(M(0,q));
+  {/* Kopf leicht in den Nacken */const c=C(-.30*nip),g=S(-.30*nip),p=an(B[5],[0,auge-.14,0]);const m=B[5],n=m.slice();for(let k=0;k<4;k++){const y=m[4+k]-(k===3?p[1]:0),z=m[8+k]-(k===3?p[2]:0);n[4+k]=y*c-z*g+(k===3?p[1]:0);n[8+k]=y*g+z*c+(k===3?p[2]:0)}B[5]=n}
+  const hu=an(B[b-1],S0),w0=an(M(0,b+1),H0),mu=an(B[5],[.01,auge-.07,mz]),w1=[mu[0]-.075,mu[1]-.085+.03*nip,mu[2]+.095],z=[0,1,2].map(k=>mix(w0[k],w1[k],s)+(k===2?.10*S(Math.PI*s):0));let d=sub(z,hu),L=Math.min(len(d),.99*(l1+l2));const e=no(d),x=(l1*l1-l2*l2+L*L)/(2*L),y=Math.sqrt(Math.max(0,l1*l1-x*x));let po=[-.55-.2*s,-.75,-.35+.3*s];po=no(sub(po,mal(e,dot(e,po))));const kn=add(add(hu,mal(e,x)),mal(po,y)),hw=add(hu,mal(e,L)),a1=no(sub(kn,hu)),b1=no(sub(hw,kn)),R1=mm(rahmen(a1,po),tr(rahmen(a0,vo))),R2=mm(rahmen(b1,po),tr(rahmen(b0,vo)));
+  const f=Math.min(1,s*4),leg=(q,R,p0,p1)=>{const T=sub(p1,sp(R,p0)),n=[];for(let r=0;r<3;r++)n.push(R[0][r],R[1][r],R[2][r],T[r]);B[q]=B[q].map((v,k)=>mix(v,n[k],f))};leg(b,R1,S0,hu);leg(b+1,R2,E0,kn);leg(b+2,R2,H0,hw);
+  for(let q=0;q<20;q++)for(let k=0;k<12;k++)Z[o+q*12+k]=halb(B[q][k])}
+ return{b:b+2,p:add(H0,mal(b0,.085))}}
 // Mitschwingen des Oberkoerpers, genauso wie im Bildprogramm: p Phase, a Staerke
 export const schwung=(p,a)=>{const f=p*TAU;return[a*.035*C(2*f),a*.115*C(f),a*.05*S(f)]};

@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden,trf}from'./logik.js?v=e975eedf';
-import*as Wa from'./waffen.js?v=e975eedf';import*as Ki from'./kits.js';
+import{E,schaden,trf}from'./logik.js?v=a75d0bc2';
+import*as Wa from'./waffen.js?v=a75d0bc2';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,4500,8000,14000,24000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=2500;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
@@ -16,9 +16,12 @@ export const fusion=(a,b)=>FUSION.find(k=>MODS[k].aus.includes(a)&&MODS[k].aus.i
 export function danach(mods,m){const l=mods||[],p=l.find(k=>fusion(k,m)),F=l.find(k=>MODS[k].aus);if(l.includes(m))return null;
  if(p&&!F)return{mods:[fusion(p,m),...l.filter(k=>k!==p)],neu:fusion(p,m)};if(F)return MODS[F].aus.includes(m)?null:{mods:[F,m],neu:m,weg:l.find(k=>k!==F)};
  return l.length>1?{mods:[l[1],m],neu:m,weg:l[0]}:{mods:[...l,m],neu:m}}
-export const code=w=>(w?.mods||[]).reduce((a,m,i)=>a+(MK.indexOf(m)+1)*(i?32:1),0),ausCode=n=>[n%32,Math.floor(n/32)].map(i=>MK[i-1]).filter(Boolean);
+export const code=w=>(w?.mods||[]).reduce((a,m,i)=>a+(MK.indexOf(m)+1)*(i?32:1),w?.ak?1024:0),ausCode=n=>[n%32,Math.floor((n&1023)/32)].map(i=>MK[i-1]).filter(Boolean);
+// Zwei Waffen auf einmal: nur Pistolen und kleine Maschinenpistolen. Doppeltes Magazin und fast doppeltes Tempo, dafuer mehr Streuung, laengeres Nachladen und hoechstens Overdrive 3
+export const AKP=5000,AKMAX=3,AKW=new Set(['uzi','stachel','vektor','smg','keller']),akKann=w=>!!w&&(Wa.istPistole(w.id)||AKW.has(w.id)),vMax=w=>w?.ak?AKMAX:VMAX,istAk=n=>!!(n&1024);
+export function akKauf(s){const w=Wa.aktiv(s);if(s.pv||!akKann(w)||w.ak||w.up>AKMAX)return false;if(s.geld<AKP){E(s,'zuTeuer',{});return false}s.geld-=AKP;w.ak=1;Wa.vorrat(w);s.w.lad=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'akimbo',id:w.id});return true}
 export const vPreis=(w,s)=>s?Ki.overdrive(s,VPREIS[w.up]??0):VPREIS[w.up]??0;
-export function verstaerke(s){if(s.pv)return false;const w=Wa.aktiv(s),p=vPreis(w,s);if(w.up>=VMAX)return false;if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;w.up++;Wa.vorrat(w);s.w.lad=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'verst',id:w.id,up:w.up});return true}
+export function verstaerke(s){if(s.pv)return false;const w=Wa.aktiv(s),p=vPreis(w,s);if(w.up>=vMax(w))return false;if(s.geld<p){E(s,'zuTeuer',{});return false}s.geld-=p;w.up++;Wa.vorrat(w);s.w.lad=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'verst',id:w.id,up:w.up});return true}
 export const mPreis=s=>s?.pv?1000:MPREIS;
 export function modKauf(s,m){const w=Wa.aktiv(s);const d=danach(w.mods??=[],m);if(!d||MODS[m].aus)return false;const P=mPreis(s);if(s.geld<P){E(s,'zuTeuer',{});return false}s.geld-=P;w.mods=d.mods;(w.mc??={})[d.neu]=0;E(s,'gekauft',{x:s.h.x,z:s.h.z,art_:'mod',id:d.neu,fus:d.neu!==m?1:0});if(d.neu!==m)E(s,'erf',{k:'mo_'+m});return true}
 export const bereit=(s,w,m)=>Math.max(0,Math.min(1,1-((w.mc?.[m]||0)-s.zeit)/MODS[m].cd));

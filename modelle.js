@@ -78,9 +78,76 @@ export const SKINS=[['normal','Standard','Standard',0],['tarn','Tarnmuster','Cam
  ['platine','Platine','Circuit board',320],['giftig','Giftig','Toxic',['mo_chemie',150]],['blauglut','Blauglut','Blue ember',380],['puls','Herzschlag','Heartbeat',['rett',200]],['pegel','Pegel','Equalizer',450],
  ['vinyl','Vinyl','Vinyl',220],['farbe','Farbbombe','Paint bomb',260],['comic','Comic','Comic',240],['polar','Polarlicht','Northern lights',['lv',100]],['riss','Riss im Raum','Rift',['pr',2]],
  ['magma','Magma','Magma',['k5',7500]],['laser','Lasergitter','Laser grid',['boss',200]],['geistl','Geisterfeuer','Ghost fire',['kitk',10]],['nova','Supernova','Supernova',['runde',50]],['blackout','Blackout','Blackout',['zk',100000]],['strobem','Strobe Riot','Strobe Riot',['kitk',34]],
- ['silber','Silber','Silver',['kw',7500]],['platin','Platin','Platinum',['kw',20000]]];
+ ['silber','Silber','Silver',['kw',7500]],['platin','Platin','Platinum',['kw',20000]],
+ /* ab 49: Muster 0-15 mit drei Farben, siehe MUSTER */['wald','Waldtarn','Forest camo',220],
+ ['herbst','Herbsttarn','Autumn camo',260],
+ ['ozean','Ozeantarn','Ocean camo',260],
+ ['rotzone','Rote Zone','Red zone',320],
+ ['lila','Lilatarn','Purple camo',280],
+ ['zitrone','Zitronentarn','Lemon camo',300],
+ ['pixelw','Pixel Wald','Pixel forest',340],
+ ['pixels','Pixel Stadt','Pixel urban',340],
+ ['pixelb','Pixel Marine','Pixel navy',340],
+ ['pixelp','Pixel Pink','Pixel pink',360],
+ ['pixelo','Pixel Orange','Pixel orange',360],
+ ['pixelg','Pixel Glut','Pixel ember',['toete',2500]],
+ ['splitg','Splitter Grau','Splinter grey',380],
+ ['splitr','Splitter Rot','Splinter red',380],
+ ['splitt','Splitter Türkis','Splinter teal',380],
+ ['splitl','Splitter Gelb','Splinter yellow',380],
+ ['splitk','Splitter Königsblau','Splinter royal',['lv',30]],
+ ['zebra','Zebra','Zebra',300],
+ ['zebrap','Zebra Pink','Zebra pink',360],
+ ['zebrag','Zebra Gold','Zebra gold',['kw',4000]],
+ ['biene','Biene','Bee',320],
+ ['warnung','Achtung!','Caution',340],
+ ['zucker','Zuckerstange','Candy cane',360],
+ ['polizei','Blaulicht','Police',420],
+ ['schach','Schachbrett','Chessboard',300],
+ ['zielf','Zielflagge','Finish line',['tours',3]],
+ ['retro','Retro','Retro',340],
+ ['disko','Diskokugel','Disco ball',['tage',14]],
+ ['punkte','Punkte','Polka dots',300],
+ ['marien','Marienkäfer','Ladybug',340],
+ ['konfetti','Konfetti','Confetti',420],
+ ['streusel','Streusel','Sprinkles',420],
+ ['marmorw','Weißer Marmor','White marble',500],
+ ['marmors','Schwarzer Marmor','Black marble',500],
+ ['marmorg','Marmor mit Gold','Gilded marble',['runde',30]],
+ ['jade','Jade','Jade',560],
+ ['lapis','Lapislazuli','Lapis lazuli',560],
+ ['schuppe','Schuppen Grün','Green scales',460],
+ ['drache','Drachenhaut','Dragon skin',['boss',50]],
+ ['fisch','Koi','Koi',480],
+ ['meer','Meerjungfrau','Mermaid',620],
+ ['verlauf1','Sonnenuntergang','Sunset',480],
+ ['verlauf2','Eismeer','Arctic sea',480],
+ ['verlauf3','Limette','Lime',480],
+ ['verlauf4','Pfirsich','Peach',480],
+ ['verlauf5','Tinte','Ink',480],
+ ['waben','Glühwaben','Glowing honeycomb',900],
+ ['wabenb','Eiswaben','Ice honeycomb',900],
+ ['wabeng','Giftwaben','Toxic honeycomb',['mo_chemie',600]],
+ ['wabenr','Alarmwaben','Alarm honeycomb',['runde',40]],
+ ['neonp','Neonlinien Pink','Neon lines pink',1100],
+ ['neonc','Neonlinien Cyan','Neon lines cyan',1100],
+ ['neong','Neonlinien Grün','Neon lines green',1100],
+ ['flammer','Rote Flammen','Red flames',1300],
+ ['flammeb','Blaue Flammen','Blue flames',1300],
+ ['flammev','Violette Flammen','Violet flames',['geheim',5]],
+ ['flammeg','Grüne Flammen','Green flames',['toete',25000]],
+ ['gewitter','Gewitter','Thunderstorm',1600],
+ ['gewitterr','Roter Sturm','Red storm',['boss',120]],
+ ['gewitterg','Goldsturm','Gold storm',['pr',5]],
+ ['titan','Titan','Titanium',420],
+ ['bronze','Bronze','Bronze',['kw',600]],
+ ['mattsch','Mattschwarz','Matte black',380],
+ ['mattw','Mattweiß','Matte white',380],
+ ['rubin','Rubin','Ruby',700],
+ ['amethyst','Amethyst','Amethyst',700]];
+const MUSTER=[[0,'#1d2b12','#3d4a1f','#0c0f08'],[0,'#7a3410','#b8741d','#2a1408'],[0,'#0b2f52','#1d6a8c','#04121f'],[0,'#7d0c10','#250305','#c4452e'],[0,'#4b1f78','#8b4fc4','#170826'],[0,'#c9c012','#6c7a08','#22260a'],[1,'#26331a','#56663a','#0f140a'],[1,'#4a4f57','#8f959c','#1c1f24'],[1,'#12305c','#3c6296','#081325'],[1,'#c7407f','#f3a1c5','#5a1238'],[1,'#d9600f','#f7b04a','#3a1504'],[1,'#a80f12','#f06a10','#1b0504'],[2,'#6d737c','#2a2d33','#b9bfc7'],[2,'#a3121a','#1a1114','#e8e4e0'],[2,'#0f8f8b','#0b1f26','#b7efe5'],[2,'#e0a80a','#17160f','#f4eccb'],[2,'#1d3fc7','#0a0f2c','#d7dcf6'],[3,'#e6e4de','#0d0d0f','#e6e4de'],[3,'#ff5aa5','#14080f','#ff5aa5'],[3,'#e2a42a','#120d05','#e2a42a'],[4,'#f2b705','#141208','#f2b705'],[4,'#ff4d00','#e9e9e6','#ff4d00'],[4,'#d3121d','#f4f1ec','#d3121d'],[4,'#1746c9','#eef1f6','#1746c9'],[5,'#ecebe6','#101114','#ecebe6'],[5,'#f5f5f5','#08080a','#c1121b'],[5,'#d95f1a','#f0d9a8','#3b1d10'],[5,'#c9d2de','#7e8896','#ffffff'],[6,'#c4123a','#f6f0ea','#c4123a'],[6,'#c4161c','#0c0a0a','#c4161c'],[7,'#f2316c','#2bd4c4','#f5c518'],[7,'#7a4424','#ff8fc0','#8fe0ff'],[8,'#e9e7e3','#8b8d92','#c8c6c2'],[8,'#0f1013','#d8d2c4','#1d1f25'],[8,'#f0eeea','#d79a2a','#d9d6d0'],[8,'#0e6b4a','#9fe0c0','#0a4c38'],[8,'#122f8c','#e0b045','#0c1f63'],[9,'#1c6b2c','#0a2a12','#63c96a'],[9,'#8f1410','#1c0605','#f07a28'],[9,'#f4f0ea','#e2571d','#ffffff'],[9,'#12858f','#5a2f9e','#6af0d2'],[10,'#ff7a18','#d61f69','#3b1a78'],[10,'#dff6ff','#3aa5d8','#0b2f6b'],[10,'#d8ff3a','#29b34a','#07351c'],[10,'#ffd9b0','#ff8f70','#c2446b'],[10,'#1a1c2c','#4b2d73','#0a0a12'],[11,'#120b02','#ffab1a','#120b02'],[11,'#030b14','#3ad0ff','#030b14'],[11,'#060d03','#8cff2a','#060d03'],[11,'#120203','#ff2a2a','#120203'],[12,'#0a0410','#ff2fa0','#4a1cff'],[12,'#030a10','#1ce8ff','#1c6bff'],[12,'#030a05','#3dff6a','#c8ff1c'],[13,'#120403','#ff3a0a','#ffc02a'],[13,'#030512','#1c5aff','#8ae6ff'],[13,'#0a0312','#8a1cff','#ff7af0'],[13,'#030a04','#1ed44a','#e0ff6a'],[14,'#05070f','#6ab8ff','#ffffff'],[14,'#0f0304','#ff3a3a','#ffd0b0'],[14,'#0d0903','#ffb52a','#fff3c8'],[15,'#7f858c','#5a6068','#a9b0b8'],[15,'#8a5a2a','#5c3a18','#c08a4a'],[15,'#121316','#0b0c0e','#1c1e22'],[15,'#d9dade','#b9bbc0','#f1f2f4'],[15,'#8c0a1e','#5a0412','#ff4a6a'],[15,'#5a1f9c','#33105c','#c08aff']],v3_=h=>'vec3('+[1,3,5].map(i=>((parseInt(h.slice(i,i+2),16)/255)**2.2).toFixed(4)).join()+')';
 export const KWT=SKINS.map((q,i)=>[i,Array.isArray(q[3])&&q[3][0]==='kw'?q[3][1]:0]).filter(q=>q[1]).sort((a,b)=>a[1]-b[1]);
-export const SKINGLSL=`// Oberflaeche der Waffen: gebuerstetes Metall mit Kratzern und blanken Kanten, koerniger Kunststoff, gemasertes Holz
+export const SKINGLSL=/* wird unten zusammengesetzt */`// Oberflaeche der Waffen: gebuerstetes Metall mit Kratzern und blanken Kanten, koerniger Kunststoff, gemasertes Holz
 void stoffW(float z,vec3 o,inout vec3 N,inout vec3 al,inout float sh,inout float gl,vec3 p){if(z>3.5)return;float w=max(length(dFdx(o)),length(dFdy(o))),nah=1.-smoothstep(.0008,.005,w);bool holz=z>1.5&&z<2.5&&al.r>al.b*2.2;
  if(holz){float r=ns(vec2(o.z*14.,o.y*160.+ns(o.zy*22.)*7.));al*=mix(1.,.55+.85*r,.9);al*=.9+.25*ns(o.zy*vec2(60.,700.));gl=.35;sh=34.;}
  else if(z>.5&&z<2.5){float k=ns(o.zy*1500.)*.5+ns(o.xz*1400.)*.5;al*=mix(1.,.72+.56*k,nah);float rf=smoothstep(.35,.5,abs(fract(o.z*62.)-.5));if(z>1.5)al*=1.-.35*rf*nah;gl*=.8;}
@@ -109,8 +176,28 @@ void lack3(float n,vec3 o,float z,inout vec3 al,inout float sh,inout float gl,in
  else if(n<44.5){float r=length(vec2(q.x-.05,q.y*1.4)),p=fract(t*.55),w=exp(-pow((r-p*.62)*26.,2.))*(1.-p),k=exp(-r*r*120.)*(.6+.5*sin(t*3.)),ne=ns(q*22.+vec2(-t*.15,t*.08)),st=step(.972,hs(floor(q*340.)))*(.4+.6*sin(t*5.+hs(floor(q*340.)+3.)*40.));vec3 c=mix(vec3(1.9,.35,.06),vec3(.5,.12,1.7),smoothstep(.35,.62,ne));al=vec3(.010,.005,.018);em+=(c*smoothstep(.40,.80,ne)*.85+vec3(3.,2.1,1.1)*(w+k)+vec3(1.5)*max(st,0.))*lz;sh=130.;gl=1.7;}
  else if(n<45.5){float r=pow(clamp(1.-abs(fract(o.z*2.2-t*.35)-.5)*9.,0.,1.),2.),a=ns(q*60.+o.x*30.),k=1.-smoothstep(.0,.03,abs(a-.5));al=vec3(.0015);em+=(vec3(1.9,1.9,2.2)*r*k+vec3(.14,.14,.18)*k)*lz;sh=200.;gl=.35+3.2*r;}
  else if(n>46.5){float b=.8+.4*ns(vec2(o.z*34.,o.y*900.)),l=1.-smoothstep(.0,.05,abs(fract(o.z*1.1+o.y*.9-t*.22)-.5));if(n<47.5){al=gr?vec3(.05,.052,.06):vec3(.60,.63,.68)*b;gl=gr?.5:2.7;}else{float k=1.-smoothstep(.0,.045,abs(ns(q*34.+o.x*18.)-.5));al=gr?vec3(.018,.022,.03):mix(vec3(.70,.80,.90)*b,vec3(.93,.98,1.),k);em+=vec3(.45,.75,1.1)*(k*.22+l*.7)*lz*(gr?.3:1.);gl=gr?.7:3.2;}sh=130.;} else{float s=floor(o.z*9.-o.y*5.+t*1.4),h=hs(vec2(s,4.)),bz=ns(q*34.+vec2(floor(t*7.)*3.1,0.)),bl=1.-smoothstep(.0,.035,abs(bz-.5)),l=fract(o.z*9.-o.y*5.+t*1.4);vec3 c=mod(s,3.)<.5?vec3(1.9,.05,.75):mod(s,3.)<1.5?vec3(.05,1.1,1.9):vec3(1.9,1.35,.08);al=mix(vec3(.012,.010,.02),c*.20,.7);em+=(c*(.28+.5*smoothstep(.12,.0,l)+.35*be)+vec3(1.9,2.0,2.4)*bl*step(.45,hs(vec2(floor(t*7.),h))))*lz*(gr?.4:1.);sh=150.;gl=1.8;}}
+// Lackierungen ab 49: Muster und drei Farben aus einer Tabelle
+const int MU[${MUSTER.length}]=int[](${MUSTER.map(q=>q[0]).join()});const vec3 MF[${MUSTER.length*3}]=vec3[](${MUSTER.flatMap(q=>q.slice(1).map(v3_)).join()});
+void lack4(float n,vec3 o,float z,inout vec3 al,inout float sh,inout float gl,inout vec3 em,float t,float be){int i=int(n-48.5),m=MU[i];vec3 a=MF[i*3],b=MF[i*3+1],c=MF[i*3+2];bool gr=z>1.5&&z<2.5;float lz=z<3.5?1.:0.;if(lz<.5)return;vec2 q=o.zy+vec2(0.,o.x*.45);float k=ns(q*620.);
+ if(m==0){float u=ns(q*88.),w=ns(q*60.+31.);al=u>.57?b:w>.55?c:a;}
+ else if(m==1){vec2 f=floor(q*170.);float u=ns(f*.42),w=ns(f*.33+19.);al=u>.57?b:w>.55?c:a;}
+ else if(m==2){vec2 g=q*21.;g.x+=g.y*.6;vec2 f=floor(g),r=fract(g);float d=hs(f)<.5?step(r.x,r.y):step(1.-r.x,r.y),h=hs(f+d*7.3);al=h<.4?a:h<.78?b:c;}
+ else if(m==3){float s=sin(q.x*95.+ns(q*24.)*10.+q.y*30.);al=mix(a,b,smoothstep(-.08,.12,s));}
+ else if(m==4){float s=fract(q.x*15.+q.y*15.);al=mix(a,b,smoothstep(.47,.5,s)*smoothstep(1.,.97,s));}
+ else if(m==5){vec2 f=floor(q*62.);float w=mod(f.x+f.y,2.);al=mix(a,b,w);al=mix(al,c,step(.93,hs(f+3.)));if(i==27){gl=2.6;em+=vec3(.9)*pow(.5+.5*sin(t*2.+hs(f)*40.),18.)*.8;}}
+ else if(m==6){vec2 g=q*40.;g.x+=step(1.,mod(g.y,2.))*.5;float r=length(fract(g)-.5);al=mix(b,a,smoothstep(.27,.31,r));}
+ else if(m==7){vec2 g=q*70.,f=floor(g),r=fract(g)-.5;float w=hs(f)*6.28,h=hs(f+5.);r=mat2(cos(w),-sin(w),sin(w),cos(w))*r;float d=step(abs(r.x),.34)*step(abs(r.y),.13);vec3 e=h<.34?a:h<.67?b:c;al=mix(i==31?a:vec3(.80,.79,.77),i==31&&h<.34?vec3(.95,.9,.75):e,d);}
+ else if(m==8){float u=ns(q*26.+ns(q*40.)*1.6),v=ns(q*70.+9.),r=1.-smoothstep(.0,.045,abs(u-.5)),r2=1.-smoothstep(.0,.03,abs(v-.52));al=mix(mix(a,c,ns(q*34.)),b,max(r,r2*.45));sh=120.;gl=1.5;}
+ else if(m==9){vec2 g=q*58.;float y=floor(g.y);g.x+=mod(y,2.)*.5;vec2 r=vec2(fract(g.x)-.5,fract(g.y));float d=length(vec2(r.x,r.y*.9)),h=hs(vec2(floor(g.x),y));al=mix(mix(a,b,step(.72,h)),c,smoothstep(.30,.55,d)*.55)*(1.-.75*smoothstep(.52,.60,d))*(.8+.4*h);sh=90.;gl=1.5;}
+ else if(m==10){float u=clamp(o.z*1.55+.38+ns(q*30.)*.10,0.,1.);al=u<.5?mix(c,b,u*2.):mix(b,a,u*2.-1.);al*=.92+.16*k;sh=100.;gl=1.3;}
+ else if(m==11){vec2 g=q*34.,s=vec2(1.,1.732),u=mod(g,s)-s*.5,v=mod(g-s*.5,s)-s*.5,w=dot(u,u)<dot(v,v)?u:v;vec2 id=g-w;w=abs(w);float d=max(dot(w,vec2(.5,.866)),w.x),r=smoothstep(.40,.49,d),p=.35+.65*pow(.5+.5*sin(t*1.6+hs(floor(id*2.))*20.),3.);al=a;em+=b*b*1.4*(r+p*.18*(1.-r))*(gr?.4:1.)*(.8+.4*be);sh=110.;gl=1.2;}
+ else if(m==12){vec2 g=vec2(q.x*20.+q.y*8.,q.y*46.);float l=1.-smoothstep(.0,.07,abs(fract(g.y+.12*sin(g.x*1.4+t))-.5)),p=smoothstep(.55,1.,sin(g.x*1.3-t*3.+floor(g.y)*2.1));al=a;em+=(mix(c,b,p)*l*(.55+1.5*p))*(gr?.4:1.)*(.8+.5*be);sh=120.;gl=1.4;}
+ else if(m==13){float u=o.z*2.4+.55,f=ns(vec2(q.x*26.-t*1.1,q.y*34.))*.65+ns(vec2(q.x*62.-t*2.1,q.y*70.))*.35,h=smoothstep(.0,.38,f-u*.62+.12);al=a;em+=(b*b*1.6*h+c*c*1.5*h*h*smoothstep(.45,.75,f))*(gr?.35:1.)*(.8+.4*be);sh=40.;gl=.7;}
+ else if(m==14){float s=floor(t*5.),r=abs(ns(q*22.+s*3.1)-.5)+abs(ns(q*62.+s)-.5)*.3,d=1.-smoothstep(.0,.045,r),an=step(.35,hs(vec2(s,2.)))*exp(-fract(t*5.)*2.2);al=mix(a,b*.18,ns(q*30.+t*.1));em+=(b*d*2.*(.18+an)+c*pow(d,5.)*an*1.6)*(gr?.4:1.);sh=120.;gl=1.3;}
+ else{float s=.86+.28*ns(vec2(o.z*30.,o.y*850.));al=mix(a,b,smoothstep(.35,.7,ns(q*18.)))*s;al=mix(al,c,(1.-smoothstep(.0,.02,abs(fract(o.z*3.1+o.y*2.)-.5)))*.7);if(i==62||i==63){gl=.12;sh=8.;}else{gl=2.2;sh=110.;}}
+ if(gr&&m<11)al*=.38;if(m<8)al*=.88+.24*k;}
 void lack(float nr,vec3 o,float z,inout vec3 al,inout float sh,inout float gl,inout vec3 em,float t,float be,vec3 eig){
- if(nr<.5)return;if(nr>40.5){lack3(nr,o,z,al,sh,gl,em,t,be);return;}if(nr>20.5){lack2(nr,o,z,al,sh,gl,em,t,be,ns(o.yz*230.+7.));return;}float m=ns(o.zy*90.+o.x*40.),m2=ns(o.yz*230.+7.);bool gr=z>1.5&&z<2.5;
+ if(nr<.5)return;if(nr>48.5){lack4(nr,o,z,al,sh,gl,em,t,be);return;}if(nr>40.5){lack3(nr,o,z,al,sh,gl,em,t,be);return;}if(nr>20.5){lack2(nr,o,z,al,sh,gl,em,t,be,ns(o.yz*230.+7.));return;}float m=ns(o.zy*90.+o.x*40.),m2=ns(o.yz*230.+7.);bool gr=z>1.5&&z<2.5;
  if(nr<1.5){float k=ns(o.zy*120.);if(z<3.5)al=k>.56?vec3(.055,.075,.03):k>.46?vec3(.16,.15,.075):vec3(.03,.035,.02);}
  else if(nr<2.5){vec2 q=floor(o.zy*170.);float k=mod(q.x+q.y,2.);if(z<3.5)al=mix(vec3(.012),vec3(.05,.052,.058),k);sh=60.;gl=.8;}
  else if(nr<3.5){if(!gr)al=vec3(.72,.75,.80);sh=120.;gl=2.6;}

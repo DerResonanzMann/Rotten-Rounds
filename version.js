@@ -1,6 +1,29 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.132.1';
-export const NEU=[{v:'0.132.1',d:'29.12.2026',neu:[],besser:[],fix:[['Geheimnisse: Leuchtende Zombies bleiben nicht mehr am Fenster hängen, Geisterzug und Schockfrost brauchen nur drei Zombies','Secrets: glowing zombies no longer get stuck at windows, ghost train and blast freezer only need three zombies']]},{v:'0.132.0',d:'29.12.2026',neu:[
+export const VERSION='0.133.0';
+export const NEU=[{v:'0.133.0',d:'29.12.2026',z:'11:20',gross:1,neu:[
+['Größere Zombie-Karten mit neuen Räumen. Perks, Kiste und Automaten sind über die ganze Karte verteilt','Bigger zombie maps with new rooms. Perks, box and machines are spread across the whole map'],
+['Eigener Overdrive-Raum auf jeder Karte. Du musst die Maschine erst mit Teilen aufbauen','Every map has its own Overdrive room. You have to rebuild the machine with parts first'],
+['Akimbo: zwei Pistolen oder kleine Maschinenpistolen auf einmal','Akimbo: carry two pistols or small submachine guns at once'],
+['Minimap am Rand mit Räumen, Türen, Team, Perks, Munition, Kiste, Strom, Overdrive und Ziel. Abschaltbar in den Einstellungen','Minimap at the edge with rooms, doors, team, perks, ammo, box, power, Overdrive and goal. You can turn it off in the settings'],
+['Perks trinkst du jetzt mit Animation und Sound. Am Boden verlierst du sie nach und nach, eine Anzeige zeigt, wann der nächste weg ist','You now drink perks with an animation and sound. While down you lose them one by one, a display shows when the next one goes'],
+['Neue Perk-Automaten mit dem gleichen Symbol wie in deiner Anzeige','New perk machines with the same icon as in your display'],
+['Physik für Zombies: Teile fliegen, prallen ab und rollen, Tote fallen in Schussrichtung','Zombie physics: parts fly, bounce and roll, bodies fall in the direction of the shot'],
+['Verbesserte Waffen haben einen eigenen, elektrischen Schuss, der mit jeder Stufe kräftiger wird','Upgraded guns have their own electric shot that gets stronger with every level'],
+['Look: Polizei, Militär und Sanitäter, dazu Helme, Masken, Rucksäcke, Schild, Funkgerät und mehr. Die Fahne gibt es mit allen Ländern','Look: police, military and medics, plus helmets, masks, backpacks, shield, radio and more. The flag comes with every country'],
+['Beim Beitreten suchst du dir aus, welchen Bot du ersetzt. Der Server-Browser zeigt, wie viele Bots drin sind','When joining you choose which bot to replace. The server browser shows how many bots are inside'],
+['Lobby mit Bildern der Figuren, Zombies mit echter Kleidung, neue Erfolge','Lobby with character portraits, zombies with real clothes, new achievements']],
+besser:[
+['Missionen: verschieden große und eckige Zonen, eigene Missions-Zombies mit Rand in der Missionsfarbe','Missions: zones of different sizes and shapes, special mission zombies outlined in the mission color'],
+['Mehr Munition für alle Waffen, jede Overdrive-Stufe erhöht sie weiter','More ammo for every gun, each Overdrive level raises it further'],
+['Anzeige im Spiel kleiner, Anordnung gleich. Du siehst mehr vom Bild','Smaller in-game display, same layout. You see more of the picture'],
+['Perks und Verbesserungen heißen jetzt so, dass man sofort weiß, was sie machen','Perks and upgrades now have names that tell you right away what they do'],
+['Waffenwechsel mit Animation, schönere Oberflächen und Gegenstände, Spiegelungen fast ohne Leistungskosten und jetzt an','Gun switching with animation, nicer surfaces and objects, reflections at almost no performance cost and now on'],
+['Bots reden mehr und passend zu Level und Können, sie dashen nicht mehr endlos','Bots talk more, matching their level and skill, and no longer dash endlessly'],
+['Übungsrunde neu geordnet und erweitert','Training reordered and extended'],
+['„Batterien“ heißen überall Leben, Geld gibt es etwas langsamer, Musiktitel werden nicht mehr eingeblendet','“Batteries” are now called life everywhere, money comes a bit slower, music titles are no longer shown'],
+['Uhrzeit bei jedem Update, große Updates sind farbig','Time next to every update, big updates are colored']],
+fix:[['Leiserer, besserer Dash-Sound','Quieter, better dash sound'],['Bots bleiben mit Teilen nicht mehr vor verschlossenen Türen stehen','Bots no longer get stuck in front of locked doors with parts']]},
+{v:'0.132.1',d:'29.12.2026',z:'07:44',neu:[],besser:[],fix:[['Geheimnisse: Leuchtende Zombies bleiben nicht mehr am Fenster hängen, Geisterzug und Schockfrost brauchen nur drei Zombies','Secrets: glowing zombies no longer get stuck at windows, ghost train and blast freezer only need three zombies']]},{v:'0.132.0',d:'29.12.2026',z:'07:42',neu:[
 ['Zombies kommen in Schüben, jeder größer als der davor. Dazwischen kannst du kurz durchatmen, ein paar kommen aber immer','Zombies come in waves, each bigger than the last. You get a short breather in between, but a few always keep coming'],
 ['Rundenbonus für alle, auch wenn du am Boden liegst','Round bonus for everyone, even if you are down'],
 ['Freies Bild im Kampf: Anzeige und Sprechblasen machen sich klein, in der Pause ist alles wieder da. Abschaltbar in den Einstellungen','Clear view while fighting: the display and speech bubbles shrink, everything returns during breaks. You can turn it off in the settings'],
@@ -9,30 +32,30 @@ export const NEU=[{v:'0.132.1',d:'29.12.2026',neu:[],besser:[],fix:[['Geheimniss
 ['Mit jedem Spieler wachsen Anzahl, Leben und Schaden der Zombies. Ausgebaute Kits machen sie etwas zäher','Every player raises the number, health and damage of the zombies. Upgraded kits make them a bit tougher'],
 ['Maschinenpistolen und schwache Waffen treffen härter, schwache Mods und Fähigkeiten sind öfter bereit','SMGs and weak guns hit harder, weak mods and abilities are ready more often'],
 ['Mitspieler außerhalb des Bilds zeigt nur noch ein farbiges Dreieck','Teammates off screen are now just a coloured triangle']],fix:[
-['Bots helfen jetzt beim Boss, auch wenn er in einem anderen Raum ist','Bots now help with the boss even if it is in another room']]},{v:'0.131.0',d:'29.12.2026',neu:[
+['Bots helfen jetzt beim Boss, auch wenn er in einem anderen Raum ist','Bots now help with the boss even if it is in another room']]},{v:'0.131.0',d:'29.12.2026',z:'05:07',neu:[
 ['Bots kommen zum Reden zu dir, stellen sich links und rechts hin und schauen sich an','Bots come to you to talk, stand left and right and look at each other']],besser:[
 ['Sprechblasen sind größer, tragen den Namen, bleiben immer im Bild und weichen Knöpfen aus. Die Chatliste ist weg','Speech bubbles are bigger, show the name, always stay on screen and avoid buttons. The chat list is gone']],fix:[
-['Bei sehr niedriger Bildrate konnte das Bild kurz hängen bleiben','At very low frame rates the picture could freeze for a moment']]},{v:'0.130.3',d:'29.12.2026',neu:[],besser:[
-['Hilfst du jemandem auf, ist der Bildschirmrand blau. Grün ist er nur noch, wenn dir jemand aufhilft','When you revive someone the screen edge is blue. It is only green when someone revives you']],fix:[]},{v:'0.130.2',d:'29.12.2026',neu:[],besser:[
-['Der Rand der Waffe zeigt die Overdrive-Stufe: grau ohne Stufe, dann grün, blau, lila, gold und rot','The gun’s edge shows its Overdrive level: grey without a level, then green, blue, purple, gold and red']],fix:[]},{v:'0.130.1',d:'29.12.2026',neu:[],besser:[
-['Handy: Der Kaufen-Knopf sitzt im Hoch- und Querformat an einer besseren Stelle','Phone: the buy button has a better place in portrait and landscape']],fix:[]},{v:'0.130.0',d:'29.12.2026',neu:[
+['Bei sehr niedriger Bildrate konnte das Bild kurz hängen bleiben','At very low frame rates the picture could freeze for a moment']]},{v:'0.130.3',d:'29.12.2026',z:'04:24',neu:[],besser:[
+['Hilfst du jemandem auf, ist der Bildschirmrand blau. Grün ist er nur noch, wenn dir jemand aufhilft','When you revive someone the screen edge is blue. It is only green when someone revives you']],fix:[]},{v:'0.130.2',d:'29.12.2026',z:'04:22',neu:[],besser:[
+['Der Rand der Waffe zeigt die Overdrive-Stufe: grau ohne Stufe, dann grün, blau, lila, gold und rot','The gun’s edge shows its Overdrive level: grey without a level, then green, blue, purple, gold and red']],fix:[]},{v:'0.130.1',d:'29.12.2026',z:'04:19',neu:[],besser:[
+['Handy: Der Kaufen-Knopf sitzt im Hoch- und Querformat an einer besseren Stelle','Phone: the buy button has a better place in portrait and landscape']],fix:[]},{v:'0.130.0',d:'29.12.2026',z:'04:10',neu:[
 ['Was die Bots sagen, steht jetzt auch über der Spieleranzeige, mit Namen in ihrer Farbe. Unterhaltungen führen sie vor allem in der Pause','What the bots say now also shows above the player status, with names in their colour. They mostly chat during breaks'],
 ['Bots machen in der Pause Quatsch bei dir: Waffen durchschalten, um dich herum dashen, tanzen, im Kreis laufen','Bots fool around with you during breaks: cycling guns, dashing around you, dancing, running in circles'],
 ['Bots sind gemischt: Neulinge, Leute auf deinem Stand und alte Hasen mit mehr Prestige','Bots are a mixed crowd: beginners, people at your level and veterans with more prestige']],besser:[
-['Sieht ein Bot keinen Zombie mehr, geht er suchen, statt zu warten','When a bot sees no zombies it goes looking instead of waiting']],fix:[]},{v:'0.129.1',d:'29.12.2026',neu:[],besser:[],fix:[
+['Sieht ein Bot keinen Zombie mehr, geht er suchen, statt zu warten','When a bot sees no zombies it goes looking instead of waiting']],fix:[]},{v:'0.129.1',d:'29.12.2026',z:'04:05',neu:[],besser:[],fix:[
 ['Mehrspieler: Du siehst und hörst jetzt die Effekte der anderen. Dash, Laser, Blitze, Raketen, Schallplatten, Drohnen, Kreiskugeln, Messer, Panzerplatten und mehr','Multiplayer: you now see and hear everyone’s effects. Dash, laser, lightning, rockets, records, drones, orbs, knife, armor plates and more'],
-['Mehrspieler: Die Punktetafel zeigt auch die Fähigkeiten der Mitspieler','Multiplayer: the scoreboard also shows your teammates’ abilities']]},{v:'0.129.0',d:'29.12.2026',neu:[
+['Mehrspieler: Die Punktetafel zeigt auch die Fähigkeiten der Mitspieler','Multiplayer: the scoreboard also shows your teammates’ abilities']]},{v:'0.129.0',d:'29.12.2026',z:'03:56',neu:[
 ['Overdrive zeigt genau, was woraus entsteht: Eis + Feuer = Thermoschock. Dazu eine Liste mit allen Rezepten','Overdrive shows exactly what is made from what: Ice + Fire = Thermal Shock. Plus a list of all recipes'],
 ['In der Spieleranzeige siehst du von allen die Waffe, ihre Stufe und die Munitions-Mods','The player status shows everyone’s gun, its level and ammo mods'],
 ['Übungsrunde überarbeitet: Bilder der Knöpfe, neue Schritte für Nachladen, Waffenwechsel und deine Anzeige','Training reworked: pictures of the buttons, new steps for reloading, switching guns and your status']],besser:[
 ['Waffe und Nachladen haben einen farbigen Rand. Unter der Waffe steht, zu welcher du wechselst','Gun and reload now have a coloured edge. Below the gun you see which one comes next'],
-['Hochformat neu sortiert: Waffe, Nachladen und Platte sitzen beim Daumen','Portrait rearranged: gun, reload and plate sit near your thumb']],fix:[]},{v:'0.128.2',d:'29.12.2026',neu:[],besser:[
+['Hochformat neu sortiert: Waffe, Nachladen und Platte sitzen beim Daumen','Portrait rearranged: gun, reload and plate sit near your thumb']],fix:[]},{v:'0.128.2',d:'29.12.2026',z:'03:39',neu:[],besser:[
 ['PC und Controller: neue Standard-Anordnung, kompakter und mit mehr freier Sicht','PC and controller: new default layout, more compact with a clearer view'],
 ['Perks stehen nur noch in der Spieleranzeige, nicht mehr über den Köpfen','Perks only show in the player status, no longer above heads']],fix:[
-['Das Tastenschild an der Waffe sieht jetzt aus wie alle anderen','The key badge on the weapon now looks like all the others']]},{v:'0.128.1',d:'29.12.2026',neu:[],besser:[
+['Das Tastenschild an der Waffe sieht jetzt aus wie alle anderen','The key badge on the weapon now looks like all the others']]},{v:'0.128.1',d:'29.12.2026',z:'03:12',neu:[],besser:[
 ['Hochformat neu sortiert: Mission oben links, große Texte über deiner Figur, Steuerungstipps unten links neben Kaufen','Portrait rearranged: mission top left, big texts above your character, control tips bottom left next to Buy'],
 ['Querformat und PC: Texte sitzen auf neuen Plätzen','Landscape and PC: texts have new places'],
-['Perks stehen immer in einer Reihe, bei dir und bei den Mitspielern','Perks always sit in one row, for you and your teammates']],fix:[]},{v:'0.128.0',d:'29.12.2026',neu:[
+['Perks stehen immer in einer Reihe, bei dir und bei den Mitspielern','Perks always sit in one row, for you and your teammates']],fix:[]},{v:'0.128.0',d:'29.12.2026',z:'02:53',neu:[
 ['Mausrad wechselt im Spiel die Waffe','Mouse wheel switches weapons in the game'],
 ['Allein in einer Zombie-Runde stehst du einmal kostenlos wieder auf','Alone in a zombie run you get back up once for free'],
 ['Bots haben jetzt ein Level, ähnlich wie deins. Davon hängt ab, wie gut sie spielen und was sie tragen','Bots now have a level close to yours. It decides how well they play and what they wear'],
@@ -42,112 +65,112 @@ export const NEU=[{v:'0.132.1',d:'29.12.2026',neu:[],besser:[],fix:[['Geheimniss
 ['Deine Perks, dein Level und deine Splitter-Stufe stehen jetzt in deiner Anzeige','Your perks, level and shard level are now part of your own status'],
 ['Endbildschirm: dunkler Hintergrund, zwei Spalten, alles lässt sich scrollen','End screen: dark background, two columns, everything scrolls'],
 ['Missionen sagen dazu, was gezählt wird. Der Generator zeigt, wie weit er ist','Missions say what is being counted. The generator shows its progress']],fix:[
-['„Sie jagen dich“ kommt nicht mehr, wenn kaum noch Zombies da sind','“They are hunting you” no longer shows when hardly any zombies are left']]},{v:'0.127.2',d:'29.12.2026',neu:[],besser:[
+['„Sie jagen dich“ kommt nicht mehr, wenn kaum noch Zombies da sind','“They are hunting you” no longer shows when hardly any zombies are left']]},{v:'0.127.2',d:'29.12.2026',z:'02:37',neu:[],besser:[
  ['Bots mit wenig Leben bringen sich erst in Sicherheit, wenn Zombies nah sind. Danach helfen und kämpfen sie wieder','Bots with low health get to safety first when zombies are close. After that they help and fight again']],fix:[]},
- {v:'0.127.1',d:'29.12.2026',neu:[],besser:[
+ {v:'0.127.1',d:'29.12.2026',z:'02:22',neu:[],besser:[
  ['Umschauen ohne Zielen: Der rechte Stick und die Maus drehen nur die Figur. Gezielt wird erst mit LT oder rechter Maustaste und beim Schießen','Look around without aiming: the right stick and the mouse only turn your character. You aim with LT or the right mouse button and while shooting']],fix:[]},
- {v:'0.127.0',d:'29.12.2026',neu:[
+ {v:'0.127.0',d:'29.12.2026',z:'02:16',neu:[
  ['Knöpfe am PC und mit Controller anpassen: verschieben, größer und kleiner machen, unter Einstellungen, Steuern, Anpassen','Customize the buttons on PC and with a controller: move and resize them under Settings, Controls, Customize']],besser:[
  ['Am PC und mit Controller sitzt der Kaufen-Knopf jetzt unten rechts in der Ecke, direkt neben dem Schild','On PC and with a controller the buy button now sits in the bottom right corner, right next to the shield']],fix:[]},
- {v:'0.126.0',d:'29.12.2026',neu:[
+ {v:'0.126.0',d:'29.12.2026',z:'02:12',neu:[
  ['Bots sammeln mit „Splitter und Upgrades“ jetzt ihre eigenen Splitter und steigen wie du auf. Ihre Stufe steht neben dem Namen, ihre Fähigkeiten in der Punktetafel','With “Shards and upgrades” bots now collect their own shards and level up like you. Their level is next to the name, their abilities are on the scoreboard'],
  ['Der Bildschirmrand wird grün, wenn dir jemand aufhilft oder du jemandem aufhilfst','The screen edge turns green when someone revives you or you revive someone']],besser:[
  ['Weniger Rechenarbeit: Grafikprogramme werden schon beim Laden gebaut, Schatten außerhalb des Lichts und doppelte Wandprüfungen fallen weg, viel weniger Speichermüll','Less work: graphics programs are built while loading, shadows outside the light and duplicate wall checks are gone, far less memory garbage'],
  ['„Splitter und Upgrades“ ist nach jedem Öffnen des Spiels erst einmal aus. Ist es an, steht das beim Start da','“Shards and upgrades” is off every time you open the game. If it is on, the start of the round tells you'],
  ['Hochformat: Der Geschütz-Knopf sitzt an seinem neuen Platz','Portrait: the turret button sits in its new spot']],fix:[]},
- {v:'0.125.0',d:'29.12.2026',neu:[
+ {v:'0.125.0',d:'29.12.2026',z:'01:39',neu:[
  ['Neue Laufbewegungen: vorwärts, seitlich, schräg und schnelles Rennen. Die Füße rutschen nicht mehr, der Oberkörper schwingt mit und Übergänge sind weich','New running animations: forward, sideways, diagonal and sprinting. Feet no longer slide, the upper body moves along and transitions are smooth'],
  ['Bittest du jemanden, eine Tür zu kaufen, kannst du sie nicht mehr aus Versehen selbst kaufen. Auf dem Knopf steht, wer unterwegs ist','When you ask someone to buy a door, you can no longer buy it yourself by accident. The button shows who is on the way'],
  ['Neue Standard-Anordnung: großes Fadenkreuz unten rechts, Waffe und Nachladen oben rechts, quer und hoch gleich aufgebaut','New default layout: large crosshair at the bottom right, weapon and reload at the top right, same structure in landscape and portrait']],besser:[
  ['Der Unterschied zwischen Zielen und Rennen ist viel größer: Beim Zielen läufst du langsamer, ohne Zielen rennst du gut 60 % schneller','Much bigger difference between aiming and running: you move slower while aiming and run about 60% faster when not aiming']],fix:[]},
- {v:'0.124.0',d:'29.12.2026',neu:[
+ {v:'0.124.0',d:'29.12.2026',z:'01:22',neu:[
  ['Neue Standard-Anordnung für Hoch- und Querformat: Erfolge erscheinen links bei der Mission, Tipps in der Bildmitte','New default layout for portrait and landscape: awards appear next to the mission on the left, tips in the middle of the screen'],
  ['Am PC und mit Controller ist alles so angeordnet wie im Querformat am Handy, Mission und Erfolge 50 % größer','On PC and with a controller everything is arranged like on a phone in landscape, mission and awards 50% larger']],besser:[
  ['Beim Anpassen sind die Hilfslinien zu anderen Knöpfen blau und die zur Bildschirmmitte pink','While customizing, guide lines to other buttons are blue and those to the screen center are pink']],fix:[]},
- {v:'0.123.0',d:'28.12.2026',neu:[
+ {v:'0.123.0',d:'28.12.2026',z:'23:58',neu:[
  ['Anvisieren am PC: rechte Maustaste halten zum Zielen, linke Maustaste zum Schießen. Nachladen liegt auf R','Aiming on PC: hold the right mouse button to aim, left mouse button to shoot. Reload is on R'],
  ['Anvisieren mit Controller: linker Trigger zielt, rechter Trigger schießt.','Focus with a controller: left trigger aims, right trigger shoots'],
  ['Neue Tasten am Controller: A kaufen, B Dash, X nachladen, Y Waffe wechseln, LB Granate, RB Geschütz, Steuerkreuz runter Panzerplatte, hoch Fähigkeit, links Kamera','New controller buttons: A buy, B dash, X reload, Y switch weapon, LB grenade, RB turret, D-pad down armor plate, up ability, left camera'],
  ['Punktetafel in jedem Modus: Select am Controller oder Tab auf der Tastatur gedrückt halten','Scoreboard in every mode: hold Select on the controller or Tab on the keyboard'],
  ['Beim Anvisieren triffst du genauer und siehst weiter, läufst aber etwas langsamer','While aiming you shoot more precisely and see farther, but move a little slower']],besser:[
  ['Mit der Maus läufst du jetzt auch schneller, solange du weder zielst noch schießt','With the mouse you now also run faster while neither aiming nor shooting']],fix:[]},
- {v:'0.122.0',d:'28.12.2026',neu:[
+ {v:'0.122.0',d:'28.12.2026',z:'23:42',neu:[
  ['Meldungen am PC anpassen: Mission, Erfolg, Ansage und Tipp haben am PC und mit Controller jetzt eigene Plätze und Größen','Customize messages on PC: mission, award, big news and tip now have their own positions and sizes on PC and with a controller'],
  ['Liegen Erfolg und Mission an derselben Stelle, erscheint der Erfolg unter der Mission','If award and mission share a spot, the award appears below the mission'],
  ['Beim Anpassen rasten Knöpfe auch im gleichen Abstand zueinander ein','While customizing, buttons also snap to equal spacing']],besser:[
  ['Mission und Erfolg sind am PC 150 % groß','Mission and award are 150% size on PC'],
  ['Alle Knöpfe sitzen auf einer Linie und haben den gleichen Abstand, am Handy und am PC','All buttons line up with equal spacing, on phones and on PC'],
  ['Beim Verschieben bleibt immer ein kleiner Rand zur Bildschirmkante','Parts always keep a small margin to the screen edge']],fix:[]},
- {v:'0.121.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.121.1',d:'28.12.2026',z:'23:35',neu:[],besser:[
  ['Mehr FPS: Blutflecken, Müll, Rauch, Funken und Explosionen brauchen nur noch etwa die Hälfte der Rechenleistung und sehen gleich aus','More FPS: blood, litter, smoke, sparks and explosions need only about half the processing power and look the same']],fix:[]},
- {v:'0.121.0',d:'28.12.2026',neu:[
+ {v:'0.121.0',d:'28.12.2026',z:'23:04',neu:[
  ['Dash nach vorn beim Laufen: ein kurzer Ruck am Stick reicht, der Finger bleibt liegen. Zur Seite geht es auch','Dash forward while running: a short flick of the stick is enough, keep your finger down. Sideways works too'],
  ['Meldungen anpassen: Breite und Höhe lassen sich jetzt einzeln einstellen','Customize messages: width and height can now be set separately'],
  ['Das Fenster beim Anpassen lässt sich ausblenden','The customize window can be hidden']],besser:[
  ['Ohne Zielen und Schießen läufst du jetzt 30 % schneller, und die Kamera geht dabei etwas zurück','Without aiming or shooting you now run 30% faster, and the camera pulls back a little'],
  ['Neue Standardplätze für Mission, Erfolg, Ansage und Tipp','New default positions for mission, award, big news and tip']],
  fix:[['Fahne, Ballon, Umhang und Schal zittern beim Laufen nicht mehr','Flag, balloon, cape and scarf no longer shake while running'],['Beim Anpassen war der Beispieltext vom Tipp leer','The example text of the tip was empty while customizing']]},
- {v:'0.120.0',d:'28.12.2026',neu:[
+ {v:'0.120.0',d:'28.12.2026',z:'22:00',neu:[
  ['Du hast jetzt drei Dashes statt zwei und kannst sie schnell hintereinander benutzen. Sie laden auch etwas schneller nach','You now have three dashes instead of two and can chain them quickly. They also recharge a bit faster'],
  ['Der Dash schiebt Zombies zur Seite und betäubt sie ganz kurz','Dashing pushes zombies aside and stuns them for a moment']],besser:[],fix:[]},
- {v:'0.119.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.119.1',d:'28.12.2026',z:'21:48',neu:[],besser:[
  ['Granate, Panzerplatte, Geschütz und Dash sind jetzt voll zu sehen, sobald du sie benutzen kannst. Geht deine Munition zur Neige, leuchtet auch Nachladen auf','Grenade, armor plate, turret and dash are now fully visible as soon as you can use them. Reload lights up too when your magazine runs low']],fix:[]},
- {v:'0.119.0',d:'28.12.2026',neu:[
+ {v:'0.119.0',d:'28.12.2026',z:'21:46',neu:[
  ['Übungsrunde erweitert: Dash durch Umlenken, Fähigkeit, Panzerplatte, Türkosten teilen, Munition mischen, Wiederbeleben und alle Arten von Upgrades','Training expanded: dashing by flicking the stick, ability, armor, splitting door costs, mixing ammo, reviving and every kind of upgrade'],
  ['In der Übungsrunde kannst du einzelne Schritte überspringen','You can skip single steps in training']],besser:[],fix:[]},
- {v:'0.118.0',d:'28.12.2026',neu:[
+ {v:'0.118.0',d:'28.12.2026',z:'21:40',neu:[
  ['Wer nicht zielt und nicht schießt, läuft 15 % schneller. Das gilt auch für Bots','You run 15% faster when you are not aiming or shooting. Bots do too']],besser:[
  ['Dash durch Umlenken am Stick: Du musst jetzt deutlich schneller reißen. Ein normaler schneller Richtungswechsel löst keinen Dash mehr aus','Dash by flicking the stick: you now need a much faster flick. A normal quick turn no longer triggers a dash']],fix:[]},
- {v:'0.117.0',d:'28.12.2026',neu:[
+ {v:'0.117.0',d:'28.12.2026',z:'21:35',neu:[
  ['Anpassen: Auch Missionen, Erfolge und Freischaltungen, große Ansagen und Tipps lassen sich verschieben und in der Größe ändern','Customize: missions, achievements and unlocks, big messages and tips can now be moved and resized too'],
  ['Das Fenster beim Anpassen kannst du oben anfassen und wegschieben','You can grab the customize window at the top and move it away']],besser:[
  ['Neue Standard-Anordnung am Handy, im Hoch- und Querformat gleich aufgebaut: Fähigkeit, Dash, Granate und Geschütz sitzen als Gruppe neben deiner Anzeige','New default phone layout, built the same way in portrait and landscape: ability, dash, grenade and turret sit together next to your status display'],
  ['Erfolge erscheinen im Querformat unter den Perks und verdecken die Runde nicht mehr','In landscape, achievements appear below the perks and no longer cover the round']],fix:[['Im Hochformat standen Tipps und Runden-Ansagen ganz unten statt oben','In portrait, tips and round messages were at the very bottom instead of the top']]},
- {v:'0.116.0',d:'28.12.2026',neu:[
+ {v:'0.116.0',d:'28.12.2026',z:'21:11',neu:[
  ['Knöpfe anpassen: Beim Verschieben rasten die Teile an der Bildschirmmitte und aneinander ein, eine Linie zeigt es dir','Customize buttons: parts snap to the middle of the screen and to each other while you drag, a line shows you where']],besser:[
  ['Das Fenster beim Anpassen ist kleiner und beim Verschieben fast durchsichtig','The customize window is smaller and nearly transparent while you drag']],fix:[]},
- {v:'0.115.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.115.1',d:'28.12.2026',z:'21:08',neu:[],besser:[
  ['Standard-Anordnung am Handy verfeinert: Der Kaufen-Knopf sitzt im Hochformat größer in der Mitte, die Perks sind quer etwas kleiner','Default phone layout refined: the buy button is bigger and centered in portrait, perks are a bit smaller in landscape']],fix:[]},
- {v:'0.115.0',d:'28.12.2026',neu:[
+ {v:'0.115.0',d:'28.12.2026',z:'21:04',neu:[
  ['Dash am Handy: Reiß den Stick beim Laufen schnell in die andere Richtung, der Finger bleibt dabei liegen. In den Einstellungen unter Steuern kannst du es leichter stellen oder ausschalten','Dash on phones: flick the stick quickly the other way while running, no need to lift your finger. Make it easier or turn it off under Settings, Controls']],besser:[
  ['Deine Perks sind jetzt rund, genau wie die der Mitspieler','Your perks are now round, just like those of your teammates']],fix:[]},
- {v:'0.114.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.114.1',d:'28.12.2026',z:'21:02',neu:[],besser:[
  ['Der Kaufen-Knopf ist im Querformat größer und sitzt weiter in der Mitte','The buy button is bigger in landscape and sits closer to the middle']],fix:[]},
- {v:'0.114.0',d:'28.12.2026',neu:[
+ {v:'0.114.0',d:'28.12.2026',z:'20:57',neu:[
  ['Du kannst einstellen, in welche Richtung deine Perk-Leiste wächst: nach rechts, links, unten oder oben','You can choose which way your perk bar grows: right, left, down or up']],besser:[
  ['Neue Standard-Anordnung für die Knöpfe am Handy, im Hoch- und Querformat','New default button layout on phones, in portrait and landscape']],fix:[]},
- {v:'0.113.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.113.1',d:'28.12.2026',z:'20:49',neu:[],besser:[
  ['Dash, Granate und Geschütz sitzen am Handy jetzt dicht neben deiner Anzeige','Dash, grenade and turret now sit right next to your status display on phones']],fix:[]},
- {v:'0.113.0',d:'28.12.2026',neu:[
+ {v:'0.113.0',d:'28.12.2026',z:'20:46',neu:[
  ['Die Perks der Mitspieler und Bots siehst du als kleine runde Zeichen unter ihrem Namen in der Liste und über ihrem Kopf','You can see the perks of teammates and bots as small round icons below their name in the list and above their head'],
  ['Hast du einen Perk schon, zeigt das Schild am Automaten, was er macht und dass er gekauft ist','If you already own a perk, the sign at the machine shows what it does and that you bought it']],besser:[
  ['Deine Perk-Leiste ist kleiner und lässt sich einzeln verschieben und größer oder kleiner machen','Your perk bar is smaller and can be moved and resized on its own'],
  ['Panzerplatte und Geschütz sind immer zu sehen. Hast du keine, steht eine 0 dran','Armor plate and turret are always visible. If you have none, they show a 0']],fix:[]},
- {v:'0.112.1',d:'28.12.2026',neu:[
+ {v:'0.112.1',d:'28.12.2026',z:'20:38',neu:[
  ['Einstellungen, Steuern, „Anpassen“: Auch die Anzeige unten links und die Rundenzahl lassen sich verschieben und größer oder kleiner machen','Settings, controls, "Customize": the status display and the round number can now be moved and resized too']],besser:[
  ['Neue Standard-Anordnung der Knöpfe am Handy, mit mehr Platz zum Sehen','New default button layout on phones with more room to see'],
  ['Die Anzeige ist etwas kleiner und sitzt im Querformat dichter am Rand','The status display is a bit smaller and sits closer to the edge in landscape']],fix:[]},
- {v:'0.112.0',d:'28.12.2026',neu:[
+ {v:'0.112.0',d:'28.12.2026',z:'20:12',neu:[
  ['Einstellungen, Steuerung: Knöpfe auf dem Handy verschieben. Jeden Knopf dahin ziehen, wo du ihn willst, und größer oder kleiner machen. Hochformat und Querformat haben je eine eigene Anordnung','Settings, controls: move the touch buttons. Drag every button where you want it and make it bigger or smaller. Portrait and landscape each have their own layout'],
  ['Deine Perks siehst du jetzt als große bunte Symbole über deinem Namen','Your perks now show as big coloured icons above your name']],besser:[
  ['Dash und Granate liegen auf dem Handy jetzt links. Mit „Alles rechts“ ist es wieder wie vorher','Dash and grenade are now on the left on phones. "All right" brings back the old layout'],
  ['An Automaten steht jetzt immer, warum es gerade nicht geht, zum Beispiel „Dein Leben ist voll“ oder „Wieder in 40 s“','Machines now always say why you cannot use them right now, for example "Your health is full" or "Ready in 40 s"']],fix:[
  ['Man läuft nicht mehr in Automaten hinein','You no longer walk into machines']]},
- {v:'0.111.1',d:'28.12.2026',neu:[],besser:[
+ {v:'0.111.1',d:'28.12.2026',z:'19:55',neu:[],besser:[
  ['Zombies: Es gibt etwas mehr Punkte. Ein Kill bringt 70 statt 50, dicke Zombies 300 statt 250, Bosse 1000 statt 800 und jede Mission 50 mehr. Das gilt auch für Bots','Zombies: you earn a bit more points. A kill gives 70 instead of 50, fat zombies 300 instead of 250, bosses 1000 instead of 800 and every mission 50 more. This also applies to bots']],fix:[]},
- {v:'0.111.0',d:'28.12.2026',neu:[
+ {v:'0.111.0',d:'28.12.2026',z:'19:46',neu:[
  ['PVP: Die Bots denken jetzt taktisch. Einige stürmen, andere flankieren und kommen von hinten, manche bewachen Türen oder durchsuchen Räume','PVP: bots now think tactically. Some push, others flank and come from behind, some guard doors or search rooms'],
  ['PVP: Bots verteilen sich auf verschiedene Türen und Seiten, melden sich Gegner, nehmen einen Gegner in die Zange und gehen zum Nachladen oder verletzt in Deckung','PVP: bots spread out over different doors and sides, report enemies, attack from two sides and take cover to reload or when hurt']],besser:[
  ['PVP: Die Karten haben jetzt fast immer einen Rundweg, damit man sich gegenseitig umgehen kann','PVP: maps now almost always have a loop so you can get around each other'],
  ['Teilt ein Bot mit dir eine Tür, kommt er auch zu dir','When a bot splits a door with you, it also comes over to you']],fix:[
  ['Tür teilen: In Online-Lobbys hat das Spiel die Antwort der Bots nicht gehört. Jetzt zahlt der Bot seine Hälfte und die Tür geht auf','Splitting a door: in online lobbies the game did not hear the answer of the bots. Now the bot pays its half and the door opens'],
  ['Grand Hotel online: Kaufte ein Gast eine der letzten Türen, konnten alle Türen aufgehen','Grand Hotel online: when a guest bought one of the last doors, all doors could open']]},
- {v:'0.110.0',d:'28.12.2026',neu:[
+ {v:'0.110.0',d:'28.12.2026',z:'12:18',neu:[
  ['Einstellungen, Grafik: Akku sparen. 30 Bilder pro Sekunde und etwas weniger Auflösung, dafür hält das Handy länger durch und wird nicht so warm','Settings, graphics: save battery. 30 frames per second and a slightly lower resolution, so your phone lasts longer and stays cooler']],besser:[
  ['Auf dem Handy werden Licht- und Schattenkarten nur noch in jedem zweiten Bild gerechnet. Das spart Akku und man sieht keinen Unterschied','On phones, light and shadow maps are now computed every other frame. That saves battery with no visible difference'],
  ['Lampen, die gerade aus sind, kosten keine Rechenzeit mehr','Lights that are off no longer cost any computing time'],
  ['Spieler am Boden brauchen für ihren Umriss nur noch halb so viel Leistung','The outline of downed players needs only half as much performance']],fix:[]},
- {v:'0.109.0',d:'28.12.2026',neu:[
+ {v:'0.109.0',d:'28.12.2026',z:'12:08',neu:[
  ['Neue Karte: Grand Hotel. 15 Bereiche auf 3 Etagen, von der Lobby über den Ballsaal bis zur Dachterrasse mit Pool','New map: Grand Hotel. 15 areas on 3 floors, from the lobby through the ballroom to the rooftop terrace with a pool'],
  ['Echte Etagen mit Treppenhäusern. Im Krankenhaus geht es hoch zum Landeplatz auf dem Dach, in der U-Bahn hoch zu Straße, Stadtpark und Baustelle','Real floors with stairwells. The hospital now leads up to a rooftop helipad, the subway up to the street, the city park and the building site'],
  ['Einstellungen, Grafik: Spiegelungen am Boden. Automaten, Figuren und Wände spiegeln sich dann. Am Anfang aus, weil es Leistung kostet','Settings, graphics: floor reflections. Machines, characters and walls are mirrored. Off at first because it costs performance'],
@@ -158,14 +181,14 @@ export const NEU=[{v:'0.132.1',d:'29.12.2026',neu:[],besser:[],fix:[['Geheimniss
  ['Große Räume haben jetzt eine freie Runde, in der man Zombies im Kreis ziehen kann','Large rooms now have a clear lane for training zombies in circles']],fix:[
  ['Möbel stehen dicht an der Wand oder mit genug Platz dahinter. Lücken, in denen man hängen blieb, sind weg','Furniture now sits flush against the wall or leaves enough room behind it. Gaps you got stuck in are gone'],
  ['Jede Ecke und jeder Einstieg eines Raums ist erreichbar','Every corner and every entry point of a room can be reached']]},
- {v:'0.108.0',d:'28.12.2026',neu:[['PVP ersetzt das Duell: mit eigener Auswahl in der Lobby, allen großen Karten und bis zu 24 Spielern. Bots füllen auf, bis zu 8 Menschen können mitspielen','PVP replaces Duel: its own selection in the lobby, all big maps and up to 24 players. Bots fill up, up to 8 people can join'],['Team Deathmatch von 1 gegen 1 bis 12 gegen 12','Team Deathmatch from 1 vs 1 to 12 vs 12'],['Jeder gegen jeden mit bis zu 24 Spielern','Free for All with up to 24 players'],['Schwarzmarkt: Teams starten mit Pistole und 1.000. Kills und Treffer bringen Geld für Wandwaffen, Perks und Munitions-Mods. Wer fällt, verliert seinen letzten Perk','Black Market: teams start with a pistol and 1,000. Kills and hits earn cash for wall guns, perks and ammo mods. If you fall, you lose your latest perk'],['Fünf Ausrüstungen zur Wahl, solange du wartest: Sturm, MP, Schrot, Scharf und MG. Tippen, Tasten 1 bis 5 oder LB und RB','Five loadouts to pick while you wait: Assault, SMG, Shotgun, Marksman and LMG. Tap, keys 1 to 5 or LB and RB']],besser:[['Das Duell gibt es weiter, jetzt als Modus im PVP','Duel is still here, now as a mode inside PVP'],['Bis zu 32 Zombies gleichzeitig als Standard, einstellbar','Up to 32 zombies at once by default, adjustable'],['Blutflecken verblassen nach etwa 90 Sekunden','Blood stains fade after about 90 seconds']],fix:[]},
-{v:'0.107.0',d:'28.12.2026',neu:[['Blut spritzt an die Wand, wenn ein Zombie davor stirbt, und läuft langsam herunter. Bei Explosionen fliegt es überall hin','Blood hits the wall when a zombie dies in front of it and slowly runs down. Explosions throw it everywhere'],['Wer nah dran steht, ist für kurze Zeit voller Blut','Anyone standing close is covered in blood for a while'],['Explosionen zerreißen Zombies: Körperteile und Fetzen fliegen durch den Raum. Einstellung: Zerlegen','Explosions tear zombies apart: limbs and chunks fly across the room. Setting: Gore']],besser:[['Explosionen mit Nachbrennern, Staubring, Rauchsäule und Glut in der Luft','Explosions with after-burn, dust ring, smoke column and floating embers'],['Rückwärtslaufen hat eine eigene Bewegung','Walking backwards has its own animation']],fix:[]},
-{v:'0.106.0',d:'28.12.2026',neu:[['Zehn neue harte Tracks mit 145 bis 178 BPM: Betonfresser, Schranzwerk, Säurebad, Starkstrom, Neonsturm, Hochspannung, Presslufthammer, Kernschmelze, Driftkeller und Blockade','Ten new hard tracks from 145 to 178 BPM: Betonfresser, Schranzwerk, Säurebad, Starkstrom, Neonsturm, Hochspannung, Presslufthammer, Kernschmelze, Driftkeller and Blockade'],['Alle Waffen klingen neu: harter Schlag vorne, fetter Bass darunter, Hall aus dem Club','All guns sound new: hard hit up front, fat bass below, club echo behind'],['Alle Signaltöne sind neu: Timer, Menü, Aufhelfen, Fundkiste, Kauf und mehr. Kein Piepsen mehr','All signal sounds are new: timer, menu, reviving, box, buying and more. No more beeping']],besser:[['Musik steht jetzt auf 15 Prozent. Du kannst es in den Einstellungen unter Ton ändern','Music now starts at 15 percent. Change it in the settings under sound'],['Alle drei Runden kommt der nächste Track','The next track plays every three rounds'],['Alle langsamen Tracks unter 140 BPM sind raus','All slow tracks below 140 BPM are gone']],fix:[['Bots teilen und kaufen Türen jetzt wirklich, wenn du fragst: Sie legen zusammen, und wenn es nicht reicht, sparen sie darauf. Das klappt auch, wenn sie sonst keine Türen kaufen sollen','Bots now really split and buy doors when you ask: they pool their points and save up if it is not enough. This also works when they are set to buy no doors']]},
-{v:'0.105.0',d:'28.12.2026',neu:[['Bots reden jetzt mit Sprechblasen: passend zum Geschehen und ab und zu ein kleines Gespräch. Kein Satz kommt zweimal, bevor alle dran waren','Bots now talk in speech bubbles: about what is happening, with a little chat now and then. No line repeats until all have been used'],['Solange dich die Zombies jagen, bleibt der große Text stehen. Mitspieler sehen, wer gejagt wird','While the zombies hunt you, the big text stays. Teammates see who is being hunted'],['Der Kreis einer Granate hat die Farbe von dem, der sie geworfen hat','A grenade circle has the color of whoever threw it']],besser:[['Die ersten Runden sind leichter: weniger, schwächere und langsamere Zombies, du erholst dich schneller und startest mit 1.000','The first rounds are easier: fewer, weaker and slower zombies, you recover faster and start with 1,000'],['Waffen von der Wand und aus der Kiste haben fast doppelt so viel Wechselmunition','Guns from the wall and the box carry almost twice the spare ammo'],['Automaten stehen besser verteilt, höchstens zwei in einem Raum','Perk machines are spread out, two per room at most'],['Die Perk-Bar taucht erst in Runde 25 auf','The perk bar only appears in round 25']],fix:[['Wandwaffen, Automaten und Kisten hängen nicht mehr hinter einer Wand versteckt','Wall guns, machines and boxes are no longer hidden behind a wall']]},
-{v:'0.104.0',d:'28.12.2026',neu:[['An Türen kannst du jetzt einen Mitspieler oder Bot bitten zu kaufen oder die Kosten zur Hälfte teilen. Tasten: B und H, am Controller Steuerkreuz hoch und runter','At doors you can now ask a friend or bot to buy, or split the cost in half. Keys: B and H, on a controller D-pad up and down'],['Beim Wiederbeleben steht groß da, wer dich gerade hochholt und wer dich gerettet hat, mit Fortschrittsbalken. Auch wenn du jemandem hilfst','While being revived, big text shows who is helping you and who saved you, with a progress bar. Also when you help someone']],besser:[],fix:[]},{v:'0.103.1',d:'28.12.2026',neu:[['Hilft dir jemand auf, steht jetzt groß da, wer es ist und wie weit es ist','When someone is reviving you, a big message now shows who it is and how far along they are']],besser:[['Einstellungen, Spielerprofil und Erfolge haben jetzt Reiter, damit du nicht mehr ewig scrollen musst. Wechseln auch mit Bild auf und ab oder LB und RB','Settings, player profile and achievements now have tabs, so there is no more endless scrolling. Also switch with Page Up and Down or LB and RB'],['Die Wahl des Ausgabegeräts ist wieder weg','The output device option has been removed again']],fix:[]},{v:'0.103.0',d:'28.12.2026',neu:[['Zielen mit Finger und Controller ist viel feiner und ruhiger: kleine Bewegungen zittern nicht mehr, und die Zielhilfe gleitet auf den Gegner, statt einzurasten','Aiming by touch and controller is much finer and calmer: small movements no longer jitter, and aim assist glides onto enemies instead of snapping'],['Einstellungen, Steuerung: Ruhiges Zielen und Zielhilfe kannst du selbst einstellen','Settings, controls: smooth aiming and aim assist can be adjusted']],besser:[['Hinter den Namen der Bots steht jetzt (BOT)','Bot names now end with (BOT)']],fix:[]},{v:'0.102.1',d:'28.12.2026',neu:[],besser:[['Bots sehen in jeder Runde anders aus: Hüte, Masken, Flügel, Umhänge, Gürtel, Ketten und Figuren aus dem ganzen Sortiment, dazu Tarnungen für jede Waffe','Bots look different every game: hats, masks, wings, capes, belts, chains and builds from the full collection, plus a camo for every gun']],fix:[]},{v:'0.102.0',d:'28.12.2026',neu:[['Neues Design: Jedes Menü hat eine eigene Farbe und eine LED-Wand, die im Takt der Musik läuft','New design: every menu has its own colour and an LED wall that moves to the music'],['Kämpfer, Pause, Upgrades, Freunde und Was ist neu sind neu gestaltet','Fighter, pause, upgrades, friends and what\'s new have been redesigned']],besser:[['Tagesaufgaben sind viel schwerer und dauern einen Spieleabend, dafür gibt es mehr als doppelt so viel Belohnung','Daily tasks are much harder and last a whole evening, with more than double the reward'],['Auf großen Bildschirmen nutzen Einstellungen, Erfolge und Kämpfer jetzt die ganze Breite','On large screens settings, achievements and fighter now use the full width']],fix:[]},{v:'0.101.0',d:'28.12.2026',neu:[['Über 600 neue Erfolge, jetzt 1025 mit 3473 Stufen: für jede Waffe, jede Zombieart, jede Munition, jeden Perk, jedes Upgrade, jeden Boss und jede Mission auf jeder Karte','More than 600 new achievements, now 1025 with 3473 tiers: for every gun, zombie type, ammo, perk, upgrade, boss and mission on every map']],besser:[['Erfolge haben eine zweite Auswahl nach Karte, Waffenklasse, Zombieart oder Munition und laden schneller','Achievements have a second filter by map, gun class, zombie type or ammo and load faster']],fix:[]},{v:'0.100.3',d:'28.12.2026',neu:[],besser:[['Der Server-Browser sagt jetzt klar, wenn keine Verbindung da ist','The server browser now tells you clearly when there is no connection']],fix:[]},{v:'0.100.1',d:'28.12.2026',neu:[['Registrieren, Anmelden und Abmelden gibt es jetzt auch in den Einstellungen, ganz oben','You can now register, sign in and sign out right at the top of the settings']],besser:[],fix:[]},{v:'0.100.0',d:'28.12.2026',neu:[['Look-Menü komplett neu: Jedes Teil ist eine Kachel mit Bild, dazu Symbole für die Bereiche und Filter für Deine, Kaufen und Freispielen','Look menu rebuilt: every item is a tile with a picture, plus icons for each area and filters for yours, buy and unlock'],['Belohnungen für Erfolge und Tagesaufgaben holst du dir jetzt selbst ab, einzeln oder alle auf einmal. Eine Zahl im Menü zeigt, was bereitliegt','You now collect the rewards for achievements and daily tasks yourself, one by one or all at once. A number in the menu shows what is ready']],besser:[['Motive und Tarnungen haben eine eigene Seite mit Bildern, Fortschritt inklusive','Designs and camos have their own page with pictures and progress'],['Kaufen und Abholen mit E oder X (Controller), Bereiche wechseln mit Bild auf und ab oder LB und RB','Buy and collect with E or X (controller), switch areas with Page Up and Down or LB and RB']],fix:[['Zombies bleiben nicht mehr an Wänden hängen, wenn sie einen Bot jagen','Zombies no longer get stuck on walls while chasing a bot'],['Bots und Spieler landen nicht mehr in Wänden, auch nicht am Boden liegend','Bots and players no longer end up inside walls, even when they are down'],['Bots bleiben auf ihrer Druckplatte stehen und steigen nicht mehr runter, wenn du auf deine gehst','Bots stay on their pressure plate and no longer step off when you step on yours'],['Bots kommen zuverlässig bei der Mission an, auch durch enge Türen voller Zombies','Bots reliably reach the mission, even through tight doors full of zombies']]},{v:'0.99.0',d:'28.12.2026',neu:[
+ {v:'0.108.0',d:'28.12.2026',z:'11:43',neu:[['PVP ersetzt das Duell: mit eigener Auswahl in der Lobby, allen großen Karten und bis zu 24 Spielern. Bots füllen auf, bis zu 8 Menschen können mitspielen','PVP replaces Duel: its own selection in the lobby, all big maps and up to 24 players. Bots fill up, up to 8 people can join'],['Team Deathmatch von 1 gegen 1 bis 12 gegen 12','Team Deathmatch from 1 vs 1 to 12 vs 12'],['Jeder gegen jeden mit bis zu 24 Spielern','Free for All with up to 24 players'],['Schwarzmarkt: Teams starten mit Pistole und 1.000. Kills und Treffer bringen Geld für Wandwaffen, Perks und Munitions-Mods. Wer fällt, verliert seinen letzten Perk','Black Market: teams start with a pistol and 1,000. Kills and hits earn cash for wall guns, perks and ammo mods. If you fall, you lose your latest perk'],['Fünf Ausrüstungen zur Wahl, solange du wartest: Sturm, MP, Schrot, Scharf und MG. Tippen, Tasten 1 bis 5 oder LB und RB','Five loadouts to pick while you wait: Assault, SMG, Shotgun, Marksman and LMG. Tap, keys 1 to 5 or LB and RB']],besser:[['Das Duell gibt es weiter, jetzt als Modus im PVP','Duel is still here, now as a mode inside PVP'],['Bis zu 32 Zombies gleichzeitig als Standard, einstellbar','Up to 32 zombies at once by default, adjustable'],['Blutflecken verblassen nach etwa 90 Sekunden','Blood stains fade after about 90 seconds']],fix:[]},
+{v:'0.107.0',d:'28.12.2026',z:'11:29',neu:[['Blut spritzt an die Wand, wenn ein Zombie davor stirbt, und läuft langsam herunter. Bei Explosionen fliegt es überall hin','Blood hits the wall when a zombie dies in front of it and slowly runs down. Explosions throw it everywhere'],['Wer nah dran steht, ist für kurze Zeit voller Blut','Anyone standing close is covered in blood for a while'],['Explosionen zerreißen Zombies: Körperteile und Fetzen fliegen durch den Raum. Einstellung: Zerlegen','Explosions tear zombies apart: limbs and chunks fly across the room. Setting: Gore']],besser:[['Explosionen mit Nachbrennern, Staubring, Rauchsäule und Glut in der Luft','Explosions with after-burn, dust ring, smoke column and floating embers'],['Rückwärtslaufen hat eine eigene Bewegung','Walking backwards has its own animation']],fix:[]},
+{v:'0.106.0',d:'28.12.2026',z:'11:22',neu:[['Zehn neue harte Tracks mit 145 bis 178 BPM: Betonfresser, Schranzwerk, Säurebad, Starkstrom, Neonsturm, Hochspannung, Presslufthammer, Kernschmelze, Driftkeller und Blockade','Ten new hard tracks from 145 to 178 BPM: Betonfresser, Schranzwerk, Säurebad, Starkstrom, Neonsturm, Hochspannung, Presslufthammer, Kernschmelze, Driftkeller and Blockade'],['Alle Waffen klingen neu: harter Schlag vorne, fetter Bass darunter, Hall aus dem Club','All guns sound new: hard hit up front, fat bass below, club echo behind'],['Alle Signaltöne sind neu: Timer, Menü, Aufhelfen, Fundkiste, Kauf und mehr. Kein Piepsen mehr','All signal sounds are new: timer, menu, reviving, box, buying and more. No more beeping']],besser:[['Musik steht jetzt auf 15 Prozent. Du kannst es in den Einstellungen unter Ton ändern','Music now starts at 15 percent. Change it in the settings under sound'],['Alle drei Runden kommt der nächste Track','The next track plays every three rounds'],['Alle langsamen Tracks unter 140 BPM sind raus','All slow tracks below 140 BPM are gone']],fix:[['Bots teilen und kaufen Türen jetzt wirklich, wenn du fragst: Sie legen zusammen, und wenn es nicht reicht, sparen sie darauf. Das klappt auch, wenn sie sonst keine Türen kaufen sollen','Bots now really split and buy doors when you ask: they pool their points and save up if it is not enough. This also works when they are set to buy no doors']]},
+{v:'0.105.0',d:'28.12.2026',z:'11:10',neu:[['Bots reden jetzt mit Sprechblasen: passend zum Geschehen und ab und zu ein kleines Gespräch. Kein Satz kommt zweimal, bevor alle dran waren','Bots now talk in speech bubbles: about what is happening, with a little chat now and then. No line repeats until all have been used'],['Solange dich die Zombies jagen, bleibt der große Text stehen. Mitspieler sehen, wer gejagt wird','While the zombies hunt you, the big text stays. Teammates see who is being hunted'],['Der Kreis einer Granate hat die Farbe von dem, der sie geworfen hat','A grenade circle has the color of whoever threw it']],besser:[['Die ersten Runden sind leichter: weniger, schwächere und langsamere Zombies, du erholst dich schneller und startest mit 1.000','The first rounds are easier: fewer, weaker and slower zombies, you recover faster and start with 1,000'],['Waffen von der Wand und aus der Kiste haben fast doppelt so viel Wechselmunition','Guns from the wall and the box carry almost twice the spare ammo'],['Automaten stehen besser verteilt, höchstens zwei in einem Raum','Perk machines are spread out, two per room at most'],['Die Perk-Bar taucht erst in Runde 25 auf','The perk bar only appears in round 25']],fix:[['Wandwaffen, Automaten und Kisten hängen nicht mehr hinter einer Wand versteckt','Wall guns, machines and boxes are no longer hidden behind a wall']]},
+{v:'0.104.0',d:'28.12.2026',z:'10:42',neu:[['An Türen kannst du jetzt einen Mitspieler oder Bot bitten zu kaufen oder die Kosten zur Hälfte teilen. Tasten: B und H, am Controller Steuerkreuz hoch und runter','At doors you can now ask a friend or bot to buy, or split the cost in half. Keys: B and H, on a controller D-pad up and down'],['Beim Wiederbeleben steht groß da, wer dich gerade hochholt und wer dich gerettet hat, mit Fortschrittsbalken. Auch wenn du jemandem hilfst','While being revived, big text shows who is helping you and who saved you, with a progress bar. Also when you help someone']],besser:[],fix:[]},{v:'0.103.1',d:'28.12.2026',z:'10:26',neu:[['Hilft dir jemand auf, steht jetzt groß da, wer es ist und wie weit es ist','When someone is reviving you, a big message now shows who it is and how far along they are']],besser:[['Einstellungen, Spielerprofil und Erfolge haben jetzt Reiter, damit du nicht mehr ewig scrollen musst. Wechseln auch mit Bild auf und ab oder LB und RB','Settings, player profile and achievements now have tabs, so there is no more endless scrolling. Also switch with Page Up and Down or LB and RB'],['Die Wahl des Ausgabegeräts ist wieder weg','The output device option has been removed again']],fix:[]},{v:'0.103.0',d:'28.12.2026',z:'10:20',neu:[['Zielen mit Finger und Controller ist viel feiner und ruhiger: kleine Bewegungen zittern nicht mehr, und die Zielhilfe gleitet auf den Gegner, statt einzurasten','Aiming by touch and controller is much finer and calmer: small movements no longer jitter, and aim assist glides onto enemies instead of snapping'],['Einstellungen, Steuerung: Ruhiges Zielen und Zielhilfe kannst du selbst einstellen','Settings, controls: smooth aiming and aim assist can be adjusted']],besser:[['Hinter den Namen der Bots steht jetzt (BOT)','Bot names now end with (BOT)']],fix:[]},{v:'0.102.1',d:'28.12.2026',z:'10:02',neu:[],besser:[['Bots sehen in jeder Runde anders aus: Hüte, Masken, Flügel, Umhänge, Gürtel, Ketten und Figuren aus dem ganzen Sortiment, dazu Tarnungen für jede Waffe','Bots look different every game: hats, masks, wings, capes, belts, chains and builds from the full collection, plus a camo for every gun']],fix:[]},{v:'0.102.0',d:'28.12.2026',z:'09:57',neu:[['Neues Design: Jedes Menü hat eine eigene Farbe und eine LED-Wand, die im Takt der Musik läuft','New design: every menu has its own colour and an LED wall that moves to the music'],['Kämpfer, Pause, Upgrades, Freunde und Was ist neu sind neu gestaltet','Fighter, pause, upgrades, friends and what\'s new have been redesigned']],besser:[['Tagesaufgaben sind viel schwerer und dauern einen Spieleabend, dafür gibt es mehr als doppelt so viel Belohnung','Daily tasks are much harder and last a whole evening, with more than double the reward'],['Auf großen Bildschirmen nutzen Einstellungen, Erfolge und Kämpfer jetzt die ganze Breite','On large screens settings, achievements and fighter now use the full width']],fix:[]},{v:'0.101.0',d:'28.12.2026',z:'09:49',neu:[['Über 600 neue Erfolge, jetzt 1025 mit 3473 Stufen: für jede Waffe, jede Zombieart, jede Munition, jeden Perk, jedes Upgrade, jeden Boss und jede Mission auf jeder Karte','More than 600 new achievements, now 1025 with 3473 tiers: for every gun, zombie type, ammo, perk, upgrade, boss and mission on every map']],besser:[['Erfolge haben eine zweite Auswahl nach Karte, Waffenklasse, Zombieart oder Munition und laden schneller','Achievements have a second filter by map, gun class, zombie type or ammo and load faster']],fix:[]},{v:'0.100.3',d:'28.12.2026',z:'09:43',neu:[],besser:[['Der Server-Browser sagt jetzt klar, wenn keine Verbindung da ist','The server browser now tells you clearly when there is no connection']],fix:[]},{v:'0.100.1',d:'28.12.2026',z:'08:58',neu:[['Registrieren, Anmelden und Abmelden gibt es jetzt auch in den Einstellungen, ganz oben','You can now register, sign in and sign out right at the top of the settings']],besser:[],fix:[]},{v:'0.100.0',d:'28.12.2026',z:'08:48',neu:[['Look-Menü komplett neu: Jedes Teil ist eine Kachel mit Bild, dazu Symbole für die Bereiche und Filter für Deine, Kaufen und Freispielen','Look menu rebuilt: every item is a tile with a picture, plus icons for each area and filters for yours, buy and unlock'],['Belohnungen für Erfolge und Tagesaufgaben holst du dir jetzt selbst ab, einzeln oder alle auf einmal. Eine Zahl im Menü zeigt, was bereitliegt','You now collect the rewards for achievements and daily tasks yourself, one by one or all at once. A number in the menu shows what is ready']],besser:[['Motive und Tarnungen haben eine eigene Seite mit Bildern, Fortschritt inklusive','Designs and camos have their own page with pictures and progress'],['Kaufen und Abholen mit E oder X (Controller), Bereiche wechseln mit Bild auf und ab oder LB und RB','Buy and collect with E or X (controller), switch areas with Page Up and Down or LB and RB']],fix:[['Zombies bleiben nicht mehr an Wänden hängen, wenn sie einen Bot jagen','Zombies no longer get stuck on walls while chasing a bot'],['Bots und Spieler landen nicht mehr in Wänden, auch nicht am Boden liegend','Bots and players no longer end up inside walls, even when they are down'],['Bots bleiben auf ihrer Druckplatte stehen und steigen nicht mehr runter, wenn du auf deine gehst','Bots stay on their pressure plate and no longer step off when you step on yours'],['Bots kommen zuverlässig bei der Mission an, auch durch enge Türen voller Zombies','Bots reliably reach the mission, even through tight doors full of zombies']]},{v:'0.99.0',d:'28.12.2026',z:'07:35',neu:[
  ['Waffen, die du gerade nicht benutzt, trägst du sichtbar auf dem Rücken, die Pistole steckt im Holster. Das siehst du auch bei Mitspielern und Bots','Guns you are not using are visible on your back, and the pistol sits in a holster. You see this on teammates and bots too'],
  ['Zehn besondere Teile zum Freispielen: Heiligenschein, Hörner, Zylinder, Wikingerhelm, Discokopf, Jetpack, Dämonenflügel, Engelsflügel, Neonschwerter und ein kleiner Geist','Ten special items to unlock: halo, horns, top hat, viking helmet, disco head, jetpack, demon wings, angel wings, neon swords and a little ghost']],besser:[],fix:[]},
-{v:'0.98.0',d:'28.12.2026',neu:[
+{v:'0.98.0',d:'28.12.2026',z:'07:27',neu:[
  ['Gürtel: sieben Stück, zum Beispiel Nieten, LED, Patronengurt und der Meistergürtel für Prestige 2','Belts: seven of them, such as studded, LED, bullet belt and the champion belt for prestige 2'],
  ['Neun Dinge mehr zum Anhängen: Quietscheente, Laterne, Discokugel, Luftballon, Antenne, Seil, Schal, Schläger links und der Umhang, den du jetzt zusammen mit dem Rucksack trägst','Nine more add-ons: rubber duck, lantern, disco ball, balloon, antenna, rope, scarf, left bat, and the cape, which you can now wear together with the backpack'],
  ['Acht neue LED-Masken und zehn neue Sachen für die Ohren, zum Beispiel Katzen- und Hasenkopfhörer','Eight new LED masks and ten new things for your ears, such as cat and bunny headphones'],
@@ -175,18 +198,18 @@ besser:[['Fahne, Umhang, Schal und Luftballon bewegen sich beim Laufen mit','Fla
  ['LED-Masken leuchten deutlich heller, der Afro ist neu gebaut','LED masks glow much brighter, the afro has been rebuilt']],
 fix:[['Jedes Anbauteil hat jetzt seinen eigenen Platz: Leuchtstäbe, Skateboard, Schläger, Fahne und Rucksack stecken nicht mehr ineinander, die Spraydosen schweben nicht mehr','Every add-on now has its own place: glow sticks, skateboard, bats, flag and backpack no longer overlap, and the spray cans no longer float'],
  ['Haare schauen nicht mehr durch Mützen und Hüte und haben keine Flecken mehr','Hair no longer pokes through hats and no longer looks blotchy']]},
-{v:'0.97.0',d:'28.12.2026',neu:[
+{v:'0.97.0',d:'28.12.2026',z:'07:06',neu:[
  ['Deine Figur legt die Waffe beim Zielen und Schießen richtig an der Schulter an und senkt sie danach wieder. Raketenwerfer liegen auf der Schulter, Rotor und Feuerzunge an der Hüfte','Your character shoulders the gun while aiming and firing and lowers it afterwards. Rocket launchers rest on the shoulder, Rotor and Flame Tongue sit at the hip'],
  ['Im Look geht die Kamera genau auf das, was du gerade aussuchst. Mit zwei Fingern, Mausrad, + und − oder LT und RT kannst du zoomen','In Look the camera moves to exactly what you are choosing. Zoom with two fingers, the mouse wheel, + and − or LT and RT']],
 besser:[['Charakter-Upgrade mit C oder X auf der Tastatur und mit RB am Controller. Geschütz und Mine liegen jetzt auf T und Steuerkreuz unten','Character upgrade with C or X on the keyboard and RB on a controller. Turret and mine are now on T and D-pad down'],
  ['Waffen sind im Look nach Klasse sortiert, Tarnungen nach Deine, Waffen-Meisterung, Erfolge, Prestige und Kaufen','In Look guns are sorted by class, camos by yours, weapon mastery, achievements, prestige and buy']],
 fix:[['Waffen gehen nicht mehr mitten durch den Körper','Guns no longer stick through the middle of the body']]},
-{v:'0.96.0',d:'28.12.2026',neu:[
+{v:'0.96.0',d:'28.12.2026',z:'06:35',neu:[
  ['Du siehst jetzt am Zombie, womit er getroffen wird: Er brennt, friert ein, steht unter Strom, wird vergoldet, vergiftet und mehr. Das gilt für alle Charakter-Upgrades, Perks und Munitions-Mods','You can now see on the zombie what is hitting it: it burns, freezes, gets electrified, gilded, poisoned and more. This covers all character upgrades, perks and ammo mods'],
  ['Am PC kannst du in den Einstellungen unter Ton das Ausgabegerät wählen, falls du nichts hörst','On PC you can choose the output device under Sound in the settings if you hear nothing']],
 besser:[['Im Look kannst du die Farbe schon beim Anprobieren ändern, bevor du etwas kaufst','In Look you can change colors while trying things on, before buying'],
  ['Im Look stehen deine Teile nebeneinander in der ersten Reihe, alles andere darunter','In Look your own items sit side by side in the first row, everything else below']],fix:[]},
-{v:'0.95.0',d:'28.12.2026',neu:[
+{v:'0.95.0',d:'28.12.2026',z:'06:12',neu:[
  ['Die Tanzflächen wechseln im Takt ihre Farben, sobald der Strom an ist','The dance floors change color to the beat once the power is on'],
  ['Ab und zu steigt ein Zombie auf die Tanzfläche und tanzt, zwei andere schauen zu und werfen Geld. Kommst du zu nah oder schießt, ist die Party vorbei','Now and then a zombie gets on the dance floor and dances while two others watch and throw money. Get too close or shoot and the party is over'],
  ['Neuer Regler für die Schärfe in den Grafik-Einstellungen, von 0 bis 200 Prozent. 100 Prozent ist so scharf wie bisher','New sharpness slider in the graphics settings, from 0 to 200 percent. 100 percent is as sharp as before']],
@@ -194,10 +217,10 @@ besser:[['Upgrades leveln jetzt vor allem durch das Teil selbst: Feueraura zum B
  ['Höhere Standard-Auflösung auf Handys: auf Gut 70 statt 55 Prozent','Higher default resolution on phones: 70 instead of 55 percent on Good']],
 fix:[['Frische Blutlachen sahen grau und rosa aus und spiegeln jetzt dunkelrot','Fresh blood puddles looked gray and pink and now reflect dark red'],
  ['Messer-Verbesserungen wie Blutspur und Anlauf wirkten bei Mitspielern nicht','Knife upgrades such as Blood Trail and Run-Up did not work for players who joined']]},
-{v:'0.94.0',d:'28.12.2026',neu:[],besser:[
+{v:'0.94.0',d:'28.12.2026',z:'05:06',neu:[],besser:[
  ['Mehr Bilder pro Sekunde: Das Licht am Boden wird je Bild nur noch einmal auf einer kleinen Karte gerechnet, Wände nur noch einmal je Raum, Zombies sind einfacher beleuchtet','More frames per second: floor light is now calculated once per frame on a small map, walls only once per room, and zombies use simpler lighting'],
  ['Waffen-Tarnungen brauchen deutlich mehr Kills. Die erste gibt es ab 100, Gold ab 12.000, Diamant ab 35.000','Gun camos need far more kills. The first unlocks at 100, gold at 12,000, diamond at 35,000']],fix:[]},
-{v:'0.93.0',d:'28.12.2026',neu:[
+{v:'0.93.0',d:'28.12.2026',z:'04:47',neu:[
  ['Waffen-Tarnungen wie Silber, Gold, Platin und Diamant schaltest du jetzt frei, indem du mit genau dieser Waffe spielst','Gun camos such as silver, gold, platinum and diamond are now unlocked by playing with that exact gun'],
  ['Im Look hat jedes Teil seine eigene Farbreihe mit Namen, auch Skateboard, Leuchtstäbe, Teddy und Co.','In Look every item has its own color row with its name, including skateboard, glow sticks, teddy and more'],
  ['Kleidung mit Muster lässt sich komplett umfärben, zum Beispiel Tarn, Leopard, Galaxie und Lava','Patterned clothes can be fully recolored, for example camo, leopard, galaxy and lava']],
@@ -207,15 +230,15 @@ besser:[['Teile, die sich nur in der Farbe unterschieden, gibt es nur noch einma
  ['Die gewählte Farbe wirkt jetzt bei allen Teilen, auch bei Lichtflügeln, Brillen und Krone','The chosen color now works on every item, including light wings, glasses and crown'],
  ['Rucksack, Flügel, Umhang, Brillen, Masken und Ohrringe schweben nicht mehr','Backpack, wings, cape, glasses, masks and earrings no longer float'],
  ['Hosen scheinen nicht mehr durch Shirts und Stiefel, Haare nicht mehr durch Hüte, kurze Jeans haben den richtigen Stoff','Pants no longer show through shirts and boots, hair no longer shows through hats, and short jeans have the right fabric']]},
-{v:'0.92.1',d:'28.12.2026',neu:[],besser:[['Im Look stehen Kleidung, Waffen und Lackierungen jetzt in bis zu drei Reihen untereinander, du musst viel weniger wischen','In Look, clothes, guns and skins are now shown in up to three rows, so you scroll much less'],
+{v:'0.92.1',d:'28.12.2026',z:'04:21',neu:[],besser:[['Im Look stehen Kleidung, Waffen und Lackierungen jetzt in bis zu drei Reihen untereinander, du musst viel weniger wischen','In Look, clothes, guns and skins are now shown in up to three rows, so you scroll much less'],
  ['Klarere Knöpfe nach der Partie und in der Pause: Zurück zur Lobby und Lobby verlassen (Hauptmenü)','Clearer buttons after a match and in the pause menu: Back to lobby and Leave lobby (main menu)']],fix:[['Bei langen Namen fehlte in der Ergebnistabelle die EXP-Spalte','With long names the EXP column was missing from the results table']]},
-{v:'0.92.0',d:'28.12.2026',neu:[
+{v:'0.92.0',d:'28.12.2026',z:'04:10',neu:[
  ['Upgrades als Leitung: Die Linie füllt sich, je mehr du ein Teil levelst. Das gilt für Charakter, Perks und Munition','Upgrades as a pipeline: the line fills up as you level an item. This applies to character, perks and ammo'],
  ['9 statt 6 Verbesserungen je Teil, über 100 neue. Sie sind in Minor, Bonus und Major aufgeteilt, und aus jeder Gruppe wählst du eine','9 instead of 6 improvements per item, more than 100 new ones. They are split into Minor, Bonus and Major, and you pick one from each group'],
  ['Upgrades sammeln jetzt eigene XP für Runden, Missionen, Bosse und Geheimnisse, nicht mehr durch Kills. Jede Stufe braucht mehr als die davor','Upgrades now earn their own XP from rounds, missions, bosses and secrets, no longer from kills. Every step needs more than the last'],
  ['Nach jeder Partie siehst du, wie viel XP deine drei gewählten Teile bekommen haben','After every match you see how much XP your three chosen items earned']],
 besser:[['Was du schon freigeschaltet hattest, bleibt frei','Everything you had already unlocked stays unlocked']],fix:[]},
-{v:'0.91.0',d:'28.12.2026',neu:[
+{v:'0.91.0',d:'28.12.2026',z:'03:58',neu:[
  ['Komplett neues Upgrades-Menü mit drei Bereichen: Charakter-Upgrades, Perks und Munition. Jedes Teil hat 6 Verbesserungen, die du durch Spielen freischaltest. 3 davon sind gleichzeitig aktiv','Completely new Upgrades menu with three sections: character upgrades, perks and ammo. Each item has 6 improvements that you unlock by playing. 3 of them are active at once'],
  ['Drei Kits zum Speichern. In jedem Bereich levelst du immer nur das Teil, das du auswählst','Three kits to save. In each section you only level the item you pick'],
  ['10 Charakter-Upgrades, die sich durch Kills aufladen: Feueraura, Frostschild, Schockwelle, Geisterform, Heilkreis, Kampfdrohne, Zeitlupe, Bassbox, Doppelgänger und Goldregen','10 character upgrades that charge with kills: Fire Aura, Frost Shield, Shockwave, Ghost Form, Healing Circle, Combat Drone, Slow Motion, Bass Speaker, Double and Gold Rain'],
@@ -224,7 +247,7 @@ besser:[['Was du schon freigeschaltet hattest, bleibt frei','Everything you had 
  ['3 neue Munitions-Mods (Streubombe, Goldfieber, Sägeblätter) und 4 neue Fusionen','3 new ammo mods (Cluster Bomb, Gold Fever, Saw Blades) and 4 new fusions'],
  ['6 bewegte Tarnungen, die es nur für sehr schwere Erfolge gibt: Magma, Lasergitter, Geisterfeuer, Supernova, Blackout und Strobe Riot','6 animated camos that only come from very hard achievements: Magma, Laser grid, Ghost fire, Supernova, Blackout and Strobe Riot']],
 besser:[['Marken, die du im alten Upgrade-Menü ausgegeben hast, bekommst du zurück','Tokens you spent in the old upgrade menu are refunded']],fix:[]},
-{v:'0.90.0',d:'28.12.2026',neu:[
+{v:'0.90.0',d:'28.12.2026',z:'03:28',neu:[
  ['19 neue Waffen, zum Beispiel Kettenbogen, Bassbrecher, Raketenorgel, Kreissäge 42 und Muskete 1812. Einige hängen an der Wand, die meisten kommen aus der Fundkiste','19 new guns, such as Chain Arc, Bass Breaker, Rocket Organ, Buzz Saw 42 and Musket 1812. Some hang on walls, most come from the box'],
  ['20 neue Waffen-Lackierungen und 66 neue Kleidungsstücke','20 new gun skins and 66 new pieces of clothing'],
  ['Über 170 neue Erfolge. Manche schalten Lackierungen oder Kleidung frei, das steht jetzt direkt dabei','More than 170 new achievements. Some unlock skins or clothing, which is now shown right there'],
@@ -239,7 +262,7 @@ besser:[['Neue Anzeige: Mission oben links, Spieler unten links, große Rundenza
  ['Pause und Menü laufen mit 15 FPS und sparen Akku','Pause and menus run at 15 FPS to save battery']],fix:[
  ['Zwölf Waffen hatten gar keinen Schusston, zum Beispiel Vektor .45, FL-58 und Donner .50','Twelve guns had no shot sound at all, such as Vector .45, FL-58 and Thunder .50'],
  ['Mit ausgeschalteter dynamischer Auflösung bleibt die Auflösung jetzt wirklich fest und gilt für alle Grafikstufen','With dynamic resolution off, the resolution now really stays fixed and applies to every graphics level']]},
-{v:'0.89.0',d:'28.12.2026',neu:[
+{v:'0.89.0',d:'28.12.2026',z:'02:59',neu:[
  ['Drei neue Munitions-Mods: Schallwelle, Schwarzes Loch und Blutdurst','Three new ammo mods: Shockwave, Black Hole and Bloodlust'],
  ['Mod-Fusionen: Bestimmte Paare verschmelzen in einer Waffe zu einer neuen Mod mit beiden Wirkungen und einem Extra. Acht gibt es. Danach passt noch eine weitere Mod dazu','Mod fusions: certain pairs in one gun fuse into a new mod with both effects plus an extra. There are eight. After that, one more mod still fits'],
  ['Verstärkte Waffen haben für jede der fünf Stufen einen eigenen Schusston, eigene Geschosse und eigene Spuren. Die Farben: Grün, Blau, Lila, Gold, Rot','Upgraded guns have their own shot sound, bullets and trails for each of the five levels. The colors: green, blue, purple, gold, red'],
@@ -249,28 +272,28 @@ besser:[['Bots entscheiden selbst: Jeder hat Lieblingswaffen, spart auf etwas un
  ['Kamera-Abstand: Standard 75 %, einstellbar von 50 bis 100 %','Camera distance: 75% by default, adjustable from 50 to 100%']],fix:[
  ['Erfolge zählen nur noch, was du selbst gemacht hast. Granaten, Geschütze und Minen von Bots zählen nicht mehr für dich','Achievements only count what you did yourself. Grenades, turrets and mines from bots no longer count for you'],
  ['Beim Wechsel der Grafikstufe sprang die Auflösung auf Werte wie 28 %','Switching the graphics level could set the resolution to values like 28%']]},
-{v:'0.88.0',d:'28.12.2026',neu:[
+{v:'0.88.0',d:'28.12.2026',z:'02:33',neu:[
  ['Die Fundkiste steht in jeder Runde woanders. Nach einigen Benutzungen kommt der Teddy: Du bekommst deine Punkte zurück, die Kiste hebt ab und landet an einem neuen Platz','The Lost & Found box starts somewhere new every game. After a few uses the teddy shows up: you get your points back, the box takes off and lands in a new spot'],
  ['Eigene Töne für die Fundkiste: Melodie beim Öffnen, Lachen vom Teddy, Abheben und Landen','New sounds for the box: a melody when it opens, the teddy laughing, take-off and landing']],besser:[],fix:[
  ['In der Pause standen oben 10 FPS, obwohl das Spiel nur gespart hat. Jetzt steht dort Pause oder Menü','While paused the display showed 10 FPS although the game was only saving power. It now says paused or menu']]},
-{v:'0.87.0',d:'28.12.2026',neu:[
+{v:'0.87.0',d:'28.12.2026',z:'02:18',neu:[
  ['Wiederbelebt! Großer Schriftzug, eigener Ton, grünes Aufleuchten und der Name von dem, der dir geholfen hat','Revived! Big banner, its own sound, a green glow and the name of whoever helped you'],
  ['Mehr Rückmeldung: Herzschlag bei wenig Leben und am Boden, Klicken bei fast leerem Magazin, Hinweis beim letzten Zombie, Wackeln bei zu wenig Punkten, dazu passende Vibration','More feedback: heartbeat when you are low or down, clicks when the magazine runs low, a hint for the last zombie, a shake when you lack points, all with matching vibration'],
  ['Ab und zu jagen die Zombies den besten Spieler der Runde. Du wirst gewarnt','Now and then the zombies hunt the best player of the round. You get a warning']],
 besser:[['Zombies verteilen sich gleichmäßig auf alle Spieler','Zombies spread evenly across all players'],
  ['Zombies und Geschosse kommen aus einem festen Vorrat, dazu fällt insgesamt ein Drittel weniger Speichermüll an','Zombies and bullets come from fixed pools, and the game creates a third less memory garbage overall'],
  ['Die Kamera ist näher dran: Standard sind 65 %, einstellbar von 25 bis 100 %','The camera is closer: 65% is the default, adjustable from 25 to 100%']],fix:[]},
-{v:'0.86.2',d:'28.12.2026',neu:[],besser:[],fix:[
+{v:'0.86.2',d:'28.12.2026',z:'02:02',neu:[],besser:[],fix:[
  ['Online: Wer in der Pause war, als das Spiel endete, hing danach ohne Menü fest','Online: if you were in the pause menu when the game ended, you got stuck without any menu']]},
-{v:'0.86.1',d:'28.12.2026',neu:[],besser:[],fix:[
+{v:'0.86.1',d:'28.12.2026',z:'01:45',neu:[],besser:[],fix:[
  ['Leistung messen: Das Spiel kann dabei nicht mehr stehen bleiben. Vorher kamen so zu gute Werte heraus','Performance test: the game can no longer stand still during the test, which made the numbers look too good']]},
-{v:'0.86.0',d:'28.12.2026',neu:[
+{v:'0.86.0',d:'28.12.2026',z:'01:42',neu:[
  ['Name und Lebensleiste der Bosse schweben jetzt über ihrem Kopf','Boss names and health bars now float above their heads'],
  ['Am PC startet die App im Vollbild, sobald du klickst oder eine Taste drückst. Abschalten unter Einstellungen, Grafik','On PC the app goes fullscreen as soon as you click or press a key. Turn it off in the settings under Graphics']],
 besser:[['Zombie-Modus: Über Tische, Tresen, Kisten und Sandsäcke kann man jetzt schießen und zielen','Zombies: you can now aim and shoot over tables, counters, crates and sandbags'],
  ['Der Startraum jeder Karte hat mindestens fünf Eingänge für Zombies, im Krankenhaus war es nur einer','The first room of every map has at least five zombie entrances, the hospital had just one']],
 fix:[['Mit dem Controller ist der Mauszeiger am PC ausgeblendet','The mouse pointer is hidden while you play with a controller on PC']]},
-{v:'0.85.0',d:'28.12.2026',neu:[
+{v:'0.85.0',d:'28.12.2026',z:'01:31',neu:[
  ['Neue Ansagen für Power-ups: tief, laut und mit Wucht','New power-up announcer: deep, loud and heavy'],
  ['Die Kamera ist näher dran. In den Einstellungen kannst du den Abstand selbst wählen','The camera is closer. You can set the distance yourself in the settings'],
  ['FPS-Grenze 30 oder 60 und höchste Zahl gleichzeitiger Zombies zum Einstellen','Settings for a 30 or 60 FPS limit and the maximum number of zombies at once'],
@@ -283,55 +306,55 @@ besser:[['Hochkant: Die Mitspieler stehen in einer schmalen Zeile und verdecken 
  ['Menü und Pause schonen Akku und Handy. Wird es zu heiß, senkt das Spiel kurz die Grafik','Menus and pause go easy on battery and phone. If it gets too hot, the game lowers graphics for a while']],
 fix:[['Controller: Leicht gedrückter Stick zielt auf den Boden vor dir, voller Ausschlag in die Ferne','Controller: a slight stick push aims at the ground near you, a full push aims far'],
  ['Nach einem Wechsel zwischen Controller und Finger konnte die Waffe von allein weiterschießen','After switching between controller and touch the weapon could keep firing by itself']]},
-{v:'0.84.1',d:'28.12.2026',neu:[],
+{v:'0.84.1',d:'28.12.2026',z:'01:04',neu:[],
 besser:[['Bots laufen dich am Boden an und bleiben, bis du wieder stehst, statt vor den Zombies wegzurennen','Bots come to you when you are down and stay until you are back up instead of running from the zombies'],
  ['Türen öffnen ohne kurzen Hänger, und die Anzeige belastet das Gerät weniger','Doors open without a brief hitch, and the on-screen display is lighter on your device'],
  ['Leistung messen zeigt zwei neue Werte: ohne Anzeige und nur den Takt des Bildschirms','The performance test has two new results: without the on-screen display, and screen refresh only']],
 fix:[['Bots bleiben nicht mehr an Tonnen, Regalen und Türrahmen hängen','Bots no longer get stuck on barrels, shelves and door frames'],
  ['Namensschilder sitzen fest über den Köpfen und springen nicht mehr hoch und runter','Name tags stay right above heads and no longer jump up and down']]},
-{v:'0.84.0',d:'28.12.2026',neu:[
+{v:'0.84.0',d:'28.12.2026',z:'00:01',neu:[
  ['Power-ups werden jetzt laut angesagt, auf Deutsch oder Englisch. Abschalten unter Einstellungen, Ton','Power-ups are now announced out loud, in English or German. Turn it off in the settings under Sound'],
  ['Auflösung: 100 % ist jetzt genau die Auflösung deines Bildschirms, 200 % doppelt so fein. Du kannst jeden Wert eintippen, zum Beispiel 67','Resolution: 100% is now exactly your screen’s resolution, 200% twice as fine. You can type any value, for example 67'],
  ['Schalter für die dynamische Auflösung: Aus heißt, dein Wert bleibt fest','Switch for dynamic resolution: off means your value stays fixed']],
 besser:[['Schneller: Das Spiel rechnet rund ein Drittel weniger, „Mittel“ entlastet die Grafikkarte deutlich, und trockener Boden kostet weniger','Faster: about a third less game logic, “Medium” is much easier on the graphics card, and dry floors cost less'],
  ['Springt das Bild zwischen 60 und 30 hin und her, senkt die dynamische Auflösung jetzt auch dann ein wenig','If the picture jumps between 60 and 30, dynamic resolution now lowers a little in that case too']],fix:[]},
-{v:'0.83.0',d:'27.12.2026',neu:[
+{v:'0.83.0',d:'27.12.2026',z:'23:29',neu:[
  ['Die drei Aufgaben für heute stehen jetzt direkt im Hauptmenü, mit Fortschritt und Belohnung','Today’s three tasks are now right in the main menu, with progress and reward']],besser:[],fix:[]},
-{v:'0.82.5',d:'27.12.2026',neu:[],
+{v:'0.82.5',d:'27.12.2026',z:'23:11',neu:[],
 besser:[['Setzt der Betreiber dein ganzes Profil zurück, fängt es auf allen deinen Geräten neu an','If the operator resets your whole profile, it starts over on all your devices']],fix:[]},
-{v:'0.82.4',d:'27.12.2026',neu:[],
+{v:'0.82.4',d:'27.12.2026',z:'23:04',neu:[],
 besser:[['Setzt der Betreiber dein Level oder Prestige in der Datenbank, gilt das jetzt auch im Spiel','If the operator sets your level or prestige in the database, it now applies in the game too']],fix:[]},
-{v:'0.82.3',d:'27.12.2026',neu:[],
+{v:'0.82.3',d:'27.12.2026',z:'22:59',neu:[],
 besser:[['Wird dein Profil vom Betreiber zurückgesetzt oder repariert, übernimmt das Spiel diesen Stand','If the operator resets or repairs your profile, the game takes over that state']],fix:[]},
-{v:'0.82.2',d:'27.12.2026',neu:[],besser:[],
+{v:'0.82.2',d:'27.12.2026',z:'22:52',neu:[],besser:[],
 fix:[['Nach einem Update musst du nicht mehr zweimal auf „Tippen zum Starten“ tippen','After an update you no longer have to tap “Tap to start” twice']]},
-{v:'0.82.1',d:'27.12.2026',neu:[],
+{v:'0.82.1',d:'27.12.2026',z:'22:43',neu:[],
 besser:[['Namen dürfen jetzt auch Klammern und Zeichen wie ! ? # + . / enthalten','Names can now also contain brackets and characters like ! ? # + . /']],fix:[]},
-{v:'0.82.0',d:'27.12.2026',neu:[
+{v:'0.82.0',d:'27.12.2026',z:'22:36',neu:[
  ['Neue Spieler starten mit der Übungsrunde. Danach geht es direkt zu den Lobbys','New players start with the training round. After that they go straight to the lobbies'],
  ['Offene Lobbys zeigen jetzt den Ping zum Gastgeber: grün ist schnell, rot ist langsam','Open lobbies now show the ping to the host: green is fast, red is slow']],besser:[],fix:[]},
-{v:'0.81.1',d:'27.12.2026',neu:[],
+{v:'0.81.1',d:'27.12.2026',z:'22:30',neu:[],
 besser:[['Beim Start entscheidest du selbst: Profil anlegen, anmelden oder ohne Profil spielen. Das geht auch im Browser','At the start you decide: create a profile, sign in or play without one. This also works in the browser']],fix:[]},
-{v:'0.81.0',d:'27.12.2026',neu:[
+{v:'0.81.0',d:'27.12.2026',z:'22:22',neu:[
  ['Im Browser auf dem Handy erklärt eine Startseite jetzt beide Wege: als App auf dem Home-Bildschirm oder direkt im Browser. Mit deinem Profil hast du überall denselben Fortschritt','In the phone browser a start page now explains both ways: as an app on the Home Screen or right in the browser. With your profile you have the same progress everywhere']],
 besser:[['Das Spiel fragt beim Start nach deinem Profil und sagt, wofür es gut ist. Ohne Internet spielst du trotzdem weiter','The game asks for your profile at the start and says what it is for. Without internet you can still play']],fix:[]},
-{v:'0.80.0',d:'27.12.2026',neu:[
+{v:'0.80.0',d:'27.12.2026',z:'22:09',neu:[
  ['Online-Profil mit Name und Passwort: Dein Fortschritt wird online gesichert. Spiel gelöscht oder neues Gerät? Einfach anmelden, und alles ist wieder da','Online profile with name and password: your progress is stored online. Deleted the game or got a new device? Just sign in and everything is back'],
  ['Jeden Namen gibt es nur noch einmal, und er darf bis zu 25 Zeichen lang sein. Änderst du ihn, gilt das überall','Every name now exists only once and can be up to 25 characters long. If you change it, it changes everywhere']],
 besser:[],fix:[]},
-{v:'0.79.0',d:'27.12.2026',neu:[
+{v:'0.79.0',d:'27.12.2026',z:'21:58',neu:[
  ['Du triffst genau den Punkt unter dem Fadenkreuz. Zielst du auf den Boden, schlägt die Kugel dort ein','You hit exactly the spot under the crosshair. Aim at the floor and the bullet lands there'],
  ['Maus und Tastatur: W läuft zum Mauszeiger, S zurück, A und D zur Seite. In den Einstellungen unter Steuerung umstellbar','Mouse and keyboard: W runs towards the pointer, S back, A and D sideways. Can be changed in the settings under Controls']],
 besser:[['Die isometrische Kamera und die Grafik „Gut“ sind jetzt Standard. Schafft ein Gerät das nicht, schaltet das Spiel selbst herunter','The isometric camera and “High” graphics are now the default. If a device cannot keep up, the game lowers the setting itself'],
  ['Sparsam: Schatten, Leuchten und abgetrennte Körperteile sind dort aus und lassen sich einzeln einschalten','Low: shadows, glow and severed body parts are off there and can be turned on one by one']],
 fix:[['Türen von Räumen, die du noch nicht siehst, schweben nicht mehr im Dunkeln','Doors of rooms you cannot see yet no longer float in the dark'],
  ['Übungsrunde: Der Hinweis am Knopf flackert nicht mehr','Training: the hint at the button no longer flickers']]},
-{v:'0.78.0',d:'27.12.2026',neu:[
+{v:'0.78.0',d:'27.12.2026',z:'21:45',neu:[
  ['Offline spielen: Das Spiel speichert sich auf dem Gerät und startet danach auch ohne Internet, allein oder mit Bots. Vom Home-Bildschirm aus lädt es sich von selbst, im Browser über Einstellungen, Allgemein','Play offline: the game stores itself on your device and then starts without internet, solo or with bots. From the home screen it downloads by itself, in the browser use Settings, General']],
 besser:[],fix:[]},
-{v:'0.77.1',d:'27.12.2026',neu:[],
+{v:'0.77.1',d:'27.12.2026',z:'20:57',neu:[],
 besser:[['Die FPS-Anzeige ist jetzt überall an und sitzt ganz oben rechts. Sie und die Leistungsmessung stehen in den Einstellungen ganz oben','The FPS display is now on everywhere and sits in the top right corner. It and the performance test are at the very top of the settings']],fix:[]},
-{v:'0.77.0',d:'27.12.2026',neu:[
+{v:'0.77.0',d:'27.12.2026',z:'20:53',neu:[
  ['Isometrische Kamera: schräg von der Ecke auf den Raum. Umstellen in den Einstellungen unter Kamera','Isometric camera: look into the room from its corner. Switch it in the settings under Camera'],
  ['Auflösung per Regler von 0 bis 200 Prozent, für jede Qualitätsstufe einzeln gespeichert','Resolution slider from 0 to 200 percent, saved separately for each quality level'],
  ['Farbiger Kreis unter jedem Spieler und Bot','A coloured circle under every player and bot'],
@@ -341,20 +364,20 @@ besser:[['Die FPS-Anzeige ist jetzt überall an und sitzt ganz oben rechts. Sie 
 besser:[['Deutlich schneller am Handy: rund halb so viele Flächen, und was nicht im Bild ist, wird nicht mehr gezeichnet. Ziel sind 60 Bilder pro Sekunde auf Gut und 30 auf Maximal, notfalls senkt das Spiel kurz die Auflösung','Much faster on phones: about half the polygons, and what is off screen is no longer drawn. The goal is 60 frames per second on Good and 30 on Maximum; if needed the game briefly lowers the resolution'],
  ['Stehst du an einer Seitenwand, schaut die Kamera schräg auf sie. So siehst du Waffen und Automaten von vorn','Standing at a side wall, the camera looks at it from an angle, so you see guns and machines from the front']],
 fix:[['Wände sind oben geschlossen, du schaust nicht mehr zwischen sie hinein','Walls are closed on top, you no longer see inside them']]},
-{v:'0.76.1',d:'27.12.2026',neu:[],
+{v:'0.76.1',d:'27.12.2026',z:'20:33',neu:[],
 besser:[['Zielzeichen haben das passende Symbol: Waffe, Tür, Perk, Verstärker, Bretter. Der Blitz steht nur noch für Strom','Goal markers have matching icons: gun, door, perk, upgrade, boards. The bolt now only means power'],
  ['Automaten vibrieren die ganze Zeit leicht, so siehst du sie sofort','Machines vibrate slightly all the time, so you spot them right away'],
  ['Übungsrunde: Der richtige Knopf bekommt einen großen leuchtenden Rahmen mit Pfeil','Training: the right button gets a big glowing frame with an arrow']],
 fix:[['Zielhilfe: Ist kein Gegner mehr da, bleibt das Fadenkreuz an seiner Stelle und springt nicht zurück','Aim assist: when no enemy is left, the crosshair stays where it is instead of snapping back'],
  ['Der rote Ring unter der eigenen Figur ist weg. Rote Kreise heißen jetzt immer Gefahr','The red ring under your own character is gone. Red circles now always mean danger']]},
-{v:'0.76.0',d:'27.12.2026',neu:[
+{v:'0.76.0',d:'27.12.2026',z:'20:06',neu:[
  ['Übungsrunde neu: zehn Schritte, vor jedem hält das Spiel an und erklärt, was du tust und warum. Der passende Knopf leuchtet. Neu dabei sind Ausweichen, Granaten und Fenster zunageln','New training: ten steps, and before each one the game stops and explains what you do and why. The matching button glows. Now includes dashing, grenades and boarding up windows'],
  ['Vor jedem Kauf steht jetzt, was es ist: Waffe, Munition, Perk, Schutz, Falle, Automat. Bei Waffen auch die Art, zum Beispiel Schrotflinte','Every purchase now says what it is: gun, ammo, perk, armor, trap, machine. Guns also show their type, for example shotgun']],
 besser:[['Zielzeichen führen dich Tür für Tür: Liegt das Ziel in einem anderen Raum, zeigen sie erst auf die nächste Tür und nennen den Raum dahinter','Goal markers guide you door by door: if the goal is in another room they first point to the next door and name the room behind it'],
  ['PC: Die Figur dreht sich sofort mit der Maus, und das Fadenkreuz sitzt immer genau auf dem Mauszeiger','PC: your character turns instantly with the mouse, and the crosshair always sits exactly on the pointer'],
  ['Kein Schuss geht mehr als zehn Grad an der Ziellinie vorbei. Auch Laserblick und Schallplatten folgen jetzt deiner Ziellinie','No shot strays more than ten degrees from your aim line. Laser Eyes and Vinyl now follow your aim too']],
 fix:[['Preisschilder blinkten, wenn du dicht daneben standest','Price tags kept blinking when you stood close to them']]},
-{v:'0.75.0',d:'27.12.2026',neu:[
+{v:'0.75.0',d:'27.12.2026',z:'19:37',neu:[
  ['Löcher in der Wand sind Durchgänge: Sind beide Räume offen, kannst du hindurchgehen, und Zombies kommen dort nicht mehr herein','Holes in walls are passages: once both rooms are open you can walk through, and zombies no longer spawn there'],
  ['Mit „Splitter und Upgrades“ steigen jetzt auch die Bots auf und bekommen eigene Fähigkeiten','With “Shards and upgrades”, bots now level up too and get their own abilities'],
  ['Am Handy geht es auch ohne Home-Bildschirm: „Ohne Profil im Browser spielen“','On phones you can now play without the Home Screen: “Play in the browser without a profile”']],
@@ -363,12 +386,12 @@ besser:[['Zombies ist deutlich schwerer: mehr und zähere Zombies, sie rennen fr
  ['Bots stehen nicht mehr an den Fenstern und schießen erst, wenn Zombies hereinklettern','Bots no longer camp at windows and only shoot once zombies climb in'],
  ['„Sparsam“ läuft auf schwachen Laptops viel leichter und passt die Schärfe von selbst an','“Low” is much lighter on weak laptops and adjusts sharpness by itself']],
 fix:[['Mit jeder Runde wurde es langsamer, weil jeder Blutfleck das ganze Licht neu berechnet hat','The game got slower every round because each blood stain recalculated all lights']]},
-{v:'0.74.1',d:'27.12.2026',neu:[],
+{v:'0.74.1',d:'27.12.2026',z:'18:59',neu:[],
 besser:[['Upgrade-Auswahl online: Du bist unverwundbar, solange sie offen ist. Wählst du 8 Sekunden lang nichts, entscheidet der Zufall','Picking an upgrade online: you are invincible while it is open. After 8 seconds without a pick, chance decides']],
 fix:[['Online war die Runde für Mitspieler manchmal vorbei, während sie beim Gastgeber weiterlief. Jetzt endet sie für alle gleichzeitig','Online, a run could be over for teammates while it kept going for the host. Now it ends for everyone at once'],
  ['Bots standen beim Mitspieler als farbige Spieler in der Lobby und blieben dort, auch wenn der Gastgeber sie entfernt hatte','In a teammate\'s lobby, bots showed up as coloured players and stayed there even after the host removed them'],
  ['Leistung messen: Die FPS-Anzeige lag über der Tabelle','Performance test: the FPS display covered the table']]},
-{v:'0.74.0',d:'27.12.2026',neu:[
+{v:'0.74.0',d:'27.12.2026',z:'18:37',neu:[
  ['Jede Zombie-Karte hat jetzt ein großes Geheimnis: Nach dem Strom flackert irgendwo blaues Licht. Fünf Schritte führen zu einem eigenen Endboss','Every zombie map now has a big secret: once the power is on, blue light flickers somewhere. Five steps lead to its own final boss'],
  ['Belohnung für alle im Team: alle Perks, jede Waffe eine Stufe höher, 5.000 Punkte und bis zu 150 Marken','Reward for the whole team: all perks, every gun one level up, 5,000 points and up to 150 tokens'],
  ['Zwei neue Lackierungen, die es nur für Geheimnisse gibt, dazu acht neue Erfolge','Two new skins you can only get from secrets, plus eight new achievements']],
@@ -378,19 +401,19 @@ besser:[],fix:[['Warnkreise am Boden sind jetzt zu sehen: Du erkennst, wo ein Bo
  ['Die Tour geht jetzt auch online: gemeinsam durch alle vier Clubs, ohne Pause dazwischen','The Tour now works online: play through all four clubs together without a break'],
  ['Übungsrunde unter „Spielen“: Laufen,Schießen, Türen, Strom, Perks und Overdrive Schritt für Schritt','Training under “Play”: moving, shooting, doors, power, perks and Overdrive step by step']],
 besser:[],fix:[]},
-{v:'0.72.0',d:'27.12.2026',neu:[
+{v:'0.72.0',d:'27.12.2026',z:'18:13',neu:[
  ['215 Erfolge mit 865 Stufen: für jede Waffe, jeden Boss, jede Karte, jede Mission, jedes Power-up und jede Fähigkeit','215 achievements with 865 tiers: for every gun, boss, map, mission, power-up and ability'],
  ['Schaffst du einen Erfolg oder eine Stufe, erscheint sofort ein kleines Fenster oben rechts','When you complete an achievement or tier, a small window pops up at the top right right away']],
 besser:[['Lobby: Die Karten stehen direkt unter dem Modus','Lobby: maps are right below the mode']],
 fix:[['„Öffentliche Lobby“ war unten abgeschnitten','“Public Lobby” title was cut off at the bottom']]},
-{v:'0.71.1',d:'27.12.2026',neu:[],besser:[['Weit zielen geht jetzt in allen Modi, nicht nur im Duell: nach oben, unten und im Hochformat auch weiter zur Seite','Long aiming now works in every mode, not just duels: up, down and, in portrait, further to the sides']],fix:[]},
-{v:'0.71.0',d:'27.12.2026',neu:[
+{v:'0.71.1',d:'27.12.2026',z:'17:59',neu:[],besser:[['Weit zielen geht jetzt in allen Modi, nicht nur im Duell: nach oben, unten und im Hochformat auch weiter zur Seite','Long aiming now works in every mode, not just duels: up, down and, in portrait, further to the sides']],fix:[]},
+{v:'0.71.0',d:'27.12.2026',z:'16:31',neu:[
  ['Schalter „Splitter und Upgrades“ für Zombies: Zombies lassen Splitter fallen, du steigst auf und wählst Fähigkeiten wie in Endlos','“Shards and upgrades” switch for Zombies: zombies drop shards, you level up and pick abilities like in Endless'],
  ['Bots lösen in Endlos ihre Überladung aus, wenn es eng wird','Bots trigger their Overload in Endless when things get tight']],
 besser:[['Geschosse fliegen sichtbar mit Leuchtspur, das Mündungsfeuer ist größer und heller','Bullets now fly visibly with a tracer, muzzle flashes are bigger and brighter'],
  ['Spielst du nur mit Bots, hält die Upgrade-Auswahl das Spiel an. Mit anderen Spielern läuft es weiter, aber du bist geschützt und hast 15 Sekunden','With bots only, picking an upgrade pauses the game. With other players it keeps running, but you are protected and have 15 seconds'],
  ['Überladungen deiner Mitspieler siehst du jetzt auch','You now also see your teammates\' Overloads']],fix:[]},
-{v:'0.70.0',d:'27.12.2026',neu:[
+{v:'0.70.0',d:'27.12.2026',z:'16:21',neu:[
  ['51 Erfolge mit 259 Stufen, von 100 bis 25.000 Zombies oder 100 Runden nur mit Pistole. Jede Stufe gibt Marken und Erfahrung, was du schon geschafft hast, zählt mit','51 achievements with 259 tiers, from 100 to 25,000 zombies or 100 rounds with pistols only. Every tier pays tokens and XP, and past progress counts'],
  ['12 neue Waffen, und jede Karte hat ihre eigene Auswahl an den Wänden','12 new guns, and every map has its own selection on the walls'],
  ['Nach der Runde siehst du jeden Level-Aufstieg und was du wodurch freigeschaltet hast','After a run you see every level-up and what you unlocked and how'],
@@ -406,21 +429,21 @@ besser:[['Waffen und Preise neu abgestimmt: Gute Waffen kosten mehr und hängen 
  ['Jeden Perk- und Plattenautomaten gibt es nur noch einmal pro Karte','Every perk and armor machine exists only once per map']],
 fix:[['Bots blieben nach deinem Ja manchmal vor der Tür stehen, statt sie zu öffnen','Bots sometimes stood in front of a door after your yes instead of opening it'],
  ['FPS-Anzeige lag im Look über den Marken','FPS display covered your tokens in Look']]},
-{v:'0.69.0',d:'27.12.2026',neu:[
+{v:'0.69.0',d:'27.12.2026',z:'15:29',neu:[
  ['Freundesanfragen: Der andere muss erst zustimmen. Du kannst Anfragen annehmen, ablehnen oder zurückziehen und Freunde wieder entfernen','Friend requests: the other player has to accept first. You can accept, decline or withdraw requests and remove friends again']],
 besser:[['Einladen können dich nur noch bestätigte Freunde. Deine bisherige Liste wird einmal als Anfragen verschickt','Only confirmed friends can invite you. Your previous list is sent out once as requests']],fix:[]},
-{v:'0.68.0',d:'27.12.2026',neu:[
+{v:'0.68.0',d:'27.12.2026',z:'15:27',neu:[
  ['Lobby im Querformat: Spieler, Modus und Karte stehen nebeneinander in einem Block, alles auf einen Blick','Lobby in landscape: players, mode and map sit side by side in one block, all at a glance'],
  ['„Ton testen“ in den Einstellungen sagt dir, warum du nichts hörst','“Test sound” in the settings tells you why you hear nothing']],
 besser:[['Der Lobby-Code steht oben neben dem Titel, Freunde und Link direkt unter Privat und Öffentlich','The lobby code sits next to the title, friends and link right below private and public']],
 fix:[['Bleibt der Ton stehen, startet das Spiel ihn selbst neu','If sound gets stuck, the game restarts it by itself']]},
-{v:'0.67.1',d:'27.12.2026',neu:[],
+{v:'0.67.1',d:'27.12.2026',z:'09:39',neu:[],
 besser:[['Panzerung siehst du jetzt auch als blaue Leiste über den Köpfen','Armor now also shows as a blue bar above heads'],
  ['Zombies weit weg vom Bild rechnen seltener','Zombies far off screen are calculated less often'],
  ['Leistung messen zeigt jetzt auch Wegfeld, Sichtabfragen, Zombies, Bots, Figuren und am PC die echte Zeit der Grafikkarte','Performance test now also shows path field, sight queries, zombies, bots, characters and, on PC, the real GPU time']],
 fix:[['„Gut“ und „Maximal“ kopierten in jedem Bild unnötig viele Daten, vor allem am PC','High and Ultra copied a lot of unneeded data every frame, mostly on PC'],
  ['Bots warfen viel zu viele Granaten','Bots threw far too many grenades']]},
-{v:'0.67.0',d:'27.12.2026',neu:[
+{v:'0.67.0',d:'27.12.2026',z:'09:13',neu:[
  ['Fünf Zombie-Bosse statt Roboter: Brecher, Springer, Brüterin, Speier und Giftbauch. Jeder kämpft anders und hat eine glühende Schwachstelle. Ab Runde 6, dann alle fünf Runden','Five zombie bosses instead of robots: Crusher, Leaper, Broodmother, Spitter and Toxic Belly. Each fights differently and has a glowing weak spot. From round 6, then every five rounds'],
  ['Zwei neue Zombies: der Panzerzombie mit Schild (nur von hinten verwundbar) und der Kreischer, der andere schneller macht. Zombies sind jetzt verschieden groß und stark','Two new zombies: the shield zombie (hit it from behind) and the screamer that speeds up others. Zombies now differ in size and strength'],
  ['Mission „Barrikade“: Schiebt die Bassbox vors Fenster, dort kommt vier Runden keiner mehr rein. „Munition holen“ füllt am Ziel alle Waffen vom Team','Mission “Barricade”: push the bass cabinet to a window and nobody gets in there for four rounds. “Fetch the Ammo” refills every gun on the team'],
@@ -432,11 +455,11 @@ besser:[['Der Stromschalter ist vom Start an als erstes Ziel markiert. Bots lass
  ['Die Musik ist auf den Karten nicht mehr gedämpft','Music is no longer muffled on the maps'],
  ['Zombies sind blutiger und haben auf jeder Grafikstufe ihre helle Kante','Zombies are bloodier and keep their bright edge on every graphics level']],
 fix:[['Der Umriss am Boden liegender Spieler war zerrissen','The outline of downed players was torn'],['Bei „Zu zweit anpacken“ und „Bring die Kiste“ war das Ziel oft nur ein paar Meter entfernt','In the carry and push missions the goal was often only a few metres away']]},
-{v:'0.66.1',d:'27.12.2026',neu:[],
+{v:'0.66.1',d:'27.12.2026',z:'08:52',neu:[],
 besser:[['PC: E kauft, öffnet und bedient alles (F geht auch). Der Hinweis steht unten in der Mitte, und jeder Knopf zeigt seine Taste','PC: E buys, opens and uses everything (F works too). The prompt sits at the bottom centre and every button shows its key'],
  ['Schusslinien sind kräftiger','Bullet trails are stronger']],
 fix:[['Nach dem Aufheben von Teilen, mit dem Flammenwerfer oder durch einen kletternden Zombie blieb ein Treffer mit rotem X stehen, und Schüsse waren nicht mehr zu sehen','After picking up parts, using the flamethrower or through a climbing zombie, a hit with a red X got stuck and shots were no longer visible']]},
-{v:'0.66.0',d:'27.12.2026',neu:[
+{v:'0.66.0',d:'27.12.2026',z:'08:07',neu:[
  ['Neun Powerups: Instakill, Nuke, Volle Munition, Doppelte Punkte, Voll geladen und neu Double Tap, Zimmermann, Ausverkauf und Endlos-Magazin. Sie gelten für das ganze Team','Nine power-ups: Insta-Kill, Nuke, Max Ammo, Double Points, Full Charge and new Double Tap, Carpenter, Fire Sale and Bottomless Mag. They count for the whole team'],
  ['Laufende Powerups stehen unten in der Mitte, mit eigenem Zeichen und einem Ring für die Restzeit','Active power-ups sit at the bottom centre with their own icon and a ring for the time left'],
  ['Automaten leuchten, sobald der Strom an ist, und ruckeln ab und zu. Ihr Zeichen sitzt jetzt auf dem Automaten statt als Symbol davor','Machines light up once the power is on and rattle now and then. Their sign is on the machine itself instead of a floating icon']],
@@ -444,19 +467,19 @@ besser:[['Anzeige, Knöpfe und Texte sind kleiner, die Mission steht links am Ra
  ['Zombies haben eine dünne helle Kante, Spezialzombies eine grüne oder orange','Zombies have a thin bright edge, special zombies a green or orange one'],
  ['Druckplatten liegen als Paar links und rechts von Türen, mit Kabel zum Rahmen. Sie leuchten nur, wenn eine Mission sie braucht','Pressure plates lie in pairs left and right of doors, wired to the frame. They only light up when a mission needs them']],
 fix:[['Pause: Sind nur Bots in der Lobby, bleibt das Spiel stehen, bis ein echter Spieler dazukommt','Pause: with only bots in the lobby the game stops until a real player joins'],['„Du verblutest“ lag unter den Knöpfen','The bleed-out display was hidden behind the buttons']]},
-{v:'0.65.0',d:'27.12.2026',neu:[
+{v:'0.65.0',d:'27.12.2026',z:'05:58',neu:[
  ['Missionen mit mehreren Schritten: neue Sicherungen suchen, hintragen und einbauen, Batterien sammeln und einsetzen, Funkspruch per Hebel starten und verteidigen','Missions with several steps: find, carry and fit new fuses, collect and insert batteries, start a radio call and defend it'],
  ['Neue Mission: Kanister suchen, Generator betanken, anwerfen und die Stellung halten','New mission: find fuel cans, fill the generator, start it and hold your ground'],
  ['Stromtüren auf jeder Zombie-Karte. Ganze Bereiche öffnen sich erst, wenn der Strom an ist. Auch Getränkeautomat und Radio brauchen jetzt Strom','Power doors on every zombie map. Whole areas only open once the power is on. Drink machine and radio need power too'],
  ['Mit Strom erwachen die Karten: Lampen flackern, manche bleiben kaputt, lose Kabel sprühen Funken','With power the maps come alive: lamps flicker, some stay broken, loose cables spark']],
 besser:[['Zombie-Karten sind düsterer: Risse, bröckelnder Putz, Schutt, Müll, umgestürzte Balken und ferne Geräusche','Zombie maps are grimmer: cracks, crumbling plaster, rubble, trash, fallen beams and distant noises'],
  ['Die Figur dreht sich beim Zielen, statt sofort nach hinten zu springen. Schwere Waffen drehen langsamer','Your character turns while aiming instead of snapping around. Heavy guns turn slower']],fix:[['Bots blieben oft an Wänden hängen. Jetzt laufen sie zügig zum Ziel','Bots often got stuck on walls. Now they walk straight to their goal']]},
-{v:'0.64.0',d:'27.12.2026',neu:[
+{v:'0.64.0',d:'27.12.2026',z:'05:31',neu:[
  ['Feste Hebel, Sicherungskästen und Druckplatten in allen Zombie-Karten, immer an derselben Stelle','Fixed levers, fuse boxes and pressure plates on every zombie map, always in the same place'],
  ['Hebel legst du per Knopf um, Sicherungen reparierst du mit mehreren Drückern. Druckplatten sinken unter dir ein','Flip levers with the button, repair fuses with several presses. Pressure plates sink beneath you'],
  ['„Zwei Schalter“: Nach dem ersten Hebel bleiben fünf Sekunden für den zweiten','"Two Switches": after the first lever you have five seconds for the second']],
 besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erledigt','Lamps on levers and boxes: yellow means use it, green means done']],fix:[['Missionen ohne sichtbare Schalter oder Platten gibt es nicht mehr','No more missions with invisible switches or plates']]},
-{v:'0.63.0',d:'27.12.2026',neu:[
+{v:'0.63.0',d:'27.12.2026',z:'04:37',neu:[
  ['Kaufstellen in der Nähe zeigen Namen und Preis. Gelb heißt: Dein Geld reicht. Unter dem, was du bezahlen kannst, pulsiert ein Ring','Shops nearby show name and price. Yellow means you can afford it, and a ring pulses beneath it'],
  ['Missionsbereiche leuchten am Boden, mit Rand rundherum. Grün heißt: Du stehst drin','Mission areas glow on the floor with a visible edge. Green means you are inside'],
  ['Wird die App mitten in der Runde geschlossen, zählen EXP, Kills und Bestwerte trotzdem','If the app is closed mid-round, your EXP, kills and bests still count']],
@@ -465,12 +488,12 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  ['Die Missionskarte sagt dir immer, was gerade zu tun ist und wie weit es ist','The mission card always tells you what to do now and how far it is'],
  ['Der Kaufknopf zeigt, wie viel dir noch fehlt','The buy button shows how much you still need']],
  fix:[['Spielernamen flackern und springen nicht mehr','Player names no longer flicker or jump'],['Der Kaufknopf war rund und schnitt Text ab, die FPS lagen darüber','The buy button was round and cut off text, with FPS on top of it']]},
-{v:'0.62.6',d:'27.12.2026',neu:[],besser:[['Menü nutzt mehr vom Bildschirm: Titel weiter oben, Leiste weiter unten','The menu uses more of the screen: title higher up, bar further down'],['FPS stehen im Menü neben den Knöpfen statt darüber','In the menu, FPS sits next to the buttons instead of above']],fix:[['iPhone: Unten blieb ein leerer Streifen','iPhone: an empty strip stayed at the bottom']]},
-{v:'0.62.5',d:'27.12.2026',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit farbigen Symbolen und Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
-{v:'0.62.3',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
-{v:'0.62.2',d:'27.12.2026',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
-{v:'0.62.1',d:'27.12.2026',neu:[],besser:[['Hinweis zum Home-Bildschirm auf dem iPhone überarbeitet','Reworked the Home Screen guide on iPhone']],fix:[]},
-{v:'0.62.0',d:'27.12.2026',neu:[
+{v:'0.62.6',d:'27.12.2026',z:'04:17',neu:[],besser:[['Menü nutzt mehr vom Bildschirm: Titel weiter oben, Leiste weiter unten','The menu uses more of the screen: title higher up, bar further down'],['FPS stehen im Menü neben den Knöpfen statt darüber','In the menu, FPS sits next to the buttons instead of above']],fix:[['iPhone: Unten blieb ein leerer Streifen','iPhone: an empty strip stayed at the bottom']]},
+{v:'0.62.5',d:'27.12.2026',z:'04:14',neu:[],besser:[['Anleitung für den Home-Bildschirm aufgeräumt, mit farbigen Symbolen und Version','Cleaner Home Screen guide, now showing the version']],fix:[]},
+{v:'0.62.3',d:'27.12.2026',z:'04:08',neu:[],besser:[],fix:[['iPhone: Der Knopf „Teilen öffnen“ ist weg, weil dort „Zum Home-Bildschirm“ fehlte. Die Anleitung zeigt jetzt den Weg über Safari','iPhone: removed the “Open Share” button because it had no “Add to Home Screen”. The guide now shows the way through Safari']]},
+{v:'0.62.2',d:'27.12.2026',z:'04:07',neu:[],besser:[['Android: eigene Anleitung für Chrome, Samsung Internet und Firefox','Android: separate steps for Chrome, Samsung Internet and Firefox']],fix:[]},
+{v:'0.62.1',d:'27.12.2026',z:'04:05',neu:[],besser:[['Hinweis zum Home-Bildschirm auf dem iPhone überarbeitet','Reworked the Home Screen guide on iPhone']],fix:[]},
+{v:'0.62.0',d:'27.12.2026',z:'04:00',neu:[
  ['21 statt 12 Musiktitel, mindestens fünf je Club. Vier davon sind neu fürs Spiel gebaut: Kellerkind, Nachtstreife, Morgengrau und Jungle Keller. Die drei fast gleichen Techno-Titel sind auf einen geschrumpft','21 instead of 12 music tracks, at least five per club. Four were made for this game: Kellerkind, Nachtstreife, Morgengrau and Jungle Keller. The three near-identical techno tracks are down to one'],
  ['Am Handy startet das Spiel als App vom Home-Bildschirm. Eine Anleitung führt dich hin, so hat jeder genau ein Profil','On phones the game runs as an app from the Home Screen. A short guide gets you there, so everyone has exactly one profile']],
  besser:[['Musik ab dem ersten Tippen auf dem Startbildschirm','Music from the first tap on the start screen'],
@@ -484,7 +507,7 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  ['In der Lobby war die Kartenauswahl zusammengedrückt','The map picker in the lobby was squashed'],
  ['Im Duell standen am Anfang alle in der Mitte. Jetzt stehen alle gleich an ihrem Platz, weit auseinander','Everyone started in the middle in duels. Now all start in their own spot, far apart'],
  ['Mitspieler landeten online auf der falschen Karte, wenn der Gastgeber Open Air oder Hafen gewählt hatte','Online players got the wrong map when the host picked Open Air or Harbour']]},
-{v:'0.61.0',d:'27.12.2026',neu:[
+{v:'0.61.0',d:'27.12.2026',z:'03:28',neu:[
  ['Neue Kartenformen: Räume mit Schrägen, Rundungen, Nischen und Trennwänden statt nur Vierecken. Der Club bleibt, wie er war','New map shapes: rooms with slants, curves, alcoves and dividers instead of plain rectangles. The club stays as it was'],
  ['Viel mehr draußen: Landeplatz, Besucherwiese, Übungswald, Stadtpark, Baustelle, Tankstelle, Spielplatz, Sportplatz und Vorplatz','Much more outdoors: helipad, visitor lawn, training woods, city park, building site, gas station, playground, sports field and forecourt'],
  ['Zwei neue Karten für Endlos, Tour und Duell: Open Air und Hafen','Two new maps for endless, tour and duel: Open Air and Harbour'],
@@ -498,7 +521,7 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  ['Autos, Bänke und Deckung stehen auch mal schräg','Cars, benches and cover can stand at an angle'],
  ['Versionen zählen ab jetzt feiner: 0.61, 0.62 und so weiter','Finer version numbers from now on: 0.61, 0.62 and so on']],
  fix:[]},
-{v:'0.6.0',d:'27.12.2026',neu:[
+{v:'0.6.0',d:'27.12.2026',z:'03:07',neu:[
  ['Neue Lobby: erst privat oder öffentlich, dann Plätze, Modus und Karte in einer Ansicht. Jede Karte hat jetzt ein Bild','New lobby: choose private or public first, then size, mode and map in one place. Every map now has a picture'],
  ['Du legst fest, ob 2, 3 oder 4 Spieler mitmachen, und tippst Bots einfach rein oder raus','Choose 2, 3 or 4 players and tap bots in or out'],
  ['Tritt jemand einer vollen Lobby bei, macht ein Bot Platz, auch mitten in der Runde. In Zombies übernimmst du sein Geld, seine Waffen und Perks','When someone joins a full lobby a bot makes room, even mid-round. In zombies you take over its money, guns and perks'],
@@ -514,8 +537,8 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  ['Die drei Techno-Titel klingen deutlich verschiedener','The three techno tracks sound clearly different'],
  ['Hände, Augen und Mund der Figuren neu gemacht, mit weniger Polygonen','Reworked hands, eyes and mouths, with fewer polygons']],
  fix:[['Hände waren verdreht','Hands were twisted'],['Titelwechsel: Auf dem iPhone konnte der alte Titel weiterlaufen','Changing tracks: the old track could keep playing on iPhone'],['Musik startet beim ersten Tippen, das Publikum im Menü tanzt immer','Music starts with the first tap, the crowd in the menu always dances'],['Die Kippe steckt im Mund statt im Hals','The cigarette is in the mouth, not the neck'],['Winterstiefel gehen über die Hose','Winter boots go over the trousers'],['Dunkler Streifen am unteren Rand','Dark strip at the bottom edge'],['Nach dem Verlassen konnte man keiner neuen Lobby beitreten','After leaving you could not join another lobby']]},
-{v:'0.5.1',d:'27.12.2026',neu:[],besser:[],fix:[['iPhone: Auf Kleidung, Gesicht und Augen lag das Bild eines anderen Teils','iPhone: clothing, face and eyes showed the image of a different item']]},
-{v:'0.5.0',d:'27.12.2026',neu:[
+{v:'0.5.1',d:'27.12.2026',z:'02:39',neu:[],besser:[],fix:[['iPhone: Auf Kleidung, Gesicht und Augen lag das Bild eines anderen Teils','iPhone: clothing, face and eyes showed the image of a different item']]},
+{v:'0.5.0',d:'27.12.2026',z:'02:27',neu:[
  ['Spielerlevel bis 1000: Jede Runde in jedem Modus bringt Erfahrung, jedes Level Marken','Player level up to 1000: every run in every mode earns XP, every level gives tokens'],
  ['Prestige ab Level 50, wann du willst: neues Abzeichen, Marken, exklusive Kleidung und Lackierungen und ein Vorteilspunkt','Prestige from level 50, whenever you like: new badge, tokens, exclusive clothing and skins, and a perk point'],
  ['Level und Prestige stehen beim Namen über dem Kopf, in der Teamliste und in der Lobby','Level and prestige next to your name above your head, in the team list and in the lobby'],
@@ -526,20 +549,20 @@ besser:[['Lampen an Hebeln und Kästen: Gelb heißt bedienen, Grün heißt erled
  ['9 neue Waffenlackierungen, darunter Eis, Tiger, Kirschblüte, Datenstrom, Holo und Diamant','9 new weapon skins, including ice, tiger, cherry blossom, data stream, holo and diamond']],
  besser:[['Wer vorzeitig aufhört, behält Marken, Kills und Erfahrung aus der Runde','If you leave early you keep the tokens, kills and XP from that run'],['Freunde lassen sich direkt aus der Lobby einladen','Invite friends straight from the lobby']],fix:[]},
 
-{v:'0.4.0',d:'27.12.2026',
+{v:'0.4.0',d:'27.12.2026',z:'01:24',
  neu:[['Duell: Deckung nehmen. Geduckt schützt dich das Stück vor dir, zumSchießen schaust du drüber','Duel: take cover. Ducked, the piece in front protects you, aim to shoot over it'],['Neue Duell-Karte „Der Keller“: enge Gänge, viele Räume, Gegner siehst du nur im Licht deiner Taschenlampe','New duel map “The Basement”: tight corridors, many rooms, you only see enemies in your flashlight beam'],['Fog of War als Option im Duell','Fog of War as a duel option'],['Deckung und Keller werden jede Runde neu ausgewürfelt','Cover and basement are rearranged every round'],['„Spielen“ öffnet die Lobby: Modus, Karte, Bots und Freunde an einem Ort','“Play” opens the lobby: mode, map, bots and friends in one place']],
  besser:[['Treffer im Duell: roter Rand, Pfeil zum Schützen, Blut, Ton und Schadenszahlen','Duel hits: red edge, arrow to the shooter, blood, sound and damage numbers'],['Du siehst, wer dich erwischt hat, womit und mit wie viel Restleben','You see who got you, with what and how much health they have left'],['Bots im Duell gehen in Deckung, tauchen auf und kommen von der Seite','Duel bots take cover, peek and flank']],
  fix:[['Schaden im Duell ist jetzt gleichmäßig: Jede Waffe braucht zwei oder mehr Treffer','Duel damage is now consistent: every gun needs two hits or more']]},
-{v:'0.3.1',d:'27.12.2026',neu:[],besser:[['Läuft flüssiger: Mitspieler kosten deutlich weniger Rechenzeit, die Auflösung passt sich von selbst an','Runs smoother: teammates cost far less, resolution adapts by itself'],['Waffen liegen vor dem Umriss, Tarnungen sind besser zu sehen','Guns are drawn in front of the outline, camos are easier to see'],['Schräge Kamera ist jetzt Standard und steht etwas höher','The angled camera is now the default and sits a little higher']],fix:[['FPS-Anzeige verdeckt nicht mehr die Runde','The FPS display no longer covers the round']]},
-{v:'0.3.0',d:'27.12.2026',
+{v:'0.3.1',d:'27.12.2026',z:'01:08',neu:[],besser:[['Läuft flüssiger: Mitspieler kosten deutlich weniger Rechenzeit, die Auflösung passt sich von selbst an','Runs smoother: teammates cost far less, resolution adapts by itself'],['Waffen liegen vor dem Umriss, Tarnungen sind besser zu sehen','Guns are drawn in front of the outline, camos are easier to see'],['Schräge Kamera ist jetzt Standard und steht etwas höher','The angled camera is now the default and sits a little higher']],fix:[['FPS-Anzeige verdeckt nicht mehr die Runde','The FPS display no longer covers the round']]},
+{v:'0.3.0',d:'27.12.2026',z:'01:03',
  neu:[['Overdrive: Automat, der Waffen bis Stufe 5 verstärkt, jede Stufe mit eigener Tarnung','Overdrive: a machine that upgrades guns to level 5, each level with its own camo'],['Sechs Munitions-Mods: Eis, Feuer, Napalm, Blitz, Hirnfäule, Chemie. Zwei pro Waffe, mit Abklingzeit','Six ammo mods: ice, fire, napalm, lightning, brain rot, toxic. Two per gun, with a cooldown'],['Panzerplatten: drei am Körper, fünf im Gepäck, an drei Stellen je Karte zu kaufen','Armor plates: three worn, five carried, sold in three places on every map'],['Teamanzeige zeigt Waffe, Stufe, Mods und Platten deiner Mitspieler','The team list shows your teammates’ gun, level, mods and plates']],
  besser:[['Waffen neu verteilt: Am Start gibt es nur eine bessere Pistole, die starken Waffen hängen weiter hinten','Guns moved around: only a better pistol near the start, strong guns are further away'],['Bots kaufen Verstärkungen, Mods und Platten','Bots buy upgrades, mods and plates']],fix:[]},
-{v:'0.2.2',d:'27.12.2026',
+{v:'0.2.2',d:'27.12.2026',z:'00:53',
  neu:[['Zerlegen: Explosionen und schwere Waffen reißen Körperteile ab (in den Einstellungen abschaltbar)','Gore: explosions and heavy guns tear off limbs (can be turned off in the settings)'],['Blut läuft zu Lachen zusammen und bleibt liegen','Blood runs together into puddles and stays'],['Schussweite steuern: je weiter du den Zielstick ziehst, desto weiter schießt und wirfst du','Control your range: the further you pull the aim stick, the further you shoot and throw']],
  besser:[['Zielkreuz und Ziellinie sind auf jedem Boden klar zu sehen','Crosshair and aim line are clearly visible on every floor'],['Einblendungen wie „Runde 4“ stehen fest in der Mitte und bleiben fast viermal so lange','Messages like “Round 4” stay centred and last almost four times as long'],['Mehr Blutspritzer','More blood particles']],fix:[]},
-{v:'0.2.1',d:'27.12.2026',
+{v:'0.2.1',d:'27.12.2026',z:'00:44',
  neu:[['Neue Figuren mit echten Stoffen, Haut und Haaren, rund 60 Kleidungsstücke','New characters with real fabric, skin and hair, about 60 pieces of clothing'],['Ego-Ansicht: im Spiel auf das Auge tippen','First-person view: tap the eye during a round'],['Wetter auf Außenkarten: Regen, Nebel, Gewitter, Schnee','Weather outdoors: rain, fog, thunderstorms, snow'],['Aus Wänden, Säulen und Möbeln brechen Stücke heraus, Brocken bleiben liegen','Chunks break out of walls, pillars and furniture, debris stays on the floor'],['Dinge zum Benutzen: Getränkeautomat heilt, Radio lockt Zombies weg, Feuermelder lähmt sie','Things to use: vending machine heals, radio lures zombies away, fire alarm stuns them'],['Zombies mit eigenen Stimmen je Art','Every zombie type has its own voice'],['Neues Hauptmenü, Grafik-Einstellungen und Leistungsmessung','New main menu, graphics settings and performance test']],
  besser:[['Neue Spielanzeige: ein Aufbau für alle Modi, mehr Platz zwischen den Knöpfen, dein Leben und deine Punkte in der Teamanzeige','New in-game display: one layout for all modes, more space between buttons, your health and points in the team list'],['Alle Modi steuern sich gleich: links laufen, rechts zielen','All modes control the same: move left, aim right'],['Wiederbeleben dauert länger, jeder weitere Helfer macht es schneller, mit Ring als Anzeige','Reviving takes longer, every extra helper speeds it up, with a progress ring'],['Klang: höchstens wenige Stimmen gleichzeitig, mit Richtung und Entfernung','Sound: fewer voices at once, with direction and distance'],['Waffen liegen richtig in beiden Händen und haben Metall, Kunststoff und Holz','Guns sit properly in both hands and show metal, polymer and wood'],['Kamera von oben leicht schräg, man sieht weiter nach vorn','Top-down camera is slightly tilted, you see further ahead'],['Schärferes Bild','Sharper picture'],['Bots laufen ruhiger','Bots move more calmly'],['Kaufschilder kleiner, Lebensbalken grün mit rotem Verlust','Smaller shop signs, green health bars with red loss'],['Umrissfarbe vergibt die Lobby','The lobby assigns outline colours']],
  fix:[['Das Zielen springt nicht mehr zwischen Gegnern hin und her','Aiming no longer jumps between enemies'],['Figuren werden nicht mehr unsichtbar, wenn ein Mitspieler dazukommt','Characters no longer turn invisible when another player joins'],['Das Spiel lädt neue Fassungen von selbst','The game loads new versions by itself'],['Zombies laufen nicht mehr gegen Wände','Zombies no longer run into walls'],['Zombies kommen durch Fenster, Wandlöcher und am Rand statt mitten im Raum','Zombies enter through windows, wall holes and edges instead of mid-room'],['Waffe schießt zuverlässig, sobald du auf einen Gegner zielst, und nie von allein','Your gun fires reliably when you aim at an enemy, and never by itself'],['Kaufknopf wird nicht mehr aus Versehen ausgelöst','The buy button no longer triggers by accident']]},
 {v:'0.2.0',d:'26.12.2026',neu:[['5 neue Zombie-Karten und 5 Arenen','5 new zombie maps and 5 arenas'],['19 Waffen, 10 Lackierungen, Look-Menü','19 guns, 10 skins, look menu'],['Bots, die selbst einkaufen und Missionen mitmachen','Bots that shop and join missions'],['19 Missionen, auch für das ganze Team','19 missions, some for the whole team']],besser:[['Farbiger Umriss durch Wände','Coloured outline through walls'],['Waffenklänge aus echten Aufnahmen','Gun sounds from real recordings']],fix:[['Endlos und Tour mit Bots stürzen nicht mehr ab','Endless and tour no longer crash with bots']]},
-{v:'0.1.0',d:'26.12.2026',neu:[['Erste Fassung im Browser: Endlos, Tour, Zombies, Duell','First browser version: endless, tour, zombies, duel'],['Zusammen spielen per Link, offene Runden','Play together by link, public rounds']],besser:[],fix:[]}];
+{v:'0.1.0',d:'26.12.2026',z:'20:46',neu:[['Erste Fassung im Browser: Endlos, Tour, Zombies, Duell','First browser version: endless, tour, zombies, duel'],['Zusammen spielen per Link, offene Runden','Play together by link, public rounds']],besser:[],fix:[]}];

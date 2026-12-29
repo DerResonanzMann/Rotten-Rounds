@@ -1,5 +1,5 @@
 // Spielerkarte, Prestige, Freunde, Bestenliste und Einladungen. spiel.js reicht alles herein, was hier gebraucht wird.
-import*as On from'./online.js?v=e975eedf';import*as Ra from'./rang.js?v=e975eedf';import*as Erf from'./erfolge.js?v=e975eedf';import*as Tag from'./tag.js?v=e975eedf';import*as Kt from'./konto.js?v=e975eedf';import{W,lang}from'./sprache.js?v=e975eedf';import*as Rei from'./reiter.js?v=e975eedf';
+import*as On from'./online.js?v=a75d0bc2';import*as Ra from'./rang.js?v=a75d0bc2';import*as Erf from'./erfolge.js?v=a75d0bc2';import*as Tag from'./tag.js?v=a75d0bc2';import*as Kt from'./konto.js?v=a75d0bc2';import{W,lang}from'./sprache.js?v=a75d0bc2';import*as Rei from'./reiter.js?v=a75d0bc2';
 const $=i=>document.getElementById(i);let nach_='wert',O,P,von='start',modus_='zombie',offen='',wer=null,einl=[],takt=0,frisch={},zuletzt=[],gesehen=new Map(),lst={},meld='',anfr=[],ges=[],fweg_='';const weggelegt=new Set();
 const MO=()=>({zombie:'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:W('Duell','Duel'),pvp:'PVP'});
 const uhr=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h?h+' h '+m+' min':m+' min'},mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
@@ -18,7 +18,7 @@ export function init(o){O=o;P=o.profil;
  setInterval(()=>puls(),2000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)takt=Math.min(takt,1)});karte()}
 // Fortschritt, der Kleidung freischaltet, haengt am hoechsten je erreichten Stand
 function stand(){P.st.lv=Math.max(P.st.lv||0,P.pr>0?Ra.PRAB:0,P.stufe);P.st.pr=P.pr}
-export const praesenz=()=>({lv:P.stufe,pr:P.pr,fc:On.code()});
+export const praesenz=()=>({lv:P.stufe,pr:P.pr,ou:P.ou,fc:On.code()});
 function auf(i,v){von=v;offen=i==='profil_'?'profil':i;meld='';O.zeige(i)}
 const st4=(a,b)=>`<div><b>${b}</b><small>${a}</small></div>`;
 const zahlen=(st,best)=>{const min=(st.sek||0)/60;return`<div class="st4">${st4(W('Runden gespielt','Games played'),O.zahl(st.spiele||0))+st4('Kills',O.zahl(st.toete||0))+st4(W('Punkte pro Minute','Points per minute'),min>.5?O.zahl(Math.round((st.punkte||0)/min)):'0')+st4(W('Kills pro Runde','Kills per game'),st.spiele?(st.toete/st.spiele).toFixed(1).replace('.',lang==='de'?',':'.'):'0')+st4(W('Spielzeit','Play time'),uhr(st.sek||0))+st4(W('Bosse','Bosses'),O.zahl(st.boss||0))+st4(W('Missionen','Missions'),O.zahl(st.mission||0))+st4(W('Duelle gewonnen','Duels won'),(st.duells||0)+' / '+(st.duell||0))}</div><h3>${W('Bestwerte','Best results')}</h3><div class="bw">${Object.entries(MO()).map(([m,n])=>`<p><span>${n}</span><b>${best?.[m]?wertT(m,best[m][0]):'–'}</b></p>`).join('')}</div>`};
