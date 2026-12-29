@@ -1,10 +1,10 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=95f0958a';
-import*as K from'./karte.js?v=95f0958a';
-import*as Wa from'./waffen.js?v=95f0958a';
-import*as Mo from'./mods.js?v=95f0958a';import*as Ki from'./kits.js';
-import{platzFuer,wegOD,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=95f0958a';
+import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=77c5fb60';
+import*as K from'./karte.js?v=77c5fb60';
+import*as Wa from'./waffen.js?v=77c5fb60';
+import*as Mo from'./mods.js?v=77c5fb60';import*as Ki from'./kits.js';
+import{platzFuer,wegOD,druecke,DRUCK,verb,traegt}from'./auftrag.js?v=77c5fb60';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.ak?3:0)+(w.mods?.length||0);
@@ -102,15 +102,16 @@ function inNot(s,m,dt,alle){const wenig=m.hp<=Math.max(1,Math.round(m.max*.2)),f
 function zuflucht(s,m){const ZO=s.art==='zombie',l=s.g.filter(e=>!(e.hirn>0)&&e.hp>0),wert_=(x,z)=>{const L=hyp(x-m.x,z-m.z)||1,ux=(x-m.x)/L,uz=(z-m.z)/L;let w=99;for(const e of l){w=Math.min(w,hyp(e.x-x,e.z-z));const dx=e.x-m.x,dz=e.z-m.z,t=dx*ux+dz*uz;if(t>0&&t<Math.min(L,7)&&Math.abs(dx*uz-dz*ux)<1.7)w-=4/(1+t*.3)}return Math.min(w,16)-L*.12};
  const Z=m.ziel;if(Z?.art==='flucht'&&(Z.t-=.5)>0&&hyp(Z.x-m.x,Z.z-m.z)>1.5&&wert_(Z.x,Z.z)>3)return Z;let b=null,g=-1e9;for(let i=0;i<16;i++){let x,z;if(ZO)[x,z]=K.ort(s,0,60,.4);else{x=clamp(m.x+(s.rnd()-.5)*16,-9,9);z=clamp(m.z+(s.rnd()-.5)*18,-13,13);if(SAEULEN.some(p=>hyp(p[0]-x,p[1]-z)<SR+.7))continue}const w=wert_(x,z);if(w>g){g=w;b={art:'flucht',x,z,t:3}}}return b}
 // Wenn gerade nichts los ist, machen Bots, was Spieler eben machen: im Kreis drehen, hin und her zappeln, aus Spass dashen, Waffen durchschalten, nachladen, zu jemandem hinlaufen
-function spass(s,m,dt,alle,gx,gz){let q=m.sp_;if(!q){if((m.spT=(m.spT??2+s.rnd()*6)-dt)>0)return[gx,gz];m.spT=(3+s.rnd()*11)*(1.5-m.zappel);const u=alle.find(p=>!p.bot&&!p.unten&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<13&&Wa.sicht(s,m,p)&&Wa.gerade(s,m,p)),frei=u&&!(s.spZ>s.zeit)&&(s.art!=='zombie'||s.z.pause>3.5),l=frei?[...(m.l.length>1?['zeig','zeig']:[]),'kreis','kreis','tanz','runde']:['dreh','zappel','dash','waffe','lade','hin'];if(frei)s.spZ=s.zeit+3+s.rnd()*4;q=m.sp_={k:l[Math.floor(s.rnd()*l.length)],t:0,d:.8+s.rnd()*1.3,s:s.rnd()<.5?-1:1,w0:m.blick};
-  if(frei){q.z=u;q.d=9;q.n=0;q.nT=0;if(s.rnd()<.45)E(s,'botSagt',{x:m.x,z:m.z,k:'quatsch'})}
+function spass(s,m,dt,alle,gx,gz){let q=m.sp_;if(!q){if((m.spT=(m.spT??2+s.rnd()*6)-dt)>0)return[gx,gz];m.spT=(3+s.rnd()*11)*(1.5-m.zappel);const u=alle.find(p=>!p.bot&&!p.unten&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<13&&Wa.sicht(s,m,p)&&Wa.gerade(s,m,p)),hock=u&&!s.pv&&s.zeit>(s.hkZ??=s.zeit+18+s.rnd()*20)&&!s.g.some(e=>e.hp>0&&!(e.hirn>0)&&hyp(e.x-u.x,e.z-u.z)<9),frei=u&&!(s.spZ>s.zeit)&&(s.art!=='zombie'||s.z.pause>3.5||hock),l=hock&&frei?['hock']:frei?[...(m.l.length>1?['zeig','zeig']:[]),'kreis','kreis','tanz','runde']:['dreh','zappel','dash','waffe','lade','hin'];if(frei)s.spZ=s.zeit+3+s.rnd()*4;q=m.sp_={k:l[Math.floor(s.rnd()*l.length)],t:0,d:.8+s.rnd()*1.3,s:s.rnd()<.5?-1:1,w0:m.blick};
+  if(frei){q.z=u;q.d=9;q.n=0;q.nT=0;if(q.k==='hock'){s.hkZ=s.zeit+35+s.rnd()*45;q.hn=2+(s.rnd()<.5?1:0);q.ht=-.3}else if(s.rnd()<.45)E(s,'botSagt',{x:m.x,z:m.z,k:'quatsch'})}
   if(q.k==='hin'){q.z=alle.filter(p=>p!==m&&!p.unten&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<9&&Wa.sicht(s,m,p)).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];q.d=3}
   if(q.k==='waffe'&&m.l.length>1&&m.lad<=0){q.i=m.wi_;wechsel(m,(m.wi_+1)%m.l.length)}
   if(q.k==='lade'&&m.lad<=0&&m.mag<Wa.magGr(m.w)&&(m.w.res>0||m.w.id==='pistole'))m.lad=Wa.WAFFE[m.w.id].lade*tempoLade(m);
   if(q.k==='dash'&&m.dash<=0){m.dash=3;m.spr=.13;const w=m.blick+(s.rnd()-.5)*2;m.vx=Math.sin(w)*20;m.vz=Math.cos(w)*20;E(s,'sprung',{x0:m.x,z0:m.z,x1:m.x+Math.sin(w)*2.4,z1:m.z+Math.cos(w)*2.4,fremd:1})}}
  q.t+=dt;if(q.t>q.d){if(q.i!==undefined&&m.l[q.i])wechsel(m,q.i);m.sp_=null;return[gx,gz]}
  // Quatsch direkt bei dir: erst hinlaufen, dann Waffen durchschalten, um dich herum dashen, vor dir tanzen oder Runden um dich drehen
- if(q.z&&'zeig kreis tanz runde'.includes(q.k)){const u=q.z,dx=u.x-m.x,dz=u.z-m.z,d=hyp(dx,dz)||1,zu=Math.atan2(dx,dz);if(u.unten||d>15){m.sp_=null;return[gx,gz]}m.um=zu;if(!q.da){if(d>2.3)return[dx/d,dz/d];q.da=1;q.t=0;q.d=q.k==='zeig'?1.9:q.k==='kreis'?2.6:3;q.w=Math.atan2(m.x-u.x,m.z-u.z)}
+ if(q.z&&'zeig kreis tanz runde hock'.includes(q.k)){const u=q.z,dx=u.x-m.x,dz=u.z-m.z,d=hyp(dx,dz)||1,zu=Math.atan2(dx,dz);if(u.unten||d>15){m.sp_=null;return[gx,gz]}m.um=zu;if(!q.da){if(d>(q.k==='hock'?1.25:2.3))return[dx/d,dz/d];q.da=1;q.t=0;q.d=q.k==='zeig'?1.9:q.k==='kreis'?2.6:3;q.w=Math.atan2(m.x-u.x,m.z-u.z)}
+  /* Ganz nah ran, zwei- bis dreimal hinhocken und wieder hoch, dann ein dummer Spruch */if(q.k==='hock'){q.t=0;if(d>2.4&&(q.nach=(q.nach||0)+dt)<5){q.hu=0;return[dx/d,dz/d]}q.ht+=dt;const i=Math.floor(q.ht/.5);q.hu=q.ht>0&&i<q.hn&&q.ht%.5<.27?1:0;if(i>=q.hn){E(s,'botSagt',{x:m.x,z:m.z,k:'tbag',n:u.ich?'':u.name});m.sp_=null}return[0,0]}
   q.nT-=dt;if(q.k==='zeig'){if(q.nT<=0&&m.lad<=0){q.nT=.26;q.i??=m.wi_;wechsel(m,(m.wi_+1)%m.l.length)}return d>3?[dx/d*.8,dz/d*.8]:[0,0]}
   if(q.k==='kreis'){if(q.nT<=0&&!(m.spr>0)&&q.n<3&&m.dl>=1){q.nT=.4;q.n++;q.w+=q.s*1.05;const x=u.x+Math.sin(q.w)*2.5,z=u.z+Math.cos(q.w)*2.5,w=Math.atan2(x-m.x,z-m.z),l_=Math.min(2.9,hyp(x-m.x,z-m.z));if(l_>.5&&Wa.gerade(s,m,{x,z})){m.dl--;m.spr=.13;m.dash=3;m.vx=Math.sin(w)*l_/.13;m.vz=Math.cos(w)*l_/.13;E(s,'sprung',{x0:m.x,z0:m.z,x1:x,z1:z,fremd:1})}}return[0,0]}
   if(q.k==='tanz'){const v=Math.sin(q.t*15)>0?.8:-.8;return[Math.cos(zu)*v+(d>2.8?dx/d*.5:0),-Math.sin(zu)*v+(d>2.8?dz/d*.5:0)]}
@@ -162,7 +163,7 @@ export function schritt(s,m,dt,k){const ZO=s.art==='zombie',alle=[Object.assign(
   else if(Q.art==='brett'){if((m.brT=(m.brT||0)+dt)>.8){m.brT=0;if(s.z.bretter[Q.i]<5&&!s.g.some(e=>e.ein===Q.i&&e.zust==='klett')){s.z.bretter[Q.i]++;verdiene(s,m,10);m.mz[2]++;E(s,'brettRein',{x:K.EIN[Q.i].x,z:K.EIN[Q.i].z})}else m.zT=0}}
   else if(Q.art==='ecke'){// nicht herumstehen wie eine Statue: umsehen, kleine Schritte
    if(Q.red){const u=m.pl?.u||alle.find(q=>!q.bot)||s.h;m.um=Math.atan2(u.x-m.x,u.z-m.z);m.tx=m.tz=0;m.trT=.5}else if((m.trT=(m.trT||0)-dt)<=0){const geh=!m.geht&&s.rnd()<.55;m.geht=geh;m.trT=geh?.9+s.rnd()*.8:1.6+s.rnd()*3;const w=Math.atan2(q0.x-m.x,q0.z-m.z)+(s.rnd()-.5)*2.2;m.tx=geh?Math.sin(w)*.42:0;m.tz=geh?Math.cos(w)*.42:0;m.um=geh?w:m.blick+(s.rnd()-.5)*2.4;/* Wer neben dir steht, schaut dich auch mal an */const u=alle.find(p=>p!==m&&!p.geist&&hyp(p.x-m.x,p.z-m.z)<6);if(!geh&&u&&s.rnd()<.4)m.um=Math.atan2(u.x-m.x,u.z-m.z)}gx=m.tx||0;gz=m.tz||0}}
- if(b>10&&!m.not_&&!m.pl&&(!Q||Q.art==='ecke')&&(ZO?s.z.pause>0||!nah&&b>14:!s.g.some(e=>e.hp>0)))[gx,gz]=spass(s,m,dt,alle,gx,gz);else m.sp_=null;
+ if(b>10&&!m.not_&&!m.pl&&(!Q||Q.art==='ecke')&&(ZO?s.z.pause>0||!nah&&b>14:!s.g.some(e=>e.hp>0)))[gx,gz]=spass(s,m,dt,alle,gx,gz);else m.sp_=null;m.hk=m.sp_?.hu?1:0;
  // Ausweichen: je naeher, desto wichtiger. Bei Missionen und beim Helfen wird mehr riskiert.
  // Wer aufhilft, laesst sich nicht wegdraengen: Er geht hin und bleibt da, ausser er ist selbst fast am Boden
  const hilf=Q?.art==='hilfe'&&(m.hp>2||m.max<3||m.hp>1&&nah<4)&&(!Q.q.bot||nah<3),beiihm=hilf&&hyp(q0.x-m.x,q0.z-m.z)<1.8;
