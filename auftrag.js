@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=ce2999f1';
-import*as K from'./karte.js?v=ce2999f1';
-import*as Wa from'./waffen.js?v=ce2999f1';import*as Geh from'./geheim.js?v=ce2999f1';
+import{E,spieler}from'./logik.js?v=95f0958a';
+import*as K from'./karte.js?v=95f0958a';
+import*as Wa from'./waffen.js?v=95f0958a';import*as Geh from'./geheim.js?v=95f0958a';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -15,7 +15,7 @@ export const wieGen=a=>a==='zgen'||a==='zod';
 export const traegt=(A,id)=>A&&TRAG.has(A.art)?A.p.findIndex(q=>q.k&&q.w===id&&q.f<1):-1;
 // Was kann diese Person an Punkt i tun? '' = nichts, 'leer' = ihr fehlt das Teil dafuer
 export function verb(A,i,id){const q=A?.p[i];if(!q)return'';const t=traegt(A,id)>=0;
- switch(A.art){case'zrepa':case'zod':case'zgen':if(q.k)return q.f<1&&!q.w&&!t?'nimm':'';if(A.art==='zrepa')return q.f>=1?'':t?'einbau':'leer';return A.n<A.z-1?t?'tank':'leer':A.n===A.z-1?'start':'';
+ switch(A.art){case'zrepa':case'zod':case'zgen':if(q.k)return q.f<1&&!q.w&&!t&&q.k!==3?'nimm':'';if(A.art==='zrepa')return q.f>=1?'':t?'einbau':'leer';return A.n<A.z-1?t?'tank':'leer':A.n===A.z-1?'start':'';
  case'zsammel':return q.k||q.f>=1?'':A.p.every(o=>!o.k||o.f>=1)?'einbau':'leer';
  case'zhalten':return A.n<1?'hebel':'';case'zlauf':return i===A.n&&q.f<1?'hebel':'';case'kdoppel':return'hebel'}return''}
 // Welche Punkte sind fuer diese Person gerade dran?
@@ -23,7 +23,7 @@ export function punkte(A,id){if(TRAG.has(A.art)){if(wieGen(A.art)&&A.n>=A.z-1)re
  if(A.art==='zsammel'){const l=A.p.filter(q=>q.k&&q.f<1);return l.length?l:A.p.filter(q=>!q.k&&q.f<1)}return null}
 const fest=(s,arten,n,ab,min=0,max=60)=>{const da=K.MISO.filter(o=>arten.includes(o.art)&&s.z.da.has(o.r)),l=da.map(o=>[s.rnd(),o]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]).filter(o=>{const d=hyp(o.sx-s.h.x,o.sz-s.h.z);return d>=min&&d<=max});for(const k of[1,.7,.45]){const p=[];for(const o of l)if(p.length<n&&p.every(q=>hyp(q.x-o.sx,q.z-o.sz)>ab*k))p.push({x:o.sx,z:o.sz,f:0});if(p.length>=n)return p}return null};
 export function druecke(s,i,id=s.ichId||'host'){if(i>=Geh.NR){Geh.druecke(s,i-Geh.NR);return true}const A=s.auftrag,q=A?.p[i],v=verb(A,i,id);if(!v||v==='leer')return false;
- if(v==='nimm')q.w=id;else if(v==='einbau'||v==='tank'){const t=A.p[traegt(A,id)];if(t){t.f=1;t.w='';t.x=q.x;t.z=q.z}if(v==='einbau')q.f=1;if(A.art!=='zsammel')A.n++}else if(v==='start'){A.n=A.z;A.t=Math.max(A.t,26)}
+ if(v==='nimm'){q.w=id;q.k=1}else if(v==='einbau'||v==='tank'){const t=A.p[traegt(A,id)];if(t){t.f=1;t.w='';t.x=q.x;t.z=q.z}if(v==='einbau')q.f=1;if(A.art!=='zsammel')A.n++}else if(v==='start'){A.n=A.z;A.t=Math.max(A.t,26)}
  else if(A.art==='kdoppel')q.t=5;else if(A.art==='zhalten'){A.n=1;A.t=Math.max(A.t,30)}else{q.f=1;A.n++}
  A.los=1;E(s,'drueck',{x:q.x,z:q.z,a:A.art,f:q.f,v});if(q.f>=1&&!q.k)E(s,'punkt',{x:q.x,z:q.z});return true}
 const RAD={zod:3.6,zgen:3.4,zhalten:2.8,kteil:2.8,zsperr:3.6,kkreis:3.2,zkarre:2.3,kschwer:2.3};
@@ -42,14 +42,24 @@ function zusatz(s,A,dt){if(!kampfZeit(A))return;const n=leute(s).length,r=s.z.ru
 export const pflichtRunde=r=>r>=4&&r%5===4;
 const leute=s=>[...(s.unten?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten):[])];
 const orte=(s,n,ab,min=4,max=30)=>{const p=[];for(let i=0;i<n;i++){let q,b=null,g=-1;for(let v=0;v<14;v++){q=K.ort(s,min,max,.7);const d=p.length?Math.min(...p.map(o=>hyp(o.x-q[0],o.z-q[1]))):99;if(d>ab){b=q;break}if(d>g){g=d;b=q}}p.push({x:b[0],z:b[1],f:0})}return p};
+// Teile liegen nicht mitten im Raum: Sie stecken in Werkzeugkisten an der Wand (k=2) oder ein Zombie schleppt sie mit sich herum (k=3). k=1 = liegt frei, weil jemand es verloren hat
+export const wandDr=(s,x,z)=>{let b=9,w=0;for(let i=0;i<4;i++){const a=i*Math.PI/2,L=Wa.frei_(s,x,z,a,4)[0]+(i<2?.5:0);/* lieber an die hinteren Waende: vorn verdeckt die Mauer die Kiste */if(L<b){b=L;w=a}}return[w,b]};
+function kisten(s,n,ab,min,max){const l=[],p=[],h=s.h;/* Alle freien Stellen an den hinteren Waenden der offenen Raeume sammeln. Erst mit viel Abstand zu Tueren, Fenstern und Automaten, wenn das nicht reicht mit weniger */
+ for(const k of[1,.72,.55]){l.length=0;const gut=(x,z)=>K.TUER.every(t=>hyp(t.x-x,t.z-z)>2.5*k)&&K.STATION.every(q=>hyp(q.x-x,q.z-z)>2.2*k)&&K.EIN.every(e=>hyp(e.x-x,e.z-z)>2*k)&&(K.MISO||[]).every(o=>hyp(o.x-x,o.z-z)>1.6*k);
+  for(const i of s.z.da){const r=K.RAUM[i];if(!r||r.treppe)continue;for(const v of[0,1])for(let a=1.1;a<(v?r.z1-r.z0:r.x1-r.x0)-1;a+=.5){const x0=v?r.x0+1.3:r.x0+a,z0=v?r.z0+a:r.z0+1.3,[w,L]=wandDr(s,x0,z0);if(L>3)continue;const x=x0+Math.sin(w)*(L-.95),z=z0+Math.cos(w)*(L-.95);if(K.raumVon(x,z)!==i||!K.frei(s,x,z)||!gut(x+Math.sin(w)*.6,z+Math.cos(w)*.6))continue;const d=hyp(x-h.x,z-h.z);if(d<=max)l.push([x,z,s.rnd()*3+(d<min?4:0)])}}
+  if(l.length>=n*3)break}
+ for(let i=0;i<n;i++){let b=null,g=-1e9;for(const q of l){const d=p.length?Math.min(...p.map(o=>hyp(o.x-q[0],o.z-q[1]))):ab;if(d<2.6)continue;const v=Math.min(d,ab)-q[2];if(v>g){g=v;b=q}}p.push(b?{x:b[0],z:b[1],f:0,k:2,w:''}:{...orte(s,1,0,min,max)[0],k:1,w:''})}return p}
+// Einer der Zombies hat sich ein Teil geschnappt
+const schlepper=(s,A,ab=1)=>{const l=A.p.filter(q=>q.k===2);if(l.length>1&&s.z.runde>=ab){const q=l[l.length-1];q.k=3;q.e=0}};
+function traegerZ(s,A){for(const q of A.p)if(q.k===3&&!q.w&&q.f<1){let e=q.e&&s.g.find(e=>e.id===q.e&&e.hp>0);if(!e&&!q.e){e=Wa.zNeu(s,'zombie');if(!e){q.k=1;continue}e.mi=1;e.hp=e.max=Math.round(e.hp*2.4);q.e=e.id}if(!e){/* gefallen: Das Teil liegt da, wo er lag */q.k=1;const[x,z]=K.frei(s,q.x,q.z)&&K.raumVon(q.x,q.z)>=0?[q.x,q.z]:K.nahe(s,q.x,q.z,s.h);q.x=x;q.z=z;E(s,'teilFrei',{x,z})}else{q.x=e.x;q.z=e.z}}}
 // Eigene Zaehler (Messer, Sprengstoff, Bretter, Treffer): jeder meldet seine Summe, der Gastgeber addiert
 const summe=(s,i)=>(s.mz?.[i]||0)+Object.values(s.koop?.mit||{}).reduce((a,m)=>a+(m.mz?.[i]||0),0);
 export function starte(s,art,pf=0){const M=MIS[art]||{t:99},n=leute(s).length,A={art,t:M.t,d:M.t,p:[],id:0,n:0,z:0,pf:pf?1:0};
- if(art==='zod'){const q=K.STATION.find(q=>q.art==='verst'),R=K.RAUM[q.r],dx=(R.x0+R.x1)/2-q.x,dz=(R.z0+R.z1)/2-q.z,a=Math.abs(dx)/(R.x1-R.x0)>Math.abs(dz)/(R.z1-R.z0)?[Math.sign(dx)*1.45,0]:[0,Math.sign(dz)*1.45],[x,z]=K.frei(s,q.x+a[0],q.z+a[1])?[q.x+a[0],q.z+a[1]]:K.nahe(s,q.x+a[0],q.z+a[1],q);A.z=4;A.t=A.d=99;A.p=[{x,z,f:0},...orte(s,3,9,6,60).map(q=>({...q,k:1,w:''}))]}
+ if(art==='zod'){const q=K.STATION.find(q=>q.art==='verst'),R=K.RAUM[q.r],dx=(R.x0+R.x1)/2-q.x,dz=(R.z0+R.z1)/2-q.z,a=Math.abs(dx)/(R.x1-R.x0)>Math.abs(dz)/(R.z1-R.z0)?[Math.sign(dx)*1.45,0]:[0,Math.sign(dz)*1.45],[x,z]=K.frei(s,q.x+a[0],q.z+a[1])?[q.x+a[0],q.z+a[1]]:K.nahe(s,q.x+a[0],q.z+a[1],q);A.z=4;A.t=A.d=99;A.p=[{x,z,f:0},...kisten(s,3,9,6,60)];schlepper(s,A)}
  if(art==='zhalten'){const p=fest(s,['hebel'],1,0,4,40)||fest(s,['hebel'],1,0);A.p=p||orte(s,1,0);if(!p)A.n=1}if(art==='zsperr'||art==='kkreis')A.p=orte(s,1,0);if(art==='zschutz'){A.p=orte(s,1,0);A.p[0].f=1}
- if(art==='zsammel'){A.p=orte(s,3,6).map(q=>({...q,k:1}));const b=fest(s,['sicher'],1,0);if(b)A.p.push(b[0])}
- if(art==='zgen'){const g=orte(s,1,0,3,20)[0],m=n>1?3:2;A.z=m+1;A.p=[g,...orte(s,m,7,6,60).map(q=>({...q,k:1,w:''}))]}
- if(art==='zrepa'){const p=fest(s,['sicher'],n>1?3:2,4)||fest(s,['sicher'],1,0);if(!p)return starte(s,'zgen',pf);A.z=p.length;A.p=[...p,...orte(s,p.length,7,6,60).map(q=>({...q,k:1,w:''}))]}
+ if(art==='zsammel'){A.p=kisten(s,3,6,4,30);const b=fest(s,['sicher'],1,0);if(b)A.p.push(b[0])}
+ if(art==='zgen'){const g=orte(s,1,0,3,20)[0],m=n>1?3:2;A.z=m+1;A.p=[g,...kisten(s,m,7,6,60)];schlepper(s,A,3)}
+ if(art==='zrepa'){const p=fest(s,['sicher'],n>1?3:2,4)||fest(s,['sicher'],1,0);if(!p)return starte(s,'zgen',pf);A.z=p.length;A.p=[...p,...kisten(s,p.length,7,6,60)];schlepper(s,A,3)}
  if(art==='zlauf'){const L=0,p=L?null:fest(s,['hebel','sicher'],6,4)||fest(s,['hebel','sicher'],4,3.4);if(!p)return starte(s,'zsammel',pf);A.p=p;A.z=p.length}
  if(art==='zliefer'||art==='zkarre'||art==='kschwer'){// Der Weg soll sich lohnen: aus vielen Plaetzen den nehmen, der am besten passt
   let z=null;if(art==='kschwer'){const l=K.EIN.map((e,i)=>[e,i]).filter(([e,i])=>(e.art==='fenster'||e.art==='loch')&&!K.durch(s,i)&&s.z.da.has(e.r)&&!Wa.zuF(s,i));const alle=K.EIN.filter((e,i)=>s.z.da.has(e.r)&&!Wa.zuF(s,i)).length;if(l.length<2||alle<4)return starte(s,'zkarre',pf);const[e,i]=l[Math.floor(s.rnd()*l.length)];z={x:e.x+e.nx*1.1,z:e.z+e.nz*1.1,f:0};A.ein=i}else z=orte(s,1,0,6,60)[0];
@@ -71,7 +81,7 @@ export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
  if(!A.pf&&A.art!=='zod')A.t-=dt;let ok=false,aus=!A.pf&&A.t<=0;zusatz(s,A,dt);if(A.zo?.[3]==='s'&&A.z0&&kampfZeit(A)){A.sT=(A.sT||0)+dt;const k=.80+.20*Math.cos(A.sT*.42);A.zo[1]=+(A.z0[0]*k).toFixed(2);A.zo[2]=+(A.z0[1]*k).toFixed(2)}// Bots helfen erst, wenn ein Mensch angefangen hat oder die Zeit knapp wird. Vorher zaehlen sie nicht mit
  A.seit=(A.seit||0)+dt;if(!A.los&&(!A.p.length||alle.every(m=>m.bot)||alle.some(m=>!m.bot&&A.p.some(q=>inZone(A,m,q,.4)))||(A.pf||A.art==='zod'?A.seit>30:A.t<A.d*.4)))A.los=1;
  const da=(q,r)=>alle.filter(m=>(A.los||!m.bot)&&hyp(m.x-q.x,m.z-q.z)<r),zn=q=>alle.filter(m=>(A.los||!m.bot)&&inZone(A,m,q,.15)),fuell=(q,b,dauer,weg=0)=>{const v=q.f;q.f=clamp(q.f+(b?dt/dauer:-dt*weg),0,1);if(v<1&&q.f>=1)E(s,'punkt',{x:q.x,z:q.z})};
- if(TRAG.has(A.art))for(const q of A.p)if(q.k&&q.w){const m=q.w===(s.ichId||'host')?(s.unten?null:s.h):s.koop?.mit[q.w];if(!m||m.unten){const[x,z]=K.frei(s,q.x,q.z)?[q.x,q.z]:K.nahe(s,q.x,q.z,q);q.x=x;q.z=z;q.w=''}else{q.x=m.x;q.z=m.z}}
+ if(TRAG.has(A.art))traegerZ(s,A);if(TRAG.has(A.art))for(const q of A.p)if(q.k&&q.w){const m=q.w===(s.ichId||'host')?(s.unten?null:s.h):s.koop?.mit[q.w];if(!m||m.unten){const[x,z]=K.frei(s,q.x,q.z)?[q.x,q.z]:K.nahe(s,q.x,q.z,q);q.x=x;q.z=z;q.w=''}else{q.x=m.x;q.z=m.z}}
  switch(A.art){
  case'zjagd':ok=!s.g.some(e=>e.id===A.id);break;
  case'zschutz':ok=aus&&A.p[0].f>0;if(A.p[0].f<=0){aus=true;ok=false}break;
@@ -104,8 +114,8 @@ export function platzFuer(s,ich,mitBots){const A=s.auftrag;if(!A||ich.unten||!A.
   // Einen Platz bekommt der naechste Mensch, wenn die Bots allein nicht reichen
   let l=[...frei];if(l.length>bots.length&&men.length){const nah=l.slice().sort((a,b)=>Math.min(...men.map(m=>d(m,a)))-Math.min(...men.map(m=>d(m,b))))[0];l=l.filter(q=>q!==nah)}
   const vergeben=new Map();for(const b of bots){const q=l.filter(q=>!vergeben.has(q)).sort((a,c)=>d(b,a)-d(b,c))[0];if(q)vergeben.set(q,b)}for(const[q,b]of vergeben)if(b===ich)return q;return null};
- const id=Object.keys(s.bots||{}).find(k=>s.bots[k]===ich)||'',erster=q=>nr===0&&!men.some(m=>d(m,q)<2.2)?q:null;switch(A.art){case'zod':case'zgen':if(A.n>=A.z)return{...A.p[0],nah:1.9,platz:nr};if(A.n===A.z-1)return erster(A.p[0]);if(traegt(A,id)>=0)return A.p[0];return verteil(A.p.filter(q=>q.k&&!q.w),1.6);
- case'zrepa':if(traegt(A,id)>=0)return A.p.filter(q=>!q.k&&q.f<1).sort((a,b)=>d(ich,a)-d(ich,b))[0]||null;return verteil(A.p.filter(q=>q.k&&!q.w),1.6);
+ const id=Object.keys(s.bots||{}).find(k=>s.bots[k]===ich)||'',erster=q=>nr===0&&!men.some(m=>d(m,q)<2.2)?q:null;switch(A.art){case'zod':case'zgen':if(A.n>=A.z)return{...A.p[0],nah:1.9,platz:nr};if(A.n===A.z-1)return erster(A.p[0]);if(traegt(A,id)>=0)return A.p[0];return verteil(A.p.filter(q=>q.k&&q.k<3&&!q.w),1.6);
+ case'zrepa':if(traegt(A,id)>=0)return A.p.filter(q=>!q.k&&q.f<1).sort((a,b)=>d(ich,a)-d(ich,b))[0]||null;return verteil(A.p.filter(q=>q.k&&q.k<3&&!q.w),1.6);
  case'zsammel':{const l=A.p.filter(q=>q.k&&q.f<1);return l.length?verteil(l,1.4):A.p[3]?erster(A.p[3]):null}
  case'kdoppel':case'kalle':{/* Wer eine Platte hat, behaelt sie. Er macht nur Platz, wenn ein Mensch genau auf seiner steht und noch eine andere frei ist */const lebt=b=>s.bots?.[b]&&!s.bots[b].unten&&!s.bots[b].geist,mensch=q=>men.some(m=>d(m,q)<1.25);for(const q of A.p)if(q.b&&!lebt(q.b))q.b='';const leer=()=>A.p.filter(q=>!q.b&&!mensch(q));for(const q of A.p)if(q.b&&mensch(q)&&leer().length)q.b='';const m_=A.p.find(q=>q.b===id);if(m_)return m_;let l=leer();const ohne=bots.filter(b=>!A.p.some(q=>q.b&&s.bots[q.b]===b)),fuss=men.filter(m=>!A.p.some(q=>d(m,q)<1.25));if(l.length>ohne.length&&fuss.length){const n=l.slice().sort((a,b)=>Math.min(...fuss.map(m=>d(m,a)))-Math.min(...fuss.map(m=>d(m,b))))[0];l=l.filter(q=>q!==n)}if(!l.length)return null;const q=l.sort((a,b)=>d(ich,a)-d(ich,b))[0];q.b=id;return q}case'kteil':return verteil(A.p,2.8);
  case'zhalten':if(A.n<1)return erster(A.p[0]);case'zsperr':case'zschutz':case'kkreis':return{...A.p[0],nah:1.9,platz:nr};

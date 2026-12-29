@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden,trf}from'./logik.js?v=ce2999f1';
-import*as Wa from'./waffen.js?v=ce2999f1';import*as Ki from'./kits.js';
+import{E,schaden,trf}from'./logik.js?v=95f0958a';
+import*as Wa from'./waffen.js?v=95f0958a';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,4500,8000,14000,24000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=2500;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
@@ -47,7 +47,7 @@ function wirk_(s,m,x,z,wer,up){if(!MODS[m])return;const M_=i=>wer==='ich'&&Ki.mu
  if(m==='thermo')lege({id:'zuend',r:3.3,t:1.1,H:0,E:H*.85});if(m==='gas')lege({id:'zuend',r:3.7,t:2.4,H:0,E:H*.95});if(m==='bass')lege({id:'zuend',r:0,t:.55,H:0,W:H*.4});
  if(m==='frost')lege({id:'sturm',r:3.4,t:5,H:H*.08});if(m==='plasma')lege({id:'plasma',r:3.6,t:6,H:0,B:H*.4});if(m==='kult'&&wer==='ich')Ki.heile(s);
  if(m==='seuche'){let n=0;for(const e of nah(3.4))if(e.art!=='boss'&&n<3){n++;lege({id:'chemie',r:1.9,t:8,H:H*.08,folg:e})}}
- if(m==='hirn'&&host){let n=0;for(const e of nah(3.2).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z)))if(e.art!=='boss'&&e.art!=='zfett'&&n<3+(M_(2)?2:0)){n++;e.hirn=9+(M_(4)?4:0);e.hirnB=wer==='ich'?(M_(3)?1:0)+(M_(5)?2:0):0}}
+ if(m==='hirn'&&host){let n=0;for(const e of nah(3.2).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z)))if(e.art!=='boss'&&e.art!=='zfett'&&n<3+(M_(2)?2:0)){n++;e.hirn=11+(M_(4)?4:0);e.hirnK=0;e.zust='komm';e.hirnB=wer==='ich'?(M_(3)?1:0)+(M_(5)?2:0):0}}
  while(s.mw.length>26)s.mw.shift()}
 function welle(s,x,z,n,wer,host,gr=1,st=1.2){E(s,'schallw',{x,z});for(const e of s.g){const d=hyp(e.x-x,e.z-z);if(e.hp<=0||e.zust==='steigt'||d>4.4*gr+e.r)continue;if(host&&e.art!=='boss'){const k=(e.art==='zfett'?4:9.5)/Math.max(.3,d);e.vx+=(e.x-x)*k;e.vz+=(e.z-z)*k;e.starr=Math.max(e.starr||0,st)}hau(s,e,n,wer)}}
 function hau(s,e,n,wer,boss){if(e.hp<=0)return;if(wer==='fern')return trf(s,e,s.qu);if(e.art==='boss')n*=boss?.24:.12;const g=s.geld,p=s.punkte;s.stumm=1;if(wer==='ich')schaden(s,e,n,'mod');else{const hp=e.hp;schaden(s,e,n,'koop');s.geld=g;s.punkte=p;if(e.hp<=0&&hp>0){wer.geld+=50;wer.kills++}}s.stumm=0}
@@ -59,4 +59,4 @@ export function schritt(s,dt){const host=s.koop?.rolle!=='gast';for(const q of s
  for(const e of s.g){if(e.eis>0)e.eis-=dt;if(e.brennt>0)e.brennt-=dt;if(e.hirn>0&&host&&(e.hirn-=dt)<=0&&e.hp>0){if(e.hirnB>1)s.mw.push({id:'zuend',x:e.x,z:e.z,r:2.4,t:.05,n:9,H:0,E:Wa.zHP(Math.max(1,s.z.runde))*.6,wer:'ich'});s.stumm=1;schaden(s,e,1e5,'mod');s.stumm=0}}s.qu=''}
 // Verwirrte Zombies suchen sich den naechsten anderen Zombie
 export function opfer(s,e){let b=12,q=null;for(const g of s.g)if(g!==e&&g.hp>0&&!(g.hirn>0)&&g.zust==='komm'){const d=hyp(g.x-e.x,g.z-e.z);if(d<b){b=d;q=g}}return q?{x:q.x,z:q.z,vx:0,vz:0,obj:1,opfer:q,von:e}:null}
-export function beiss(s,Z){s.qu='m_hirn';hau(s,Z.opfer,Wa.zHP(Math.max(1,s.z.runde))*(Z.von?.hirnB&1?.83:.55),'ich');s.qu=''}
+export function beiss(s,Z){s.qu='m_hirn';hau(s,Z.opfer,Wa.zHP(Math.max(1,s.z.runde))*(Z.von?.hirnB&1?1.25:.83),'ich');s.qu='';/* Nach sechs Kills ist der Diener verbraucht */if(Z.opfer.hp<=0&&Z.von&&(Z.von.hirnK=(Z.von.hirnK||0)+1)>=6)Z.von.hirn=.01}

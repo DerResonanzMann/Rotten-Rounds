@@ -1,6 +1,29 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.133.0';
-export const NEU=[{v:'0.133.0',d:'29.12.2026',z:'11:14',gross:1,neu:[
+export const VERSION='0.134.0';
+export const NEU=[{v:'0.134.0',d:'29.12.2026',z:'20:05',gross:1,neu:[
+["Akimbo zielt jetzt mit beiden Händen: zwei Ziellinien, zwei Fadenkreuze und zwei verschiedene Ziele gleichzeitig. In der Waffenanzeige siehst du beide Waffen.", "Akimbo now aims with both hands: two aim lines, two crosshairs and two different targets at once. The gun display shows both guns."],
+["Freunde in der Lobby: Du siehst, wer online ist, und lädst mit einem Tipp ein.", "Friends in the lobby: see who is online and invite with one tap."],
+["Spielerprofil aus der Bestenliste: Tipp auf einen Namen und du siehst Figur und Statistik und kannst eine Freundesanfrage schicken.", "Player profiles from the leaderboard: tap a name to see their character and stats and send a friend request."],
+["Der Overdrive steht zerlegt da und wächst mit jedem Teil. Die Teile stecken in Werkzeugkisten an der Wand, eins schleppt ein leuchtender Zombie.", "The Overdrive starts in pieces and grows with every part. Parts are in toolboxes along the walls, and one is carried by a glowing zombie."],
+["14 neue Zombies mit eigenen Frisuren, Haarfarben und Kleidung.", "14 new zombies with their own hairstyles, hair colours and clothes."],
+["2.829 Erfolge.", "2,829 achievements."],
+["Die Bots schreiben jetzt in einen kleinen Chat unter der Minimap. Du kannst ihn verschieben.", "Bots now write in a small chat below the minimap. You can move it."],
+["Einstellungen neu geordnet. Unter Anzeige lässt sich jedes Teil einzeln abschalten.", "Settings rearranged. Under HUD you can switch off every element on its own."],
+["Regler für den Dash durch schnelles Ziehen, in Millisekunden.", "Slider for dashing by a quick pull, in milliseconds."]],besser:[
+["Deutlich flüssiger auf dem Handy, vor allem in vollen Kämpfen mit Rauch und Feuer.", "Much smoother on phones, especially in crowded fights with smoke and fire."],
+["Alle Sounds neu aufeinander abgestimmt, leiser und weniger schrill. Der hohe Metallton beim Kill ist weg.", "All sounds rebalanced, quieter and less shrill. The high metallic kill sound is gone."],
+["Munitions-Mods sind gut zu sehen, vor allem das Schwarze Loch. Zombies mit Hirnfäule kämpfen für dich, sind nicht abschießbar und halten sechs Kills oder einige Sekunden.", "Ammo mods are clearly visible, above all the black hole. Brain rot zombies fight for you, cannot be shot and last six kills or a few seconds."],
+["Automaten leuchten in ihrer Farbe, offene Durchgänge haben Pfeile und Lichtleisten.", "Machines glow in their own colour, open doorways have arrows and light strips."],
+["Die Minimap zeigt echte Zeichen für alle Automaten und lässt sich verschieben. Am PC sind Minimap, Spieler und Missionen größer.", "The minimap shows proper icons for every machine and can be moved. On PC the minimap, players and missions are larger."],
+["Der Countdown zur nächsten Runde steht jetzt direkt in der Rundenanzeige.","The countdown to the next round is now part of the round display."],
+["Bots laufen nicht mehr gegen Wände und Türrahmen.", "Bots no longer run into walls and door frames."],
+["Ruhiges Zielen wirkt stärker. Neue Standardwerte für Kamera, Schärfe und Bewegungsunschärfe.", "Smooth aiming is stronger. New defaults for camera, sharpness and motion blur."]],fix:[
+["PVP: Treffer mit der Maus machen wieder Schaden, und niemand startet mehr direkt vor den Gegnern.", "PVP: mouse hits deal damage again and nobody spawns right in front of the enemy."],
+["Dein Aussehen bleibt zwischen PC und Handy gleich.", "Your look stays the same between PC and phone."],
+["Zombies verschwinden nicht mehr und zittern nicht mehr zwischen zwei Spielern. Krabbler lassen sich normal treffen.", "Zombies no longer vanish or jitter between two players. Crawlers can be hit normally."],
+["Der Overdrive steht nicht mehr in Türen, und alle Türpreise sehen gleich aus.", "The Overdrive no longer stands in doorways, and all door prices look the same."],
+["Brillen, Hüte, Rucksäcke und Flaggen stecken nicht mehr ineinander.", "Glasses, hats, backpacks and flags no longer clip into each other."]]},
+{v:'0.133.0',d:'29.12.2026',z:'11:14',gross:1,neu:[
 ['Größere Zombie-Karten mit neuen Räumen. Perks, Kiste und Automaten sind über die ganze Karte verteilt','Bigger zombie maps with new rooms. Perks, box and machines are spread across the whole map'],
 ['Eigener Overdrive-Raum auf jeder Karte. Du musst die Maschine erst mit Teilen aufbauen','Every map has its own Overdrive room. You have to rebuild the machine with parts first'],
 ['Akimbo: zwei Pistolen oder kleine Maschinenpistolen auf einmal','Akimbo: carry two pistols or small submachine guns at once'],
