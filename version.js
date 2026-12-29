@@ -1,6 +1,9 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.126.0';
-export const NEU=[{v:'0.126.0',d:'29.12.2026',neu:[
+export const VERSION='0.127.0';
+export const NEU=[{v:'0.127.0',d:'29.12.2026',neu:[
+ ['Knöpfe am PC und mit Controller anpassen: verschieben, größer und kleiner machen, unter Einstellungen, Steuern, Anpassen','Customize the buttons on PC and with a controller: move and resize them under Settings, Controls, Customize']],besser:[
+ ['Am PC und mit Controller sitzt der Kaufen-Knopf jetzt unten rechts in der Ecke, direkt neben dem Schild','On PC and with a controller the buy button now sits in the bottom right corner, right next to the shield']],fix:[]},
+ {v:'0.126.0',d:'29.12.2026',neu:[
  ['Bots sammeln mit „Splitter und Upgrades“ jetzt ihre eigenen Splitter und steigen wie du auf. Ihre Stufe steht neben dem Namen, ihre Fähigkeiten in der Punktetafel','With “Shards and upgrades” bots now collect their own shards and level up like you. Their level is next to the name, their abilities are on the scoreboard'],
  ['Der Bildschirmrand wird grün, wenn dir jemand aufhilft oder du jemandem aufhilfst','The screen edge turns green when someone revives you or you revive someone']],besser:[
  ['Weniger Rechenarbeit: Grafikprogramme werden schon beim Laden gebaut, Schatten außerhalb des Lichts und doppelte Wandprüfungen fallen weg, viel weniger Speichermüll','Less work: graphics programs are built while loading, shadows outside the light and duplicate wall checks are gone, far less memory garbage'],
