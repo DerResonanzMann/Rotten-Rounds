@@ -1,6 +1,6 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.132.0';
-export const NEU=[{v:'0.132.0',d:'29.12.2026',neu:[
+export const VERSION='0.132.1';
+export const NEU=[{v:'0.132.1',d:'29.12.2026',neu:[],besser:[],fix:[['Geheimnisse: Leuchtende Zombies bleiben nicht mehr am Fenster hängen, Geisterzug und Schockfrost brauchen nur drei Zombies','Secrets: glowing zombies no longer get stuck at windows, ghost train and blast freezer only need three zombies']]},{v:'0.132.0',d:'29.12.2026',neu:[
 ['Zombies kommen in Schüben, jeder größer als der davor. Dazwischen kannst du kurz durchatmen, ein paar kommen aber immer','Zombies come in waves, each bigger than the last. You get a short breather in between, but a few always keep coming'],
 ['Rundenbonus für alle, auch wenn du am Boden liegst','Round bonus for everyone, even if you are down'],
 ['Freies Bild im Kampf: Anzeige und Sprechblasen machen sich klein, in der Pause ist alles wieder da. Abschaltbar in den Einstellungen','Clear view while fighting: the display and speech bubbles shrink, everything returns during breaks. You can turn it off in the settings'],

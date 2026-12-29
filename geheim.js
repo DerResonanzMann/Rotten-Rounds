@@ -1,9 +1,9 @@
 // Geheimnisse: auf jeder Zombie-Karte eine Folge von Raetseln mit Endboss. Der Gastgeber rechnet, die anderen bekommen den Stand mit der Sendung.
 // s.gh = {n: Schritt (0 = noch zu, 99 = geloest), p: Orte, v: Fortschritt, z: Ziel}
-import{E,spieler,spawn,schaden,ZBOSS}from'./logik.js?v=2b1f9b74';
-import*as K from'./karte.js?v=2b1f9b74';
-import*as Wa from'./waffen.js?v=2b1f9b74';
-import{W}from'./sprache.js?v=2b1f9b74';
+import{E,spieler,spawn,schaden,ZBOSS}from'./logik.js?v=e975eedf';
+import*as K from'./karte.js?v=e975eedf';
+import*as Wa from'./waffen.js?v=e975eedf';
+import{W}from'./sprache.js?v=e975eedf';
 const hyp=Math.hypot;
 // Jede Karte hat ihre eigenen Aufgaben, passend zum Ort. Der erste Schritt ist ueberall ein anderer.
 // a: finde (Teile suchen), code (Reihenfolge laut Text), merken (Lichtfolge nachspielen), traeger (leuchtende Zombies), folge (Wagen schieben), lauf (alle Schalter auf Zeit),
@@ -30,14 +30,14 @@ export const GEH=[
  {n:['Der letzte Zug','The Last Train'],b:['giftbauch','Der Schaffner','The Conductor'],s:[
   {a:'lauf',r:[2,4,7],d:80,t:['Stempel drei Fahrkarten, bevor der Fahrplan abläuft','Stamp three tickets before the timetable runs out'],w:['Entwerter','Ticket stamp']},
   {a:'code',r:[6,3,1],t:['Stell die Weichen in dieser Reihenfolge','Set the switches in this order'],w:['Weiche','Rail switch']},
-  {a:'falle',r:[1],z:3,t:['Lock mindestens vier Zombies auf das Gleis und stell das Signal auf Grün. Der Geisterzug macht den Rest','Lure at least four zombies onto the track and set the signal to green. The ghost train does the rest'],w:['Signal','Signal']},
+  {a:'falle',r:[1],z:3,t:['Lock mindestens drei Zombies auf das Gleis und stell das Signal auf Grün. Der Geisterzug macht den Rest','Lure at least three zombies onto the track and set the signal to green. The ghost train does the rest'],w:['Signal','Signal']},
   {a:'halten',r:[0],t:['Der Zug fährt ein. Halt den Bahnsteig','The train is coming in. Hold the platform'],w:['Bahnsteig','Platform']},
   {a:'boss',r:[0],t:['Zieh die Notbremse','Pull the emergency brake'],w:['Notbremse ziehen','Pull the brake']}]},
  {n:['Alles muss raus','Everything Must Go'],b:['speier','Der Filialleiter','The Store Manager'],s:[
   {a:'folge',r:[5,1],t:['Bring den vollen Einkaufswagen zur Kasse. Er rollt nur, wenn jemand daneben steht','Take the full shopping cart to the checkout. It only rolls with someone beside it'],w:['Einkaufswagen','Shopping cart']},
   {a:'opfer',r:[1],t:['Bezahl an der Kasse. Ihr könnt zusammenlegen','Pay at the checkout. You can chip in together'],w:['Kasse','Checkout']},
   {a:'finde',r:[2,6,7],t:['Auf dem Kassenbon fehlen drei Gutscheine. Such das blaue Flackern','Three vouchers are missing from the receipt. Look for the blue flicker'],w:['Gutschein','Voucher']},
-  {a:'falle',r:[3],z:3,t:['Füll das Kühlhaus: Lock mindestens vier Zombies hinein und schalte auf Schockfrost','Fill the cold store: lure at least four zombies inside and switch on the blast freezer'],w:['Schockfrost','Blast freezer']},
+  {a:'falle',r:[3],z:3,t:['Füll das Kühlhaus: Lock mindestens drei Zombies hinein und schalte auf Schockfrost','Fill the cold store: lure at least three zombies inside and switch on the blast freezer'],w:['Schockfrost','Blast freezer']},
   {a:'boss',r:[0],t:['Ruf den Filialleiter aus','Page the store manager'],w:['Ausrufen','Page him']}]},
  {n:['Der Ausbruch','The Breakout'],b:['brecher','Der Direktor','The Warden'],s:[
   {a:'knall',r:[1,4,6],t:['Ein alter Tunnel führt nach draußen. Spreng die drei Risse im Boden mit Granaten auf','An old tunnel leads outside. Blow open the three cracks in the floor with grenades'],w:['Riss','Crack']},
@@ -45,7 +45,7 @@ export const GEH=[
   {a:'waffe',r:[7],t:['Schweiß den Schlüssel in der Werkstatt mit einer Waffe ab Overdrive-Stufe 2 zusammen','Weld the key in the workshop with a gun of Overdrive level 2 or higher'],w:['Schweißen','Weld it']},
   {a:'halten',r:[2],t:['Der Alarm lockt alle an. Halt den Hof','The alarm attracts everyone. Hold the yard'],w:['Hof','Yard']},
   {a:'boss',r:[2],t:['Läute die Glocke für den Direktor','Ring the bell for the warden'],w:['Glocke läuten','Ring the bell']}]}];
-export const FALLE=4,SPRENG=3.4,SCHIEB=2.6,HALT=4,KREIS=4.6,OPFER=1000,NR=20;
+export const FALLE=3,SPRENG=3.4,SCHIEB=2.6,HALT=4,KREIS=4.6,OPFER=1000,NR=20;
 export const karte=s=>GEH[s.karte|0],schrittJetzt=s=>s.gh&&s.gh.n>0&&s.gh.n<99?karte(s)?.s[s.gh.n-1]:null;
 const leute=s=>[...(s.unten?[]:[s.h]),...Object.values(s.koop?.mit||{}).filter(m=>!m.unten&&!m.geist)];
 const echte=s=>1+Object.values(s.koop?.mit||{}).filter(m=>!m.bot).length;
@@ -74,8 +74,8 @@ export function tot(s,e){const S=schrittJetzt(s),q=s.gh?.p[0];if(S?.a==='traeger
 export function schritt(s,dt){if(!karte(s)||s.lern)return;const G=s.gh??={n:0,p:[],v:0,z:0,t:0};if(s.koop?.rolle==='gast')return;
  if(G.n===0){if(s.z.strom&&s.z.runde>1&&(G.t+=dt)>6)beginne(s,1);return}const S=schrittJetzt(s);if(!S)return;
  if(S.a==='lauf'&&G.u>0&&(G.u-=dt)<=0){G.u=0;G.v=0;for(const o of G.p)o.f=0;E(s,'gehZeit',{})}
- if(S.a==='traeger'){const e=G.tr&&s.g.find(e=>e.id===G.tr&&e.hp>0);if(e){const q=G.p[0]??={f:0};q.x=+e.x.toFixed(1);q.z=+e.z.toFixed(1);q.r=K.raumVon(e.x,e.z)}else{G.p=[];G.tr=0;if(!(s.z.pause>0)&&s.z.feld&&(G.t-=dt)<=0){G.t=4;const e=Wa.zNeu(s,'zombie');e.elite=1;e.q*=1.38;e.r*=1.3;e.hp=e.max=Math.round(e.max*7*(1+.4*(spieler(s)-1)));G.tr=e.id}}}
- if(S.a==='falle'&&!(s.z.pause>0)){const q=G.p[0];if(leute(s).some(m=>!m.bot&&hyp(m.x-q.x,m.z-q.z)<KREIS+2)&&(G.t-=dt)<=0&&s.g.length<28&&s.g.filter(e=>hyp(e.x-q.x,e.z-q.z)<11).length<8&&s.z.feld){G.t=2;Wa.zNeu(s,'zombie')}}
+ if(S.a==='traeger'){const e=G.tr&&s.g.find(e=>e.id===G.tr&&e.hp>0);if(e){const q=G.p[0]??={f:0};q.x=+e.x.toFixed(1);q.z=+e.z.toFixed(1);q.r=K.raumVon(e.x,e.z)}else{G.p=[];G.tr=0;if(!(s.z.pause>0)&&s.z.feld&&(G.t-=dt)<=0){G.t=4;const e=Wa.zNeu(s,'zombie');e.elite=1;if(e.zust==='reiss'){e.zust='klett';e.t=.9}e.q*=1.38;e.r*=1.3;e.hp=e.max=Math.round(e.max*7*(1+.4*(spieler(s)-1)));G.tr=e.id}}}
+ if(S.a==='falle'&&!(s.z.pause>0)){const q=G.p[0];if(leute(s).some(m=>!m.bot&&hyp(m.x-q.x,m.z-q.z)<KREIS+2)&&(G.t-=dt)<=0&&s.g.length<28&&s.g.filter(e=>hyp(e.x-q.x,e.z-q.z)<11).length<8&&s.z.feld){G.t=1;Wa.zNeu(s,'zombie')}}
  if(S.a==='folge'){const q=G.p[0],Z=G.p[1],n=leute(s).filter(m=>!m.bot&&hyp(m.x-q.x,m.z-q.z)<SCHIEB).length;if((G.t-=dt)<=0){G.t=1.5;G.F=K.feld(s,[Z],G.F);const d=G.F[K.zelle(q.x,q.z)];if(d<900){G.d0=Math.max(G.d0>0&&G.nn===G.n?G.d0:0,d);G.nn=G.n;G.v=Math.max(0,Math.min(99,Math.round(100*(1-d/G.d0))))}}
   if(n&&G.F){let w=K.richtung(s,G.F,q.x,q.z);const d=hyp(Z.x-q.x,Z.z-q.z);if(d<2.5||!w)w=[(Z.x-q.x)/(d||1),(Z.z-q.z)/(d||1)];const v=dt*(1.25+.3*Math.min(3,n));q.x+=w[0]*v;q.z+=w[1]*v;q.w=Math.atan2(w[0],w[1]);s.z.rest=Math.max(s.z.rest,1);if(d<1.1){G.v=100;weiter(s);return}}}
  if(S.a==='halten'){const q=G.p[0],da=leute(s).some(m=>!m.bot&&hyp(m.x-q.x,m.z-q.z)<HALT);if(da){G.v+=dt;s.z.rest=Math.max(s.z.rest,1);if((G.t-=dt)<=0&&s.g.length<16+4*echte(s)&&s.z.feld){G.t=1.1/(1+.25*(echte(s)-1));Wa.zNeu(s,s.rnd()<.15?'zkrabb':'zombie')}}else G.v=Math.max(0,G.v-dt*.5);if(G.v>=G.z)weiter(s)}
