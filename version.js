@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.127.1';
-export const NEU=[{v:'0.127.1',d:'29.12.2026',neu:[],besser:[
+export const VERSION='0.127.2';
+export const NEU=[{v:'0.127.2',d:'29.12.2026',neu:[],besser:[
+ ['Bots mit wenig Leben bringen sich erst in Sicherheit, wenn Zombies nah sind. Danach helfen und kämpfen sie wieder','Bots with low health get to safety first when zombies are close. After that they help and fight again']],fix:[]},
+ {v:'0.127.1',d:'29.12.2026',neu:[],besser:[
  ['Umschauen ohne Zielen: Der rechte Stick und die Maus drehen nur die Figur. Gezielt wird erst mit LT oder rechter Maustaste und beim Schießen','Look around without aiming: the right stick and the mouse only turn your character. You aim with LT or the right mouse button and while shooting']],fix:[]},
  {v:'0.127.0',d:'29.12.2026',neu:[
  ['Knöpfe am PC und mit Controller anpassen: verschieben, größer und kleiner machen, unter Einstellungen, Steuern, Anpassen','Customize the buttons on PC and with a controller: move and resize them under Settings, Controls, Customize']],besser:[
