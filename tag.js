@@ -1,5 +1,5 @@
 // Tagesaufgaben: jeden Tag drei, fuer alle dieselben. Gezaehlt wird der Zuwachs von profil.st seit Tagesbeginn (P.tag.b)
-import{W,zahl}from'./sprache.js?v=f9e0f6ef';import{gib}from'./rang.js?v=f9e0f6ef';
+import{W,zahl}from'./sprache.js?v=72412fe8';import{gib}from'./rang.js?v=72412fe8';
 const A=(k,n,de,en)=>({k,n,de,en});
 // Leicht, mittel, schwer. Aus jeder Liste kommt taeglich eine Aufgabe
 const POOL=[

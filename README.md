@@ -8,8 +8,6 @@
 
 ## ▶ [Play now](https://derresonanzmann.github.io/Rotten-Rounds/)
 
-> The game used to be called **Strobe Riot**. Your profile still works: sign in with the same name and password.
-
 ## Seven zombie maps
 
 | | |
@@ -54,7 +52,7 @@ Buy doors open, switch the power on, board up windows and survive. Every map hid
 
 ## Deutsch
 
-**Rotten Rounds** (früher Strobe Riot) ist ein kostenloser 3D-Koop-Zombie-Shooter im Browser, fürs Handy und den PC. Überlebe Runde für Runde, allein, mit Bots oder zu viert online: im Technoclub, im Krankenhaus, auf der Militärbasis, in der U-Bahn, im Supermarkt, im Gefängnis und im Grand Hotel. Jede Karte hat ein eigenes Geheimnis mit Boss. Die Sprache stellst du in den Einstellungen um.
+**Rotten Rounds** ist ein kostenloser 3D-Koop-Zombie-Shooter im Browser, fürs Handy und den PC. Überlebe Runde für Runde, allein, mit Bots oder zu viert online: im Technoclub, im Krankenhaus, auf der Militärbasis, in der U-Bahn, im Supermarkt, im Gefängnis und im Grand Hotel. Jede Karte hat ein eigenes Geheimnis mit Boss. Die Sprache stellst du in den Einstellungen um.
 
 **Das Spiel ist mit KI erstellt.** Ideen, Richtung und Tests kommen von DerResonanzMann, Code und Inhalte sind mit Claude entstanden.
 
