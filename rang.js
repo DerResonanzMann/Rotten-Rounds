@@ -18,7 +18,7 @@ export const klasse=lv=>F[GR.filter(g=>lv>=g).length];
 const Z=['M17 3 7 18h7l-2 11 11-16h-7z','M16 3l4 8.500 9 1.200-6.600 6.300L24 28l-8-4.400L8 28l1.600-9L3 12.700l9-1.200z','M4 24 3 9l7 6 6-11 6 11 7-6-1 15z','M17 2c1 6 8 9 8 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 2 2 3 3 3 0-4 0-7 3-11z','M9 4h14l6 8-13 17L3 12z','M16 4C9 4 5 9 5 14c0 4 2 6 4 7v6h14v-6c2-1 4-3 4-7 0-5-4-10-11-10zM11.500 12a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM20.500 12a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z','M16 8c-2-3-7-5-14-4 1 9 5 13 11 14l-3 10 6-6 6 6-3-10c6-1 10-5 11-14-7-1-12 1-14 4z','M16 2l12 5v9c0 7-5 11-12 14C9 27 4 23 4 16V7zM16 8l-2 5H9l4 3.500L11.500 22l4.500-3 4.500 3-1.500-5.500L23 13h-5z','M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16zM16 10a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 13a3 3 0 1 1 0 6 3 3 0 0 1 0-6z','M16 1l3 9 9-3-5 8 8 4-9 2 1 9-7-6-7 6 1-9-9-2 8-4-5-8 9 3z'];
 const PF=['#ffc93f','#ff5a3c','#b46bff','#3dff8a'];
 export const zeichen=pr=>pr?`<svg class="pz_" viewBox="0 0 32 32" style="color:${PF[Math.floor((pr-1)/10)%PF.length]}"><path fill="currentColor" fill-rule="evenodd" d="${Z[(pr-1)%10]}"/></svg>`:'';
-export const abz=(lv,pr,gr='')=>`<i class="rg ${gr}" style="--g:${klasse(lv)}">${zeichen(pr)}<em>${lv|0}</em></i>`;
+export const abz=(lv,pr,gr='')=>`<i class="rg ${gr}" style="--g:${klasse(lv)}">${pr?`<tt class="prn" style="--p:${PF[Math.floor((pr-1)/10)%PF.length]}">${zeichen(pr)}P${pr}</tt>`:''}<em>${lv|0}</em></i>`;
 
 // Bots: Was koennte jemand mit diesem Level und Prestige schon freigeschaltet haben? p ist eine Zahl (Marken) oder [Art, Menge]
 const ERF={runde:.5,boss:.4,mission:.6,toete:150,zk:120,verd:2e4,stueck:.4,kw:120,geheim:.025,ghalle:.04};

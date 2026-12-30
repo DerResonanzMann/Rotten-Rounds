@@ -1,13 +1,15 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=3d02ab89';
-import{umriss,kurz,wandK,weg}from'./form.js?v=3d02ab89';
-import{PERK}from'./waffen.js?v=3d02ab89';
-import moebel,{rund}from'./moebel.js?v=3d02ab89';
+import*as K from'./karte.js?v=867646d8';
+import{umriss,kurz,wandK,weg}from'./form.js?v=867646d8';
+import{PERK}from'./waffen.js?v=867646d8';
+import moebel,{rund}from'./moebel.js?v=867646d8';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
- q(w,h,d,c,x,y,z,art=2,ry=0,rz=0){C.set(c);const n=this.P.length/3,co=Math.cos(ry),si=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);for(const[a,b,e]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){if(b<0&&(y-h/2<.02||!rz&&y-h/2<1.75)||!rz&&!this.zs&&h<.046&&!b&&art===2)continue;const u=a?[0,0,1]:[1,0,0],v=b?[0,0,1]:[0,1,0],m=this.P.length/3;for(const[s,t]of[[-1,-1],[1,-1],[1,1],[-1,1]]){let X=(a+u[0]*s+v[0]*t)*w/2,Y=(b+u[1]*s+v[1]*t)*h/2,Z=(e+u[2]*s+v[2]*t)*d/2;[X,Y]=[X*cz-Y*sz,X*sz+Y*cz];this.P.push(x+X*co+Z*si,y+Y,z+Z*co-X*si);const nx=a*cz-b*sz,ny=a*sz+b*cz;this.N.push(nx*co+e*si,ny,e*co-nx*si);this.F.push(C.r,C.g,C.b);this.A.push(art);this.Z.push(this.zs?this.zs[0]:-1e3,this.zs?y-h/2:0,this.zs?.[2]||0)}const f=(a+b+(-e))>0;this.I.push(...(f?[m,m+2,m+1,m,m+3,m+2]:[m,m+1,m+2,m,m+2,m+3]))}void n}
+ q(w,h,d,c,x,y,z,art=2,ry=0,rz=0){C.set(c);const n=this.P.length/3,co=Math.cos(ry),si=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);for(const[a,b,e]of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){if(b<0&&(y-h/2<.02||!rz&&y-h/2<1.75)||!rz&&!this.zs&&h<.046&&!b&&art===2)continue;const u=a?[0,0,1]:[1,0,0],v=b?[0,0,1]:[0,1,0],m=this.P.length/3,/* Waende bekommen alle 70 cm eine Ecke: Dort wird das Licht gerechnet, dazwischen laeuft es weich weiter */wand=art===1&&!b,nu=wand?Math.max(1,Math.ceil((a?d:w)/.7)):1,nv=wand?Math.max(1,Math.ceil(h/.65)):1;
+  for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const s=i/nu*2-1,t=j/nv*2-1;let X=(a+u[0]*s+v[0]*t)*w/2,Y=(b+u[1]*s+v[1]*t)*h/2,Z=(e+u[2]*s+v[2]*t)*d/2;[X,Y]=[X*cz-Y*sz,X*sz+Y*cz];this.P.push(x+X*co+Z*si,y+Y,z+Z*co-X*si);const nx=a*cz-b*sz,ny=a*sz+b*cz;this.N.push(nx*co+e*si,ny,e*co-nx*si);this.F.push(C.r,C.g,C.b);this.A.push(art);this.Z.push(this.zs?this.zs[0]:-1e3,this.zs?y-h/2:0,this.zs?.[2]||0)}
+  const f=(a+b+(-e))>0;for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const A=m+j*(nu+1)+i,B=A+1,D=A+nu+1,E=D+1;this.I.push(...(f?[A,E,B,A,D,E]:[A,B,E,A,E,D]))}}void n}
  geo(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(this.P,3));g.setAttribute('normal',new T.Float32BufferAttribute(this.N,3));g.setAttribute('farbe',new T.Float32BufferAttribute(this.F,3));g.setAttribute('art',new T.Float32BufferAttribute(this.A,1));g.setAttribute('zs',new T.Float32BufferAttribute(this.Z,3));
  // Boden, Waende und der Rest getrennt, damit jeder Teil nur seine eigene, kurze Rechnung braucht
  const t=[[],[],[]];for(let i=0;i<this.I.length;i+=3){const a=this.A[this.I[i]];t[a<.5?0:a<1.5?1:2].push(this.I[i],this.I[i+1],this.I[i+2])}g.setIndex(t.flat());let o=0;t.forEach((q,i)=>{if(q.length)g.addGroup(o,q.length,i);o+=q.length});return g}}

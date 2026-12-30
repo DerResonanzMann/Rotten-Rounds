@@ -1,5 +1,5 @@
 // Konto: Name und Passwort, Fortschritt liegt online und kommt auf jedem Geraet wieder. Das Passwort verlaesst den Browser nur gehasht.
-import*as On from'./online.js?v=3d02ab89';
+import*as On from'./online.js?v=867646d8';
 const LS='sr-konto';let K=null,O,P,laeuft=null,T=0;try{K=JSON.parse(localStorage.getItem(LS)||'null')}catch{}
 export const da=()=>K&&!K.raus?K.name:'',raus=()=>!!K?.raus,letzte=()=>K?.name||'';export let lage='';
 const merkK=()=>{try{K?localStorage.setItem(LS,JSON.stringify(K)):localStorage.removeItem(LS)}catch{}};
@@ -23,7 +23,7 @@ export function sync(){return laeuft??=(async()=>{if(!K||K.raus||!P)return false
   if(r.stand){if(O.imSpiel())return false;const lr=r.stand.profil?.leer;if(typeof lr==='string'&&lr>(P.leer||'')){leeren(lr);return false}const jetzt=stand(),fest=r.stand.fest&&r.stand.fest!==K.fest,neu=!fest&&hash(JSON.stringify(jetzt))!==K.h,z=neu?zusammen(jetzt,r.stand,'a'):r.stand;setze(z);if(fest)K.fest=r.stand.fest;K.ver=r.ver;K.h=neu?'':hash(JSON.stringify(stand()));merkK();O.neu();if(!neu){lage='gut';return true}continue}
   K.ver=r.ver;if(neu)K.h=hash(t);merkK();lage='gut';return true}return true}catch{lage='fehler';return false}})().finally(()=>{laeuft=null})}
 export function bald(){T||=setTimeout(()=>{T=0;sync()},O?.imSpiel()?45000:4000)}
-export async function registriere(name,pw){name=putzN(name);if(name.length<3)return'kurz';if(pw.length<6)return'passkurz';try{const salz=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),k=await schluessel(salz,pw);P.online=1;O.setzName(name);O.sichern();const l=stand(),r=await On.konto('neu',{p_name:name,p_salz:salz,p_pass:k,p_stand:l});if(!r?.ok)return r?.grund||'netz';K={name,ver:r.ver,h:hash(JSON.stringify(l))};merkK();lage='gut';return'ok'}catch{return'netz'}}
+export async function registriere(name,pw){name=putzN(name);if(name.length<3)return'kurz';if(pw.length<8)return'passkurz';/* alte Passwoerter mit 6 oder 7 Zeichen gelten beim Anmelden weiter */try{const salz=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),k=await schluessel(salz,pw);P.online=1;O.setzName(name);O.sichern();const l=stand(),r=await On.konto('neu',{p_name:name,p_salz:salz,p_pass:k,p_stand:l});if(!r?.ok)return r?.grund||'netz';K={name,ver:r.ver,h:hash(JSON.stringify(l))};merkK();lage='gut';return'ok'}catch{return'netz'}}
 // Anmelden: Der Fortschritt vom Geraet und der vom Konto werden zusammengelegt, danach startet die Seite neu
 export async function melde(name,pw){name=putzN(name);if(name.length<3||pw.length<6)return'falsch';try{const salz=await On.salz(klein(name));if(!salz)return'falsch';const r=await On.kontoAn(klein(name),await schluessel(salz,pw));if(!r?.ok)return r?.grund||'netz';
   const l=stand(),fremd=K&&On.code()!==r.code,frisch=!(P.st?.spiele>0)&&!(P.stufe>0)&&!(P.marken>0),z=fremd||frisch||r.stand?.fest&&K?.fest!==r.stand.fest&&K?r.stand:zusammen(l,r.stand,'b');
@@ -35,7 +35,7 @@ export async function nenne(name){name=putzN(name);if(name.length<3)return'kurz'
 export const nameVom=n=>{if(K&&!K.raus&&n&&n!==K.name&&Date.now()-(K.nt||0)>15000){K.name=n;merkK();return true}return false};
 // Der Betreiber hat das ganze Profil zurueckgesetzt: alles auf dem Geraet loeschen, angemeldet bleiben, neu anfangen
 export function leeren(t){if(O.lobby())return;try{for(const k of['kurzschluss-rekord','kurzschluss-zeit4','sr-runden','sr-lauf'])localStorage.removeItem(k);localStorage.setItem('kurzschluss-profil',JSON.stringify({leer:t,online:1,fneu:1}));if(K){K.ver=0;K.h='';merkK()}sessionStorage.setItem('sr-direkt','1')}catch{}neustart()}
-export async function neuPass(pw){if(pw.length<6)return'passkurz';try{return await On.konto('pass',{p_neu:await schluessel(await On.salz(klein(K.name)),pw)})===true?'ok':'netz'}catch{return'netz'}}
+export async function neuPass(pw){if(pw.length<8)return'passkurz';try{return await On.konto('pass',{p_neu:await schluessel(await On.salz(klein(K.name)),pw)})===true?'ok':'netz'}catch{return'netz'}}
 export async function ab(){if(!K)return'ok';if(!K.raus){if(!await sync())return'netz';try{await On.konto('ab',{})}catch{return'netz'}}for(const k of['kurzschluss-profil','kurzschluss-rekord','kurzschluss-zeit4','sr-runden','sr-lauf','kurzschluss-name','sr-ich',LS])try{localStorage.removeItem(k)}catch{}neustart();return'ok'}
 export const vergiss=()=>{K=null;merkK()};
 export function init(o){O=o;P=o.profil;if(!On.bereit())return;if(K&&!K.raus)setTimeout(sync,window.__halt?0:1200);setInterval(()=>{if(K&&!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(K)sync()})}

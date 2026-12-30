@@ -3,6 +3,7 @@
 const ADR='https://pxnzlkidhyzblzkdudyg.supabase.co',KEY='sb_publishable_VRULPgvD8pu1psvNrG_RZg_ZtNbbCX3';
 const Z=window.__sb||{url:ADR,key:KEY};
 export const bereit=()=>!!(Z.url&&Z.key);
+import{entschaerfe}from'./netz.js?v=867646d8';
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',zuf=(n,a)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>a[b%a.length]).join('');
 let ich=null;try{ich=JSON.parse(localStorage.getItem('sr-ich')||'null')}catch{}
 if(!ich||!/^[A-Z2-9]{8}$/.test(ich.code)||!(ich.geheim?.length>=20)){ich={code:zuf(8,ABC),geheim:zuf(40,ABC+ABC.toLowerCase())};try{localStorage.setItem('sr-ich',JSON.stringify(ich))}catch{}}
@@ -10,7 +11,7 @@ export const code=()=>ich.code;export let nameDa='',festDa=null,leerDa='';
 
 export const putz=c=>String(c||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,8);
 export let ok=null;   // null = noch nicht versucht, true/false = letzter Versuch
-async function ruf(name,o){if(!bereit())throw Error('aus');const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{const r=await fetch(Z.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+name,{method:'POST',signal:a.signal,headers:{'Content-Type':'application/json',apikey:Z.key},body:JSON.stringify(o)});if(!r.ok)throw Error(r.status);const d=await r.json();ok=true;return d}catch(e){ok=false;throw e}finally{clearTimeout(t)}}
+async function ruf(name,o){if(!bereit())throw Error('aus');const a=new AbortController(),t=setTimeout(()=>a.abort(),9000);try{const r=await fetch(Z.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+name,{method:'POST',signal:a.signal,headers:{'Content-Type':'application/json',apikey:Z.key},body:JSON.stringify(o)});if(!r.ok)throw Error(r.status);const d=entschaerfe(await r.json());ok=true;return d}catch(e){ok=false;throw e}finally{clearTimeout(t)}}
 const m=()=>({p_code:ich.code,p_geheim:ich.geheim});
 const zahl=(v,a,b)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(b,Math.floor(v))):0},wort=(v,l=25)=>typeof v==='string'?v.replace(/[^\p{L}\p{N} _()\[\]{}.,!?+*#=~^|/:;@%-]/gu,'').slice(0,l):'';
 const leute=e=>({code:putz(e.code),name:wort(e.name)||'Raver',lv:zahl(e.lv,0,1000),pr:zahl(e.pr,0,999)}),feld=l=>Array.isArray(l)?l.filter(e=>e&&typeof e==='object'):[];

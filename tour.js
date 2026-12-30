@@ -1,5 +1,5 @@
 // Menuefuehrung: ein Kreis um das, worum es geht, dazu eine kleine Karte mit hoechstens zwei Saetzen
-import{W}from'./sprache.js?v=3d02ab89';
+import{W}from'./sprache.js?v=867646d8';
 const $=i=>document.getElementById(i);let L=[],n=0,ende=null,e=null,t=0,lauf=0;
 const bau=()=>{if(e)return;e=document.createElement('div');e.id='tour';e.hidden=true;e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.innerHTML='<i id="tourl"></i><div id="tourk"><small id="tourn"></small><h3 id="tourt"></h3><p id="tourx" aria-live="polite"></p><div><button id="tourz" class="leise"></button><button id="tourw" data-pad></button></div><button id="tours" class="leise"></button></div>';document.body.append(e);
  $('tourw').onclick=()=>geh(1);$('tourz').onclick=()=>geh(-1);$('tours').onclick=()=>zu();e.addEventListener('click',q=>{if(q.target===e||q.target.id==='tourl')geh(1)})};

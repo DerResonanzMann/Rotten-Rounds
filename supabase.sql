@@ -335,3 +335,25 @@ end $$;
 
 revoke all on function public.rottenrounds_vonhand() from public, anon, authenticated;
 
+
+-- Sicherheit: eingespielt am 30.12.2026 (OK von Oliver 16:32)
+-- 1. Der Code einer (auch privaten) Lobby geht niemanden etwas an: nur noch ja oder nein
+create or replace function public.rottenrounds_freunde(p_codes text[]) returns jsonb language sql stable security definer set search_path to '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('code', q.code, 'name', q.name, 'lv', q.lv, 'pr', q.pr, 'ou', q.ou, 'st', q.st, 'raum', q.raum <> '',
+    'vor', extract(epoch from now() - q.gesehen)::int,
+    'best', (select coalesce(jsonb_object_agg(b.modus, jsonb_build_array(b.wert, b.zusatz)), '{}') from public.rottenrounds_best b where b.code = q.code))), '[]')
+  from public.rottenrounds_spieler q where q.code = any (p_codes[1:60]);
+$$;
+-- 2. Niemand kann die Datenbank mit erfundenen Spielern fluten: hoechstens 300 neue in 10 Minuten
+create or replace function public.rottenrounds_pruefe(p_code text, p_geheim text) returns boolean language plpgsql security definer set search_path to '' as $$
+declare h text := encode(sha256(convert_to(p_geheim, 'UTF8')), 'hex'); g text;
+begin
+  if p_code !~ '^[A-Z2-9]{8}$' or length(coalesce(p_geheim, '')) not between 20 and 80 then return false; end if;
+  select geheim into g from public.rottenrounds_spieler where code = p_code;
+  if not found then
+    if (select count(*) from public.rottenrounds_spieler where seit > now() - interval '10 minutes') >= 300 then return false; end if;
+    insert into public.rottenrounds_spieler (code, geheim) values (p_code, h) on conflict (code) do nothing;
+    select geheim into g from public.rottenrounds_spieler where code = p_code;
+  end if;
+  return g = h or exists (select 1 from public.rottenrounds_geraet d where d.code = p_code and d.geheim = h);
+end $$;

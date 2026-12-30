@@ -1,6 +1,6 @@
 // Upgrades: Charakter-Upgrades, Perks und Munitions-Mods. Je Teil neun Verbesserungen in drei Gruppen (Minor, Bonus, Major), die man beim Spielen nacheinander freischaltet; aus jeder Gruppe ist eine aktiv.
 // In jeder Gruppe sammelt immer nur EIN gewaehltes Teil Fortschritt. Gilt nur im Zombie-Modus.
-import{E,schaden}from'./logik.js?v=3d02ab89';import*as Wa from'./waffen.js?v=3d02ab89';import*as Mo from'./mods.js?v=3d02ab89';
+import{E,schaden}from'./logik.js?v=867646d8';import*as Wa from'./waffen.js?v=867646d8';import*as Mo from'./mods.js?v=867646d8';
 const hyp=Math.hypot,min=Math.min,max=Math.max;
 export const GRUPPE={c:['Field Upgrades','Field Upgrades'],p:['Perks','Perks'],m:['Munition','Ammo']},MAXAN=3,KITS=3;
 // XP bis zur ersten bis neunten Verbesserung (zusammengezaehlt). Jede Stufe kostet mehr als die davor. Die meisten XP bringt das Teil selbst (siehe xpKill), Runden, Missionen, Bosse und Geheimnisse geben nur ein Zehntel dazu
@@ -120,7 +120,7 @@ function knall(s,x,z,r,n){E(s,'modKnall',{x,z,r,id:'feld'});for(const e of kreis
 function lock(s,c,x,z,t,geist){if(s.koop?.rolle==='gast'||!(c==='c_box'||c==='c_klon'||geist))return;s.z.lock={x,z,t:min(t,14),f:1,obj:1,vx:0,vz:0};s.z.feT=0}
 function bremse(s,x,z,r){for(const e of kreis(s,x,z,r))if(e.art!=='boss')e.starr=max(e.starr||0,.17)}
 // Zuenden. Rueckgabe false = geht gerade nicht
-export function zuende(s){const k=s.kc;if(k?.akt>0&&s.kit.c==='c_klon'&&cu(s,3)&&!k.tausch&&!s.unten&&!s.geist){k.tausch=1;const x=s.h.x,z=s.h.z;s.h.x=k.x;s.h.z=k.z_;k.x=x;k.z_=z;s.h.schutz=Math.max(s.h.schutz,.6);if(s.z.lock&&s.koop?.rolle!=='gast'){s.z.lock.x=x;s.z.lock.z=z}E(s,'tausch',{x:s.h.x,z:s.h.z,x1:x,z1:z});return true}if(!s.kit||!k||s.art!=='zombie'||s.geist||k.lad<100||k.akt>0)return false;const c=s.kit.c,h=s.h;if(s.unten){if(c!=='c_heil'||!cu(s,5)||!einmal(s,'letzte',3))return false;s.unten=0;s.blut=undefined;s.hilfe=0;h.hp=2;h.schutz=2;E(s,'auf',{x:h.x,z:h.z})}
+export function zuende(s){const k=s.kc;if(s.fest)return false;if(k?.akt>0&&s.kit.c==='c_klon'&&cu(s,3)&&!k.tausch&&!s.unten&&!s.geist){k.tausch=1;const x=s.h.x,z=s.h.z;s.h.x=k.x;s.h.z=k.z_;k.x=x;k.z_=z;s.h.schutz=Math.max(s.h.schutz,.6);if(s.z.lock&&s.koop?.rolle!=='gast'){s.z.lock.x=x;s.z.lock.z=z}E(s,'tausch',{x:s.h.x,z:s.h.z,x1:x,z1:z});return true}if(!s.kit||!k||s.art!=='zombie'||s.geist||k.lad<100||k.akt>0)return false;const c=s.kit.c,h=s.h;if(s.unten){if(c!=='c_heil'||!cu(s,5)||!einmal(s,'letzte',3))return false;s.unten=0;s.blut=undefined;s.hilfe=0;h.hp=2;h.schutz=2;E(s,'auf',{x:h.x,z:h.z})}
  k.zT=s.zeit;k.lad=0;k.n=0;k.n2=0;k.bz=0;k.gp=0;k.tausch=0;k.x=h.x;k.z_=h.z;k.zaehl=0;k.rk=0;k.akt={c_feuer:8+(cu(s,1)?3:0),c_frost:7+(cu(s,0)?3:0),c_schock:.05,c_geist:5+(cu(s,0)?2:0),c_heil:8+(cu(s,1)?3:0),c_drohne:14+(cu(s,0)?5:0),c_zeit:6+(cu(s,1)?2:0),c_box:9+(cu(s,1)?4:0),c_klon:10+(cu(s,0)?4:0),c_regen:10+(cu(s,0)?4:0)}[c];k.ges=k.akt;k.schild=c==='c_frost'?(cu(s,8)?3:2):c==='c_feuer'&&cu(s,4)?1:0;
  if(c==='c_heil'&&cu(s,8)&&h.pz<3){h.pz++;E(s,'platteAn',{x:h.x,z:h.z})}
  if(c==='c_schock'){if(cu(s,6))Wa.geldFuer(s,20*kreis(s,h.x,h.z,radius(s)).length);if(cu(s,7))h.schutz=max(h.schutz,2);if(cu(s,8))s.mw.push({id:'plasma',x:h.x,z:h.z,r:3,t:3,n:.1,H:0,B:HP(s)*.25,wer:'ich',qu:'c'});stoss(s,h.x,h.z,radius(s),HP(s)*(cu(s,1)?1.1:.55),cu(s,3)?2.4:1.2);if(cu(s,2))k.nach=s.zeit+1;if(cu(s,4))k.schwung=s.zeit+5}

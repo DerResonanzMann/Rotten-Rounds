@@ -1,5 +1,5 @@
 // Waffenmodelle: Seitenansicht als Vielecke, daraus entstehen das 3D-Netz und das Symbol auf den Schildern. Masse in Metern, z nach vorn, Griff bei 0.
-import{NEU as HAUT}from'./haut.js?v=3d02ab89';import*as T from'./lib/three.module.min.js';
+import{NEU as HAUT}from'./haut.js?v=867646d8';import*as T from'./lib/three.module.min.js';
 // k = Kasten [Feld,z0,y0,z1,y1,Breite], v = Vieleck [Feld,Breite,z,y,...], r = Rohr in Laufrichtung [Feld,Radius,z0,z1,y,x], d = Scheibe quer [Feld,Radius,z,y,Breite]
 // Felder: 0 Metall, 1 Gehaeuse, 2 Griff, 3 hell, 4 Leuchten
 const g=(z=0,y=-.01,f=2,b=.034)=>['v',f,b,z-.028,y,z+.026,y,z+.006,y-.12,z-.052,y-.115],buegel=(z=.03)=>['v',0,.012,z,-.012,z+.07,-.012,z+.066,-.05,z+.01,-.055,z+.012,-.046,z+.058,-.042,z+.06,-.02,z,-.02];
