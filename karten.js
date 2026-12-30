@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=3496a903';
-import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=3496a903';
+import{W}from'./sprache.js?v=5d2289ab';
+import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=5d2289ab';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=3.1;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -213,7 +213,15 @@ function offenHalten(k){const S=.5,R_=.56;k.raum.forEach((r,ri)=>{if(r.treppe)re
     const l=[];for(let c=0;c<w*h;c++)if(g[c]&&!f[c])l.push([X(c%w),Z(Math.floor(c/w))]);let n=l.length>5?l.length:0;for(const t of[...tore,...ein]){const c=n_(...t);if(c<0||!f[c]){n+=40;l.push(t)}}return{n,l}};
   for(let v=0;v<7;v++){const o=pruef();if(!o.n)break;const nah=p=>Math.min(...o.l.map(q=>hyp(Math.max(0,Math.abs(q[0]-p.x)-p.w/2),Math.max(0,Math.abs(q[1]-p.z)-p.d/2)))),K_=[...k.prop.filter(p=>p.w&&in_(p)&&nah(p)<1.5).map(p=>({p,a:p.w*p.d})),...(k.fass||[]).filter(f=>f[0]>r.x0&&f[0]<r.x1&&f[1]>r.z0&&f[1]<r.z1&&nah({x:f[0],z:f[1],w:1.7,d:1.7})<1.5).map(f=>({f,a:1.4}))].sort((a,b)=>a.a-b.a);let b=null,bn=o.n;for(const q of K_){const n=pruef(q.p,q.f).n;if(n<bn){bn=n;b=q}}b??=K_[0];if(!b)break;if(b.p)k.prop.splice(k.prop.indexOf(b.p),1);else k.fass.splice(k.fass.indexOf(b.f),1)}});return k}
 const fertig=[missOrte(offenHalten(dicht(ordne(CLUB))))];
-export const ZK=[CLUB,...PLAN].map(k=>({id:k.id,get name(){return W(...k.name)},get text(){return W(...k.text)}}));
+// Der Testraum: ein einziger Saal, von Hand gesetzt. An der einen Wand alles zum Kaufen, an der anderen die Schalter (Wirkung in waffen.js, tu_)
+export const TSCHALT=['t_zombie','t_zehn','t_zfett','t_zkrabb','t_zknall','t_zspuck','t_zpanzer','t_zschrei','t_zgreif','t_zspiegl','t_zstrom','t_zkleb','t_zdieb','t_zpuppe','t_zdeck','t_brecher','t_springer','t_mutter','t_speier','t_giftbauch','t_weg','t_frier','t_stufe','t_gott','t_muni','t_wneu','t_wzur','t_perks'];
+const TEST={id:'test',test:1,name:['Testraum','Test Room'],text:['Alles ausprobieren, Punkte ohne Ende','Try everything, endless points'],
+ raum:[R('testraum','Testraum','Test Room',-17,-15,17,15,{tex:'dnb',lampe:'#ffe9cf',mu:3})],tuer:[],
+ ein:[{r:0,art:'gully',x:-8,z:9},{r:0,art:'gully',x:8,z:9},{r:0,art:'gully',x:11,z:-3},{r:0,art:'gully',x:-10,z:-2}],
+ prop:[['kisten',-3.6,3.4,1.3,1.3,.2],['kisten',4.4,-2.2,1.5,1.5,0],['pult',0,7.6,4.2,1.3,0]].map(a=>p_(...a)),fass:[[5.4,5.6],[-6.6,-4.2]],kiste:[[15.6,13.6]],
+ stat:[...['tonic','mate','doppel','wind','tasche','magnet','dorn','glueck','strobe','kasse','klinge'].map((id,i)=>['perk',id,-13.2+i*1.75,-14.2]),['verst','verst',6.4,-14.2],['bar','bar',8.6,-14.2],['platte','platte',10.6,-14.2],['turm','turm',12.2,-14.2],['minen','minen',13.8,-14.2],['muni','muni',15.4,-14.2],['ding','automat',16.2,-10],['ding','radio',16.2,-8],['ding','melder',16.2,-6],['strom','strom',16.2,-12.4],...['sturm','sniper','mg','uzi','kurz','ak','dmr'].map((id,i)=>['waffe',id,16.1,-3.4+i*2.3]),...TSCHALT.map((id,i)=>['ding',id,-16.1,13.6-i*1.01])]};
+export const ZK=[CLUB,...PLAN,TEST].map(k=>({test:k.test,id:k.id,get name(){return W(...k.name)},get text(){return W(...k.text)}}));
+fertig[PLAN.length+1]=TEST;
 export const zombieKarte=i=>fertig[i]??=missOrte(offenHalten(dicht(ordne(baue({...PLAN[i-1],nr:i})))));
 
 // ---------- Arenen fuer Endlos, Tour und Duell: ein grosser Platz mit Saeulen (Endlos) oder Deckung (Duell)

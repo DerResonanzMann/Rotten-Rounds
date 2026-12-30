@@ -2,7 +2,7 @@
 // So steht der Fuss waehrend des Schritts wirklich still, und seitlich laufen die Beine seitlich, statt dass sich die Huefte verdreht.
 const N=40,TAU=Math.PI*2,S=Math.sin,C=Math.cos,mix=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 // Ruhelage von Huefte, Knie und Knoechel links (rechts gespiegelt), je Knochensatz: Gaeste m/w, Spieler m/w
-const RUHE=[[[.121,.964,.045],[.121,.533,.087],[.121,.023,.062]],[[.097,1.037,.045],[.097,.557,.087],[.097,.023,.062]],[[.115,.977,-.004],[.135,.528,-.004],[.144,.070,-.013]],[[.103,.891,.019],[.122,.484,.019],[.130,.070,.010]]];
+export const RUHE=[[[.121,.964,.045],[.121,.533,.087],[.121,.023,.062]],[[.097,1.037,.045],[.097,.557,.087],[.097,.023,.062]],[[.115,.977,-.004],[.135,.528,-.004],[.144,.070,-.013]],[[.103,.891,.019],[.122,.484,.019],[.130,.070,.010]]];
 export const WMAX=.9,RI=7;// Richtungen von -WMAX bis +WMAX
 // d Standzeit, l Weg je Runde (Figurmass), h Fusshoehe im Schwung, vorn Anteil des Schritts vor dem Koerper, tief Huefte tiefer, wipp Auf und Ab, neig Becken nach vorn, dr Becken dreht
 const LAUF={l:2.30,d:.36,h:.33,vorn:.42,tief:.060,wipp:.026,neig:.10,dr:.17},RENN={l:2.95,d:.28,h:.47,vorn:.40,tief:.070,wipp:.036,neig:.22,dr:.24};
@@ -36,6 +36,10 @@ export const TN=24;const voll=v=>{const s=v&32768?-1:1,e=v>>10&31,m=v&1023;retur
 /* Kriechen: Der Koerper liegt flach, die Brust leicht angehoben. Die Arme greifen abwechselnd weit nach vorn, setzen auf und ziehen den Koerper nach, die Beine stossen seitlich angewinkelt nach.
    Alle zwanzig Knochen werden gerechnet, die Gelenke kommen aus den vorhandenen Bewegungen. KW = Weg je Runde */
 export const KW=1.5;
+/* Gelenke eines Knochensatzes aus den vorhandenen Bewegungen */
+export function gelenke(Z,k,z0,zeilen){const M=(r,b)=>{const o=(z0+r)*240+b*12,a=[];for(let i=0;i<12;i++)a.push(voll(Z[o+i]));return a},det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+ const g=(a,b)=>{const A=[[1e-7,0,0],[0,1e-7,0],[0,0,1e-7]],y=[0,0,0];for(let r=0;r<zeilen;r+=3){const P=M(r,a),Q=M(r,b);for(let i=0;i<3;i++){const d=[P[i*4]-Q[i*4],P[i*4+1]-Q[i*4+1],P[i*4+2]-Q[i*4+2]],c=Q[i*4+3]-P[i*4+3];for(let j=0;j<3;j++){y[j]+=d[j]*c;for(let q=0;q<3;q++)A[j][q]+=d[j]*d[q]}}}const D=det(A);return[0,1,2].map(j=>det(A.map((q,i)=>q.map((v,u)=>u===j?y[i]:v)))/D)};
+ return{kopf:g(4,5),arm:[7,11].map(b=>[g(b-1,b),g(b,b+1),g(b+1,b+2)])}}
 export function kriech(Z,k,z0,zeilen,ziel){const M=(r,b)=>{const o=(z0+r)*240+b*12,a=[];for(let i=0;i<12;i++)a.push(voll(Z[o+i]));return a},an=(m,p)=>[0,1,2].map(i=>m[i*4]*p[0]+m[i*4+1]*p[1]+m[i*4+2]*p[2]+m[i*4+3]);
  const gelenk=(a,b)=>{const A=[[1e-7,0,0],[0,1e-7,0],[0,0,1e-7]],y=[0,0,0];for(let r=0;r<zeilen;r+=3){const P=M(r,a),Q=M(r,b);for(let i=0;i<3;i++){const d=[P[i*4]-Q[i*4],P[i*4+1]-Q[i*4+1],P[i*4+2]-Q[i*4+2]],c=Q[i*4+3]-P[i*4+3];for(let j=0;j<3;j++){y[j]+=d[j]*c;for(let q=0;q<3;q++)A[j][q]+=d[j]*d[q]}}}const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]),D=det(A);return[0,1,2].map(j=>det(A.map((q,i)=>q.map((v,u)=>u===j?y[i]:v)))/D)};
  const J=[0,1,2,3,4].map(b=>b?gelenk(b-1,b):RUHE[k][0].map((v,i)=>i?v:0)),JK=gelenk(4,5),AR=[7,11].map(b=>[b,gelenk(b-1,b),gelenk(b,b+1),gelenk(b+1,b+2)]),R=RUHE[k],id=[[1,0,0],[0,1,0],[0,0,1]];

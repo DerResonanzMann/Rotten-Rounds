@@ -1,12 +1,12 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=3496a903';
-import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=3496a903';
-import{zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=3496a903';
+import*as Pr from'./prof.js?v=5d2289ab';
+import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=5d2289ab';
+import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=5d2289ab';
 // Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
 export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
 export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
 function hoehen(){if(!RAUM.some(r=>r.h||r.st)){HODAT=null;return}const w=GX,h=GZ,d=new Float32Array(w*h*4);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=X0+i+.5,z=Z0+j+.5,k=(j*w+i)*4;let r=RAUM.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1);if(r){d[k]=hoR(r,z);d[k+2]=r.st?-r.st/(r.z1-r.z0):0}else{r=RAUM.find(r=>x>r.x0-1&&x<r.x1+1&&z>r.z0-1&&z<r.z1+1);d[k]=r?hoR(r,Math.max(r.z0,Math.min(r.z1,z))):0}}HODAT={x0:X0,z0:Z0,w,h,d,nr:NR}}
-export{ZK,AK_,TB,grundriss,drin as drin_};
+export{TSCHALT,ZK,AK_,TB,grundriss,drin as drin_};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
 let WAND=[],X0=0,Z0=0,GX=1,GZ=1,Q=new Int32Array(1);
