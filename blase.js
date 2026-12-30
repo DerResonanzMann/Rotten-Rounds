@@ -1,6 +1,6 @@
 // Sprechblasen der Bots: kurze Sprueche passend zum Geschehen und ab und zu ein kleines Gespraech.
 // Der Gastgeber waehlt aus und schreibt m.sb=[nr,thema,satz,name]. Das reist mit der Sendung, jedes Geraet zeigt den Satz in seiner eigenen Sprache.
-import{W}from'./sprache.js?v=25a5de85';
+import{W}from'./sprache.js?v=3496a903';
 // {n} = Name eines Mitspielers, {r} = Runde
 export const T={
 komme:[['Bin unterwegs!','On my way!'],['Halt durch, {n}!','Hang on, {n}!'],['Ich hol dich da raus!','I am getting you out!'],['Nicht einschlafen, {n}!','Do not fall asleep, {n}!'],['Liegen bleiben! Na ja, was auch sonst.','Stay down! Well, what else.'],['Erste Hilfe kommt. Zertifikat auch, irgendwann.','First aid incoming. Certificate too, someday.'],['Moment, ich muss noch durch zehn von denen durch.','One sec, ten of them in the way.'],['Ich komme! Rühr nichts an!','Coming! Do not touch anything!'],['Ich seh dich, {n}!','I see you, {n}!'],['Der Boden ist kalt, ich beeil mich.','The floor is cold, I will hurry.'],["Ich komme, nicht weglaufen!","Coming, do not run off!"],["Zähl bis zehn, {n}, dann bin ich da.","Count to ten, {n}, and I will be there."],["Pflaster hab ich keins, aber gute Laune!","No band-aids, but plenty of good mood!"],["Wer liegt, der zahlt die nächste Runde.","Whoever is down buys the next round."]],
