@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=867646d8';
-import{drin}from'./form.js?v=867646d8';import*as K_ from'./karte.js?v=867646d8';
-import*as Wa from'./waffen.js?v=867646d8';import*as Gr from'./greif.js?v=867646d8';import*as Pv from'./pvp.js?v=867646d8';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=867646d8';
+import*as Pr from'./prof.js?v=c1fe79ec';
+import{drin}from'./form.js?v=c1fe79ec';import*as K_ from'./karte.js?v=c1fe79ec';
+import*as Wa from'./waffen.js?v=c1fe79ec';import*as Gr from'./greif.js?v=c1fe79ec';import*as Pv from'./pvp.js?v=c1fe79ec';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=c1fe79ec';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -214,7 +214,7 @@ export function springe(s,dx,dz,takt=false){
   if(!(s.modus==='welle'||s.modus==='boss')||s.sprung||s.unten||s.fest||hyp(dx,dz)<1e-3)return false;const leer=s.h.ladung<1;
   if(leer)return false;const w=Math.atan2(dx,dz),h=s.h,L=s.art==='zombie'?Math.max(.05,Math.min(5,Wa.frei_(s,h.x,h.z,w,5.6,false,true)[0]-.5)):(leer?2.4:5)*(1+.07*stufe(s,'tempo')),x1=clamp(h.x+Math.sin(w)*L,-FELD.x,FELD.x),z1=clamp(h.z+Math.cos(w)*L,-FELD.z,FELD.z);
   if(!leer)h.ladung--;h.blick=w;if(!leer&&knapp(s)){h.ladung=Math.min(maxLadung(s),h.ladung+1);s.konter=2.4;s.fokus=1;s.energie=Math.min(100,s.energie+8);E(s,'perfekt',{x:h.x,z:h.z});for(const e of s.g)if(e.art==='boss'&&hyp(e.x-h.x,e.z-h.z)<4.5){e.zust='benommen';e.t=1.6}}else if(!leer)s.fokus=Math.max(0,s.fokus-.45);
-  s.sprung={x0:h.x,z0:h.z,x1,z1,t:0,leer,takt:takt&&!leer,/* kurze Wege dauern auch kuerzer, das Tempo bleibt gleich */d:leer?.09:Math.max(.30,.70*Math.min(1,.25+.75*L/5)),schon:new Set(),n:0};h.schutz=Math.max(h.schutz,leer?.12:.24);s.letzterSprung=s.zeit;E(s,'sprung',{x0:h.x,z0:h.z,x1,z1,leer});return true;
+  s.sprung={w,w0:w,L:hyp(x1-h.x,z1-h.z),te:0,x0:h.x,z0:h.z,x1,z1,t:0,leer,takt:takt&&!leer,/* kurze Wege dauern auch kuerzer, das Tempo bleibt gleich */d:leer?.09:Math.max(.30,.70*Math.min(1,.25+.75*L/5)),schon:new Set(),n:0};h.schutz=Math.max(h.schutz,leer?.12:.24);s.letzterSprung=s.zeit;E(s,'sprung',{x0:h.x,z0:h.z,x1,z1,leer});return true;
 }
 export function kurzschluss(s){
   if(!(s.modus==='welle'||s.modus==='boss')||s.energie<100)return false;s.ulN=(s.ulN||0)+1;s.energie=0;s.voll=0;s.h.schutz=Math.max(s.h.schutz,1.1);s.schuss=[];E(s,'kurzschluss',{x:s.h.x,z:s.h.z});
@@ -302,11 +302,13 @@ export function schritt(s,dt){
   if(s.art==='zombie'&&!s.pv)Gr.schritt(s,dt);
   // Held
   const sp=s.sprung;
-  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=1-(1-Math.min(1,sp.t))**1.55;/* Slide: schnell los, weich aus */h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t;if(!sp.leer)remple(s,x,z,h.x,h.z,sp.weg??=new Set());
+  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=1-(1-Math.min(1,sp.t))**1.55;/* Slide: schnell los, weich aus */const ds_=(t-sp.te)*sp.L;sp.te=t;
+    /* Leicht lenken: s.lenk ist die Richtung, in die man will. Hoechstens gut 50 Grad Bogen je Slide */if(typeof s.lenk==='number'&&!sp.leer){const q=Math.atan2(Math.sin(s.lenk-sp.w),Math.cos(s.lenk-sp.w)),m=dt*2*Math.min(1,Math.abs(q)/.3),n=sp.w0+clamp(sp.w+clamp(q,-m,m)-sp.w0,-.95,.95);if(Math.abs(n-sp.w)>1e-6){sp.w=n;sp.b=1}}
+    if(sp.b){h.x=clamp(h.x+Math.sin(sp.w)*ds_,-FELD.x,FELD.x);h.z=clamp(h.z+Math.cos(sp.w)*ds_,-FELD.z,FELD.z);h.blick=sp.w;if(s.art==='zombie')Wa.drueck(s,h,.4)}else{h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t}if(!sp.leer)remple(s,x,z,h.x,h.z,sp.weg??=new Set());
     for(const e of [...s.g])if(!sp.leer&&e.hp>0&&!sp.schon.has(e.id)&&linieTrifft(e,x,z,h.x,h.z,sp.takt?.95:.62)){sp.schon.add(e.id);sp.n++;Ki.sprung(s,e);if(e.art==='boss')sp.bossTreffer=1;const p={x:e.x,z:e.z};if(schaden(s,e,(s.konter>2.2?5:1.2)*(s.held==='klinge'?2.5:1)*(1+s.zeit/300),'sprung')&&sp.n<=2)kette(s,p,1,sp.schon)}
     const v=s.schuss.length;s.schuss=s.schuss.filter(b=>!linieTrifft({x:b.x,z:b.z,r:.2},x,z,h.x,h.z,.6));if(s.schuss.length<v){s.energie=Math.min(100,s.energie+(v-s.schuss.length));E(s,'pariert',{x:h.x,z:h.z})}
     for(const a of s.autos)if(a.zust===0&&linieTrifft({x:a.x,z:a.z,r:.7},x,z,h.x,h.z,.3))auto(s,a);
-    if(sp.t>=1){s.sprung=null;{const w=Math.atan2(sp.x1-sp.x0,sp.z1-sp.z0),g=hyp(s.geh.x,s.geh.z)>.1&&!sp.leer?3.6:0;h.vx=Math.sin(w)*g;h.vz=Math.cos(w)*g}Wa.drueck(s,h,.4);
+    if(sp.t>=1){s.sprung=null;{if(sp.b){sp.x1=h.x;sp.z1=h.z}const w=sp.w,g=hyp(s.geh.x,s.geh.z)>.1&&!sp.leer?3.6:0;h.vx=Math.sin(w)*g;h.vz=Math.cos(w)*g}Wa.drueck(s,h,.4);
       const w=sp.leer?0:stufe(s,'welle');if(w){const r=1.6+w*.38;E(s,'schock',{x:h.x,z:h.z,r});flaeche(s,h.x,h.z,r,1+Math.floor(w/2),'welle')}
       const f=sp.leer?0:stufe(s,'spur');if(f)s.spuren.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.8+f*.45,tick:0,n:f>3?2:1});
       if(!sp.leer&&stufe(s,'echo'))s.echos.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.42})}
