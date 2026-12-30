@@ -29,14 +29,14 @@ Buy doors open, switch the power on, board up windows and survive. Every map hid
 
 ## What's in it
 
-- **69 guns you aim yourself,** with overdrive levels, ammo mods and more than 200 camos, 100 of them animated
-- **Four rare wonder weapons,** only from the random box: Maelstrom, Frostbite, Hurricane and Disco Ball
-- **Weapon levels and 18 attachments,** visible on the gun
+- **105 guns you aim yourself,** with overdrive levels, ammo mods and more than 200 camos, 100 of them animated
+- **Five rare wonder weapons,** only from the random box: Maelstrom, Frostbite, Hurricane, Disco Ball and Star Shower
+- **Weapon levels and 30 attachments,** visible on the gun
 - **Akimbo:** two guns, two targets at once
 - **Grenades, mines, turrets, 12 perks, armor plates and power-ups** like Insta-Kill
 - **Build your own kits:** upgrades for your special ability, perks and ammo mods
 - **Boss rounds and special zombies,** with shields and armor that break off piece by piece
-- **Missions, daily tasks, levels, prestige and thousands of achievements,** plus a leaderboard
+- **Missions, a daily bonus, daily and weekly challenges, levels, prestige and thousands of achievements,** plus a leaderboard
 - **Your own character** with hundreds of items: clothes, hair, gloves, shoes, chains, hats and wings
 - **Smart bots** that buy guns, open doors, use abilities, talk to each other and get you back up
 - **Settings for weak and strong devices:** resolution in percent, FPS limit, camera distance, number of zombies

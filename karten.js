@@ -1,7 +1,7 @@
 // Alle Karten. Der Club ist von Hand gesetzt, die uebrigen beschreiben Raeume, Tueren und Art der Einrichtung;
 // Moebel, Fenster und Stationen setzt ein fester Zufall, darum sieht jede Karte auf jedem Geraet gleich aus.
-import{W}from'./sprache.js?v=48412975';
-import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=48412975';
+import{W}from'./sprache.js?v=3d02ab89';
+import{schneide,weg,kurz,wandK,umriss,drin}from'./form.js?v=3d02ab89';
 const hyp=Math.hypot;let sd=1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},aus=l=>l[Math.floor(rn()*l.length)];
 export const TB=3.1;
 const R=(id,de,en,x0,z0,x1,z1,o)=>({id,get name(){return W(de,en)},x0,x1,z0,z1,tex:'electro',lampe:'#ffe6c8',...o});
@@ -73,7 +73,7 @@ const PLAN=[
 const THEMA={klinik:['wind','dorn','glueck'],militaer:['tasche','magnet','dorn'],ubahn:['strobe','tasche','echo'],markt:['kasse','glueck','magnet'],knast:['klinge','wind','kasse'],hotel:['echo','dorn','tasche']};
 const STARK=['wueste','reihe','uzi','keller','hebel','kurz','magnum','smg','schrot','dmr','ak','sturm','sniper','brecher','fal','mg','riegel'];
 // Vier Klassen nach Preis. Jede Karte bekommt eine eigene Auswahl daraus: billig vorn, teuer weit hinten
-const KLASSE=[['reihe','stachel','uzi','schlange','keller'],['hebel','kurz','magnum','smg','trommel'],['schrot','tuersteher','dmr','ak','fluester','sturm','alpin'],['sniper','bison','fal','brecher','mg','schnecke','riegel']];
+const KLASSE=[['reihe','stachel','uzi','schlange','keller','kolibri','rohrbruch','abgesaegt'],['hebel','kurz','magnum','smg','trommel','block45','kompakt','oelkanne'],['schrot','tuersteher','dmr','ak','fluester','sturm','alpin','klapp','durchsicht','urahn','winkel','wuestenfuchs','drachenauge'],['sniper','bison','fal','brecher','mg','schnecke','riegel','obenrein','leichtfuss','pfanne','fuenfer']];
 const auswahl=nr=>['wueste',...KLASSE.flatMap((l,i)=>{const n=[2,3,3,3][i];return[...l.keys()].map(k=>l[(k+nr*(i===3?2:1))%l.length]).slice(0,n).sort((a,b)=>l.indexOf(a)-l.indexOf(b))})];
 function tiefe(n,T){const d=Array(n).fill(99);d[0]=0;for(let v=0;v<n;v++)for(const[a,b]of T){d[b]=Math.min(d[b],d[a]+1);d[a]=Math.min(d[a],d[b]+1)}return d}
 function verteil(n,T,nr,tr){const d=tiefe(n,T),l=[...Array(n).keys()].slice(1).filter(i=>!tr?.[i]).sort((a,b)=>d[a]-d[b]||a-b),W_=auswahl(nr).slice(1);return{waffe:[['wueste',0],...W_.map((id,k)=>[id,l[Math.floor(k*l.length/W_.length)]])],platte:[l[Math.floor(l.length*.4)]]}}

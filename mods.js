@@ -1,8 +1,8 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import{E,schaden,trf}from'./logik.js?v=48412975';
-import*as Wa from'./waffen.js?v=48412975';import*as Ki from'./kits.js';
+import{E,schaden,trf}from'./logik.js?v=3d02ab89';
+import*as Wa from'./waffen.js?v=3d02ab89';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
-export const VPREIS=[2500,4500,8000,14000,24000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=2500;
+export const VPREIS=[2500,4500,7500,12000,18000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=2500;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
 export const MODS={eis:{n:['Eis','Ice'],t:['Friert alle in der Nähe ein','Freezes everyone nearby'],f:'#8fe6ff',cd:13},feuer:{n:['Feuer','Fire'],t:['Zündet Zombies an','Sets zombies on fire'],f:'#ffa02e',cd:10},napalm:{n:['Napalm','Napalm'],t:['Brennender Boden, 7 Sekunden','Burning ground for 7 seconds'],f:'#ff4a24',cd:17},blitz:{n:['Blitz','Lightning'],t:['Springt auf sieben Gegner über','Jumps to seven enemies'],f:'#ffe45a',cd:11},hirn:{n:['Hirnfäule','Brain Rot'],t:['Zombies kämpfen für dich','Zombies fight for you'],f:'#ff7ad8',cd:18},chemie:{n:['Chemie','Toxic'],t:['Giftwolke, die bremst','Toxic cloud that slows'],f:'#9dff3c',cd:14},
  schall:{n:['Schallwelle','Shockwave'],t:['Schleudert alle weg und betäubt','Throws everyone back and stuns'],f:'#5aa8ff',cd:10},loch:{n:['Schwarzes Loch','Black Hole'],t:['Saugt Zombies zusammen','Pulls zombies together'],f:'#a070ff',cd:14},blut:{n:['Blutdurst','Bloodlust'],t:['Schadet ihnen, heilt dich','Hurts them, heals you'],f:'#ff3b52',cd:12},
@@ -54,7 +54,7 @@ function welle(s,x,z,n,wer,host,gr=1,st=1.2){E(s,'schallw',{x,z});for(const e of
 export function wunder(s,art,x,z,wi,l,wer,up){const H=Wa.zHP(Math.max(1,s.z.runde))*(1+up*.3),host=s.koop?.rolle!=='gast',vx=Math.sin(wi),vz=Math.cos(wi);let X=x+vx*Math.max(.4,l-.35),Z=z+vz*Math.max(.4,l-.35);/* Mahlstrom und Discokugel bleiben beim ersten Zombie stehen, der ungefaehr in der Schusslinie steht */if(art==='mahl'||art==='disco'){let b=l+.5;for(const e of s.g){if(e.hp<=0||e.hirn>0||e.zust==='steigt')continue;const dx=e.x-x,dz=e.z-z,d=hyp(dx,dz),t=dx*vx+dz*vz;if(d<b&&t>.6&&Math.abs(dx*vz-dz*vx)<.8+t*.22&&Wa.sicht(s,{x,z},e)){b=d;X=e.x;Z=e.z}}}E(s,'wunder',{id:art,x,z,x1:X,z1:Z,wi,up});
  const lege=q=>{s.mw.push({x:X,z:Z,n:.1,wer,boss:1,qu:'',wun:1,H:0,...q});while(s.mw.length>26)s.mw.shift()};
  if(art==='mahl')lege({id:'loch',r:5.8,t:3.2,E:H*2.6});if(art==='disco')lege({id:'disco',r:5.6,t:5,E:H*2.8});
- if(art!=='frost'&&art!=='orkan')return;const o=art==='orkan',R=o?9.5:8,B=o?.62:.46;s.wq=1;
+ if(art==='komet'){/* Sieben Brocken nacheinander: der erste ins Ziel, die anderen auf die Zombies ringsum */const l=s.g.filter(e=>e.hp>0&&!(e.hirn>0)&&hyp(e.x-X,e.z-Z)<6.5).sort((a,b)=>hyp(a.x-X,a.z-Z)-hyp(b.x-X,b.z-Z));for(let i=0;i<7;i++){const e=i&&l.length?l[(i*2-1)%l.length]:null,a=i*2.4,r=i?2.2+i*.35:0;lege({id:'zuend',kom:1,x:e?e.x:X+Math.sin(a)*r,z:e?e.z:Z+Math.cos(a)*r,r:2.7,t:.55+i*.24,n:9,E:H*1.35,folg:e&&host?e:null})}return}if(art!=='frost'&&art!=='orkan')return;const o=art==='orkan',R=o?9.5:8,B=o?.62:.46;s.wq=1;
  for(const e of[...s.g]){if(e.hp<=0||e.hirn>0||e.zust==='steigt')continue;const dx=e.x-x,dz=e.z-z,d=hyp(dx,dz);if(d>R+e.r)continue;let w=Math.atan2(dx,dz)-wi;w=Math.abs(Math.atan2(Math.sin(w),Math.cos(w)));if(d>1.1&&w>B+.25/d||!Wa.sicht(s,{x,z},e))continue;const b=e.art==='boss',dick=e.art==='zfett';
   if(o){if(host&&!b){const k=(dick?7:19)*(1-.45*d/R);e.vx+=(dx/Math.max(.3,d)*.8+vx*.5)*k;e.vz+=(dz/Math.max(.3,d)*.8+vz*.5)*k;e.starr=Math.max(e.starr||0,1.6)}hau(s,e,H*(1.9-.7*d/R),wer,1)}
   else{const f=e.eis>0&&!b;if(!b){e.eis=5;if(host)e.starr=Math.max(e.starr||0,dick?2.5:5)}if(f)E(s,'splitter',{x:e.x,z:e.z});hau(s,e,H*(f?1.9:.5),wer,1)}}s.wq=0}

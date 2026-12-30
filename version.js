@@ -1,6 +1,35 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.136.0';
-export const NEU=[{v:'0.136.0',d:'30.12.2026',z:'05:37',gross:1,neu:[
+export const VERSION='0.137.0';
+export const NEU=[{v:'0.137.0',d:'30.12.2026',z:'09:02',gross:1,neu:[
+['36 neue Waffen: fünf für jede Art und die Wunderwaffe Sternenregen, die Kometen vom Himmel holt','36 new guns: five of every type plus the wonder weapon Star Shower, which calls comets from the sky'],
+['Waffen anpassen: Die Waffe schwebt groß im Bild, du drehst sie und siehst jeden Aufsatz sofort, auch gesperrte','Customize guns: the gun floats up close, you can turn it and see every attachment right away, even locked ones'],
+['11 neue Aufsätze: acht Visiere, dazu Mündungsbremse, Stummelgriff und Lampe','11 new attachments: eight sights, a muzzle brake, a stubby grip and a light'],
+['Werte auf einen Blick: Schaden, Präzision und mehr, sobald du eine Waffe antippst','Stats at a glance: damage, accuracy and more as soon as you tap a gun'],
+['Wunderwaffen: eigener Reiter mit allen Tarnungen','Wonder weapons: their own tab with every camo'],
+['Tagesbonus: wird sieben Tage lang besser, an Tag 7 gibt es ein Teil für den Look dazu','Daily bonus: gets better for seven days, and day 7 adds a Look item'],
+['Wochenaufgaben: jeden Montag drei große mit großen Belohnungen','Weekly challenges: three big ones every Monday with big rewards'],
+['138 neue Teile im Look: Frisuren, Oberteile, Hosen, Gürtel, Schuhe, Handschuhe, Hüte, Ketten und mehr','138 new Look items: hair, tops, pants, belts, shoes, gloves, hats, chains and more'],
+['Weiter kommen: Wer Perks, Overdrive, Mods und Kits ausgebaut hat, schafft jetzt auch 30, 50 oder mehr Runden','Go further: with perks, Overdrive, mods and kits built up you can now reach round 30, 50 or more'],
+['Feedback: Der Knopf im Hauptmenü schickt mir Fehler und Ideen','Feedback: the button in the main menu sends me bugs and ideas'],
+['Menüführung: zeigt dir beim ersten Mal kurz, was wo ist','Menu tour: shows you what is where the first time'],
+['Das „i“ bei den Upgrades: erklärt, wie du ein Kit baust','The “i” in Upgrades: explains how to build a kit'],
+['Punkte neu berechnet: Allein, zu zweit und zu viert verdient jeder gleich viel, Overdrive 3 bis 5 ist günstiger','Points reworked: alone, as two or as four everyone earns the same, and Overdrive 3 to 5 is cheaper']],besser:[
+['Waffen halten: Jede Waffe sitzt richtig an der Schulter, beide Hände sind da, wo sie hingehören','Holding guns: every gun sits properly at the shoulder, with both hands where they belong'],
+['Drehbare Kamera: Hoch und runter bestimmst du, wie weit du zielst, und die Figur bleibt ruhig im Bild','Rotating camera: up and down sets how far you aim, and your character stays steady on screen'],
+['Slide: etwas langsamer, dafür weiter und weicher','Slide: a bit slower, but longer and smoother'],
+['Erfolge: nach Bereichen sortiert, mit eigenen Reitern für heute, Woche und Erfolge','Achievements: sorted by category, with tabs for today, week and achievements'],
+['Rote Punkte: zeigen dir, wo es etwas Neues gibt','Red dots: show you where something is new'],
+['Field Upgrades: So heißen die Fähigkeiten jetzt. Deine Auswahl bleibt, auch wenn du etwas Neues freischaltest','Field Upgrades: the new name for abilities. Your picks stay when you unlock something new'],
+['Aufsätze kosten mehr Marken. Was du schon hast, bleibt','Attachments cost more tokens. What you own stays yours'],
+['Neue Anordnung am Handy: quer und hochkant. Hast du selbst etwas verschoben, bleibt es so','New phone layout: landscape and portrait. If you moved things yourself, they stay'],
+['Sprechblasen am Handy: klein über den Bots, die bei dir stehen','Speech bubbles on phones: small, above bots that are near you'],
+['Bots teilen sich auf: Spielst du mit Freunden, läuft nicht mehr jeder dem Gastgeber nach','Bots split up: when you play with friends they no longer all follow the host'],
+['Bots geben ihre Punkte aus: für Perks, Waffen, Kisten und Türen','Bots spend their points: on perks, guns, boxes and doors'],
+['Geschenkte Perks sind seltener: nur für perfekte Missionen und mit klarer Meldung','Free perks are rarer: only for perfect missions and with a clear message']],
+fix:[['Perk-Zeichen: immer in einer Reihe und gut zu erkennen','Perk icons: always in one row and easy to read'],
+['Waffen: keine Lücken und schwebenden Teile mehr, und die Gatling ist vorn nicht mehr offen','Guns: no more gaps or floating parts, and the gatling is no longer open at the front'],
+['Gürtel: alle neu gebaut, nichts sieht mehr kaputt aus','Belts: all rebuilt, nothing looks broken anymore'],
+['Marken im Hauptmenü: öffnen jetzt eine Erklärung statt der Upgrades','Tokens in the main menu: now open an explanation instead of the upgrades']]},{v:'0.136.0',d:'30.12.2026',z:'05:37',gross:1,neu:[
 ['Ego-Sicht neu: Waffe rechts, Visier in der Mitte, echte Zielfernrohre','New first person: gun on the right, sight in the center, real scopes'],
 ['100 animierte Tarnungen: jede mit eigenen Effekten, die meisten zum Freispielen','100 animated camos: each with its own effects, most of them to unlock'],
 ['15 neue Waffen: von der Armbrust bis zur Gatling','15 new guns: from the crossbow to the gatling'],
