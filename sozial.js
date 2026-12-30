@@ -1,5 +1,5 @@
 // Spielerkarte, Prestige, Freunde, Bestenliste und Einladungen. spiel.js reicht alles herein, was hier gebraucht wird.
-import*as On from'./online.js?v=c1fe79ec';import*as Ra from'./rang.js?v=c1fe79ec';import*as Erf from'./erfolge.js?v=c1fe79ec';import*as Tag from'./tag.js?v=c1fe79ec';import*as Kt from'./konto.js?v=c1fe79ec';import{W,lang}from'./sprache.js?v=c1fe79ec';import*as Rei from'./reiter.js?v=c1fe79ec';
+import*as On from'./online.js?v=25a5de85';import*as Ra from'./rang.js?v=25a5de85';import*as Erf from'./erfolge.js?v=25a5de85';import*as Tag from'./tag.js?v=25a5de85';import*as Kt from'./konto.js?v=25a5de85';import{W,lang}from'./sprache.js?v=25a5de85';import*as Rei from'./reiter.js?v=25a5de85';
 const $=i=>document.getElementById(i);let zur_='',nach_='wert',O,P,von='start',modus_='zombie',offen='',wer=null,einl=[],takt=0,frisch={},zuletzt=[],gesehen=new Map(),lst={},meld='',anfr=[],ges=[],fweg_='';const weggelegt=new Set();
 const MO=()=>({zombie:'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:W('Duell','Duel'),pvp:'PVP'});
 const uhr=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return h?h+' h '+m+' min':m+' min'},mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
