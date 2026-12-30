@@ -1,5 +1,5 @@
 // Waffen-Level und Aufsaetze. Jede Waffe steigt mit ihren eigenen Kills auf. Level schalten Aufsaetze und Plaetze frei, danach kauft man sie mit Marken.
-import{W}from'./sprache.js?v=b6bc630d';
+import{W}from'./sprache.js?v=f9e0f6ef';
 export const MAXLV=30,KILLS=n=>n<2?0:Math.round(6*(n-1)**1.7),level=k=>{let n=1;while(n<MAXLV&&k>=KILLS(n+1))n++;return n};
 // Plaetze: [Level, Preis]. Von jeder Art passt ein Aufsatz an die Waffe
 export const PLATZ=[[2,40],[6,90],[11,180],[18,320],[26,500]];
