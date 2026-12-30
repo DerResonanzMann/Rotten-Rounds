@@ -1,4 +1,4 @@
--- Strobe Riot: Spielerprofile, Freunde, Einladungen und Bestenlisten
+-- Rotten Rounds: Spielerprofile, Freunde, Einladungen und Bestenlisten
 -- Einmal komplett im SQL Editor ausführen. Nochmal ausführen schadet nicht, Daten bleiben erhalten.
 -- Das Spiel kommt an keine Tabelle direkt heran, nur an die Funktionen unten.
 
@@ -117,7 +117,7 @@ revoke all on function public.sr_pruefe(text, text) from public, anon, authentic
 revoke all on function public.sr_melden(text, text, text, int, int, text, jsonb, text), public.sr_wert(text, text, text, int, int), public.sr_liste(text, text), public.sr_freunde(text[]), public.sr_einladen(text, text, text, text), public.sr_loeschen(text, text) from public;
 grant execute on function public.sr_melden(text, text, text, int, int, text, jsonb, text), public.sr_wert(text, text, text, int, int), public.sr_liste(text, text), public.sr_freunde(text[]), public.sr_einladen(text, text, text, text), public.sr_loeschen(text, text) to anon, authenticated;
 
-select 'Strobe Riot ist bereit' as ergebnis;
+select 'Rotten Rounds ist bereit' as ergebnis;
 
 -- Konten: Anmelden mit Name und Passwort, Fortschritt online. Das Passwort kommt schon im Browser gehasht an (PBKDF2)
 -- und wird hier noch einmal mit bcrypt gespeichert. Tabellen sind nur ueber die Funktionen erreichbar.

@@ -1,42 +1,48 @@
-# Strobe Riot
+# Rotten Rounds
 
-![Strobe Riot: four players in a techno club with zombies closing in](titelbild.jpg)
+[![Rotten Rounds: a horde of zombies with glowing eyes in red light](titelbild.jpg)](https://derresonanzmann.github.io/Rotten-Rounds/)
 
-**Free 3D co-op zombie shooter in your browser.** Fight hordes, bosses and secrets through techno clubs, hospitals, subway stations, supermarkets, prisons and army bases. Solo, with bots, or with up to four players online. On phone and PC, no install.
+**Free 3D co-op zombie shooter in your browser.** Survive round after round in techno clubs, hospitals, subway stations, supermarkets, prisons, army bases and a grand hotel. Solo, with bots, or with up to four players online. On phone and PC, with touch, keyboard or controller. No install.
 
-## ▶ [Play now](https://derresonanzmann.github.io/Stobe-Riot---Claude-5.6-Game-/)
+**This game is made with AI.** The ideas, direction and testing are by DerResonanzMann, the code and assets were put together with Claude.
 
-## Six zombie maps
+## ▶ [Play now](https://derresonanzmann.github.io/Rotten-Rounds/)
+
+> The game used to be called **Strobe Riot**. Your profile still works: sign in with the same name and password.
+
+## Seven zombie maps
 
 | | |
 |---|---|
-| ![Fighting zombies on the club floor](bilder/club.jpg) **Club** | ![Holding out in the hospital](bilder/hospital.jpg) **Hospital** |
-| ![Zombies closing in at the military base](bilder/base.jpg) **Military base** | ![Holding the platform while a boss closes in](bilder/subway.jpg) **Subway station** |
-| ![Shooting between supermarket shelves](bilder/supermarket.jpg) **Supermarket** | ![A firefight in the prison yard](bilder/prison.jpg) **Prison** |
+| ![Rockets hit a horde on the dance floor](bilder/club.jpg) **The Club** | ![The team holds the hospital reception](bilder/hospital.jpg) **Hospital** |
+| ![The Hurricane blows zombies out of the barracks](bilder/base.jpg) **Military Base** | ![Chain lightning on the subway platform](bilder/subway.jpg) **Subway Station** |
+| ![Back to back between the supermarket shelves](bilder/supermarket.jpg) **Supermarket** | ![A horde pushes into the cell block](bilder/prison.jpg) **Prison** |
+| ![A firefight in the hotel](bilder/hotel.jpg) **Grand Hotel**, on three floors | ![Zombies dance under the Disco Ball before it explodes](bilder/wonder-weapon.jpg) **Wonder weapons:** zombies dance under the Disco Ball until it blows |
 
-Buy doors open, switch the power on, board up windows and survive round after round. Every map hides a secret with several steps and its own boss at the end.
+Buy doors open, switch the power on, board up windows and survive. Every map hides a secret with several steps and its own boss at the end.
 
 ## More ways to play
 
 | | |
 |---|---|
-| ![Endless mode with a high combo](bilder/endless.jpg) **Endless and Tour:** roguelite runs with 18 abilities and 6 evolutions, or six waves up to the boss | ![First-person view of zombies in the club](bilder/first-person.jpg) **First person:** or play isometric, angled or from above, as close as you like |
+| ![Endless mode with a combo](bilder/endless.jpg) **Endless and Tour:** roguelite runs with abilities and evolutions | ![First-person view in the hospital](bilder/first-person.jpg) **First person:** or isometric, from above, or with a camera that turns with you |
 
-**Duel:** 1v1 or free-for-all with cover, first to five wins.
+**PvP:** Team Deathmatch, Free for All, Black Market and Duel, against friends or bots.
 
 ## What's in it
 
-- **50 guns you aim yourself,** with overdrive levels, ammo mods and animated camos
+- **54 guns you aim yourself,** with overdrive levels, ammo mods and animated camos
+- **Four rare wonder weapons,** only from the random box: Maelstrom, Frostbite, Hurricane and Disco Ball
+- **Weapon levels and 18 attachments,** visible on the gun
+- **Akimbo:** two guns, two targets at once
 - **Grenades, mines, turrets, 12 perks, armor plates and power-ups** like Insta-Kill
-- **Build your own kits:** character upgrades, perks and ammo mods each have nine improvements to unlock, one active from each of three groups
-- **Boss rounds and special zombies** that come through windows, walls and shafts in the floor
-- **20 random missions and daily tasks**
-- **Levels, prestige, more than 200 achievements** and a leaderboard
-- **Your own character** with clothes, hair, hats and backpacks
-- **Fair hordes:** zombies spread across the team, then suddenly hunt the best player of the round
-- **Shoot over low cover** like tables, counters and sandbags
-- **Smart bots** that buy guns, open doors, unlock abilities and get you back up
-- **Settings for weak and strong devices:** resolution in percent, 30 or 60 FPS limit, camera distance, number of zombies
+- **Build your own kits:** upgrades for your special ability, perks and ammo mods
+- **Boss rounds and special zombies,** with shields and armor that break off piece by piece
+- **Missions, daily tasks, levels, prestige and thousands of achievements,** plus a leaderboard
+- **Your own character** with clothes, hair, hats, wings and backpacks
+- **Smart bots** that buy guns, open doors, use abilities, talk to each other and get you back up
+- **Settings for weak and strong devices:** resolution in percent, FPS limit, camera distance, number of zombies
+- **A HUD you can rearrange:** move, resize or hide every element
 - **Lights that react to the music:** techno, drum and bass, electro and rap
 - **Your progress on every device:** register with a name and password, sign in anywhere
 - **Playable offline** once you have downloaded it in the settings
@@ -48,8 +54,12 @@ Buy doors open, switch the power on, board up windows and survive round after ro
 
 ## Deutsch
 
-Kostenloser 3D-Koop-Zombie-Shooter im Browser, fürs Handy und den PC. Kämpf dich allein, mit Bots oder zu viert online durch Technoclub, Krankenhaus, Militärbasis, U-Bahn, Supermarkt und Gefängnis. Jede Karte hat ein eigenes Geheimnis mit Boss. Die Sprache stellst du in den Einstellungen um. Achtung: Das Spiel enthält Blut und flackerndes Licht, Strobo lässt sich abschalten.
+**Rotten Rounds** (früher Strobe Riot) ist ein kostenloser 3D-Koop-Zombie-Shooter im Browser, fürs Handy und den PC. Überlebe Runde für Runde, allein, mit Bots oder zu viert online: im Technoclub, im Krankenhaus, auf der Militärbasis, in der U-Bahn, im Supermarkt, im Gefängnis und im Grand Hotel. Jede Karte hat ein eigenes Geheimnis mit Boss. Die Sprache stellst du in den Einstellungen um.
+
+**Das Spiel ist mit KI erstellt.** Ideen, Richtung und Tests kommen von DerResonanzMann, Code und Inhalte sind mit Claude entstanden.
+
+Achtung: Das Spiel enthält Blut und flackerndes Licht, Strobo lässt sich abschalten.
 
 ## Credits
 
-Built with Claude by DerResonanzMann. Music, characters and textures: see [QUELLEN.md](QUELLEN.md) for all sources and licenses.
+Built with Claude by DerResonanzMann. Music, characters, fonts and textures: see [QUELLEN.md](QUELLEN.md) for all sources and licenses.

@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=77c5fb60';
-import{drin}from'./form.js?v=77c5fb60';import*as K_ from'./karte.js?v=77c5fb60';
-import*as Wa from'./waffen.js?v=77c5fb60';import*as Pv from'./pvp.js?v=77c5fb60';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=77c5fb60';
+import*as Pr from'./prof.js?v=b6bc630d';
+import{drin}from'./form.js?v=b6bc630d';import*as K_ from'./karte.js?v=b6bc630d';
+import*as Wa from'./waffen.js?v=b6bc630d';import*as Pv from'./pvp.js?v=b6bc630d';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=b6bc630d';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -12,7 +12,7 @@ export const ARTEN={
 export const ZBOSS={brecher:{r:1.2,q:2.5,v:1.75,hp:1.25},springer:{r:.8,q:1.75,v:3.1,hp:.75},mutter:{r:1.05,q:2.15,v:1.5,hp:1},speier:{r:.95,q:2.05,v:1.7,hp:.9},giftbauch:{r:1.25,q:2.35,v:1.6,hp:1.35}},ZBL=Object.keys(ZBOSS);
 // Schwachstelle: mehr als 1 = Treffer sitzt, weniger = prallt teilweise ab. w = von wo geschossen wird
 export function schwach(s,e,w=s.wer||s.h){const vorn=Math.cos(Math.atan2(w.x-e.x,w.z-e.z)-e.blick);
- if(e.art==='zpanzer')return vorn>.2?.35:vorn<-.2?2:1;if(e.art==='zfett')return vorn<-.3?1.6:1;if(e.art!=='boss')return 1;
+ if(e.art==='zpanzer'){/* gerade Nummer = Schildtraeger: Solange der Schild haelt, von hinten treffen. Ungerade = Ruestung: Mit jedem Teil, das abfaellt, geht mehr durch */const f=Math.max(0,Math.min(1,e.hp/(e.max||e.hp||1)));return Math.floor(e.id)%2===0?f>.45?vorn>.2?.35:vorn<-.2?2:1:1:Math.min(1.1,.45+.65*(1-f))}if(e.art==='zfett')return vorn<-.3?1.6:1;if(e.art!=='boss')return 1;
  switch(s.bossArt){case'brecher':return e.zust==='benommen'?2.5:vorn>.35?.7:1;case'springer':return e.zust==='benommen'?2.3:1;case'mutter':return e.zust==='ruf'?2.6:1;case'speier':return e.zust==='salve'?2.3:1;case'giftbauch':return vorn<-.2?2.2:vorn>.4?.7:1}return e.zust==='benommen'?2:1}
 export const MAXSTUFE=5,RAUCH=7;
 // [Name, Beschreibung, was jede weitere Stufe bringt]
@@ -310,10 +310,10 @@ export function schritt(s,dt){
       const f=sp.leer?0:stufe(s,'spur');if(f)s.spuren.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.8+f*.45,tick:0,n:f>3?2:1});
       if(!sp.leer&&stufe(s,'echo'))s.echos.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.42})}
   }else{/* Wer weder zielt noch schiesst, laeuft nach einem Moment knapp 40 % schneller, beim Zielen 15 % langsamer. In der Ego-Ansicht zaehlt nur Anvisieren und Schiessen */{const z=s.ziel,/* Wer zur Seite oder nach hinten schaut, rennt nicht */weg=z&&typeof z.schau==='number'&&hyp(s.geh.x,s.geh.z)>.05&&s.geh.x*Math.sin(z.schau)+s.geh.z*Math.cos(z.schau)<.5*hyp(s.geh.x,s.geh.z),an=z&&(z.an||z.fest||weg||(z.x||z.z)&&!z.ego)||s.w?.cd>0;const zi=z&&!s.unten&&(z.fest||(z.x||z.z)&&!z.ego&&!z.maus)?1:an?.45:0;s.zlg=clamp((s.zlg||0)+clamp(zi-(s.zlg||0),-dt*7,dt*9),0,1);s.rennW=an?.12:Math.max(0,(s.rennW??0)-dt);s.renn=clamp((s.renn||0)+(an?-dt*10:s.rennW>0?0:dt*6),0,1)}
-   const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.38*(s.renn||0))*(1-.15*(s.zlg||0))*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*Ki.tempo(s)*Ki.lahm(s,Wa.WAFFE[Wa.aktiv(s).id].lahm)*(s.d?.pause>0?0:1)*(s.pvL>s.zeit?.5:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
+   const l=hyp(s.geh.x,s.geh.z),v=(s.unten?0:4.7)*(1+.38*(s.renn||0))*(1-.15*(s.zlg||0))*(1+.06*stufe(s,'tempo')+.03*(s.extra.tempo||0))*(s.held==='nova'?.92:1)*(s.husten>0?.7:1)*(s.perk?.mate?1.1:1)*Ki.tempo(s)*Ki.lahm(s,Wa.stat(Wa.aktiv(s)).lahm)*(s.d?.pause>0?0:1)*(s.pvL>s.zeit?.5:1)*(h.dk>=0?.55:1);{const k=NM_(s)?1-Math.exp(-dt*24):1,rw=NM_(s)&&s.w.zielt>0&&(s.geh.x*Math.sin(s.w.wi)+s.geh.z*Math.cos(s.w.wi))<-.3?.86:1;h.vx+=(s.geh.x*v*rw-h.vx)*k;h.vz+=(s.geh.z*v*rw-h.vz)*k}h.x+=h.vx*dt;h.z+=h.vz*dt;if(l>.05)h.blick=Math.atan2(s.geh.x,s.geh.z);
     for(const a of s.autos){const x=h.x-a.x,z=h.z-a.z,d=hyp(x,z);if(d<1.25&&d>1e-3){h.x=a.x+x/d*1.25;h.z=a.z+z/d*1.25}}}
   for(const p of SAEULEN){const x=h.x-p[0],z=h.z-p[1],d=hyp(x,z),m=SR+.36;if(d<m&&d>1e-3){h.x=p[0]+x/d*m;h.z=p[1]+z/d*m}}
-  if(!sp)Wa.drueck(s,h,.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);if(!sp||s.art==='zombie')Wa.haltDrin(s,h);
+  if(!sp)Wa.drueck(s,h,s.art==='zombie'?.35:.42);h.x=clamp(h.x,-FELD.x,FELD.x);h.z=clamp(h.z,-FELD.z,FELD.z);if(!sp||s.art==='zombie')Wa.haltDrin(s,h);
   Wa.schiesse(s,dt);if(s.triffAuto){auto(s,s.triffAuto);s.triffAuto=null}if(s.modus==='tot'||s.modus==='sieg')return;const NM=Wa.NEU(s);
   // Fokus: waechst, solange du ruhig laeufst oder stehst, faellt beim Zappeln
   {const l=hyp(s.geh.x,s.geh.z),k=Math.min(1,dt*3.2),f=stufe(s,'fokus');if(l>.1){const c=(s.geh.x*s.wx+s.geh.z*s.wz)/(hyp(s.wx,s.wz)||1);if(c<-.15)s.fokus=Math.max(0,s.fokus-dt*(2.6-.25*f));else s.fokus=Math.min(1,s.fokus+dt*(.30+.09*f)*(.4+.6*Math.max(0,c)));s.wx+=(s.geh.x-s.wx)*k;s.wz+=(s.geh.z-s.wz)*k}else s.fokus=Math.min(1,s.fokus+dt*(.42+.09*f));

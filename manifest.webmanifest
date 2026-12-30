@@ -1,6 +1,6 @@
 {
- "name": "Strobe Riot",
- "short_name": "Strobe Riot",
+ "name": "Rotten Rounds",
+ "short_name": "Rotten Rounds",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
@@ -8,17 +8,17 @@
  "theme_color": "#08080d",
  "icons": [
   {
-   "src": "icon-180.png?v=2",
+   "src": "icon-180.png?v=3",
    "sizes": "180x180",
    "type": "image/png"
   },
   {
-   "src": "icon-192.png?v=2",
+   "src": "icon-192.png?v=3",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png?v=2",
+   "src": "icon-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png"
   }
