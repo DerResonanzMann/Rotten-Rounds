@@ -1,6 +1,6 @@
-import*as Pr from'./prof.js?v=72412fe8';
-import{drin}from'./form.js?v=72412fe8';import*as K_ from'./karte.js?v=72412fe8';
-import*as Wa from'./waffen.js?v=72412fe8';import*as Pv from'./pvp.js?v=72412fe8';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=72412fe8';
+import*as Pr from'./prof.js?v=48412975';
+import{drin}from'./form.js?v=48412975';import*as K_ from'./karte.js?v=48412975';
+import*as Wa from'./waffen.js?v=48412975';import*as Pv from'./pvp.js?v=48412975';import*as Ki from'./kits.js';import*as Geh from'./geheim.js?v=48412975';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;
@@ -214,7 +214,7 @@ export function springe(s,dx,dz,takt=false){
   if(!(s.modus==='welle'||s.modus==='boss')||s.sprung||s.unten||hyp(dx,dz)<1e-3)return false;const leer=s.h.ladung<1;
   if(leer)return false;const w=Math.atan2(dx,dz),h=s.h,L=s.art==='zombie'?Math.max(.05,Math.min(4.1,Wa.frei_(s,h.x,h.z,w,4.7,false,true)[0]-.5)):(leer?2.4:4.1)*(1+.07*stufe(s,'tempo')),x1=clamp(h.x+Math.sin(w)*L,-FELD.x,FELD.x),z1=clamp(h.z+Math.cos(w)*L,-FELD.z,FELD.z);
   if(!leer)h.ladung--;h.blick=w;if(!leer&&knapp(s)){h.ladung=Math.min(maxLadung(s),h.ladung+1);s.konter=2.4;s.fokus=1;s.energie=Math.min(100,s.energie+8);E(s,'perfekt',{x:h.x,z:h.z});for(const e of s.g)if(e.art==='boss'&&hyp(e.x-h.x,e.z-h.z)<4.5){e.zust='benommen';e.t=1.6}}else if(!leer)s.fokus=Math.max(0,s.fokus-.45);
-  s.sprung={x0:h.x,z0:h.z,x1,z1,t:0,leer,takt:takt&&!leer,d:leer?.09:.11,schon:new Set(),n:0};h.schutz=Math.max(h.schutz,leer?.12:.24);s.letzterSprung=s.zeit;E(s,'sprung',{x0:h.x,z0:h.z,x1,z1,leer});return true;
+  s.sprung={x0:h.x,z0:h.z,x1,z1,t:0,leer,takt:takt&&!leer,d:leer?.09:.44,schon:new Set(),n:0};h.schutz=Math.max(h.schutz,leer?.12:.24);s.letzterSprung=s.zeit;E(s,'sprung',{x0:h.x,z0:h.z,x1,z1,leer});return true;
 }
 export function kurzschluss(s){
   if(!(s.modus==='welle'||s.modus==='boss')||s.energie<100)return false;s.ulN=(s.ulN||0)+1;s.energie=0;s.voll=0;s.h.schutz=Math.max(s.h.schutz,1.1);s.schuss=[];E(s,'kurzschluss',{x:s.h.x,z:s.h.z});
@@ -223,7 +223,7 @@ export function kurzschluss(s){
 function linieTrifft(e,x0,z0,x1,z1,b){const vx=x1-x0,vz=z1-z0,l=vx*vx+vz*vz||1e-6,t=clamp(((e.x-x0)*vx+(e.z-z0)*vz)/l,0,1);return hyp(e.x-x0-vx*t,e.z-z0-vz*t)<b+e.r}
 function auto(s,a){if(a.zust===0){a.zust=1;a.t=.95;E(s,'alarm',{x:a.x,z:a.z})}}
 export function verletzt(s,x,z){
-  const h=s.h;if(h.schutz>0||s.sprung||s.unten||s.modus==='sieg'||s.modus==='tot'||Ki.treffer(s))return;if(s.mz)s.mz[3]++;if(h.pz>0){if(!Ki.platteHaelt(s))h.pz--;s.plT=0;E(s,'platteWeg',{x:h.x,z:h.z})}else h.hp-=s.art==='zombie'?Wa.aua(s,h):s.art==='endlos'&&s.zeit>390?2:1;s.ruhe=0;s.druck=Math.max(.7,s.druck*.78);s.fokus=0;h.schutz=s.art==='zombie'?Math.max(.75,1.45-s.z.runde*.05):1.45;s.combo=Math.floor(s.combo/2);if(s.combo)s.comboT=comboDauer(s);
+  const h=s.h;if(h.schutz>0||s.sprung&&s.sprung.t<.7||s.unten||s.modus==='sieg'||s.modus==='tot'||Ki.treffer(s))return;if(s.mz)s.mz[3]++;if(h.pz>0){if(!Ki.platteHaelt(s))h.pz--;s.plT=0;E(s,'platteWeg',{x:h.x,z:h.z})}else h.hp-=s.art==='zombie'?Wa.aua(s,h):s.art==='endlos'&&s.zeit>390?2:1;s.ruhe=0;s.druck=Math.max(.7,s.druck*.78);s.fokus=0;h.schutz=s.art==='zombie'?Math.max(.75,1.45-s.z.runde*.05):1.45;s.combo=Math.floor(s.combo/2);if(s.combo)s.comboT=comboDauer(s);
   E(s,'aua',{x:h.x,z:h.z});for(const e of s.g)if(e.art!=='boss'){const d=hyp(e.x-h.x,e.z-h.z);if(d<3){const a=Math.atan2(e.x-h.x,e.z-h.z);e.vx+=Math.sin(a)*9;e.vz+=Math.cos(a)*9;e.zust='komm';e.t=0}}
   s.schuss=s.schuss.filter(b=>hyp(b.x-h.x,b.z-h.z)>2.5);
   Ki.nachTreffer(s);
@@ -301,11 +301,11 @@ export function schritt(s,dt){
   if(s.combo>0&&(s.comboT-=dt)<=0){E(s,'kettenriss',{n:s.combo});s.combo=0}
   // Held
   const sp=s.sprung;
-  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=Math.min(1,sp.t);h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t;if(!sp.leer)remple(s,x,z,h.x,h.z,sp.weg??=new Set());
+  if(sp){const x=h.x,z=h.z;sp.t+=dt/sp.d;const t=1-(1-Math.min(1,sp.t))**1.7;/* Slide: schnell los, weich aus */h.x=sp.x0+(sp.x1-sp.x0)*t;h.z=sp.z0+(sp.z1-sp.z0)*t;if(!sp.leer)remple(s,x,z,h.x,h.z,sp.weg??=new Set());
     for(const e of [...s.g])if(!sp.leer&&e.hp>0&&!sp.schon.has(e.id)&&linieTrifft(e,x,z,h.x,h.z,sp.takt?.95:.62)){sp.schon.add(e.id);sp.n++;Ki.sprung(s,e);if(e.art==='boss')sp.bossTreffer=1;const p={x:e.x,z:e.z};if(schaden(s,e,(s.konter>2.2?5:1.2)*(s.held==='klinge'?2.5:1)*(1+s.zeit/300),'sprung')&&sp.n<=2)kette(s,p,1,sp.schon)}
     const v=s.schuss.length;s.schuss=s.schuss.filter(b=>!linieTrifft({x:b.x,z:b.z,r:.2},x,z,h.x,h.z,.6));if(s.schuss.length<v){s.energie=Math.min(100,s.energie+(v-s.schuss.length));E(s,'pariert',{x:h.x,z:h.z})}
     for(const a of s.autos)if(a.zust===0&&linieTrifft({x:a.x,z:a.z,r:.7},x,z,h.x,h.z,.3))auto(s,a);
-    if(sp.t>=1){s.sprung=null;h.vx=h.vz=0;Wa.drueck(s,h,.4);
+    if(sp.t>=1){s.sprung=null;{const w=Math.atan2(sp.x1-sp.x0,sp.z1-sp.z0),g=hyp(s.geh.x,s.geh.z)>.1&&!sp.leer?3.6:0;h.vx=Math.sin(w)*g;h.vz=Math.cos(w)*g}Wa.drueck(s,h,.4);
       const w=sp.leer?0:stufe(s,'welle');if(w){const r=1.6+w*.38;E(s,'schock',{x:h.x,z:h.z,r});flaeche(s,h.x,h.z,r,1+Math.floor(w/2),'welle')}
       const f=sp.leer?0:stufe(s,'spur');if(f)s.spuren.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.8+f*.45,tick:0,n:f>3?2:1});
       if(!sp.leer&&stufe(s,'echo'))s.echos.push({x0:sp.x0,z0:sp.z0,x1:sp.x1,z1:sp.z1,t:.42})}

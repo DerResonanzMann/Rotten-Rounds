@@ -29,7 +29,7 @@ Buy doors open, switch the power on, board up windows and survive. Every map hid
 
 ## What's in it
 
-- **54 guns you aim yourself,** with overdrive levels, ammo mods and animated camos
+- **69 guns you aim yourself,** with overdrive levels, ammo mods and more than 200 camos, 100 of them animated
 - **Four rare wonder weapons,** only from the random box: Maelstrom, Frostbite, Hurricane and Disco Ball
 - **Weapon levels and 18 attachments,** visible on the gun
 - **Akimbo:** two guns, two targets at once
@@ -37,11 +37,11 @@ Buy doors open, switch the power on, board up windows and survive. Every map hid
 - **Build your own kits:** upgrades for your special ability, perks and ammo mods
 - **Boss rounds and special zombies,** with shields and armor that break off piece by piece
 - **Missions, daily tasks, levels, prestige and thousands of achievements,** plus a leaderboard
-- **Your own character** with clothes, hair, hats, wings and backpacks
+- **Your own character** with hundreds of items: clothes, hair, gloves, shoes, chains, hats and wings
 - **Smart bots** that buy guns, open doors, use abilities, talk to each other and get you back up
 - **Settings for weak and strong devices:** resolution in percent, FPS limit, camera distance, number of zombies
 - **A HUD you can rearrange:** move, resize or hide every element
-- **Lights that react to the music:** techno, drum and bass, electro and rap
+- **Music that follows the fight** (tekk, techno, drum and bass, electro and rap) **and lights that react to it**
 - **Your progress on every device:** register with a name and password, sign in anywhere
 - **Playable offline** once you have downloaded it in the settings
 - **English and German**
