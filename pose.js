@@ -1,458 +1,540 @@
 // Posen fuer Menue, Lobby und Profil. Jede Pose ist ein kleiner Bauplan aus Armen, Beinen und Oberkoerper; daraus entstehen 15 Gelenkpunkte,
-// aus denen ragdoll.js dieselben 20 Knochen rechnet wie bei einem fallenden Koerper. 1 bis 250 stehen, 251 bis 400 bewegen sich.
-import*as Rag from'./ragdoll.js?v=95e4ee1c';
+// aus denen ragdoll.js dieselben 20 Knochen rechnet wie bei einem fallenden Koerper. 1 bis 250 stehen, 251 bis 500 bewegen sich.
+import*as Rag from'./ragdoll.js?v=2d22e617';
 /* Richtungen: nach aussen, nach oben, nach vorn. Oberarm, Unterarm */
 const ARM={0:[.15,-1,0,.08,-1,.12],1:[.75,-.65,-.15,-.8,-.45,.35],2:[.12,-.85,.45,-.9,.12,.32],3:[.25,1,0,.1,1,0],4:[.95,.12,.1,0,1,.1],5:[1,0,0,1,0,0],6:[.1,0,1,0,.05,1],7:[.85,.45,.1,.15,1,.1],8:[.9,.2,.35,-.85,.45,.12],9:[.75,.75,-.1,-.85,-.05,-.5],a:[.3,-.85,.35,-.5,.6,.65],b:[.15,-.8,.55,.1,.15,1],c:[.7,.6,.35,.7,.65,.3],d:[.35,-.9,-.35,-.7,-.35,-.5],e:[.15,-.75,.65,-.35,.95,.2],f:[.1,.1,1,.05,-.12,1],g:[-.15,-.3,.9,-.35,.12,1],h:[-.5,.35,.8,-.8,.5,.25],i:[.75,-.65,0,.7,-.7,.1],j:[.6,-.7,.4,-.6,-.3,.75],k:[.25,.1,.95,-.45,.65,-.45],l:[.35,-.6,.6,-.1,.5,.85],m:[.25,-.75,.6,-.65,.6,.45],n:[.35,-.85,.1,.85,.25,.45],o:[.55,-.45,.4,-.25,1,-.05],p:[.55,-.6,.45,-.7,-.5,.55],q:[.35,-.8,.45,-.9,.2,.38],r:[.55,-.2,-.8,.45,-.1,-.85],s:[.7,.7,0,.75,.7,0],t:[.7,.4,.6,-.55,.8,-.05]};
 /* Beine: links Oberschenkel, links Unterschenkel, rechts beides, wie hoch er schwebt */
-const y2=(a,b)=>[...a,...b,...a,...b],BEIN={a:[...y2([.1,-1,0],[.05,-1,0]),0],b:[...y2([.4,-1,0],[.33,-1,0]),0],c:[.04,-1,-.03,.02,-1,0,.28,-1,.28,.18,-1,-.12,0],d:[.1,-.5,.85,0,-1,-.08,.15,-.8,-.6,.1,-.65,-.75,0],e:[.9,-.6,.2,.15,-1,0,.75,-.75,0,.75,-.75,0,0],f:[...y2([.6,-.25,.75],[.1,-1,-.3]),0],g:[.12,-.05,1,0,-1,0,.1,-1,-.1,.05,-.12,-1,0],h:[...y2([.2,-1,.15],[.05,-.1,-1]),0],i:[.02,-1,0,.02,-1,0,.3,-.2,.9,-.3,-1,-.25,0],j:[.08,-1,-.12,.05,-1,-.1,.2,.12,1,.1,.15,1,0],k:[...y2([.85,-.12,.5],[-.85,-.1,.42]),0],l:[...y2([.25,-.08,1],[.08,-1,0]),0],m:[-.1,-1,.14,-.05,-1,.05,.02,-1,-.08,.02,-1,-.05,0],n:[...y2([.22,-.4,.85],[.1,-.55,-.8]),.5],o:[...y2([.7,-.75,0],[.7,-.75,0]),.34],p:[.1,-.35,.95,.05,-1,-.2,.1,-.85,-.5,.05,-.1,-1,.06],q:[.03,-1,0,.03,-1,0,.15,-.12,-1,.1,.05,-1,0],r:[.02,-.06,1,0,-.04,1,.02,-.06,-1,0,-.04,-1,0],s:[...y2([.85,-.12,.5],[-.85,-.1,.42]),.55],t:[.03,-1,0,.03,-1,0,.1,-1,-.12,.05,.05,-1,0],u:[...y2([-.05,-.95,.28],[.32,-1,-.2]),0],v:[.15,-.72,.7,.05,-.9,-.5,.12,-.55,.35,.1,-.75,-.75,0]};
+const y2=(a,b)=>[...a,...b,...a,...b],BEIN={a:[...y2([.1,-1,0],[.05,-1,0]),0],b:[...y2([.4,-1,0],[.33,-1,0]),0],c:[.04,-1,-.03,.02,-1,0,.28,-1,.28,.18,-1,-.12,0],d:[.1,-.5,.85,0,-1,-.08,.15,-.8,-.6,.1,-.65,-.75,0],e:[.9,-.6,.2,.15,-1,0,.75,-.75,0,.75,-.75,0,0],f:[...y2([.6,-.25,.75],[.1,-1,-.3]),0],g:[.12,-.05,1,0,-1,0,.1,-1,-.1,.05,-.12,-1,0],h:[...y2([.2,-1,.15],[.05,-.1,-1]),0],i:[.02,-1,0,.02,-1,0,.3,-.2,.9,-.3,-1,-.25,0],j:[.08,-1,-.12,.05,-1,-.1,.2,.12,1,.1,.15,1,0],k:[...y2([.85,-.12,.5],[-.85,-.1,.42]),0],l:[...y2([.25,-.08,1],[.08,-1,0]),0],m:[-.1,-1,.14,-.05,-1,.05,.02,-1,-.08,.02,-1,-.05,0],n:[...y2([.22,-.4,.85],[.1,-.55,-.8]),.5],o:[...y2([.7,-.75,0],[.7,-.75,0]),.34],p:[.1,-.35,.95,.05,-1,-.2,.1,-.85,-.5,.05,-.1,-1,.06],q:[.03,-1,0,.03,-1,0,.15,-.12,-1,.1,.05,-1,0],r:[.02,-.06,1,0,-.04,1,.02,-.06,-1,0,-.04,-1,0],s:[...y2([.85,-.12,.5],[-.85,-.1,.42]),.55],t:[.03,-1,0,.03,-1,0,.1,-1,-.12,.05,.05,-1,0],u:[...y2([-.05,-.95,.28],[.32,-1,-.2]),0],v:[.15,-.72,.7,.05,-.9,-.5,.12,-.55,.35,.1,-.75,-.75,0],/* neu: Seitkick, Kosak, tiefer Ausfallschritt, Beine hoch, Fuesse aufgestellt, Graetsche, Knoechel aufs Knie, Schritt vor, Schritt seitlich, Luftspagat, Tritt nach hinten, Knie hoch */
+ w:[.02,-1,0,.02,-1,0,.95,.3,.1,.9,.38,.1,0],x:[.2,-.25,.75,-.05,-1,-.35,.92,-.38,.25,.95,-.2,.15,0],y:[.05,-.3,.95,0,-1,.05,.08,-.72,-.68,.05,-.3,-.95,0],z:[...y2([.12,.05,1],[.05,.08,1]),0],1:[...y2([.18,.55,.8],[.05,-.85,.5]),0],2:[...y2([.85,-.5,.1],[.85,-.5,0]),0],3:[.05,-.25,1,.05,-1,0,.62,-.2,.75,-.9,-.05,.25,0],4:[.05,-.92,.4,.02,-.98,.12,.08,-.93,-.35,.04,-.9,-.45,0],5:[.03,-1,0,.03,-1,0,.55,-.82,.05,.4,-.9,0,0],6:[.95,-.2,.15,.9,-.1,0,.95,-.2,-.1,.9,-.1,-.2,.6],7:[.03,-1,.05,.03,-1,0,.12,-.75,-.6,.1,.2,-1,0],8:[.04,-1,0,.03,-1,0,.08,.05,1,.05,-1,-.1,0]};
 /* Oberkoerper: vor, seitlich, gedreht, Kopf vor, Kopf gedreht, Kopf geneigt */
-const RUMPF={'.':[0,0,0,0,0,0],f:[.26,0,0,-.12,0,0],F:[.72,0,0,-.2,0,0],b:[-.18,0,0,.08,0,0],B:[-.42,0,0,-.22,0,0],l:[0,.24,0,0,0,.14],r:[0,-.24,0,0,0,-.14],t:[0,0,.5,0,-.35,0],T:[0,0,-.5,0,.35,0],n:[.05,0,0,.42,0,0],u:[-.05,0,0,-.34,0,0],L:[0,0,.1,0,.65,0],R:[0,0,-.1,0,-.65,0],h:[0,.05,0,.05,0,.34]};
-const S=Math.sin,C=Math.cos,no=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)},ZEILE=(a,c,sp)=>{const l=c.split('|'),k=l[2].replace(/ /g,'').split('>');return{n:[l[0],l[1]],k,s:+l[3]||1,x:l[4]||''}};
-const SR=`Locker|At Ease|00c.
-Superheld|Superhero|11bu
-Verschränkt|Arms Crossed|22b.
-Sieger|Winner|ssbu
-Bizeps|Biceps|44b.
-Flugzeug|Aeroplane|55a.
-Du da!|You There!|16cn
-Hallo|Hello|07c.
-Salut|Salute|08a.
-Sonnenbad|Sunbathing|99cb
-Treuherz|Loyal Heart|0qa.
-Bitte sehr|Here You Go|bbaf
-Himmelszeiger|Skyward|1cbu
-Butler|Butler|dbaf
-Denker|Thinker|2ech
-Schlafwandler|Sleepwalker|ffan
-Dab|Dab|hcbL
-Bodybuilder|Bodybuilder|jjbf
-Facepalm|Facepalm|0kcn
-Deckung|Guard Up|llcf
-Danke|Thank You|mmaf
-Keine Ahnung|No Idea|nnah
-Telefonat|Phone Call|1ocR
-Disco|Disco|pcbu
-Adler|Eagle|rrif
-Hutgruß|Tip of the Hat|dtaf
-Ausfallschritt|Lunge|11d.
-Kung-Fu|Kung Fu|s6i.
-Tiefe Hocke|Deep Squat|llff
-Antrag|Proposal|dbgu
-Ritterschlag|Knighted|0qgn
-Kniefall|On Your Knees|sshu
-Gebet|Prayer|mmhn
-Flamingo|Flamingo|55iu
-Hoher Tritt|High Kick|lljb
-Lotussitz|Lotus|nnk.
-Unsichtbarer Stuhl|Invisible Chair|22l.
-Überkreuzt|Cross-Legged|dem.
-Hocksprung|Tuck Jump|ssnu
-Hampelmann|Star Jump|sso.
-Sprinter|Sprinter|rlpf
-Ballett|Ballet|c5q.
-Spagat|Splits|s5ru
-Schwebender Mönch|Floating Monk|mms.
-Pin-up|Pin-up|91th
-X-Beine|Knock-Kneed|qqun
-Eisläufer|Speed Skater|rlvf
-Schurke|Villain|2evL
-Revolverheld|Gunslinger|iibn
-Kapitulation|Surrender|77an
-Freiheitsstatue|Statue of Liberty|q3a.
-Bogenschütze|Archer|61bT
-Fechter|Fencer|76dT
-Boxer|Prizefighter|6lcT
-Matador|Matador|1hmT
-Golfer|Golfer|ihbf
-Surfer|Surfer|5bef
-Skateboarder|Skateboarder|i5ff
-Kellner|Waiter|dba.
-Dirigent|Conductor|c7bu
-Rockstar|Rock Star|3pbB
-Luftgitarre|Air Guitar|6pdB
-Verbeugung|Bow|dqmF
-Große Verbeugung|Grand Bow|rrmF
-Hofknicks|Curtsy|iivn
-Roboter|Robot|4ba.
-Ägypter|Egyptian|4pat
-Pharaonengang|Pharaoh Walk|7pdt
-Vogelscheuche|Scarecrow|55bh
-Scharfschütze|Sharpshooter|gggT
-Doppelpistole|Dual Pistols|66b.
-Agent|Secret Agent|2gc.
-Türsteher|Doorman|ddb.
-Bodyguard|Bodyguard|dobL
-Chef|Boss|1dbu
-Vordrängler|Pushing In|bfdf
-Anführer|Leader|16du
-Trommler|Drumming|bbff
-Priester|Preacher|nnbu
-Hypnotiseur|Hypnotist|f7bn
-Zauberer|Wizard|c6dn
-Magischer Kreis|Magic Circle|ccdu
-Feuerball|Fireball Throw|ffdn
-Kampfansage|Challenge|1abn
-Faust hoch|Fist Up|03bu
-Doppelfaust|Double Fists|33bu
-Siegessprung|Victory Leap|33nu
-Freudensprung|Jump for Joy|3snB
-Anlauf|Run-Up|lrpn
-Vollsprint|Full Sprint|brpF
-Ausgebremst|Hard Stop|55dB
-Rückwärtsgang|Backpedal|ffdB
-Erschrocken|Startled|77cB
-Panik|Panic|99pu
-Verlegen|Shy|9dun
-Schüchtern|Bashful|ddun
-Nachdenklich|Pensive|dean
-Gelangweilt|Bored|0elF
-Müde|Tired|00cF
-Kopfschmerz|Headache|kkan
-Weinend|Crying|kkhn
-Lachend|Laughing|qqbB
-Auslachen|Mocking|q6cB
-Zeigen und Lachen|Point and Laugh|q6mB
-Schulterblick|Over the Shoulder|11cT
-Laufsteg|Catwalk|10mt
-Model|Model|91mt
-Diva|Diva|t1mb
-Kussmund|Blowing Kisses|1etf
-Schmachtend|Yearning|bqtu
-Tango|Tango|5bdB
-Walzer|Waltz|b4ct
-Flamenco|Flamenco|3dtt
-Breakdance|Breakdance|i3eB
-Moonwalk|Moonwalk|t0dn
-Vogue|Vogue|9ket
-Cancan|Can-Can|11jb
-Limbo|Limbo|55fB
-Twist|Twist|llut
-Y-Pose|Y Pose|ssa.
-Baum|Tree Pose|33i.
-Krieger|Warrior|55dt
-Kobra|Cobra Pose|iihB
-Taucher|Diver|33fF
-Skifahrer|Skier|ppff
-Abfahrt|Downhill|rrfF
-Schwimmer|Swimmer|3raf
-Kletterer|Climber|3bif
-Seiltänzer|Tightrope|55mf
-Basketballwurf|Jump Shot|39ou
-Dunking|Slam Dunk|3inu
-Torwart|Goalkeeper|sseL
-Torjubel|Goal Celebration|ssdB
-Knierutscher|Knee Slide|sshB
-Aufschlag|Tennis Serve|c9cB
-Diskuswerfer|Discus Thrower|5reT
-Speerwerfer|Javelin|69dB
-Kugelstoßer|Shot Put|coeR
-Gewichtheber|Weightlifter|33f.
-Kniebeuge|Squat Rep|bbf.
-Reckturner|Gymnast|33qu
-Karate|Karate|l1dn
-Kranich|Crane|rriu
-Tritt nach vorn|Front Kick|1ljn
-Sumo|Sumo|iifn
-Ninja|Ninja|mmvn
-Schatten|Shadow|hrgn
-Meditation|Meditation|iik.
-Lagerfeuer|By the Fire|bbkn
-Picknick|Picnic|3ikh
-Sitzstreik|Sit-In|22kn
-Vorlesen|Story Time|bekn
-Chillen|Chilling|99kb
-Thron|Throne|iilb
-Klavier|Piano|bblf
-Lenkrad|At the Wheel|fflB
-Wartezimmer|Waiting Room|2elh
-Pause|Break|09lb
-Hockersitz|Bar Stool|1eln
-Schwebend|Levitating|iioB
-Engel|Angel|sssu
-Sturzflug|Nosedive|rroF
-Hexenflug|Broom Flight|bblF
-Fallschirm|Parachute|77nu
-Weltraum|Zero G|7bnB
-Marionette|Puppet|44uF
-Kaputte Puppe|Broken Doll|4iuh
-Zombie|Zombie|fbdh
-Untote Wut|Undead Rage|f7fn
-Mumie|Mummy Walk|ffbh
-Vampir|Vampire|22aB
-Werwolf|Werewolf|44fB
-Teufel|Devilish|41fn
-Geist|Ghost|ffoh
-Krake|Kraken|nbet
-Krabbe|Crab|44en
-Huhn|Chicken|11un
-Affe|Ape|iifF
-Bär|Bear|77fn
-Katze|Cat|lbmh
-Hase|Bunny|aafu
-Känguru|Kangaroo|aanf
-Pinguin|Penguin|iian
-Storch|Stork|11iu
-Schwan|Swan|cdqu
-Stier|Bull|ppdF
-Reiter|Rider|b7fu
-Lasso|Lasso|13fL
-Cowboy|Cowboy|11ef
-Sheriff|Lawman|1tb.
-Duell|Showdown|i1bn
-Schnellzieher|Quick Draw|1ben
-Pirat|Pirate|31gu
-Ausguck|Lookout|18gL
-Kapitän|Captain|8dbu
-Marschall|Marshal|d8gu
-Wachsoldat|Sentry|0aau
-Trompeter|Trumpeter|1lbu
-Fahnenträger|Flag Bearer|3adu
-Polizei|Police|15a.
-Verkehrspolizist|Traffic Cop|53a.
-Lotse|Marshaller|35bL
-Halt!|Stop!|0fdn
-Hier lang|This Way|15cR
-Folgt mir|Follow Me|c1pR
-Ruhe bitte|Quiet Please|decf
-Geheimnis|Secret|demL
-Lauscher|Eavesdropper|2otL
-Selfie|Selfie|1cth
-Fotograf|Photographer|kkgn
-Filmstar|Film Star|17mh
-Regisseur|Director|hhaf
-Bildhauer|Sculpture|qcmt
-Venus|Venus|qith
-David|David|a0cL
-Atlas|Atlas|sslF
-Denkmal|Monument|q6gu
-Reiterstandbild|Equestrian|a6lu
-Galionsfigur|Figurehead|rrdu
-Pokal|Trophy|33au
-Olympisch|Olympic Torch|13pu
-Marathonläufer|Marathon Finish|sspB
-Zieleinlauf|Photo Finish|55pB
-Staffel|Relay|rbpT
-Hürde|Hurdler|56jf
-Bockspringer|Leapfrog|ppoF
-Seilspringen|Jump Rope|iinu
-Yoga|Yoga|mmiu
-Halbmond|Half Moon|3iqL
-Herabschauend|Folded Over|00bF
-Dehnen|Stretching|31bl
-Seitbeuge|Side Bend|13br
-Rückendehnung|Back Stretch|ddbB
-Aufwärmen|Warm-Up|11bl
-Muskelkater|Sore|d1uF
-Triumphator|Conqueror|s1gu
-Bescheiden|Humble|0qmn
-Gentleman|Gentleman|dbmF
-Charmeur|Charmer|tbcf
-Türöffner|After You|d5cF
-Umarmung|Hug|nndf
-Komm her|Come Here|bbbu
-Bleib weg|Stay Back|ffcB
-Trotzig|Defiant|22dT
-Stolz|Proud|11du
-Beleidigt|Sulking|22cT
-Eifersüchtig|Jealous|21mR
-Ratlos|Puzzled|n9uh
-Aha!|Aha!|13cL
-Moment mal|Hold On|17bn
-Prost|Cheers|1lcb
-Barkeeper|Bartender|pbcf
-Kaffeepause|Coffee Break|dlmh
-Koch|Chef|1bcL
-Tablettträger|Tray Up|7dmu
-Handwerker|Handyman|1adf
-Hammerschlag|Hammer Blow|09dF
-Schmied|At the Anvil|b9bf
-Gärtner|Gardener|bbgn
-Angler|Angler|gglb
-Schatzsucher|Treasure Hunter|kbgF
-Detektiv|Detective|dbvn
-Einbrecher|Burglar|bfvF
-Schleicher|Sneaky|aavF
-Auf Zehenspitzen|On Tiptoe|lltn
-Hinterhalt|Ambush|brgn
-Spion|Spy|h1vL
-Letzter Mann|Last One Standing|03gn
-Legende|Legend|sadB`.split('\n'),AR=`Winken|Waving|07a.>08ah|.7
-Applaus|Applause|mma.>bba.|.35
-Headbanger|Headbanger|44bF>44bu|.4
-Bizepspumpe|Curl Pump|44b.>iibn|.9
-Hampeln|Jumping Jacks|ssou>00a.|.7
-Kniebeugen|Squats|bba.>bbf.|1.2
-Robotertanz|Robot Dance|4ba.>b4a.>i4aL>4iaR|2.4
-Discofieber|Disco Fever|1cbu>pcbn|.8
-Schulterwurf|Shoulder Shake|nnah>00aL|.6
-Boxtraining|Shadow Boxing|6lcT>l6ct|.7
-Seilsprung|Rope Skipping|iia.>iinu|.5
-Flossen|Floss|liat>ilaT|.5
-Laola|Mexican Wave|bbfn>ssau|1.4
-Zombiegang|Zombie Walk|ffcl>ffmr|1.4
-Hühnertanz|Chicken Dance|11un>rrun|.5
-Luftgitarrensolo|Guitar Solo|6pdB>6bdF|.6
-Trommelsolo|Drum Solo|4bbf>b4bf|.35
-Atemübung|Breathing|iiku>nnkb|3
-Schwebeyoga|Hover Yoga|mms.>nnsu|3.2
-Verneigung|Taking a Bow|ssbu>dqmF|2.2
-Salutieren|Saluting|00a.>08a.|1.4
-Kopfschütteln|Shaking Head|22aL>22aR|.7
-Nicken|Nodding|11an>11au|.7
-Lachkrampf|Laughing Fit|qqbB>qqcF|.5
-Heulkrampf|Sobbing|kkhn>kkhF|.7
-Tippen|Typing|bblf>ablf|.3
-Fliegen|Flying|55of>rrof|1
-Flügelschlag|Wing Beat|ssau>iiau|.7
-Karatekombo|Karate Combo|6ldT>l6dt>llju|1.8
-Hoher Kick|Kick Drill|llcf>llju|1
-Moonwalker|Moonwalker|0pmb>p0ub|1
-Breakbeat|Breakbeat|i3eB>3ieB|.8
-Twisten|Twisting|lput>pluT|.5
-Cancan-Reihe|Can-Can Line|11jb>11a.|.7
-Ballettprobe|Ballet Rehearsal|33iu>55qu|2
-Pirouette|Pirouette|bbi.>bbi.|1.1|s
-Kreisel|Spinning Top|33mu>33mu|.7|s
-Helikopter|Helicopter|55t.>55t.|.5|s
-Lassowurf|Lasso Swing|13bL>1cbR>15bu|.9
-Rodeo|Rodeo|b3fB>b7fF|.5
-Reiten|Gallop|bbfn>bbfu|.4
-Rudern|Rowing|ffkf>aakb|1.3
-Schwimmen|Swimming|3raf>r3af|1.2
-Klettern|Climbing|3bif>b3if|1.1
-Paddeln|Paddling|hbkt>bhkT|1.2
-Skilaufen|Skiing|ppfl>ppfr|.9
-Surfen|Surfing|5bel>b5er|1.6
-Skaten|Skating|rlvf>lrcf|1
-Balancieren|Balancing|55ml>55mr|1.4
-Seiltanz|Tightrope Act|cimr>icml|1.4
-Hula|Hula|ibut>biuT|.9
-Hüftschwung|Hip Swing|11ml>11cr|.8
-Macarena|Macarena|ffa.>qqa.>99a.>11at|2.6
-Ententanz|Duck Dance|mman>rrfn|.6
-Polonaise|Conga|ffpl>ffcr|.7
-Tango Nuevo|Tango Nuevo|5bdB>b5dF|1.8
-Flamenco Fuego|Flamenco Fire|3dtt>d3tT|1.2
-Volkstanz|Folk Dance|11jt>22cT|.8
-Schuhplattler|Thigh Slapper|3iiu>i3iu|.6
-Rave|Rave|3bbn>b3bu|.45
-Hardstyle|Hardstyle|lbif>blcf|.4
-Pogo|Mosh Pit|44nu>44ff|.45
-Stampfer|Stomper|llif>llcn|.4
-Wellenarm|Arm Wave|5ia.>c5ah>i5a.|1.6
-Popping|Popping|4ibT>i4bt|.7
-Lockerer Schritt|Two-Step|bacL>abcR|.7
-Schnipsen|Finger Snap|l0ch>0lch|.7
-DJ|DJ|b9bn>9bbn|.6
-Scratchen|Scratching|bbaf>baaL|.35
-Dirigieren|Conducting|c7bu>7cbn|1
-Zauberspruch|Casting|ccbu>ffdn|1.4
-Beschwörung|Summoning|iihn>sshB|2
-Energieladung|Charging Up|jjfF>44fB|.8
-Energiestrahl|Energy Beam|pabf>ffdf|1.3
-Teleportieren|Teleporting|mman>ssou|1.2
-Aufsteigen|Ascending|iiou>ssou|2.4
-Kampfschrei|War Cry|44fn>ssfB|1
-Brustklopfer|Chest Beater|q4fu>4qfu|.4
-Gorilla|Gorilla|iiff>qqfB|.8
-Schleichen|Sneaking|aavF>llcF|1.4
-Umsehen|Looking Around|18gL>81gR|2
-Ausschau|Scouting|08aL>08aR|2
-Zielen|Taking Aim|ggaT>gggT|1.6
-Schnellfeuer|Rapid Fire Pose|ggbf>ggbn|.2
-Revolverdreh|Gun Spin|1bbn>1lbu|.6
-Duellant bereit|Duel Ready|iibn>1ben|1.6
-Säbelhieb|Sabre Slash|13dT>1ddt|.8
-Schwerttanz|Sword Dance|cidt>icdT|1.2
-Hammerwurf|Hammer Throw|33fu>bbfF|.9
-Speerstoß|Spear Thrust|l9cb>6bdf|.9
-Bogenschuss|Bow Shot|6lbT>69bT|1.5
-Aufschlagen|Serving|c9cB>i6df|1.2
-Dribbeln|Dribbling|1acf>1icf|.35
-Korbleger|Layup|1bpn>13ou|1.1
-Fallrückzieher|Overhead Kick|55jB>rrnB|1.1
-Jonglieren|Juggling|blau>lbau|.4
-Torschuss|Shooting|rlpB>lrjf|.9
-Seilziehen|Tug of War|ggdB>ggdf|1
-Sägen|Sawing|bidf>bdcf|.7
-Hämmern|Hammering|b9bn>bbbf|.6
-Graben|Digging|bbgF>cigf|1.1
-Fegen|Sweeping|pbcl>bpcr|.8
-Kochen|Cooking|1bcn>1lcn|.6
-Servieren|Serving Up|d7mu>dbmF|1.8
-Einschenken|Pouring|bbcn>lbch|1.6
-Anstoßen|Raising a Toast|1lcu>13bu|1.4
-Trinken|Drinking Up|1lcu>1ecB|1.4
-Essen|Eating|belf>eelf|.8
-Telefonieren|On the Phone|1ocL>nocR|1.6
-Selfieserie|Selfie Spree|1cth>dcuh>ictl|2.1
-Fotoshooting|Photo Shoot|91mt>1tcT>99cB|3
-Laufstegdrehung|Runway Turn|10mt>91mT|1.6
-Kusshand|Blown Kiss|1ecn>1bcu|1.4
-Herz zeigen|Heart Hands|99au>mmau|1.4
-Umwerben|Courting|qbhu>bqhu|1.8
-Antragsteller|Will You?|dbgu>qbgn|1.8
-Daumenkino|Flip Book|0ca.>c0a.>cca.>00a.|1.6
-Marionettentanz|Puppet Dance|4iuh>i4uL|.7
-Wackelpudding|Jelly|ibul>biur|.35
-Schüttelfrost|The Shivers|qqun>qqan|.15
-Stromstoß|Electric Shock|55bB>44bu|.12
-Kitzelig|Ticklish|qqiF>qqmB|.35
-Niesanfall|Sneezing|0kaB>0kaF|1
-Gähnen|Yawning|0eaB>ceaB|2.2
-Einnicken|Nodding Off|22an>22aF|2.4
-Aufwachen|Waking Up|00aF>ssaB|2.4
-Dehnübung|Stretch Routine|13bl>31br|2
-Liegestütz|Push-Ups|bbhF>pphf|1
-Hocktanz|Squat Dance|22ff>55ju|.55
-Kosakentanz|Cossack Dance|22jn>22fu|.5
-Sirtaki|Sirtaki|55mr>55iu|1
-Irish Step|Irish Step|00iu>00tu|.35
-Charleston|Charleston|liif>ilju|.55
-Swing|Swing|b5cT>5bct|.7
-Cha-Cha|Cha-Cha|llmL>llcR|.55
-Samba|Samba|ccut>iiuT|.45
-Capoeira|Capoeira|h3eF>3hju|1.2
-Tai Chi|Tai Chi|bffR>fbeL|3
-Qigong|Qigong|bbfn>ssfu|3
-Kranichflug|Crane Flight|rriu>ssjb|1.4
-Vogeltanz|Bird Dance|rrif>55tB|1
-Spinnenlauf|Spider Crawl|45fF>54fF|.7
-Krabbenlauf|Crab Walk|44el>44er|.6
-Froschsprung|Frog Jump|bbff>ssou|.9
-Hasenhüpfer|Bunny Hop|aafn>aanu|.6
-Pinguinwatschel|Penguin Waddle|iial>iiar|.6
-Bärentanz|Bear Dance|77cl>77cr|1
-Drachenatmen|Dragon Roar|rrfB>ffdF|1.3
-Geistertanz|Ghost Dance|ffol>ffor|1.6
-Vampirauftritt|Vampire Entrance|h2an>ssaB|1.8
-Heulender Wolf|Howling|11hn>oohB|1.8
-Hexentanz|Witch Dance|n7jt>7niT|.8
-Totentanz|Dance of the Dead|f0uL>0fuR|1
-Friedhofsparty|Graveyard Party|f3ch>3fch|.7
-Feuertanz|Fire Dance|cbiu>bciu|.6
-Regentanz|Rain Dance|ssiB>bbtF|.8
-Siegestanz|Victory Dance|3pcu>p3cu|.5
-Pokalsieger|Trophy Lift|bbbn>33bB|1.4
-Konfettiregen|Confetti Rain|sscB>nnau|1.4
-Endgegner|Final Boss|jjfn>44bB|1.6`.split('\n');
-/* aus 262 und 160 Entwuerfen bleiben die uebrig, die sich am deutlichsten unterscheiden */const WEG=new Set([244,169,206,233,58,139,142,196,133,232,253,162,163,249,236,96,119,91,203,1062,1118,1051,1104,1112,1124,1095,1119,1081,1106]);
-export const PO=[...SR.filter((_,i)=>!WEG.has(i)).slice(0,250),...AR.filter((_,i)=>!WEG.has(1000+i)).slice(0,150)].map(l=>ZEILE(0,l));export const _alle=[SR,AR];
-const VEK=new Map(),vek=c=>{let v=VEK.get(c);if(!v){const a=ARM[c[0]],b=ARM[c[1]];v=[...no(a.slice(0,3)),...no(a.slice(3)),...no(b.slice(0,3)),...no(b.slice(3)),...BEIN[c[2]],...RUMPF[c[3]]];VEK.set(c,v)}return v};
+const RUMPF={'.':[0,0,0,0,0,0],f:[.26,0,0,-.12,0,0],F:[.72,0,0,-.2,0,0],b:[-.18,0,0,.08,0,0],B:[-.42,0,0,-.22,0,0],l:[0,.24,0,0,0,.14],r:[0,-.24,0,0,0,-.14],t:[0,0,.5,0,-.35,0],T:[0,0,-.5,0,.35,0],n:[.05,0,0,.42,0,0],u:[-.05,0,0,-.34,0,0],L:[0,0,.1,0,.65,0],R:[0,0,-.1,0,-.65,0],h:[0,.05,0,.05,0,.34],s:[.02,.55,0,0,0,.1],S:[.02,-.55,0,0,0,-.1],x:[-.8,0,0,-.35,0,0],c:[.48,0,0,-.42,0,0],g:[.12,.12,.85,0,.5,0],G:[.12,-.12,-.85,0,-.5,0]};
+/* Lage des ganzen Koerpers: Drehung um hoch, quer, nach vorn (Grad) und wie hoch er schwebt */
+const LAGE={'>':[78,0,0],'<':[-78,0,0],'/':[42,0,0],'\\':[-42,0,0],'^':[180,0,0],'`':[140,0,0],'_':[62,-90,0],'-':[62,90,0],'~':[0,0,84],'=':[0,0,-84],'!':[0,0,180],'%':[0,0,42],'&':[0,0,-42],'v':[180,0,180,.35],'o':[70,-48,0],'O':[70,38,0],'*':[60,-125,0],'+':[60,72,0,.75],'"':[60,-80,0,.7],'k':[78,-150,0,.45]};const NULL_=[0,0,0,0];
+const S=Math.sin,C=Math.cos,no=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)},ZEILE=(a,c,sp)=>{const l=c.split('|'),k=l[2].split(',');return{n:[l[0],l[1]],k,/* ruhiges Tempo: jede Station dauert 1,1 bis 4 Sekunden, Drehungen etwas mehr */s:l[4]==='d'?+l[3]:Math.min(4,Math.max(1.1,(+l[3]||1)*2)),x:l[4]==='d'?'':l[4]||''}};
+/* 250 stehende, 250 bewegte (davon ueber 100 Taenze), ausgesucht nach groesstem Abstand der Gelenke, damit sich keine zwei aehneln. Nr. 501 gehoert dem Macher.
+   Name|Name|Stationen|Dauer je Station|s dreht sich, d genaue Dauer. Station: Arm links, Arm rechts, Beine, Oberkoerper, Lage */
+const PL=`Locker|At Ease|00c.||
+Handstand|Handstand|33a.!||
+Weggeschleudert|Blown Away|ffpF"||
+Bauchlage|Face Down|cca.-||
+Rückenlage|Flat on Back|cca._||
+Hechtsprung|Diving Catch|33pF+||
+Crowdsurfer|Crowd Surfer|ss1."||
+Beine hoch|Legs Up|11z._||
+Radschlag|Cartwheel|332.%||
+Fallschirmsprung|Skydive|77n.+||
+Zombie kriecht|Crawling Zombie|f0hc-||
+Schulterzeigen|Thumbs Back|44b.^||
+Aufgehängt|Hung Up|00a.v||
+Popstar|Pop Star|3qwS||
+Waage|Standing Scale|33qF>||
+Ringer|Grappler|ffyc<||
+Erschossen|Shot|qb4xo||
+Meditation|Meditation|iik.||
+Sonnengruß|Sun Salute|33yx>||
+Siegessprung|Victory Leap|33nu||
+Vierfüßler|On All Fours|bbhF>||
+Luftspagat|Split Leap|556u||
+Seitfallzieher|Side Volley|5iwL&||
+Akrobat|Aerialist|55r.v||
+Bodypump|Overhead Press|33fc>||
+Dropkick|Drop Kick|33z.o||
+Fliegender Held|Flying Hero|30au+||
+Eingeschlafen|Fast Asleep|e01h~||
+Fahne im Wind|Human Flag|35a.=||
+Kopfstand gekreuzt|Crossed Headstand|44k.!||
+Mikro schräg|Mic Tilt|e36.%||
+Marionette schief|Crooked Puppet|4iuh%||
+Katzenbuckel|Cat Back|00hF<||
+Heuschrecke|Locust|rr7u-||
+Schwan|Swan|cdqu||
+Aufwärtshaken|Uppercut|031x/||
+Speer aus der Hocke|Spear Crouch|69yF/||
+Profil links|Profile Left|006.<||
+Seitstütz|Side Plank|53a.~||
+Storchenbein|Stork Leg|55i.>||
+Exorzist|Spider Walk|33fx^||
+Schatzsucher|Treasure Hunter|kbgF||
+Spinkick|Spin Kick|b2wt/||
+Bodyslam|Body Slam|33b.O||
+Handstand gespreizt|Straddle Handstand|332.!||
+Sofa|Couch Potato|931b_||
+Kniend jubeln|Kneeling Cheer|sshx/||
+Freiheitsstatue|Statue of Liberty|q3a.||
+Plumpsack|Belly Flop|55o.+||
+Betrunken|Drunk|5iuS&||
+Speedskater|Skater Lean|r67c>||
+Denkersitz|Seated Thinker|a13c/||
+Embryo|Curled Up|aan.~||
+Windschief|Blown Sideways|55es%||
+Weggang|Walking Away|004.^||
+Breakdance|Breakdance|i3eB||
+Stagediving|Stage Dive|33bu"||
+Schräglage|Tilted|00a.&||
+Flugkick|Flying Kick|l66.>||
+Flamingo|Flamingo|55iu||
+Kopf voran|Headfirst|ffaF+||
+Kniefall|On Your Knees|sshu||
+Tänzer im Profil|Dancer Profile|357u>||
+Startblock|Sprint Start|00yF>||
+Letzter Mann|Last One Standing|03gn||
+Spagat|Splits|s5ru||
+Seitenlage|Side Lie|a0a.~||
+Geist|Ghost|ffoh||
+Tot umgefallen|Dropped Dead|50cR_||
+Knie an Knie|Knee Up|268.<||
+Schwebender Mönch|Floating Monk|mms.||
+Buddha|Buddha|mmk./||
+Bogen|Bow Pose|rr7x>||
+Zielen liegend|Prone Aim|gga.-||
+Kosak links|Cossack Arms Out|55xf||
+Rockstar|Rock Star|3pbB||
+Anbetung|Worship|33hF/||
+Samurai kniend|Kneeling Samurai|iih./||
+Torkeln|Stagger|ib4s%||
+Chef im Sessel|Boss in the Chair|963b/||
+Liegestütz halten|Plank|ffa.O||
+Pirat|Pirate|31gu||
+Kanonenkugel|Cannonball|aanF*||
+Fechtausfall|Fencing Lunge|d5yT>||
+Rücken an Rücken|Back to Back|662n>||
+Superman|Superman|33au+||
+Kreuzheben|Deadlift|jjfF>||
+Zombie von unten|Out of the Grave|7ffu_||
+Rolltreppe|Escalator|0b4.<||
+Chillen|Chilling|99kb||
+Dunking|Slam Dunk|3inu||
+Bockspringer|Leapfrog|ppoF||
+Rock im Liegen|Floor Solo|6p1u_||
+Thron|Throne|iilb||
+Brücke|Bridge|33fx/||
+Doppelt gezogen|Double Draw|ffcf/||
+Rückwärtssalto|Backflip|33n.*||
+Gitarre auf Knien|Kneeling Solo|6phx/||
+Hantelcurl|Dumbbell Curl|b05n<||
+Bananenschale|Banana Peel|5cpBo||
+Auf Zehenspitzen|On Tiptoe|lltn||
+Rettungsschwimmer|Lifeguard|rrau-||
+Riesenschritt|Giant Step|9b4u>||
+Hoher Seitkick|High Side Kick|6lws||
+Engel|Angel|sssu||
+Freeze|Freeze|3bv.!||
+Unsichtbarer Stuhl|Invisible Chair|22l.||
+Kopfnuss|Headbutt|dd4F>||
+Taucher|Diver|33fF||
+Zielen kniend|Kneeling Aim|gggf>||
+Ellenbogen|Elbow Drop|e9au=||
+Hoher Tritt|High Kick|lljb||
+Torwart|Goalkeeper|sseL||
+Kniesitz seitlich|Side Kneel|aahn>||
+Eistänzer|Ice Dancer|357c/||
+Krake|Kraken|nbet||
+Zieleinlauf|Photo Finish|55pB||
+Rakete|Rocket|00a.%||
+Hampelmann|Star Jump|sso.||
+Reckturner|Gymnast|33qu||
+Über Kopf feuern|Firing Overhead|33bu/||
+Speerwerfer|Javelin|69dB||
+Picknick|Picnic|3ikh||
+Werwolf|Werewolf|44fB||
+Seilspringen|Jump Rope|iinu||
+Sitzend anlehnen|Leaning Back|rr1b/||
+Umfallen|Falling Over|77dxo||
+Vorwärtssalto|Front Flip|aan.*||
+Türöffner|After You|d5cF||
+Wrestler|Wrestler|77fc/||
+Kosak|Cossack|22x.||
+Ausgerutscht|Slipped|77zxo||
+Vordrängler|Pushing In|bfdf||
+Vogue|Vogue|9ket||
+Schattenboxer|Shadow Boxer|l64c<||
+Kletterer|Climber|3bif||
+Eiskunstsprung|Axel Jump|228./||
+Skorpion|Scorpion|337B!||
+Gebet|Prayer|mmhn||
+Anschleichen|Creeping Up|aa4F>||
+Hinterhalt|Ambush|brgn||
+Nachladen im Knien|Kneeling Reload|jlgn<||
+Torwartparade|Diving Save|33iL=||
+Gangsta hockend|Gangster Squat|bbfh/||
+Luftgrätsche|Straddle Leap|336f||
+Kunstspringer|Swan Dive|55aB+||
+Hexenflug|Broom Flight|bblF||
+Schwur|Oath|0qgn/||
+Ballett|Ballet|c5q.||
+Bogenschütze|Archer|61bT||
+Schwimmer|Swimmer|3raf||
+Diskuswerfer|Discus Thrower|5reT||
+Zigarettenpause|Smoke Break|0e5h/||
+Pause|Break|09lb||
+Känguru|Kangaroo|aanf||
+Zauberer|Wizard|c6dn||
+Teufel|Devilish|41fn||
+Lässig sitzen|Sitting Easy|b13b||
+Ausfallschritt tief|Deep Lunge|13yu/||
+Verkehrspolizist|Traffic Cop|53a.||
+Dab|Dab|hcbL||
+Gekreuzigt|Outstretched|55aF||
+Regisseur|Director|hhaf||
+Ergeben|Beaten|00hF||
+Werwolf kauert|Crouched Werewolf|44yc/||
+Yoga Hund|Downward Dog|33aF/||
+Held landet|Superhero Landing|r0yF||
+Golfer|Golfer|ihbf||
+Kaputte Puppe|Broken Doll|4iuh||
+Sitzstreik|Sit-In|22kn||
+Kriechgang|Crawling|bbyF>||
+Scharfschütze|Sharpshooter|gggT||
+Schwebend|Levitating|iioB||
+Bodyguard|Bodyguard|dobL||
+Mumie im Sarg|Mummy in a Coffin|aaa._||
+Storch|Stork|11iu||
+Model|Model|91mt||
+Selfie|Selfie|1cth||
+Lenkrad|At the Wheel|fflB||
+Aufschlag|Tennis Serve|c9cB||
+Toilette|On the Loo|eelc>||
+Reiter|Rider|b7fu||
+Handy im Bett|Phone in Bed|kk1._||
+Scherenschlag|Scissor Legs|55z._||
+Tiefe Hocke|Deep Squat|llff||
+Tanzfläche|Dancefloor Lean|1cel%||
+Mumie|Mummy Walk|ffbh||
+Ratlos|Puzzled|n9uh||
+Torjubel|Goal Celebration|ssdB||
+Verbeugung|Bow|dqmF||
+Skateboarder|Skateboarder|i5ff||
+Vollsprint|Full Sprint|brpF||
+Baum|Tree Pose|33i.||
+Antrag|Proposal|dbgu||
+Atlas|Atlas|sslF||
+Olympisch|Olympic Torch|13pu||
+Priester|Preacher|nnbu||
+Seitkick|Side Kick|l2w.||
+Schneeengel|Snow Angel|55b._||
+Hände hinten|Cuffed|ddbn^||
+Vampir|Vampire|22aB||
+Gewichtheber|Weightlifter|33f.||
+Weltraum|Zero G|7bnB||
+Große Verbeugung|Grand Bow|rrmF||
+Kniehebel|Knee Strike|448f>||
+Fotograf|Photographer|kkgn||
+Sturzflug|Nosedive|rroF||
+Faust hoch|Fist Up|03bu||
+Fledermaus kopfüber|Bat Hang|22a.v||
+Kobra|Cobra Pose|iihB||
+Stier|Bull|ppdF||
+Eisläufer|Speed Skater|rlvf||
+Messerkampf|Knife Fighter|lb4c/||
+Hüftschuss|From the Hip|bb5f>||
+Hürde|Hurdler|56jf||
+Bleib weg|Stay Back|ffcB||
+Cowboy|Cowboy|11ef||
+Handgranate|Grenade Throw|f9yb>||
+Basketballwurf|Jump Shot|39ou||
+Hofknicks|Curtsy|iivn||
+Anlauf|Run-Up|lrpn||
+Twist|Twist|llut||
+Matrix|Bullet Dodge|55dxo||
+Pin-up|Pin-up|91th||
+Charmeur|Charmer|tbcf||
+Tango|Tango|5bdB||
+Halbmond|Half Moon|3iqL||
+Schurke|Villain|2evL||
+Lehnend|Leaning|1c5l||
+Schatten|Shadow|hrgn||
+Kapitän|Captain|8dbu||
+Dirigent|Conductor|c7bu||
+Handstand mit Knick|Bent Handstand|33i.!||
+Limbo|Limbo|55fB||
+Vogelscheuche|Scarecrow|55bh||
+Herabschauend|Folded Over|00bF||
+Affe|Ape|iifF||
+Boxer|Prizefighter|6lcT||
+Stolz|Proud|11du||
+Kung-Fu|Kung Fu|s6i.||
+Rückendehnung|Back Stretch|ddbB||
+Lotse|Marshaller|35bL||
+Auf dem Boden|On the Floor|rrkb||
+Abfahrt|Downhill|rrfF||
+Pin-up liegend|Lounging|e1i.~||
+Kranich|Crane|rriu||
+Schwebeheld|Hovering Hero|11mu^||
+Tablettträger|Tray Up|7dmu||
+Venus|Venus|qith||
+Schmied|At the Anvil|b9bf||
+Hip-Hop Bounce|Hip-Hop Bounce|jjfc,bb5S,jjfc,bb5s|.42|d
+Toprock|Toprock|224f/,554b\\,224f\\,554b/|.45|d
+Six-Step|Six-Step|r0xb,0ryb,r0zb,0rxb|.4|d
+Windmill|Windmill|222._,222.~,222.-,222.=|.5|d
+Backspin|Backspin|aan._,aan._|.5|s
+Headspin|Headspin|442.!,442.!|.55|s
+Airflare|Airflare|332.%,332.!,332.&,332.!|.5|d
+Baby Freeze|Baby Freeze|3bv.!,3ax.!|1.1|d
+Up-Rock|Uprock|l25f/,24fc\\,6l8b/,jjfc|.5|d
+Popping und Locking|Pop and Lock|4ibT,44bu,i4bt,jjbf|.55|d
+Arm-Tutting|Tutting|4pa.,p4a.,44a.,t4a.,4ta.|.5|d
+Robo-Shuffle|Robo Shuffle|4ba.,b44.,bba.,bb4.|.5|d
+Krumping|Krumping|44fc,jjfF,ssfB,jjfF|.45|d
+Vogue Fever|Vogue Fever|9ket,t1mb,5tyu/,9e8.|.7|d
+Vogue Dip|Vogue Dip|tceu,5cyx,33fxo,5cyx|.75|d
+Waacking|Waacking|3ebS,e3bs,ttbu,55bu|.42|d
+House-Schritt|House Step|1b4f/,b14f\\,1b8n/,b18n\\|.4|d
+Shuffle|Shuffle|ac4.,ca8.,ac5.,ca8.|.35|d
+Running Man|Running Man|bl8f,lb4f,bl8f/,lb4f/|.36|d
+Jumpstyle|Jumpstyle|008.,007.,00w.,008.|.36|d
+Hakken|Gabber Stomp|ll8f,bb4c,ll7f,bb5c|.28|d
+Tecktonik|Electro Dance|9eb.,e9b.,t3bu,3tbu,9eb.|.33|d
+Rave-Hände|Rave Hands|33bn,7sbu,s7bu,33bn|.36|d
+Liquid|Liquid Hands|5ga.,g5a.,bga.,gba.|.5|d
+Moshpit|Moshpit Run|lb8F,bl4F,77pB,jjfF|.36|d
+Headbang-Kreis|Windmill Headbang|11yF/,11ys,11yx/,11yS|.4|d
+Wall of Death|Wall of Death|77p.,ffpF,jj4F|.5|d
+Stagedive-Tanz|Stage Dive Loop|33nu,33bu",77o.",33fu|.8|d
+Schunkeln|Swaying|55bs,55bS|.8|d
+Festzelt|Beer Tent|13bs,31bS,33nu,33bu|.6|d
+Polka|Polka|b58f/,5b8f\\,b54./,5b4.\\|.4|d
+Ländler|Landler|31i.<,13i.>,33a.^,33a.|.7|d
+Schuhplattler-Sprung|Thigh Slap Jump|b3x.,3bxf,33nu,bb8F|.42|d
+Kasatschok|Kazachok|22x.,22ff,22xS,22ff|.36|d
+Kasatschok-Sprung|Kazachok Jump|22ff,336u,22ff,55xu|.5|d
+Sirtaki-Kette|Greek Line|55m.,558.,55m.,557f|.55|d
+Irischer Sprung|Irish Leap|006.,00i.,00p.,008.|.38|d
+Flamenco-Drehung|Flamenco Turn|3db./,d3bT\\,t1m.^,1tmb|.65|d
+Paso doble|Paso Doble|t14u/,d5yT>,3diB/,5dyT<|.65|d
+Langsamer Walzer|Slow Waltz|5b4.<,5b5b,5b4.,5b5b^|.8|d
+Wiener Drehung|Viennese Turn|5bm.,5bm.|.95|s
+Salsa|Salsa|bl5S,lb5s,3b8.,bl5S|.38|d
+Salsa-Drehung|Salsa Spin|3ba.,3ba.|.55|s
+Rumba|Rumba|5e5S,e55s,3qeu,53es|.7|d
+Samba-Rio|Rio Samba|ccuS,7cus,c7uS,77bu|.3|d
+Cha-Cha-Cha|Cha-Cha-Cha|1c4S,1c5s,c14S,c15s|.36|d
+Jive|Jive|b58f,5b8f,bb7f,55i.|.32|d
+Rock 'n' Roll|Rock 'n' Roll|b1w.,1b8f,33nu,5b7.|.4|d
+Lindy Hop|Lindy Hop|5b8F/,b57F\\,55uc,335u|.38|d
+Boogie|Boogie|44uF,i4uS,4ius,44uF|.35|d
+Charleston-Kick|Charleston Kick|bi8f,ib7f,biuc,ibuc|.34|d
+Twist and Fall|Twist Down|bbuT,bbut,bbfT,bbft|.33|d
+Discofox|Disco Fox|5b4.,b55.,3b8.,5bm.|.5|d
+Disco-Zeiger|Disco Point|1cbS,1jbs,1cbS,1jbs|.4|d
+Disco-Rolle|Disco Roll|jjb.,bbbf,jjbS,bbbs|.33|d
+Hustle|The Hustle|0a4.,0a7.,3c5.,1j5.|.45|d
+Limbo-Lauf|Limbo Walk|55fB,55fx,55yx,55fB|.6|d
+Hula-Hoop|Hula Hoop|77bS,77bB,77bs,77bF|.28|d
+Bauchtanz|Belly Dance|tcuS,ctus,55uB,ttuS|.42|d
+Bollywood|Bollywood|n3iu,3niu,mmfc,ttbS|.45|d
+Bhangra|Bhangra|33iu,77xu,33i.,778u|.36|d
+Tempeltanz|Temple Dance|tix.,itxT,44f.,nnf.|.7|d
+Haka|Haka|jjfc,bbfB,44fu,66fn|.5|d
+Haka-Stampfer|Haka Stomp|448B,jjfF,558B,jjfF|.45|d
+Capoeira-Ginga|Capoeira Ginga|l5yc/,5lyc\\,llfF,l5yc/|.45|d
+Capoeira-Kick|Capoeira Kick|30w.%,332.%,03wS,llfF|.5|d
+Ballett-Sprung|Ballet Leap|bb4.,556u,335.,55qu|.6|d
+Pirouettenreihe|Fouettes|ttiu,ttiu|.5|s
+Sterbender Schwan|Dying Swan|rrqF,55gF/,rrgF/,aagF/|1.1|d
+Stepptanz|Tap Dance|ii8.,ii7.,iit.,iiu.|.24|d
+Broadway|Broadway|c18u,1c8u,55wu,1cmS|.45|d
+Can-Can Rad|Can-Can Wheel|11w.,118.,11wu,332.%|.45|d
+Pantomime|Mime Wall|ff5.,f75.,7f4.,77b.|.8|d
+Marsch|Marching Band|b08.,0b4.,b08.,0b4.|.4|d
+Ententanz-Runde|Duck Round|44un,44fn,rrfF,mmf.|.42|d
+Vogelflug-Tanz|Bird Flight|55bF,rrfF,55bu,33bu|.4|d
+Schwanensee|Swan Lake|55t.,tt5.,rrqF,tt5u|.75|d
+Gorilla-Tanz|Gorilla Groove|jjfs,qqfS,jjfs,44fu|.42|d
+Känguru-Hüpfer|Kangaroo Groove|aafc,aanu,aafT,aanu|.4|d
+Krebs-Tanz|Crab Dance|44eS,44es,44xS,44xs|.4|d
+Schlangentanz|Snake Dance|3mbS,m3bs,33fS,mmfs|.55|d
+Zombie-Tanz|Zombie Dance|77cS,fbcs,bfcS,77uB|.5|d
+Zombie-Klatschen|Undead Clap|ttbS,ttbs,ffcF,77cu|.45|d
+Friedhofs-Boogie|Graveyard Boogie|4iuh,i4uL,44xB,f0ch|.4|d
+Skelett-Tanz|Skeleton Dance|4iu.,i4u.,bbuT,bbut|.3|d
+Hexensabbat|Witches' Sabbath|33iS,33is,77nu,ccfF|.45|d
+Voodoo|Voodoo|77fB,jjfF,7ifS,i7fs|.42|d
+Besessener Tanz|Possessed Dance|44fx,55fF,i4uh,7cux|.34|d
+Vampir-Walzer|Vampire Waltz|2h5./,h25.\\,rrt.,221.^|.75|d
+Geistertanz-Schweben|Floating Phantom|ffo.,77ou,rro.,55oB|.7|d
+Blutrausch-Tanz|Bloodlust Dance|44yc/,77fB,jjyF\\,ssfx|.4|d
+Feuertänzer|Fire Dancer|3cxu,c3xu,55yB,ttbu|.45|d
+Regentanz-Runde|Rain Circle|33iF,bb8F,33iu,rr8F|.4|d
+Kriegstanz|War Dance|94fF,49iu,33yB,94iF|.45|d
+Siegestanz-Dab|Dab Combo|hcbL,chbR,33nu,hcfL|.5|d
+Floss-Turbo|Turbo Floss|liaS,ilas,liaS,ilas|.22|d
+Pferdchen-Tanz|Horse Dance|jjfS,jjfs,13f.,jj8.|.32|d
+Affen-Swing|Monkey Swing|3bfS,b3fs,3bfS,b3fs|.3|d
+Lasso-Tanz|Lasso Dance|13f./,1tfs,1cf.\\,13nu|.4|d
+Line Dance|Line Dance|jj8.,jj5l,jj7.,jjmr|.42|d
+Squaredance|Square Dance|d5m.,5dm.,558./,558.\\|.45|d
+Einkaufswagen|Shopping Cart|bb4c,b54c,bb4c,5b4c|.42|d
+Rasensprenger|The Sprinkler|94bs,94bT,94bt,94bS|.33|d
+Fischfang|Reel It In|bbyx/,jlyF/,gbyx/,jlyF/|.42|d
+Hampel-Rave|Jumping Rave|ssou,006.,33nu,77b.|.42|d
+Moonwalk rückwärts|Backslide|004.<,007.<,0a4.<,0a7.<|.45|d
+Anti-Schwerkraft|Gravity Lean|00a.%,00aF%,00a.,00aF|.9|d
+Kick und Drehung|Kick and Spin|108.<,1cw.,1ci.^,1cbu|.42|d
+Poledance|Pole Dance|34i.%,43z.%,34x.&,33i.!|.75|d
+Lapdance|Chair Dance|99fx,11fS,99yB,11fs|.55|d
+Popowackler|Booty Shake|bbfF^,bbfc^|.24|d
+Twerk|Twerk|jjfF/,jjfc/|.2|d
+Schulterroller|Shoulder Roll|iibs,iibF,iibS,iibB|.36|d
+Brust raus|Chest Pop|iibB,iibF|.28|d
+Welle durch den Körper|Body Wave|11bn,11bx,11fc,11fF|.4|d
+Pogo auf der Stelle|Pogo Stick|jjnn,jja.|.24|d
+Luftgeige|Air Violin|tjb.,5jbS,tj5.,5jbs|.4|d
+Saxofon-Solo|Sax Solo|jbyx/,bjfF/,jbyx\\,bj5.|.5|d
+Trommelwirbel-Tanz|Drum Groove|4bfc,b4fS,4bfs,33fu|.28|d
+DJ-Ausraster|DJ Freakout|bo5c,3o5S,bobs,33nu|.4|d
+Bass-Drop|Bass Drop|33bu,33nu,jjfF,bbfc|.45|d
+Strobo-Tanz|Strobe Dance|77bu,i4uT,cceB,jjfF|.26|d
+Neonläufer|Neon Runner|bl8c>,lb4c>,bl8c<,lb4c<|.32|d
+Endzeit-Tanz|Doomsday Dance|33fx,jjhF,sshx,44bu|.6|d
+Toter Mann|Playing Dead|cca._,5caR_|2.5|d
+Zombie-Kriecher|Zombie Crawl|f07u-,0fyu-|0.875|d
+Fledermaus erwacht|Bat Wakes Up|22a.v,55b.v|1.5|d
+Turmsprung|Platform Dive|33au,33n.*,33a.!|1.125|d
+Fallschirmflug|Skydiving|77n.+,55ob+|1.125|d
+Radschläge|Cartwheels|33b.,332.%,332.!,332.&|0.75|d
+Beinscheren|Leg Scissors|11z._,116._|0.625|d
+Salto|Somersault|33bu,aan.*,aan.v,bbfF|0.75|d
+Explodiert|Blown Up|aafF,77o.",55b._|0.875|d
+Levitation|Levitation|cca.",77o."|2|d
+Torwartsprung|Goalkeeper Dive|77f.,33iL=|1|d
+Superman-Flug|Superhero Flight|30au+,03aS+|1.25|d
+Rückwärtssalto-Kombi|Backflip Combo|bbfF,33n.o,aan.*,33bu|0.75|d
+Wecker|Alarm Clock|e01h~,33b._,33fB|1.25|d
+Schlafen|Sleeping|e01h~,e0nh~|2.5|d
+Sit-up|Sit-Ups|991._,aa1F/|0.75|d
+Käfer auf dem Rücken|Beetle on Its Back|77n._,33z._|0.4375|d
+Atemübung|Breathing|iiku,nnkb|3|
+Aus dem Grab|Rising From the Grave|qqa._,ff1n/,ffcF|1.375|d
+Totlachen|Dying of Laughter|qqbB,qq1._,77z._|0.875|d
+Ringkampf|Wrestling|ffyc/,jjhF,77nu,33b.O|1|d
+Achterbahn|Rollercoaster|33lx/,ff3F/,33lS/|0.75|d
+Drunken Master|Drunken Master|1eoS,6e5s%,lbfB,e1w.&|0.75|d
+Tentakelgriff|Tentacle Grab|77nh,5cos%,c5oS&|0.75|d
+Burpee|Burpees|00a.,bbfF,ffa.O,33ou|0.5625|d
+Bowling|Bowling|9r4F>,3byF>|1.125|d
+Liegend feuern|Prone Fire|gga.-,g6a.-|0.625|d
+Umkippen|Topple Over|00a.,77a.o,cca._|1.375|d
+Dartwurf|Dart Throw|1h4.>,1f4f>|0.875|d
+Leiter hoch|Ladder Climb|3b8.^,b34.^|0.625|d
+Handstand-Liegestütz|Handstand Push-Up|33a.!,44a.!|1|d
+Rundumkick|Roundhouse|6l4T,l2ws,l27.^,6l4.|0.75|d
+Rückwärts laufen|Walking Backwards|b04.^,0b7.^|0.75|d
+Robben|Army Crawl|3ax.-,a3y.-|0.875|d
+Ausweichen|Bullet Dodging|77f.,55fxo|1.125|d
+Auf den Boden trommeln|Pounding the Floor|33hF,bbhF|0.4375|d
+Angeln|Fishing|ggyB/,33yx/|1.25|d
+Capoeira|Capoeira|h3eF,3hju|1.2|
+Anbeten|Bowing Down|33hu,33hF|1.625|d
+Fallrückzieher|Overhead Kick|55jB,rrnB|1.1|
+Paddeln|Paddling|hbkt,bhkT|1.2|
+Schwebeyoga|Hover Yoga|mms.,nnsu|3.2|
+Müde umfallen|Falling Asleep|22an,e0uS,e01h~|2|d
+Treppensteigen|Climbing Stairs|b08f<,0b4f<|0.75|d
+Volleyball-Schmetterball|Volleyball Spike|394B,936u,iinF|0.625|d
+Granate werfen|Throwing a Grenade|j94B/,f3yF/|0.875|d
+Bankdrücken|Bench Press|661._,331._|1|d
+Kopfüber pendeln|Upside Down Swing|33a.v,55asv|1.25|d
+Schleichlauf|Tiptoe Sneak|aa8c>,aa4c>|0.75|d
+Hocktanz|Squat Dance|22ff,55ju|.55|
+Snowboard|Snowboarding|c5f.%,5cf.&|1.125|d
+Billard|Pool Shot|fj4F/,fb4F/|1|d
+Wellenreiten|Wave Ride|c5yS/,5cyF/|1.25|d
+Schwertwirbel|Sword Whirl|32yT,5iyt,9dfB,63cT|0.75|d
+Duschen|Showering|99bu,3iaS|0.875|d
+Beinheben|Leg Raise|55w.,55a.|1|d
+Korbleger|Layup|1bpn,13ou|1.1|
+Selfieserie|Selfie Spree|1cth,dcuh,ictl|2.1|
+Trampolin|Trampoline|rrau,336u,33nu|0.75|d
+Beschwörung|Summoning|iihn,sshB|2|
+Kung-Fu-Kranich|Crane Kick|rriu,rr8u,33nu|1|d
+Im Knien feuern|Kneeling Fire|gggT,gggt|0.625|d
+Dirigent außer sich|Mad Conductor|c7yB,7cfF,33bu,jjbF|0.5|d
+Cheerleader|Cheerleader|sswu,1c8.,33nu,55y.|0.5625|d
+Graben|Digging|bbgF,cigf|1.1|
+Kick-Kombo|Kick Combo|l68f,l2wS,b2q.,l64f|0.75|d
+Seelenraub|Soul Rip|ffaB,77ox,bbhF|1.25|d
+Aufschlag-Ass|Ace Serve|c9cB,30nu,i6yF|0.75|d
+Schwimmzug|Front Crawl|3ra.+,r3a.+|0.75|d
+Selfie-Marathon|Selfie Marathon|1c8h,3e5s/,scyL|1.125|d
+Pirouette|Pirouette|bbi.,bbi.|1.1|s
+Schuhplattler|Thigh Slapper|3iiu,i3iu|.6|
+Elektrisiert|Electrified|55ox,44uB|0.2|d
+Zielen|Taking Aim|ggaT,gggT|1.6|
+Torschuss|Shooting|rlpB,lrjf|.9|
+Aufwärtshaken-Kombo|Uppercut Combo|bl4F,l3yx,lb4F,3lyx|0.625|d
+Torjubel-Rutscher|Knee Slide Party|33pu,sshx,13hx|1|d
+Tennisduell|Tennis Rally|52yT,25xt|0.75|d
+Motorrad|Motorbike|ff3F/,ffyF/|0.75|d
+Ballettprobe|Ballet Rehearsal|33iu,55qu|2|
+Säbelhieb|Sabre Slash|13dT,1ddt|.8|
+Schlittschuh|Ice Skating|r67F,6r5c|1|d
+Wutanfall|Tantrum|448F,jj8F,337F|0.35000000000000003|d
+Geistertanz|Ghost Dance|ffol,ffor|1.6|
+Spinnenlauf|Spider Crawl|45fF,54fF|.7|
+Speerwurf-Anlauf|Javelin Run|694T/,69yx/,f0yF/|0.75|d
+Seil hochklettern|Rope Climb|36n.,63b.|0.75|d
+Gewichtheben|Clean and Jerk|jjfF,66fc,33y.|1.25|d
+Knie und Ellenbogen|Knee and Elbow|448f,he4T,l68.,4e5t|0.6875|d
+Kosakentanz|Cossack Dance|22jn,22fu|.5|
+Pogo|Mosh Pit|44nu,44ff|.45|
+Helikopter|Helicopter|55t.,55t.|.5|s
+Aufschlagen|Serving|c9cB,i6df|1.2|
+Tippen|Typing|bblf,ablf|.3|
+Hampeln|Jumping Jacks|ssou,00a.|.7|
+Flamenco Fuego|Flamenco Fire|3dtt,d3tT|1.2|
+Kreisel|Spinning Top|33mu,33mu|.7|s
+Kosaken-Kniebeuge|Cossack Squats|bbxS,bbes|1|d
+Charleston|Charleston|liif,ilju|.55|
+Kniefall-Drama|Dramatic Collapse|qb4u,qchx,cchF|1.5|d
+Breakbeat|Breakbeat|i3eB,3ieB|.8|
+Drachenatmen|Dragon Roar|rrfB,ffdF|1.3|
+Anfeuern|Cheering|33iu,bbf.,335u|0.5|d
+Hammerfaust|Ground Pound|33fu,jjyF|0.625|d
+Dips|Dips|iin.,rrn.|0.875|d
+Hüpfburg|Bouncy Castle|77ou,aafF|0.5|d
+Kettensäge|Chainsaw Rampage|bj5F,jb5S,bbyT|0.5|d
+Schneeengel machen|Making a Snow Angel|55b._,33o._|0.875|d
+Niesanfall|Sneezing|0kaB,0kaF|1|
+Schwerttanz|Sword Dance|cidt,icdT|1.2|
+Heulender Wolf|Howling|11hn,oohB|1.8|
+Kampfschrei|War Cry|44fn,ssfB|1|
+Deckung und Schuss|Cover and Fire|aafF,gg5T|1.125|d
+Regentanz|Rain Dance|ssiB,bbtF|.8|
+Lassowurf|Lasso Swing|13bL,1cbR,15bu|.9|
+Daumenkino|Flip Book|0ca.,c0a.,cca.,00a.|1.6|
+Karatekombo|Karate Combo|6ldT,l6dt,llju|1.8|
+Panikrennen|Panic Run|778f,337f|0.2|d
+Verwandlung|Transformation|jjhF,44fx,77fu|1.125|d
+Surfen|Surfing|5bel,b5er|1.6|
+Rodeo|Rodeo|b3fB,b7fF|.5|
+Flügelschlag|Wing Beat|ssau,iiau|.7|
+Zaubershow|Magic Show|3nb.,n35.,7cfu|1|d
+Auto fahren|Road Rage|fflS,bblF,f3lu|0.75|d
+Laufstegdrehung|Runway Turn|10mt,91mT|1.6|
+Bogenschuss|Bow Shot|6lbT,69bT|1.5|
+Allmacht|Almighty|mmsu,ssoB,44ox,ffo.,ssoB|1.15|d`.split('\n');
+export const PO=PL.map(l=>ZEILE(0,l)),_zeile=c=>ZEILE(0,c);
+const VEK=new Map(),vek=c=>{let v=VEK.get(c);if(!v){const a=ARM[c[0]],b=ARM[c[1]];v=[...no(a.slice(0,3)),...no(a.slice(3)),...no(b.slice(0,3)),...no(b.slice(3)),...BEIN[c[2]],...RUMPF[c[3]],...((q)=>[q[0]*Math.PI/180,q[1]*Math.PI/180,q[2]*Math.PI/180,q[3]||0])(LAGE[c[4]]||NULL_)];VEK.set(c,v)}return v};
 /* Haltung zur Zeit t: zwischen den Stationen weich hin und her */
 export function haltung(p,t){const K=p.k;if(K.length<2)return vek(K[0]);const g=K.length===2?2:K.length,q=((t/p.s)%g+g)%g,i=Math.floor(q),f=q-i,e=f*f*(3-2*f),a=vek(K[i%K.length]),b=vek(K[(i+1)%K.length]);return a.map((v,j)=>v+(b[j]-v)*e)}
 const mm=(A,B)=>B.map(v=>[0,1,2].map(r=>A[0][r]*v[0]+A[1][r]*v[1]+A[2][r]*v[2])),sp=(M,v)=>[0,1,2].map(r=>M[0][r]*v[0]+M[1][r]*v[1]+M[2][r]*v[2]),RX=a=>[[1,0,0],[0,C(a),S(a)],[0,-S(a),C(a)]],RY=a=>[[C(a),0,-S(a)],[0,1,0],[S(a),0,C(a)]],RZ=a=>[[C(a),S(a),0],[-S(a),C(a),0],[0,0,1]],zu=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 /* Schreibt die Pose in Reihe i der Knochentafel. k: Koerperbau (2 Mann, 3 Frau). Gibt die rechte Hand zurueck: Ort und Richtung des Unterarms */
 /* weit: breite Figuren halten haengende Arme weiter vom Koerper weg */export const STEH={n:['',''],k:['00c.'],s:1,x:''};
-export function stelle(i,k,p,t=0,atem=0,weit=0){const G=Rag.gestell(k),P=G.P,v=haltung(p,t).slice(),dreh=p.x==='s'?t/p.s*Math.PI:0,si=P[2][0]>0?1:-1,D=(o,s)=>no([v[o]*s,v[o+1],v[o+2]]),b=12,r=25;let[vor,sei,tw,kv,kd,kn]=v.slice(r,r+6);vor+=atem;if(weit)for(const o of[0,6]){const h=Math.max(0,-v[o+1]);v[o]+=weit*h;v[o+3]+=weit*.8*Math.max(0,-v[o+4]);if(v[o+3]<-.3)v[o+5]+=weit*.9}
+function punkte(G,p,t=0,atem=0,weit=0){const P=G.P,v=haltung(p,t).slice(),dreh=p.x==='s'?t/p.s*Math.PI:0,si=P[2][0]>0?1:-1,D=(o,s)=>no([v[o]*s,v[o+1],v[o+2]]),b=12,r=25;let[vor,sei,tw,kv,kd,kn]=v.slice(r,r+6);vor+=atem;if(weit)for(const o of[0,6]){const h=Math.max(0,-v[o+1]);v[o]+=weit*h;v[o+3]+=weit*.8*Math.max(0,-v[o+4]);if(v[o+3]<-.3)v[o+5]+=weit*.9}
  const M=mm(RY(tw),mm(RX(vor),RZ(-sei*si*si))),B=mm(RY(tw*.25),RX(vor*.25)),Q=Array(15),hm=[0,(P[0][1]+P[1][1])/2,(P[0][2]+P[1][2])/2],hz=-S(vor)*.24;
  for(const j of[0,1])Q[j]=zu(hm,sp(B,zu(P[j],hm,-1)));for(const j of[2,3,13])Q[j]=zu(hm,sp(M,zu(P[j],hm,-1)));Q[14]=zu(hm,sp(mm(B,RX(vor*.3)),zu(P[14],hm,-1)));
  const KO=mm(M,mm(RY(kd),mm(RX(kv),RZ(-kn))));Q[4]=zu(Q[13],sp(KO,zu(P[4],P[13],-1)));
  const arm=(s,e,h,o,q)=>{const a=sp(M,D(o,q)),f=sp(M,D(o+3,q));Q[e]=zu(Q[s],a,len(P[s],P[e]));Q[h]=zu(Q[e],f,len(P[e],P[h]));return f};arm(2,5,6,0,si);const fR=arm(3,7,8,6,-si);
  const bein=(s,e,h,o,q)=>{Q[e]=zu(Q[s],D(o,q),len(P[s],P[e]));Q[h]=zu(Q[e],D(o+3,q),len(P[e],P[h]))};const s0=P[0][0]>0?1:-1;bein(0,9,10,b,s0);bein(1,11,12,b+6,-s0);
- const luft=v[24],an=P[10][1],R_={0:.13,1:.13,4:.12,6:.05,8:.05,9:.065,10:an,11:.065,12:an,14:.12};let tief=9;for(const j in R_)tief=Math.min(tief,Q[j][1]-R_[j]);const dy=luft-tief,ez=(Q[10][2]+Q[12][2])/2,vz=luft>.1?-(Q[0][2]+Q[14][2])/2:-(ez*.5+(Q[0][2])*.5);for(const q of Q){q[1]+=dy;q[2]+=vz}
- const flach=j=>luft<.1&&Q[j][1]<an+.05,gier=(j,kn_)=>{const x=Q[j][0]-Q[kn_][0],h=Q[kn_===9?0:1],a=Math.atan2(Q[kn_][0]-h[0],Math.abs(Q[kn_][2]-h[2])+.35);return a*.7};
+ /* ganzer Koerper gedreht, um die Huefte */const L=v.slice(31,35),lag=Math.abs(L[0])+Math.abs(L[1])+Math.abs(L[2])>.02,LM=lag?mm(RY(L[0]),mm(RX(L[1]),RZ(L[2]))):null;let KP=KO,fRr=fR;if(LM){const m=[(Q[0][0]+Q[1][0])/2,(Q[0][1]+Q[1][1])/2,(Q[0][2]+Q[1][2])/2];for(let j=0;j<15;j++)Q[j]=zu(m,sp(LM,zu(Q[j],m,-1)));KP=mm(LM,KO);fRr=sp(LM,fR)}const steil=!LM||Math.abs(L[1])+Math.abs(L[2])<.3;const luft=v[24]+L[3],an=P[10][1],R_={0:.13,1:.13,4:.12,6:.05,8:.05,9:.065,10:an,11:.065,12:an,14:.12,2:.12,3:.12};let tief=9;for(const j in R_)tief=Math.min(tief,Q[j][1]-R_[j]);const dy=luft-tief,ez=(Q[10][2]+Q[12][2])/2,vz=luft>.1?-(Q[0][2]+Q[14][2])/2:-(ez*.5+(Q[0][2])*.5);for(const q of Q){q[1]+=dy;q[2]+=vz}
+ if(!steil){const mx=(Q[4][0]+(Q[10][0]+Q[12][0])/2)/2,mz=(Q[4][2]+(Q[10][2]+Q[12][2])/2)/2;for(const q of Q){q[0]-=mx;q[2]-=mz-vz*0}}const flach=j=>steil&&luft<.1&&Q[j][1]<an+.05,gier=(j,kn_)=>{const x=Q[j][0]-Q[kn_][0],h=Q[kn_===9?0:1],a=Math.atan2(Q[kn_][0]-h[0],Math.abs(Q[kn_][2]-h[2])+.35);return a*.7};
  if(dreh){const R=RY(dreh);for(let j=0;j<15;j++)Q[j]=sp(R,Q[j])}
- Rag.baue(Q,G,(Rag.PLATZ+i)*240,{kopf:dreh?mm(RY(dreh),KO):KO,fuss:[[10,9],[12,11]].map(([j,q])=>flach(j)?RY(gier(j,q)+dreh):null)});return{p:Q[8],f:dreh?sp(RY(dreh),fR):fR}}
+ return{Q,KP:dreh?mm(RY(dreh),KP):KP,fuss:[[10,9],[12,11]].map(([j,q])=>flach(j)?RY(gier(j,q)+dreh+(steil?L[0]:0)):null),f:dreh?sp(RY(dreh),fRr):fRr}}
+export function stelle(i,k,p,t=0,atem=0,weit=0){const G=Rag.gestell(k),q=punkte(G,p,t,atem,weit);Rag.baue(q.Q,G,(Rag.PLATZ+i)*240,{kopf:q.KP,fuss:q.fuss});return{p:q.Q[8],f:q.f}}
+/* Wie weit die Kamera fuer das Bild aufziehen muss und auf welche Hoehe sie schaut, damit nichts abgeschnitten ist */
+export function ausschnitt(p,k=2){if(p.aus)return p.aus;const G=Rag.gestell(k);let x=0,o=0,u=9;const N=p.x==='s'?8:p.k.length*3;for(let i=0;i<N;i++){const Q=punkte(G,p,p.x==='s'?i/N*p.s*2:i/3*p.s).Q;for(let j=0;j<15;j++){const X=Q[j][0]*.95+Q[j][2]*.31;x=Math.max(x,Math.abs(X));o=Math.max(o,Q[j][1]);u=Math.min(u,Q[j][1])}}return p.aus={b:x*1.14+.13,o:o*1.14+.14,u:Math.max(0,u*1.14-.1)}}
+/* Kennzahl einer Pose zum Vergleichen: Gelenke, wie man sie von vorn sieht */
+export function kenn(p,k=2,G=Rag.gestell(k)){if(p==="G")return G.P;const l=[];for(let i=0;i<4;i++){const Q=punkte(G,p,p.k.length>1||p.x?i/4*(p.x==='s'?2:p.k.length)*p.s:0).Q;for(const j of[4,5,6,7,8,9,10,11,12,14])l.push(Q[j][0],Q[j][1],Q[j][2]*.5)}return l}
 /* 16 Zahlen (spaltenweise) fuer die Waffe in der rechten Hand, im Raum der Figur */
 export function griff(h,g=1){const d=no(h.f),c=[0,1-d[1]**4,-d[1]],kr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],x=no(kr(c,d)),y=kr(d,x),p=zu(h.p,d,.085);return[x[0]*g,x[1]*g,x[2]*g,0,y[0]*g,y[1]*g,y[2]*g,0,d[0]*g,d[1]*g,d[2]*g,0,p[0],p[1],p[2],1]}

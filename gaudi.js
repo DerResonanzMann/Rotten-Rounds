@@ -1,6 +1,6 @@
 // Bloedsinn der Bots: Sie kommen bei echten Spielern vorbei und fuehren in kleinen Gruppen etwas auf. Laeuft nur beim Gastgeber.
 // s.gd = {k:Nummer, u:Schluessel des Menschen, l:Bots, ph:'hin'|'los'|'ende', t}. Jede Nummer sagt, wo Bot i von n zum Zeitpunkt t steht und was er dabei tut.
-import{E}from'./logik.js?v=95e4ee1c';import*as K from'./karte.js?v=95e4ee1c';import*as Wa from'./waffen.js?v=95e4ee1c';
+import{E}from'./logik.js?v=2d22e617';import*as K from'./karte.js?v=2d22e617';import*as Wa from'./waffen.js?v=2d22e617';
 const hyp=Math.hypot,TAU=Math.PI*2,sin=Math.sin,cos=Math.cos;
 // Rueckgabe: [Winkel um den Menschen, Abstand, {hk hocken, li liegen, em Tanz 1 bis 3, w Blickrichtung dazu, dash}]. Winkel relativ zu seinem Blick beim Start
 const reihe=(i,n,r=2.6,s=.95)=>{const x=(i-(n-1)/2)*s;return[Math.atan2(x,r),hyp(x,r)]};

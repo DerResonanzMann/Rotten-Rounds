@@ -1,6 +1,18 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.144.0';
-export const NEU=[{v:'0.144.0',d:'31.12.2026',z:'14:31',neu:[
+export const VERSION='0.145.0';
+export const NEU=[{v:'0.145.0',d:'31.12.2026',z:'16:06',neu:[
+  ['Spielerkarte komplett neu gestaltet: 51 Welten aus dem Spiel von Blut über Tentakel bis Strobo, alle mit echtem Leuchten. Je Bereich 255 stehende und 255 bewegte Designs','Player card completely redesigned: 51 worlds from the game, from blood to tentacles to strobe, all with real glow. 255 still and 255 animated designs per category'],
+  ['Über 650 Waffentarnungen, 350 davon bewegt. Was nicht zum Spiel gepasst hat, ist ersetzt','More than 650 gun camos, 350 of them animated. Everything that did not fit the game has been replaced'],
+  ['500 neue Posen, 250 davon bewegt, mit über 90 Tänzen. Auch liegend, im Handstand, im Sprung und von hinten','500 new poses, 250 of them animated, with more than 90 dances. Lying down, in a handstand, mid-air and from behind'],
+  ['13 Karten-Sets: Tarnung, Hintergrund, Rahmen, Banner, Effekt und Titel, nur wenn du das Geheimnis der Karte löst','13 map sets: camo, background, frame, banner, effect and title, only for solving the secret of the map'],
+  ['Banner für jede Waffe (komplett ausgebaut und Gold), für jeden Perk und viele Sonderbanner','Banners for every gun (fully leveled and gold), for every perk and many special banners'],
+  ['Ziele, die du in einem einzigen Match schaffen musst, und harte Kombinationen','Goals you have to reach in a single match, and tough combinations'],
+  ['Meldung beim Freispielen zeigt ein Stück vom echten Design','Unlock message shows a piece of the actual design']],besser:[
+  ['Auswahl sortiert: zuerst was du hast, dann was du kaufen kannst, dann was du freispielen musst. Dazu Filter für Kaufen und Freispielen','Picker sorted: first what you own, then what you can buy, then what you have to unlock. Plus filters for buying and unlocking'],
+  ['Je besser ein Design aussieht, desto schwerer ist es zu bekommen','The better a design looks, the harder it is to get'],
+  ['Bewegte Designs laufen schon in der Vorschau, Posen in ruhigerem Tempo','Animated designs already move in the preview, poses play at a calmer pace']],fix:[
+  ['Bei bewegten Posen war das Spielerbild schwarz hinterlegt','Animated poses had a black background in the player picture'],
+  ['Schilder verdecken in der Auswahl nicht mehr Motiv und Preis','Labels in the picker no longer cover the motif and price']]},{v:'0.144.0',d:'31.12.2026',z:'14:31',neu:[
   ['Spielerkarte: Gestalte dein Spielerbild mit Hintergrund, Rahmen, Randfarbe, Effekt, Pose, Banner und Titel. In jeder der sieben Kategorien gibt es 250 stille und 150 bewegte Designs zum Kaufen oder Freispielen. Zu finden im Profil und im Look unter Karte','Player card: style your player picture with a background, frame, edge colour, effect, pose, banner and title. Each of the seven categories has 250 still and 150 animated designs to buy or unlock. Find it in your profile and in Look under Card'],
   ['500 neue Waffentarnungen, 250 still und 250 bewegt, jede mit eigenem Motiv. Insgesamt sind es jetzt 728','500 new gun camos, 250 still and 250 animated, each with its own motif. That makes 728 in total'],
   ['Waffe zeigen: Deine Figur hält deine Lieblingswaffe im Menü, in der Lobby und auf deinem Bild, mit Skin und Aufsätzen. Dafür gibt es bei jeder Waffe den Knopf „Tragen“','Show your gun: your character carries your favourite gun in the menu, in the lobby and in your picture, with skin and attachments. Use the Carry button on any gun'],
