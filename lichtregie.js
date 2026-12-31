@@ -1,16 +1,16 @@
 // Scheinwerfer, Schatten. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Gg from'./gang.js?v=800ad5c4';
-import*as Pv from'./pvp.js?v=800ad5c4';
-import{FIG,HANDY,HL,KO,MONDL,R,ROTL,SS,SU,TAU,U,VA,VB,VC,WARM,WEISS,clamp,held,hsh,lerp,maske,modus,profil,s,setz_smV,setz_wackel,smV,strobo,stufe,tmp,wackel,zeit}from'./spiel.js?v=800ad5c4';
-import{raumJetzt,schein,strecke}from'./raumbild.js?v=800ad5c4';
-import{aus,gw,strahl}from'./effekte.js?v=800ad5c4';
-import{LF,LP,lampZ,netzD}from'./steuerung.js?v=800ad5c4';
-import{MZ}from'./garderobe.js?v=800ad5c4';
-import{blende,setz_blende}from'./ereignis.js?v=800ad5c4';
-import{DUCK,SLE}from'./waffenbild.js?v=800ad5c4';
-import{EGO}from'./koerper.js?v=800ad5c4';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Gg from'./gang.js?v=cbbb0165';
+import*as Pv from'./pvp.js?v=cbbb0165';
+import{FIG,HANDY,HL,KO,MONDL,R,ROTL,SS,SU,TAU,U,VA,VB,VC,WARM,WEISS,clamp,held,hsh,lerp,maske,modus,profil,s,setz_smV,setz_wackel,smV,strobo,stufe,tmp,wackel,zeit}from'./spiel.js?v=cbbb0165';
+import{raumJetzt,schein,strecke}from'./raumbild.js?v=cbbb0165';
+import{aus,gw,strahl}from'./effekte.js?v=cbbb0165';
+import{LF,LP,lampZ,netzD}from'./steuerung.js?v=cbbb0165';
+import{MZ}from'./garderobe.js?v=cbbb0165';
+import{blende,setz_blende}from'./ereignis.js?v=cbbb0165';
+import{DUCK,SLE}from'./waffenbild.js?v=cbbb0165';
+import{EGO}from'./koerper.js?v=cbbb0165';
 let lamp=null;
 let teil='groove',rohrZ=0,altTeil='',altS=-1,laserB=0,laserW=0;
 function lichtregie(dt,TK,beat){const h=s.h,hx=h.x,hz=h.z,spiel=modus!=='start',I=window.__imp?()=>window.__imp:Ton.impuls,k=I('k',4.5),ha=I('h',14),le=I('l',7),st=I('s',2.6),pe=I('p',8),nK=TK.n,nL=Ton.zaehler('l'),nS=Ton.zaehler('s'),nH=Math.floor((TK.n+TK.p)*4),bt=TK.n+TK.p;

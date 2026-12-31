@@ -1,35 +1,35 @@
 // Aussehen: Figur, Waffen, Aufsaetze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=800ad5c4';
-import*as Da from'./damm.js?v=800ad5c4';
-import*as Db from'./dammbild.js?v=800ad5c4';
-import*as Rg from'./rang.js?v=800ad5c4';import*as Man from'./mantel.js?v=800ad5c4';import*as Mod from'./modelle.js?v=800ad5c4';
-import*as Zi from'./welten.js?v=800ad5c4';
+import*as Kz from'./spezkos.js?v=cbbb0165';
+import*as Da from'./damm.js?v=cbbb0165';
+import*as Db from'./dammbild.js?v=cbbb0165';
+import*as Rg from'./rang.js?v=cbbb0165';import*as Man from'./mantel.js?v=cbbb0165';import*as Mod from'./modelle.js?v=cbbb0165';
+import*as Zi from'./welten.js?v=cbbb0165';
 import*as T from'./lib/three.module.min.js';
-import*as Look from'./look.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as Erf from'./erfolge.js?v=800ad5c4';
-import*as Azb from'./aufsatz.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
-import*as Sp from'./sprache.js?v=800ad5c4';
-import*as Pv from'./pvp.js?v=800ad5c4';
-import*as Wert from'./wertung.js?v=800ad5c4';
-import*as Soz from'./sozial.js?v=800ad5c4';
-import*as L from'./logik.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
+import*as Look from'./look.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as Erf from'./erfolge.js?v=cbbb0165';
+import*as Azb from'./aufsatz.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
+import*as Sp from'./sprache.js?v=cbbb0165';
+import*as Pv from'./pvp.js?v=cbbb0165';
+import*as Wert from'./wertung.js?v=cbbb0165';
+import*as Soz from'./sozial.js?v=cbbb0165';
+import*as L from'./logik.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
 import{$,C,CLUB,K,PKT,QUER,R,U,VC,W,WP,aufNe_,bestZeit,cam,flagS,hautG,koop,lerp,lookAlt,lookAuf,lookDr,lookFi,lookNF,lookNeu,lookSkin,lookW,lookY,modus,neuA,neuAL,neuCL,
  neuW,ofFrage,profil,pvN,rekord,s,schildN,setz_aufNe_,setz_lookAlt,setz_lookAuf,setz_lookDr,setz_lookFi,setz_lookNeu,setz_lookSkin,setz_lookY,setz_modus,setz_rekord,
- sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{ANK,GLEER,hautMat}from'./waffenbild.js?v=800ad5c4';
-import{FIG_,merke,portrait}from'./lobby.js?v=800ad5c4';
-import{endeKnoepfe,zielText}from'./ereignis.js?v=800ad5c4';
-import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=800ad5c4';
-import{skinVon}from'./lichtregie.js?v=800ad5c4';
-import{tabelle,xpJetzt}from'./anzeige.js?v=800ad5c4';
-import{kitEnde}from'./tafeln.js?v=800ad5c4';
-import{fxz}from'./steuerung.js?v=800ad5c4';
-import{bmZ}from'./mitfx.js?v=800ad5c4';
-import{B,H}from'./koerper.js?v=800ad5c4';
+ sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{ANK,GLEER,hautMat}from'./waffenbild.js?v=cbbb0165';
+import{FIG_,merke,portrait}from'./lobby.js?v=cbbb0165';
+import{endeKnoepfe,zielText}from'./ereignis.js?v=cbbb0165';
+import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=cbbb0165';
+import{skinVon}from'./lichtregie.js?v=cbbb0165';
+import{tabelle,xpJetzt}from'./anzeige.js?v=cbbb0165';
+import{kitEnde}from'./tafeln.js?v=cbbb0165';
+import{fxz}from'./steuerung.js?v=cbbb0165';
+import{bmZ}from'./mitfx.js?v=cbbb0165';
+import{B,H}from'./koerper.js?v=cbbb0165';
 let lookZ=1;
 // ---------- Aussehen: Figur und Waffen
 let lookTab='koerper';
@@ -66,7 +66,7 @@ function zbTakt(){zbIO??=new IntersectionObserver(l=>{for(const e of l)if(e.isIn
 const mehrQ=new Map(),mehrZ=new Map();let mehrNr=0;const STUECK=60,mehrL=(l,key,f)=>{const n=Math.max(STUECK,mehrZ.get(key)||0);if(l.length<=n+20)return l.map(f).join('');const id='m'+(++mehrNr);if(mehrQ.size>6)mehrQ.delete(mehrQ.keys().next().value);mehrQ.set(id,{l,n,f,key});return l.slice(0,n).map(f).join('')+`<i class="mehr_" data-mq="${id}"></i>`};
 function mehrTakt(){for(const e of document.querySelectorAll('.mehr_,.kamehr,button[data-mehr]')){const r=e.getBoundingClientRect();if(!r.width&&!r.height&&!e.offsetParent||r.top>innerHeight+900||r.bottom<-400)continue;const q=mehrQ.get(e.dataset.mq);if(!q){if(e.dataset.mq)e.remove();else e.click();continue}const v=q.n;q.n+=STUECK;mehrZ.set(q.key,q.n);e.insertAdjacentHTML('beforebegin',q.l.slice(v,q.n).map(q.f).join(''));if(q.n>=q.l.length){e.remove();mehrQ.delete(e.dataset.mq)}}}
 let spF_='alle',spO_=-1;const setz_spF=v=>{spF_=v},setz_spO=v=>{spO_=v};
-const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return`style="background-image:url(${q.url});background-size:800% 800%;background-position:${q.x.toFixed(3)}% ${q.y.toFixed(3)}%"`}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=800ad5c4').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=800ad5c4);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
+const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return`style="background-image:url(${q.url});background-size:800% 800%;background-position:${q.x.toFixed(3)}% ${q.y.toFixed(3)}%"`}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=cbbb0165').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=cbbb0165);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 const outfit=i=>{const o=profil.outf?.[i];if(typeof o!=='string'||o.length<8||o.length>400)return'';try{return Look.text(Look.lies(o))}catch{return''}};

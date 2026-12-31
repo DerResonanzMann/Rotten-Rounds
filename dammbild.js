@@ -1,14 +1,14 @@
 // Horde "Dammbruch": Bild, Anzeige, Filmszenen, Kartenwahl. Regeln in damm.js, Texte in dammtext.js
-import*as Da from'./damm.js?v=800ad5c4';
-import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=800ad5c4';
+import*as Da from'./damm.js?v=cbbb0165';
+import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=cbbb0165';
 import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
-import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{schein}from'./raumbild.js?v=800ad5c4';
-import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=800ad5c4';
-import{fetzen}from'./koerper.js?v=800ad5c4';
-import{fern}from'./garderobe.js?v=800ad5c4';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
+import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{schein}from'./raumbild.js?v=cbbb0165';
+import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=cbbb0165';
+import{fetzen}from'./koerper.js?v=cbbb0165';
+import{fern}from'./garderobe.js?v=cbbb0165';
 const RT=[2.2,.12,.08],OR=[1.9,.7,.12],BL=[.4,1.3,2.2],GN=[.3,1.7,.6],F_=[[1.6,1.6,1.7],BL,OR];
 const an=()=>!!s?.db&&modus!=='start',tuer=i=>K_.TUER[i];
 /* ---------- Koerper: Leichenberg und Hubschrauber, alles aus Kapseln und Kaesten in einem Netz */
@@ -30,7 +30,7 @@ function heliBau(){const g=[.07,.10,.09],d=[.03,.035,.04],c=[.10,.22,.28],r=[.42
 /* ---------- Filmszene: {f, t, d, texte, von, nach, auf, titel} */
 export let film=null;
 const mitte=i=>{const r=K_.RAUM[i];return r?[(r.x0+r.x1)/2,(r.z0+r.z1)/2]:[s.h.x,s.h.z]};
-export const filmAuf=()=>film&&modus==='spiel'?{x:film.fx,z:film.fz}:null;
+export const filmAuf=()=>film&&film.m!=='start'&&modus==='spiel'?{x:film.fx,z:film.fz}:null;
 function filmLos(f,texte,titel=''){const D=s.db,h=s.h,R=mitte(D.R),t=tuer(D.tu)||{x:R[0],z:R[1]-5},w=IY||Math.PI/4;let a,b;const um=(x,z,r,y,w0)=>[x+Math.sin(w0)*r,y,z+Math.cos(w0)*r];
  /* a, b: [Kamera, Blickpunkt] am Anfang und Ende */
  if(f==='start'){a=[um(R[0],R[1],15,15,w-.5),[R[0],0,R[1]]];b=[um(h.x,h.z,5.4,2.6,w+.5),[h.x,1.25,h.z]]}
@@ -38,10 +38,17 @@ function filmLos(f,texte,titel=''){const D=s.db,h=s.h,R=mitte(D.R),t=tuer(D.tu)|
  else if(f==='raum'){const Z=mitte(D.z),q=tuer(D.zt)||t;a=[um(t.x,t.z,7,5.5,w),[t.x,.6,t.z]];b=[um(q.x,q.z,7,6.5,w),[q.x*.6+Z[0]*.4,.8,q.z*.6+Z[1]*.4]]}
  else{const x=D.hx,z=D.hz;a=[um(x,z,13,4,w-.4),[x,7,z]];b=[um(x,z,11,6.5,w+.35),[x,f==='weg'?9:3,z]]}
  const d=f==='raum'?3.4:Math.max(4.2,texte.length*3.5);film={f,t:0,d,a,b,texte,titel,i:-1,fx:a[1][0],fz:a[1][2]};const e=$('dfilm');e.hidden=false;e.className='';void e.offsetWidth;e.className='an';e.querySelector('h3').textContent=titel;$('dfw').textContent=document.body.classList.contains('pad')?W('A: überspringen','A: skip'):document.body.classList.contains('tast')?W('Leertaste: überspringen','Space: skip'):W('Tippen: überspringen','Tap to skip');document.body.classList.add('dfilm');K('dash',{laut:.4,rate:.5})}
-export function filmEnde(){if(!film)return;film=null;const e=$('dfilm');e.className='zu';document.body.classList.remove('dfilm');setTimeout(()=>{if(!film)e.hidden=true},380);if(wahlWart){wahlWart=0;wahlAuf()}}
-export function ueber(){if(film&&film.t>.6){filmEnde();return true}return false}
+export function filmEnde(){if(!film)return;const alt_=film;film=null;const e=$('dfilm');e.className='zu';document.body.classList.remove('dfilm');setTimeout(()=>{if(!film)e.hidden=true},380);if(wahlWart){wahlWart=0;wahlAuf()}alt_.weg?.()}
+export function ueber(){/* Neujahr: erst nach ein paar Sekunden und nur mit zweimal druecken, damit niemand den Film aus Versehen wegschiesst */if(film?.nj){if(film.t<film.frei)return false;if(!film.w1||film.t-film.w1>2.5){film.w1=film.t;njTx(1);return true}if(film.t-film.w1<.35)return true;filmEnde();return true}if(film&&film.t>.6){filmEnde();return true}return false}
 const weich=t=>t*t*(3-2*t);
-export function kamera(cam,dt){if(!film)return false;const q=film;q.t+=dt;if(q.t>=q.d||modus!=='spiel'||s.modus==='tot'&&q.f!=='weg'){filmEnde();return false}const u=weich(clamp(q.t/q.d,0,1)),l=(i,j)=>q.a[i][j]+(q.b[i][j]-q.a[i][j])*u,x=l(0,0),z=l(0,2),X=l(1,0),Z=l(1,2);q.fx=X;q.fz=Z;cam.position.set(x,l(0,1)+HO(X,Z),z);cam.lookAt(X,l(1,1)+HO(X,Z),Z);
+/* ---------- Neujahrsfilm: K = Kamera [Zeit, Ziel, Abstand, Hoehe, Blickhoehe, Winkel], jeweils von/nach, X = Texte [Zeit, Dauer, wer, Text], TU = [Zeit, Aufruf] */
+export function njFilm(o){if(film){film.nj?film.weg?.(1):0;film=null}film={nj:1,t:0,d:o.d,K:o.K,X:o.X||[],TU:(o.TU||[]).slice(),k:-1,x:-1,m:modus,weg:o.weg,fx:s.h.x,fz:s.h.z,frei:o.frei??6,z:[0,0]};const e=$('dfilm');e.hidden=false;e.className='';void e.offsetWidth;e.className='an';e.querySelector('h3').textContent=o.titel||'';$('dft').textContent='';$('dfn').hidden=true;njTx(0);document.body.classList.add('dfilm')}
+const njTx=n=>{const b=document.body.classList,p=b.contains('pad'),t=b.contains('tast');$('dfw').textContent=n?(p?W('Nochmal A: Film beenden','A again: end film'):t?W('Nochmal Leertaste: Film beenden','Space again: end film'):W('Nochmal tippen: Film beenden','Tap again: end film')):p?W('A: überspringen','A: skip'):t?W('Leertaste: überspringen','Space: skip'):W('Tippen: überspringen','Tap to skip')};
+function njKam(cam,dt){const q=film;q.t+=dt;if(q.t>=q.d||modus!==q.m&&modus!=='pause'){filmEnde();return false}while(q.TU.length&&q.TU[0][0]<=q.t)q.TU.shift()[1]();if(film!==q)return false;
+ let k=0;while(k+1<q.K.length&&q.K[k+1][0]<=q.t)k++;const c=q.K[k];if(k!==q.k){q.k=k;q.z=q.m==='start'?[0,-10.6]:c[1]?.()||[s.h.x,s.h.z]}const u=weich(clamp((q.t-c[0])/((q.K[k+1]?.[0]??q.d)-c[0]),0,1)),l=i=>c[i][0]+(c[i][1]-c[i][0])*u,[x,z]=q.z,eng=clamp(1.25/cam.aspect,1,1.75),w=(q.m==='start'?0:IY||Math.PI/4)+l(5)*(q.m==='start'?.6:1),r=l(2)*eng,h0=q.m==='start'?0:HO(x,z);if(q.m!=='start'){q.fx=x;q.fz=z}cam.position.set(x+Math.sin(w)*r,l(3)+h0,z+Math.cos(w)*r);cam.lookAt(x,l(4)+h0,z);
+ let i=-1;q.X.forEach((a,n)=>{if(q.t>=a[0]&&q.t<a[0]+a[1])i=n});if(i!==q.x){q.x=i;const a=q.X[i];$('dfn').hidden=!a;$('dft').textContent=a?W(...a[3].split('|')):'';$('dfn').textContent=a?W(...a[2].split('|')):'';if(a)K('klick',{laut:.4,rate:.6})}
+ if(q.w1&&q.t-q.w1>2.5){q.w1=0;njTx(0)}if(q.m==='spiel')s.h.schutz=Math.max(s.h.schutz,.4);return true}
+export function kamera(cam,dt){if(!film)return false;const q=film;if(q.nj)return njKam(cam,dt);q.t+=dt;if(q.t>=q.d||modus!=='spiel'||s.modus==='tot'&&q.f!=='weg'){filmEnde();return false}const u=weich(clamp(q.t/q.d,0,1)),l=(i,j)=>q.a[i][j]+(q.b[i][j]-q.a[i][j])*u,x=l(0,0),z=l(0,2),X=l(1,0),Z=l(1,2);q.fx=X;q.fz=Z;cam.position.set(x,l(0,1)+HO(X,Z),z);cam.lookAt(X,l(1,1)+HO(X,Z),Z);
  const i=Math.min(q.texte.length-1,Math.floor(q.t/q.d*q.texte.length));if(i!==q.i&&i>=0){q.i=i;$('dft').textContent=q.texte[i]?W(...q.texte[i].split('|')):'';$('dfn').textContent=q.wer||'Mara';$('dfn').hidden=!q.texte[i];if(q.texte[i])K('klick',{laut:.5,rate:.6})}s.h.schutz=Math.max(s.h.schutz,.4);return true}
 /* ---------- Kartenwahl und Ausruestung */
 let wahlWart=0,offen=0;
@@ -80,9 +87,9 @@ export function ereignis(e){const D=s.db,k=e.k;if(!D)return;const h=s.h;
  if(k==='falle'){K(e.n===1?'zap1':'schlag',{laut:.8,rate:.7});ring(e.x,e.z,3.2,F_[e.n],.5);ruf(W(Da.FALLE[e.n][0],Da.FALLE[e.n][1])+'!',e.x,e.z-1,'g')}}
 /* ---------- Jedes Bild */
 let fliegT=0,njW=0;
-export function bild(dt){const a=an()&&s.modus!=='sieg';if(!a){if(berg)berg.visible=false;if(heli)heli.visible=rotor.visible=false;if(film)filmEnde();if(offen&&modus!=='spiel'&&modus!=='pause'){offen=0;$('wahl').classList.remove('damm')}if(!$('damm').hidden){$('damm').hidden=true;$('ddunkel').className='';$('dfilm').hidden=true}return}
+export function bild(dt){const a=an()&&s.modus!=='sieg';if(!a){if(berg)berg.visible=false;if(heli)heli.visible=rotor.visible=false;if(film&&!film.nj)filmEnde();if(offen&&modus!=='spiel'&&modus!=='pause'){offen=0;$('wahl').classList.remove('damm')}if(!$('damm').hidden){$('damm').hidden=true;$('ddunkel').className='';$('dfilm').hidden=true}return}
  const D=s.db,h=s.h;
- const nj=Da.schau(s);if(nj){if(film&&film.f!=='weg'){wahlWart=0;filmEnde()}if(offen){wahlZu();njW=1}if(los_>0&&los_<.2)los_=.2}else if(njW){njW=0;wahlAuf()}
+ const nj=Da.schau(s);if(nj){if(film&&!film.nj&&film.f!=='weg'){wahlWart=0;filmEnde()}if(offen){wahlZu();njW=1}if(los_>0&&los_<.2)los_=.2}else if(njW){njW=0;wahlAuf()}
  if(los_>0&&modus==='spiel'&&(los_-=dt)<=0){const n=plN||1;filmLos(n===1?'start':D.ch?'chef':'tuer',satz(n),titel(n));wahlWart=1}
  if(offen&&(D.ph!=='bau'||s.unten))wahlZu();if(offen){const q=s.geld+'/'+(s.wahl_||[]).length;if(q!==sig){if(sig)malen();sig=q}}
  const bau=D.ph==='bau',pu=.5+.5*Math.sin(zeit*(bau&&D.t<6?14:5));

@@ -1,30 +1,30 @@
 // Uebungsrunde. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Pad from'./pad.js?v=800ad5c4';
-import*as Mo from'./mods.js?v=800ad5c4';
-import*as Rang from'./rang.js?v=800ad5c4';
-import*as Sp from'./sprache.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Bit from'./bitte.js?v=800ad5c4';
-import*as L from'./logik.js?v=800ad5c4';
-import*as Geh from'./geheim.js?v=800ad5c4';
+import*as Pad from'./pad.js?v=cbbb0165';
+import*as Mo from'./mods.js?v=cbbb0165';
+import*as Rang from'./rang.js?v=cbbb0165';
+import*as Sp from'./sprache.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Bit from'./bitte.js?v=cbbb0165';
+import*as L from'./logik.js?v=cbbb0165';
+import*as Geh from'./geheim.js?v=cbbb0165';
 import*as T from'./lib/three.module.min.js';
-import*as Mini from'./mini.js?v=800ad5c4';
-import*as Lay from'./layout.js?v=800ad5c4';
-import*as Look from'./look.js?v=800ad5c4';
-import{$,CY,IY,K,KAP,LERN,LZ_,MMF,TAU,TP,U,W,WP,clamp,gehV,held,modus,profil,ruf,s,setz_modus,sichern,tutFertig,uml,wRand,zeige,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{modI}from'./tafeln.js?v=800ad5c4';
-import{MI_,miniZ,pauseT,setz_pauseT,wegZu}from'./anzeige.js?v=800ad5c4';
-import{knueppelWeg,umlT}from'./steuerung.js?v=800ad5c4';
-import{toast}from'./fortschritt.js?v=800ad5c4';
-import{B,H,ISO}from'./koerper.js?v=800ad5c4';
-import{raumJetzt,schein}from'./raumbild.js?v=800ad5c4';
-import{ghT}from'./ereignis.js?v=800ad5c4';
-import{bildchen,blitz,flach,funken,gw,strahl}from'./effekte.js?v=800ad5c4';
-import{fern}from'./garderobe.js?v=800ad5c4';
-import{huB}from'./wunder.js?v=800ad5c4';
-import{PP,SF,ZP}from'./waffenbild.js?v=800ad5c4';
-import{randVon}from'./lichtregie.js?v=800ad5c4';
+import*as Mini from'./mini.js?v=cbbb0165';
+import*as Lay from'./layout.js?v=cbbb0165';
+import*as Look from'./look.js?v=cbbb0165';
+import{$,CY,IY,K,KAP,LERN,LZ_,MMF,TAU,TP,U,W,WP,clamp,gehV,held,modus,profil,ruf,s,setz_modus,sichern,tutFertig,uml,wRand,zeige,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{modI}from'./tafeln.js?v=cbbb0165';
+import{MI_,miniZ,pauseT,setz_pauseT,wegZu}from'./anzeige.js?v=cbbb0165';
+import{knueppelWeg,umlT}from'./steuerung.js?v=cbbb0165';
+import{toast}from'./fortschritt.js?v=cbbb0165';
+import{B,H,ISO}from'./koerper.js?v=cbbb0165';
+import{raumJetzt,schein}from'./raumbild.js?v=cbbb0165';
+import{ghT}from'./ereignis.js?v=cbbb0165';
+import{bildchen,blitz,flach,funken,gw,strahl}from'./effekte.js?v=cbbb0165';
+import{fern}from'./garderobe.js?v=cbbb0165';
+import{huB}from'./wunder.js?v=cbbb0165';
+import{PP,SF,ZP}from'./waffenbild.js?v=cbbb0165';
+import{randVon}from'./lichtregie.js?v=cbbb0165';
 // ---------- Uebungsrunde: Schritt fuer Schritt durch alles, was man in Zombies braucht. Nichts davon zaehlt fuer Level oder Erfolge
 let lernA=null;
 const tast=()=>Pad.p.an?2:MMF.matches?1:0,T3=(a,b,c)=>[a,b,c][tast()];
@@ -44,7 +44,7 @@ const LERN_=[
  {k:'brett',t:()=>W('Fenster zunageln','Boarding up windows'),g:()=>W('Zombies klettern durch Fenster und Löcher herein. Bretter halten sie auf und bringen dir Punkte.','Zombies climb in through windows and holes. Boards slow them down and earn you points.'),x:()=>W('Folge dem Zeichen und bleib daneben stehen. Die Bretter kommen von selbst.','Follow the marker and stay next to it. The boards go up by themselves.'),z:2},
  {k:'mini',info:1,t:()=>W('Minimap und Zeichen','Minimap and markers'),g:()=>W('Oben siehst du eine kleine Karte. Der weiße Pfeil bist du, die farbigen Punkte sind dein Team.','At the top you see a small map. The white arrow is you, the coloured dots are your team.'),b:()=>[['<i style="width:12px;height:12px;border-radius:50%;background:#ff3b52;display:inline-block"></i>',W('Perk-Automat in seiner Farbe. Als Ring: Den hast du schon.','Perk machine in its colour. As a ring: you already have it.')],['<i style="width:12px;height:12px;background:#c8f04a;display:inline-block"></i>',W('Munitionskiste','Ammo crate')],['<i style="width:11px;height:11px;background:#d18bff;rotate:45deg;display:inline-block"></i>',W('Overdrive, grau solange er kaputt ist','Overdrive, grey while it is broken')],['<i style="color:#59e6ff;font-weight:900">?</i>',W('Fundkiste mit Zufallswaffen','Box with random guns')],['<i style="width:14px;height:5px;background:#ff9a3c;display:inline-block"></i>',W('Tür, die noch zu ist','Door that is still closed')],['<i style="width:12px;height:12px;border-radius:50%;border:3px solid #ff4350;box-sizing:border-box;display:inline-block"></i>',W('Dein Ziel. Ist es weiter weg, zeigt ein Pfeil am Rand hin.','Your goal. If it is further away, an arrow at the edge points to it.')]].map(q=>`<p>${q[0]}<span>${q[1]}</span></p>`).join(''),x:()=>W('Verschieben oder ausschalten kannst du sie in den Einstellungen.','You can move it or turn it off in the settings.')},
  {k:'waffe',t:()=>W('Waffe kaufen','Buying a gun'),g:()=>W('Deine Pistole reicht nur für die ersten Runden. Bessere Waffen hängen an den Wänden, die stärksten weiter hinten.','Your pistol only lasts for the first rounds. Better guns hang on the walls, the strongest further in.'),x:()=>W('Folge dem Zeichen zur Waffe und drück den gelben Knopf.','Follow the marker to the gun and press the yellow button.'),q:q=>q.art==='waffe',geld:1000,el:'kauf'},
- {k:'wechsel',z:2,t:()=>W('Waffe wechseln','Switching guns'),g:()=>W('Du trägst jetzt zwei Waffen. Welche als Nächstes kommt, steht klein unter der Waffe in deiner Hand. Wechseln geht schneller als Nachladen, das rettet dich, wenn es eng wird.','You now carry two guns. The next one is shown small below the gun in your hand. Switching is faster than reloading, which saves you when things get tight.'),x:()=>W(T3('Tipp auf das Bild deiner Waffe. Mach das zweimal.','Dreh am Mausrad oder drück 1, 2 oder 3. Mach das zweimal.','Drück '+Pad.taste(3)+'. Mach das zweimal.'),T3('Tap the picture of your gun. Do it twice.','Turn the mouse wheel or press 1, 2 or 3. Do it twice.','Press '+Pad.taste(3)+'. Do it twice.')),el:'waffe'},
+ {k:'wechsel',z:2,t:()=>W('Waffe wechseln','Switching guns'),g:()=>W('Du trägst jetzt zwei Waffen. Welche als Nächstes kommt, steht klein unter der Waffe in deiner Hand. Wechseln geht schneller als Nachladen, das rettet dich, wenn es eng wird.','You now carry two guns. The next one is shown small below the gun in your hand. Switching is faster than reloading, which saves you when things get tight.'),x:()=>W(T3('Tipp auf das Bild deiner Waffe. Mach das zweimal.','Drück 1, 2 oder 3. Mach das zweimal.','Drück '+Pad.taste(3)+'. Mach das zweimal.'),T3('Tap the picture of your gun. Do it twice.','Press 1, 2 or 3. Do it twice.','Press '+Pad.taste(3)+'. Do it twice.')),el:'waffe'},
  {k:'tuer',t:()=>W('Tür öffnen','Opening a door'),g:()=>W('Hinter jeder Tür liegt ein neuer Raum mit neuen Waffen und Automaten. Eine offene Tür bleibt für alle offen.','Behind every door is a new room with new guns and machines. An open door stays open for everyone.'),x:()=>W('Folge dem Zeichen zur Tür und kauf sie auf.','Follow the marker to the door and buy it open.'),el:'kauf'},
  {k:'teilen',t:()=>W('Türkosten teilen','Splitting door costs'),g:()=>W('Mit Freunden oder Bots musst du nicht alles allein bezahlen. Du kannst einen Mitspieler bitten, die Tür zu kaufen, oder ihr zahlt jeder die Hälfte.','With friends or bots you do not have to pay for everything alone. Ask a teammate to buy the door, or pay half each.'),x:()=>W(T3('Ein Mitspieler ist jetzt da. Du hast nur die Hälfte der Punkte. Geh zur Tür und tipp auf „Kosten teilen“.','Ein Mitspieler ist jetzt da. Du hast nur die Hälfte der Punkte. Geh zur Tür und drück H für „Kosten teilen“.','Ein Mitspieler ist jetzt da. Du hast nur die Hälfte der Punkte. Geh zur Tür und drück ▶ am Steuerkreuz.'),T3('A teammate has joined. You only have half the points. Go to the door and tap “Split the cost”.','A teammate has joined. You only have half the points. Go to the door and press H for “Split the cost”.','A teammate has joined. You only have half the points. Go to the door and press ▶ on the d-pad.')),el:'btt'},
  {k:'muni',t:()=>W('Munition kaufen','Buying ammo'),g:()=>W('Rechts neben dem Magazin steht, wie viel Munition du noch hast. Geht sie aus, füllst du sie an einer Munitionskiste wieder auf. Je stärker deine Waffe verbessert ist, desto mehr passt hinein.','Next to the magazine you see how much ammo you have left. When it runs out, refill it at an ammo crate. The more you upgrade a gun, the more it holds.'),x:()=>W('Deine Munition ist fast leer. Folge dem Zeichen zur Munitionskiste und füll sie auf.','You are almost out of ammo. Follow the marker to the ammo crate and refill.'),q:q=>q.art==='muni',geld:6000,el:'kauf'},

@@ -1,7 +1,7 @@
 // Der Greifer: ein Zombie mit einem langen Tentakelarm. Er packt jemanden aus der Entfernung und zieht ihn heran.
 // Wer gepackt ist, kann nur noch schiessen. Frei kommt er, wenn der Greifer genug Schaden bekommt (egal von wem), stirbt oder nach ein paar Sekunden loslaesst.
 // Der Gastgeber fuehrt die Liste s.gf = [{e: Zombie, k: Spieler, t: Zeit (unter 0 = holt aus)}] und schickt sie mit. Das Ziehen und den Schaden rechnet jeder fuer sich selbst, fuer Bots der Gastgeber.
-import{E,verletzt}from'./logik.js?v=800ad5c4';import*as Wa from'./waffen.js?v=800ad5c4';
+import{E,verletzt}from'./logik.js?v=cbbb0165';import*as Wa from'./waffen.js?v=cbbb0165';
 const hyp=Math.hypot;
 export const HALT=5,WEIT=8.6,AUSHOL=.8,NAHE=1.75,ANTEIL=.3;
 export const ich=s=>s.ichId||'host';

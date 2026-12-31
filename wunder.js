@@ -1,33 +1,34 @@
 // Wunderwaffen und besondere Effekte im Kampf. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Njb from'./njbild.js?v=800ad5c4';
-import{menue}from'./menue.js?v=800ad5c4';
-import*as Fw from'./feuerwerk.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
+import*as Njb from'./njbild.js?v=cbbb0165';
+import*as Db from'./dammbild.js?v=cbbb0165';
+import{menue}from'./menue.js?v=cbbb0165';
+import*as Fw from'./feuerwerk.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=800ad5c4';
-import*as Sil from'./silvester.js?v=800ad5c4';
-import*as KrB from'./krakenbild.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
-import*as HuB from'./hundbild.js?v=800ad5c4';
-import*as Look from'./look.js?v=800ad5c4';
-import*as Hu from'./hund.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
+import*as Rag from'./ragdoll.js?v=cbbb0165';
+import*as Sil from'./silvester.js?v=cbbb0165';
+import*as KrB from'./krakenbild.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
+import*as HuB from'./hundbild.js?v=cbbb0165';
+import*as Look from'./look.js?v=cbbb0165';
+import*as Hu from'./hund.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
 import{NJSCH,zeige,$,CY,DKUG,FIG,FW,GE,GJ,HUTF,IY,K,KM2,KM_,LICHT,MA,OD,OR,S,TAU,TP,U,W,WE,WP,cam,clamp,ego,egoW,etB,gesagt,knochenM,lerp,leucht,lin,modus,mp,profil,ring,ruf,s,sag,
- scheinM,setz_wackel,sichern,strobo,stufe,wackel,zahl,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{raumJetzt,schein,wandBlut}from'./raumbild.js?v=800ad5c4';
-import{aus,band,bildchen,flach,funken,gw,inst,spritz,strahl,upF}from'./effekte.js?v=800ad5c4';
-import{B,EGO,H,ISO,fetzen,fleck,imBild,we}from'./koerper.js?v=800ad5c4';
-import{fern}from'./garderobe.js?v=800ad5c4';
-import{setz_erfNeu,TOA,er_}from'./fortschritt.js?v=800ad5c4';
-import{blende,setz_blende}from'./ereignis.js?v=800ad5c4';
-import{leichen,randVon}from'./lichtregie.js?v=800ad5c4';
-import{bildDt,fb,name0,nurN,schieb,setze}from'./anzeige.js?v=800ad5c4';
-import{NAHW,flutBild}from'./waffenbild.js?v=800ad5c4';
-import{feldBild,fxz,lochBild,setz_wkN,wkN}from'./steuerung.js?v=800ad5c4';
-import{fkY}from'./bild.js?v=800ad5c4';
-import{maus}from'./lobby.js?v=800ad5c4';
-import{amRand}from'./form.js?v=800ad5c4';
+ scheinM,setz_wackel,sichern,strobo,stufe,wackel,zahl,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{raumJetzt,schein,wandBlut}from'./raumbild.js?v=cbbb0165';
+import{aus,band,bildchen,flach,funken,gw,inst,spritz,strahl,upF}from'./effekte.js?v=cbbb0165';
+import{B,EGO,H,ISO,fetzen,fleck,imBild,we}from'./koerper.js?v=cbbb0165';
+import{fern}from'./garderobe.js?v=cbbb0165';
+import{setz_erfNeu,TOA,er_}from'./fortschritt.js?v=cbbb0165';
+import{blende,setz_blende}from'./ereignis.js?v=cbbb0165';
+import{leichen,randVon}from'./lichtregie.js?v=cbbb0165';
+import{bildDt,fb,name0,nurN,schieb,setze}from'./anzeige.js?v=cbbb0165';
+import{NAHW,flutBild}from'./waffenbild.js?v=cbbb0165';
+import{feldBild,fxz,lochBild,setz_wkN,wkN}from'./steuerung.js?v=cbbb0165';
+import{fkY}from'./bild.js?v=cbbb0165';
+import{maus}from'./lobby.js?v=cbbb0165';
+import{amRand}from'./form.js?v=cbbb0165';
 let radio_=null,regen_=null;
 // ---------- Wunderwaffen: Discokugel mit Lichtflecken, die Zombies tanzen darunter
 const KEGELW=new Set(['frostbiss','orkan']);
@@ -63,18 +64,35 @@ function hutBau(){const y0=GJ.info.m.auge+.085,P=[],N_=[],F=[],I=[],k=(r1,r2,h,y
 const hutAn=(F,id)=>{if(hutL.length<40)hutL.push([knochenM(F,5,true).clone(),id])},hutTot=l=>{if(hutL.length>=40)return;const o=l.rs*240+5*12,B=Rag.bild,M=KM_.set(B[o],B[o+1],B[o+2],B[o+3],B[o+4],B[o+5],B[o+6],B[o+7],B[o+8],B[o+9],B[o+10],B[o+11],0,0,0,1);M.premultiply(KM2.makeScale(l.gr,l.gr,l.gr));KM2.makeRotationY(l.dr).setPosition(l.x,0,l.z);hutL.push([KM2.multiply(M).clone(),l.hut])};
 function hutLos(){if(!hutL.length&&!hutM)return;if(!hutM)hutBau();hutL.forEach(([M,id],i)=>{hutM.setMatrixAt(i,M);hutM.setColorAt(i,HUTF[id%5])});hutM.count=hutL.length;hutM.visible=hutL.length>0;if(hutL.length){hutM.instanceMatrix.needsUpdate=true;hutM.instanceColor.needsUpdate=true}hutL.length=0}
 function neujahrBild(e){njE=5.5;njF=0;const j=Sil.jahr();Ton.syn('fusion');K('sieg',{laut:.8});setz_blende(Math.max(blende,strobo?.5:0));setz_wackel(Math.max(wackel,.3));FW.konfetti(e.x,2.6,e.z,110,5.5);NJP=[];njE=0;njF=0;schauLos();
- if(!s.test&&Sil.an()&&Sil.rest()<5&&njGeschenk())setTimeout(()=>TOA.push([W('Frohes neues Jahr!','Happy New Year!'),W('Deine Geschenke','Your gifts'),W(`${NJM} Marken, Tarnung „Neujahrszauber“ und Banner „Neujahr“`,`${NJM} tokens, camo “New Year Magic” and banner “New Year”`),'']),15500)}
+ if(!s.test&&Sil.an()&&Sil.rest()<5&&njGeschenk())setTimeout(()=>TOA.push([W('Frohes neues Jahr!','Happy New Year!'),W('Deine Geschenke','Your gifts'),W(`${NJM} Marken, Tarnung „Neujahrszauber“ und Banner „Neujahr“`,`${NJM} tokens, camo “New Year Magic” and banner “New Year”`),'']),59500)}
 /* Geschenke gibt es einmal im Jahr: um Mitternacht in der Runde oder bis 3. Januar beim Start */
 const NJM=500;function njGeschenk(){const j=Sil.jahr();if(profil.njG===j)return false;profil.njG=j;profil.st.neujahr=(profil.st.neujahr||0)+1;setz_erfNeu(1);profil.marken+=NJM;sichern();return true}
 /* Ablauf der Schau: Bild macht neujahrsschau.js, hier Ton, Licht und was unten auf der Karte passiert */
-let njSa=0;function schauLos(){const im=modus==='spiel',G=[1.7,1.2,.35],F_=[[2.2,.4,.9],[.3,1.3,2.4],[2.3,1.6,.3],[1.2,.4,2.4]];njSa=0;Ton.schau('glocke');NJSCH.los(Sil.jahr(),{frei:!im,hoch:innerHeight>innerWidth*1.05,n:[1500,2400,3400,4400][clamp(stufe,0,3)],tu:k=>{const h=s.h,im=modus==='spiel',we_=(n,r,f)=>{if(im)for(let i=0;i<n;i++)setTimeout(()=>ring(h.x,h.z,r+i*4,f||F_[i%4],.7),i*170)},hell=(v,w)=>{if(strobo)setz_blende(Math.max(blende,v));setz_wackel(Math.max(wackel,w));if(im)Pad.rumms(w,260)};
+const figur=n=>()=>{const l=[...Object.values(s.bots||{}),...Object.values(s.koop?.mit||{})].filter(m=>m&&!m.unten&&!m.geist&&Math.hypot(m.x-s.h.x,m.z-s.h.z)<30),m=l[n%Math.max(1,l.length)];return m?[m.x,m.z]:null},horde_=()=>{const e=s.g.filter(e=>e.hp>0&&e.art!=='boss').sort((a,b)=>Math.hypot(a.x-s.h.x,a.z-s.h.z)-Math.hypot(b.x-s.h.x,b.z-s.h.z))[0];return e?[e.x,e.z]:null};
+const MARA='Mara|Mara',ALT_='Das alte Jahr|The old year',ZOM='Zombie|Zombie';
+/* Eine Minute vorher: kurze Szene, danach brennt die Lunte am Bildschirmrand */
+function njVorfilm(){const j=Sil.jahr();Ton.schau('glocke');Njb.rand({licht:1});Db.njFilm({d:11,titel:W('Noch eine Minute','One minute left'),frei:3,weg:()=>Njb.rand({licht:0}),K:[[0,null,[12,6],[9,3],[1,1.2],[-.6,.1]],[4,figur(0),[3,2.4],[1.7,1.5],[1.2,1.35],[.5,.1]],[7.5,horde_,[4.2,3],[1.1,1.4],[1.2,1.3],[-.4,.1]]],X:[[.6,3.2,MARA,'Leute, guckt auf die Uhr! Noch eine Minute.|Guys, look at the clock! One minute left.'],[4.1,3.2,MARA,'Und wer hat die Lunte da am Rand angezündet?|And who lit that fuse around the edge?'],[7.6,3.2,ZOM,'Hrrrngh … Böööller?|Hrrrngh … firewooorks?']],TU:[[4,()=>{Ton.feuerwerk('pfiff',.6,1)}]]})}
+/* Die letzten zehn Sekunden */
+function njZehn(){Njb.rand({licht:1,rot:.5});Db.njFilm({d:10.6,frei:99,K:[[0,null,[9,7],[7,4],[1,1.2],[.7,.2]],[3.2,figur(0),[2.8,2.3],[1.6,1.5],[1.3,1.35],[-.4,0]],[5.1,figur(1),[2.8,2.3],[1.5,1.6],[1.3,1.35],[.5,.1]],[7,null,[3.2,1.8],[1,1.4],[1.6,1.5],[-.3,.1]]],weg:()=>Njb.rand({licht:0,rot:0})})}
+/* Der grosse Film ab null Uhr, eine knappe Minute. Laeuft in der Runde und im Hauptmenue */
+function njHaupt(){const im=modus==='spiel',h=()=>s.h,b=(t,x,y,g)=>[t,()=>Njb.feuer(x,y,g)],TU=[[2.6,()=>Njb.rand({rot:1,licht:.3})],[6.2,()=>Njb.rand({sog:1,rot:.4})],[7.3,()=>{Njb.rand({sog:0,rot:0,licht:1,bogen:1});for(let i=0;i<5;i++)Njb.feuer(.1+i*.2,.2+.15*(i%2),1.2)}],[13,()=>Njb.rand({bogen:.35})],[18.5,()=>{Njb.rand({bogen:0});Ton.schau('glocke')}],[21,()=>Ton.feuerwerk('pfiff',.9,1)],[26,()=>{Njb.rand({bogen:.3});Njb.salve(0);Njb.salve(1);Ton.syn('fusion')}],[29.3,()=>Njb.salve(0)],[32.6,()=>Njb.salve(1)],[36,()=>{Njb.rand({bogen:.55});Ton.schau('bumm')}],[45.5,()=>Ton.schau('sog')],[46.5,()=>{Njb.rand({bogen:1,licht:1});schauBild(7.3)}],[53.6,()=>{Njb.rand({bogen:.5});Njb.schrift('Rotten Rounds',W('Auf ein neues Jahr ','Here is to ')+Sil.jahr(),4.6);Ton.schau('glocke')}]];
+ for(let t=9.4;t<18;t+=.95)TU.push(b(t,(t*3.7)%1<.5?zuf(.06,.24):zuf(.76,.94),zuf(.2,.5),.9));for(let t=22;t<25.8;t+=.8)TU.push(b(t));for(let t=26.5;t<35.5;t+=1.1)TU.push(b(t,(t*2.3)%1<.5?zuf(.05,.2):zuf(.8,.95),zuf(.2,.45),.8));for(let t=36.2;t<45.4;t+=.62-(t-36)*.035)TU.push(b(t,undefined,undefined,zuf(.9,1.5)));for(let t=47;t<53.5;t+=.3)TU.push(b(t,undefined,zuf(.15,.6),1));for(let t=36.2;t<53;t+=1.05)TU.push([t,()=>Ton.feuerwerk(Math.random()<.35?'knister':'knall',zuf(.35,.7),zuf(.7,1.3))]);TU.sort((p,q)=>p[0]-q[0]);
+ if(!im)document.body.classList.add('njs');
+ Db.njFilm({d:58.4,TU,weg:neu=>{document.body.classList.remove('njs');if(!neu)Njb.aus()},
+  K:[[0,null,[4.6,3.8],[.7,.9],[2.3,2.8],[-.6,-.1]],[4.6,null,[3,2.6],[1.5,1.6],[1.5,1.6],[.5,.3]],[7.3,null,[3,11],[1.8,8],[1.8,1],[.2,.7]],[12.6,null,[5.6,4.6],[.8,.8],[2.4,2.9],[-.4,.2]],[18.5,horde_,[3.4,4.2],[1.2,1.3],[1.2,1.4],[.4,.1]],[22,horde_,[5.5,7],[1.1,1.3],[1.6,4.6],[-.3,.1]],[26,figur(0),[2.7,2.3],[1.7,1.5],[1.3,1.4],[.5,-.2]],[29.3,figur(1),[2.7,2.3],[1.4,1.6],[1.3,1.4],[-.5,.1]],[32.6,null,[2.7,2.1],[1.4,1.5],[1.3,1.45],[.3,-.1]],[36,null,[5,5.6],[.6,.5],[2.6,4.2],[-.35,.35]],[46.3,null,[4,14],[2,10],[1.4,1],[-.5,.3]],[53.6,null,[4.4,3.4],[1.3,1.4],[1.4,1.5],[.2,0]]],
+  X:[[2.7,2.4,ALT_,'HAHAHA! Ich gehe NIRGENDWO hin!|HAHAHA! I am not going ANYWHERE!'],[5.1,1.3,MARA,'Doch. Und zwar genau jetzt.|Oh yes you are. Right now.'],[6.4,.9,ALT_,'He! Wer zieht denn da?!|Hey! Who is pulling me?!'],[9.2,3.2,MARA,'Frohes neues Jahr, ihr Verrückten!|Happy New Year, you maniacs!'],[13,4.4,MARA,'Der Himmel hält sogar noch. Meistens.|Even the sky is still in one piece. Mostly.'],
+   [18.7,3.1,MARA,im?'Psst, guckt mal: Die da wollen auch feiern.|Psst, look: they want to party too.':'Hörst du das? Die ganze Stadt feiert.|Hear that? The whole city is partying.'],[22,3.6,MARA,im?'Na gut. Eine Rakete für jeden!|All right then. One rocket for everyone!':'Sogar die Zombies. Auf ihre Art.|Even the zombies. In their own way.'],
+   [26.2,3,MARA,'Auf alle, die noch stehen.|To everyone still standing.'],[29.5,3,MARA,'Auf alle, die wir wieder aufheben mussten.|To everyone we had to pick back up.'],[32.8,3.1,MARA,'Und auf dich. Ohne dich wären wir Zombiefutter.|And to you. Without you we would be zombie food.'],
+   [36.6,4,MARA,'Und jetzt alle mal nach oben gucken!|And now everybody look up!'],[42.4,3.6,MARA,'Da liegen noch vierzig Kisten. Wer hat die Streichhölzer?|There are forty crates left. Who has the matches?'],[46.6,3,MARA,'ALLES AUF EINMAL!|EVERYTHING AT ONCE!']]})}
+let njK1=0,njK2=0,njSa=0;function schauLos(){schauBild(0);njHaupt()}
+function schauBild(ab){const im=modus==='spiel',G=[1.7,1.2,.35],F_=[[2.2,.4,.9],[.3,1.3,2.4],[2.3,1.6,.3],[1.2,.4,2.4]];njSa=0;Ton.schau('glocke');NJSCH.los(Sil.jahr(),{ab,hoch:innerHeight>innerWidth*1.05,n:[1500,2400,3400,4400][clamp(stufe,0,3)],tu:k=>{const h=s.h,im=modus==='spiel',we_=(n,r,f)=>{if(im)for(let i=0;i<n;i++)setTimeout(()=>ring(h.x,h.z,r+i*4,f||F_[i%4],.7),i*170)},hell=(v,w)=>{if(strobo)setz_blende(Math.max(blende,v));setz_wackel(Math.max(wackel,w));if(im)Pad.rumms(w,260)};
  if(k==='knall'||k==='knall2')Njb.knall();if(k==='jahr')Njb.jahr();if(k==='salve'&&njSa%2===0)Njb.salve(njSa/2);if(k==='knall'){Ton.schau('bumm');hell(.55,.6);we_(3,5,G)}if(k==='formt'){Ton.syn('fusion');if(im)Sil.staun(s,0)}if(k==='lacht'||k==='lacht2'){Ton.schau('lachen');setz_wackel(Math.max(wackel,.22));if(im&&k==='lacht')Sil.staun(s,1);if(im)leucht(h.x,3,h.z,[2.4,.25,.15],2.4,1.4)}if(k==='sog'){Ton.schau('sog');if(im)for(let i=0;i<4;i++)setTimeout(()=>ring(h.x,h.z,13-i*3,F_[3],.32),i*200)}
  if(k==='knall2'){Ton.schau('bumm');hell(.7,1);we_(4,4);if(im){FW.konfetti(h.x,2.6,h.z,130,6);leucht(h.x,3,h.z,G,5,.9)}}if(k==='jahr'){Ton.schau('fanfare');njE=im?5:0;if(im)Sil.staun(s,2)}if(k==='salve'){const f=njSa++;Ton.schau('glocke');if(im)for(let i=0;i<5;i++){const w=(i-2)*.55,q=Sil.platz(s,h.x,h.z);FW.start(q?q[0]:h.x+Math.sin(w)*7,q?q[1]:h.z-Math.cos(w)*6,q?q[2]:0,{l:.6,f,art:['ring','palme','weide'][f%3],h:5.2,v:7,g:1.15})}}if(k==='regen'){Ton.feuerwerk('knister',.9,.8);if(im){FW.konfetti(h.x,3.4,h.z,90,4.5);Sil.staun(s,3)}}}})}
 /* Gruss im Hauptmenue, einmal im Jahr */
 const NJS=[['Neues Jahr, gleiche Zombies. Mögen deine Magazine voll und deine Bisswunden klein sein.','New year, same zombies. May your magazines be full and your bite marks small.'],['Gute Vorsätze: mehr Kopfschüsse, weniger Sterben, immer eine Granate übrig.','Resolutions: more headshots, less dying, always one grenade left.'],['Du hast das alte Jahr überlebt. Die Zombies nicht. Weiter so!','You survived last year. The zombies did not. Keep it up!']];let njWa=0;
 function njGruss(){const j=Sil.jahr(),k=NJS[j%NJS.length][W(0,1)];if(!njGeschenk())return;$('njgu').textContent=W('Frohes neues Jahr!','Happy New Year!');$('njgj').textContent=j;$('njgs').textContent=k;$('njgg').innerHTML=[[`+${NJM} ◆`,W('Marken','Tokens')],[W('Neujahrszauber','New Year Magic'),W('Spezial-Tarnung für alle Waffen','Special camo for all guns')],[W('Neujahr','New Year'),W('Banner für deine Spielerkarte','Banner for your player card')]].map(([a,b])=>`<p><b>${a}</b><span>${b}</span></p>`).join('');$('njgk').textContent=W('Abholen und feiern','Collect and celebrate');$('njgk').onclick=()=>{zeige('start');menue();schauLos()};zeige('njgr');Ton.syn('gesund')}
 /* Jedes Bild: Raketen steigen lassen, Countdown zeigen */
-function silBild(dt){huete=s.art==='zombie'&&!s.arena&&!s.pv&&(Sil.an()||s.nj!==null&&s.nj!==undefined);rakBild(dt);FW.takt(dt);if(modus==='spiel')silVor();const h=s.h,r=s.nj,nah=typeof r==='number';
+function silBild(dt){huete=s.art==='zombie'&&!s.arena&&!s.pv&&(Sil.an()||s.nj!==null&&s.nj!==undefined);rakBild(dt);FW.takt(dt);if(modus==='spiel')silVor();const h=s.h,r=s.nj,nah=typeof r==='number';if(modus==='spiel'&&s.modus!=='tot'){if(nah&&r>0)Njb.lunte(r);if(nah&&r<=57.5&&r>50&&!njK1){njK1=1;njVorfilm()}if(nah&&r<=10&&r>7&&!njK2){njK2=1;njZehn()}if(!nah||r<-5)njK1=njK2=0}
  if(huete&&modus==='spiel'&&(fwT-=dt)<0){fwT=nah&&r<0?zuf(.5,1.3):nah?zuf(1.6,3.4):zuf(6,14);const p=Sil.platz(s,h.x,h.z);if(p)FW.start(p[0],p[1],p[2],{l:.55});else{/* drinnen: nur dumpf von draussen */Ton.feuerwerk('knall',.16,.55)}}
   const n=nah&&r<=10&&r>0?Math.ceil(r):nah&&r>10&&r<=60?-Math.ceil(r):njE>0?0:null;njE=Math.max(0,njE-dt);if(n!==njN){const el=$('nj');el.hidden=n===null||modus!=='spiel';$('hud').classList.toggle('njan',n!==null);if(n!==null){el.className=n<0?'klein':n===0?'da':'';el.innerHTML=n<0?`<small>${Sil.rest()<0?W('Gleich knallt es!','Almost time!'):W(`Noch bis ${Sil.jahr()}`,`Until ${Sil.jahr()}`)}</small><b>${-n}</b>`:n===0?W('Frohes neues Jahr!','Happy New Year!'):`<b>${n}</b>`;if(n>0){Njb.zahl(n);Ton.syn('tick',n<4?0:3);K('tab',{laut:.5,rate:n<4?1.5:1});setz_wackel(Math.max(wackel,.03))}if(n>=0)for(const c of el.children)c.animate?.([{transform:'scale(1.9)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:n?260:600,easing:'cubic-bezier(.2,1.5,.4,1)'})}njN=n}}
 /* Mitten in der Runde vorher Bescheid geben, damit niemand Mitternacht verpasst */
@@ -82,8 +100,8 @@ let njV=null;
 const silVor=()=>{if(s.njAus||s.art!=='zombie'||s.pv||!Sil.an())return;const r=Sil.rest(),k=[3600,1800,600,300,120].filter(q=>r<=q).pop();if(r<=0||!k){njV=0;return}if(njV===null||njV===0){njV=k;return}if(k!==njV){njV=k;sag('njv',W(`Noch ${k/60} Minuten bis ${Sil.jahr()}! Bleib in der Runde, um Mitternacht passiert was.`,`${k/60} minutes to ${Sil.jahr()}! Stay in the round, something happens at midnight.`),6)}};
 /* Startbild: Feuerwerk hinter dem Menue und die Zeit bis Mitternacht */
 let njc=null,njmT=0,njmS='';
-function silMenue(dt){const an=modus==='start'&&Sil.an()&&!$('start').hidden,c=$('njc'),m=$('njm');if(c.hidden===an){c.hidden=!an;m.hidden=!an;if(!an)njc?.leer()}if(!an)return;if(Sil.rest()<0&&profil.njG!==Sil.jahr()&&!NJSCH.an&&(njWa-=dt)<-1.2){njWa=0;return njGruss()}if(!aus.klein&&!matchMedia('(prefers-reduced-motion:reduce)').matches){njc??=Fw.flaeche(c);{const r=Sil.rest();njc.takt(Math.min(dt,.08),r<=0&&r>-60?5:1)}}if((njmT-=dt)>0)return;njmT=.1;/* Hochkant steht der Countdown genau ueber den Aufgaben, nie ueber den Knoepfen oben */if(innerHeight>innerWidth&&!m.classList.contains('zehn')&&!m.classList.contains('da')){const a=[...$('menue').children].find(q=>q.offsetHeight>0);if(a){const u=$('unterk').getBoundingClientRect().bottom+6,t_=Math.round(Math.max(u,a.getBoundingClientRect().top-m.offsetHeight-10)-m.offsetParent.getBoundingClientRect().top)+'px';if(m.style.top!==t_)m.style.top=t_}}else if(m.style.top)m.style.top='';const r=Sil.rest(),z=v=>String(Math.floor(v)).padStart(2,'0'),n=r>0&&r<=10?Math.ceil(r):0,t=n?`<b>${n}</b>`:r>0?`<small>${W(`Noch bis ${Sil.jahr()}`,`Until ${Sil.jahr()}`)}</small><b>${z(r/3600)}:${z(r/60%60)}:${z(r%60)}</b>`:`<small>${W('Frohes neues Jahr!','Happy New Year!')}</small><b>${Sil.jahr()}</b>`;
- if(t!==njmS){/* Schlag zwoelf im Menue: Knall, Konfetti am Himmel, grosse Zahl */const um=!n&&r<=0&&/^<b>/.test(njmS);if(um){njWa=19;schauLos()}njmS=t;m.innerHTML=t;m.className=n?'zehn':r<=0&&r>-60?'da':'';if(n||um){const b=m.querySelector('b');b.animate?.([{transform:'scale(1.8)',opacity:.1},{transform:'scale(1)',opacity:1}],{duration:um?700:260,easing:'cubic-bezier(.2,1.5,.4,1)'});if(n){Ton.syn('tick',n<4?0:3);K('tab',{laut:.5,rate:n<4?1.5:1})}else{Ton.syn('fusion');K('sieg',{laut:.8});for(let i=0;i<9;i++)setTimeout(()=>Ton.feuerwerk('knall',.5,Math.random()*2-1),300+i*650)}}}}
+function silMenue(dt){const an=modus==='start'&&Sil.an()&&!$('start').hidden,c=$('njc'),m=$('njm');if(c.hidden===an){c.hidden=!an;m.hidden=!an;if(!an)njc?.leer()}if(!an)return;if(Sil.rest()<0&&profil.njG!==Sil.jahr()&&!NJSCH.an&&!Db.film&&(njWa-=dt)<-1.2){njWa=0;return njGruss()}if(!aus.klein&&!matchMedia('(prefers-reduced-motion:reduce)').matches){njc??=Fw.flaeche(c);{const r=Sil.rest();njc.takt(Math.min(dt,.08),r<=0&&r>-60?5:1)}}if((njmT-=dt)>0)return;njmT=.1;/* Hochkant steht der Countdown genau ueber den Aufgaben, nie ueber den Knoepfen oben */if(innerHeight>innerWidth&&!m.classList.contains('zehn')&&!m.classList.contains('da')){const a=[...$('menue').children].find(q=>q.offsetHeight>0);if(a){const u=$('unterk').getBoundingClientRect().bottom+6,t_=Math.round(Math.max(u,a.getBoundingClientRect().top-m.offsetHeight-10)-m.offsetParent.getBoundingClientRect().top)+'px';if(m.style.top!==t_)m.style.top=t_}}else if(m.style.top)m.style.top='';const r=Sil.rest(),z=v=>String(Math.floor(v)).padStart(2,'0'),n=r>0&&r<=10?Math.ceil(r):0,t=n?`<b>${n}</b>`:r>0?`<small>${W(`Noch bis ${Sil.jahr()}`,`Until ${Sil.jahr()}`)}</small><b>${z(r/3600)}:${z(r/60%60)}:${z(r%60)}</b>`:`<small>${W('Frohes neues Jahr!','Happy New Year!')}</small><b>${Sil.jahr()}</b>`;
+ if(t!==njmS){/* Schlag zwoelf im Menue: Knall, Konfetti am Himmel, grosse Zahl */const um=!n&&r<=0&&/^<b>/.test(njmS);if(um){njWa=62;schauLos()}njmS=t;m.innerHTML=t;m.className=n?'zehn':r<=0&&r>-60?'da':'';if(n||um){const b=m.querySelector('b');b.animate?.([{transform:'scale(1.8)',opacity:.1},{transform:'scale(1)',opacity:1}],{duration:um?700:260,easing:'cubic-bezier(.2,1.5,.4,1)'});if(n){Ton.syn('tick',n<4?0:3);K('tab',{laut:.5,rate:n<4?1.5:1})}else{Ton.syn('fusion');K('sieg',{laut:.8});for(let i=0;i<9;i++)setTimeout(()=>Ton.feuerwerk('knall',.5,Math.random()*2-1),300+i*650)}}}}
 /* ---------- Der Krake (Rechnung in krake.js, Koerper in krakenbild.js) */
 let krB_=null,krAlt=null;
 const krK={a:0,x:0,z:0};

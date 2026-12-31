@@ -1,16 +1,16 @@
 // Overdrive-Tafel, Upgrades, Punktetafel. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Ki from'./kits.js?v=800ad5c4';
-import*as Mo from'./mods.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
-import*as Sp from'./sprache.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import{PP,wPf}from'./waffenbild.js?v=800ad5c4';
-import{$,FI_,K,PKT,W,kitNeu,kitT,modus,neuK,neuKG,profil,s,sichern,zahl}from'./spiel.js?v=800ad5c4';
-import{ohneW,toast,zaehl}from'./fortschritt.js?v=800ad5c4';
-import{mausFang,mausFrei}from'./steuerung.js?v=800ad5c4';
-import{setz_tafelAn,tafelAn,wahlBild}from'./lobby.js?v=800ad5c4';
-import{LK_}from'./uebung.js?v=800ad5c4';
+import*as Ki from'./kits.js?v=cbbb0165';
+import*as Mo from'./mods.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
+import*as Sp from'./sprache.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import{PP,wPf}from'./waffenbild.js?v=cbbb0165';
+import{$,FI_,K,PKT,W,kitNeu,kitT,modus,neuK,neuKG,profil,s,sichern,zahl}from'./spiel.js?v=cbbb0165';
+import{ohneW,toast,zaehl}from'./fortschritt.js?v=cbbb0165';
+import{mausFang,mausFrei}from'./steuerung.js?v=cbbb0165';
+import{setz_tafelAn,tafelAn,wahlBild}from'./lobby.js?v=cbbb0165';
+import{LK_}from'./uebung.js?v=cbbb0165';
 const MZ_={eis:'M11 1h2v6l4-3 1.500 1.700L14 9.500l0 1 5-2.800 1 1.700-5 2.800 5 2.800-1 1.700-5-2.800v1l4.500 3.800L17 20.400l-4-3V23h-2v-5.600l-4 3L5.500 18.700 10 14.900v-1l-5 2.800-1-1.700 5-2.800-5-2.800 1-1.700 5 2.800v-1L5.500 5.700 7 4l4 3z',feuer:'M12 1c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 2.500 2.500 2.500C11 7 10 4 12 1z',napalm:'M12 2c1 3 4 4 4 8 2-1 2-3 2-4 2 2 4 5 4 8H2c0-4 3-6 4-9 1 2 1 3 2 4 1-3 4-4 4-7zM2 16h20l-2 5H4z',blitz:'M14 1 4 14h7l-2 9 11-14h-7z',hirn:'M9 3a4 4 0 0 1 3 1.500A4 4 0 0 1 19 7a4 4 0 0 1 1 7 4 4 0 0 1-5 5 3 3 0 0 1-3 2 3 3 0 0 1-3-2 4 4 0 0 1-5-5 4 4 0 0 1 1-7 4 4 0 0 1 4-4zM11 7v11h2V7z',chemie:'M9 2h6v2h-1v5l6 10a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3l6-10V4H9zM8.500 15h7L13 11h-2z',streu:'M12 1l2 5 4-3-2 5 6 1-5 3 5 4-6 0 1 6-5-4-4 5-1-6-6 1 4-5-5-3 6-1-2-5 5 3zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',gold:'M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 6h2v2c3 0 3 1 3 2h-2c0-1-3-1-3 .300 0 1.700 5 1 5 4 0 1.500-1 2.700-3 2.700v1h-2v-1c-3 0-3-2-3-2.700h2c0 1.300 4 1.300 4 0 0-1.700-5-1-5-4C8 9 9 8 11 8z',saege:'M12 1l2 3 3-2 1 4 4 0-1 4 2 2-3 2 1 4-4 0-1 4-3-2-2 3-2-3-3 2-1-4-4 0 1-4-2-2 3-2-1-4 4 0 1-4 3 2zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',schall:'M3 9h4l5-5v16l-5-5H3zM14.500 8.500l1.400-1.400a7 7 0 0 1 0 9.800l-1.400-1.400a5 5 0 0 0 0-7zM17.500 5.500l1.400-1.400a11 11 0 0 1 0 15.800l-1.400-1.400a9 9 0 0 0 0-13z',loch:'M12 2a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7 5 5 0 0 0-5 5 4 4 0 0 0 1 2.600A4 4 0 1 1 16 12a7 7 0 0 1-4 6.300A10 10 0 0 1 2 12h3a7 7 0 0 0 3 5.700A8 8 0 0 1 4 10a8 8 0 0 1 8-8z',blut:'M12 1c4 6 7 9 7 13.500a7 7 0 0 1-14 0C5 10 8 7 12 1zM11 10.500V13H8.500v2H11v2.500h2V15h2.500v-2H13v-2.500z'};
 const kitI=id=>id[0]==='p'?`<svg class="mi_ pi_" viewBox="10 0 44 34" style="--mf:${Ki.TEILE[id].f}"><path fill="currentColor" fill-rule="evenodd" d="${PP[id.slice(2)]}"/></svg>`:`<svg class="mi_" viewBox="0 0 24 24" style="--mf:${Ki.TEILE[id].f}"><path fill="currentColor" fill-rule="evenodd" d="${id[0]==='c'?FI_[id]:MZ_[id.slice(2)]}"/></svg>`;
 const modI=(m,g='')=>Mo.MODS[m].aus?`<svg class="mi_ ${g}" viewBox="0 0 24 24" style="--mf:${Mo.MODS[m].f}">${Mo.MODS[m].aus.map((k,i)=>`<path fill="${Mo.MODS[k].f}" fill-rule="evenodd" transform="translate(${i?9:-.5} ${i?9:-.5}) scale(.64)" d="${MZ_[k]}"/>`).join('')}</svg>`:`<svg class="mi_ ${g}" viewBox="0 0 24 24" style="--mf:${Mo.MODS[m].f}"><path fill="currentColor" fill-rule="evenodd" d="${MZ_[m]}"/></svg>`;

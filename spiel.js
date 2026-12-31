@@ -1,93 +1,93 @@
-import*as Kz from'./spezkos.js?v=800ad5c4';
-import*as Da from'./damm.js?v=800ad5c4';
-import*as Db from'./dammbild.js?v=800ad5c4';
-import*as OnF from'./online.js?v=800ad5c4';
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=800ad5c4';
-import*as Mo from'./mods.js?v=800ad5c4';
-import*as Ki from'./kits.js?v=800ad5c4';
-import*as Bots_ from'./bots.js?v=800ad5c4';
-import*as Pr from'./prof.js?v=800ad5c4';
-import*as Du from'./duell.js?v=800ad5c4';
-import*as Mini from'./mini.js?v=800ad5c4';
-import*as Gd from'./gaudi.js?v=800ad5c4';
-import*as Wert from'./wertung.js?v=800ad5c4';
-import*as Sil from'./silvester.js?v=800ad5c4';
-import*as Fl from'./flut.js?v=800ad5c4';
-import*as Kr from'./krake.js?v=800ad5c4';
-import*as KrB from'./krakenbild.js?v=800ad5c4';
-import*as Hu from'./hund.js?v=800ad5c4';
-import*as HuB from'./hundbild.js?v=800ad5c4';
-import*as Bm from'./moment.js?v=800ad5c4';
-import*as Fu from'./fund.js?v=800ad5c4';
-import*as Fw from'./feuerwerk.js?v=800ad5c4';
-import*as See from'./see.js?v=800ad5c4';
-import*as Bl from'./blase.js?v=800ad5c4';
-import*as Pv from'./pvp.js?v=800ad5c4';
-import*as Gg from'./gang.js?v=800ad5c4';
-import*as Rag from'./ragdoll.js?v=800ad5c4';
-import*as Sz from'./spezial.js?v=800ad5c4';
-import*as Bo_ from'./bosse.js?v=800ad5c4';
-import{mutation,HAUT,HAUTGL}from'./mutation.js?v=800ad5c4';
-import*as Soz from'./sozial.js?v=800ad5c4';
-import*as Rang from'./rang.js?v=800ad5c4';
-import*as Erf from'./erfolge.js?v=800ad5c4';
-import*as Tag from'./tag.js?v=800ad5c4';
-import*as Geh from'./geheim.js?v=800ad5c4';
-import*as Off from './offline.js?v=800ad5c4';
-import*as Kt from'./konto.js?v=800ad5c4';
-import*as Led from'./led.js?v=800ad5c4';
-import*as Rei from'./reiter.js?v=800ad5c4';
-import*as Bit from'./bitte.js?v=800ad5c4';
-import*as Azb from'./aufsatz.js?v=800ad5c4';
-import*as Lay from'./layout.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
-import*as LB from'./lookbau.js?v=800ad5c4';
-import*as Gr from'./greif.js?v=800ad5c4';
-import*as Rd from'./rand.js?v=800ad5c4';
-import{VERSION,NEU}from'./version.js?v=800ad5c4';
-import*as Me from'./messung.js?v=800ad5c4';
+import*as Kz from'./spezkos.js?v=cbbb0165';
+import*as Da from'./damm.js?v=cbbb0165';
+import*as Db from'./dammbild.js?v=cbbb0165';
+import*as OnF from'./online.js?v=cbbb0165';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=cbbb0165';
+import*as Mo from'./mods.js?v=cbbb0165';
+import*as Ki from'./kits.js?v=cbbb0165';
+import*as Bots_ from'./bots.js?v=cbbb0165';
+import*as Pr from'./prof.js?v=cbbb0165';
+import*as Du from'./duell.js?v=cbbb0165';
+import*as Mini from'./mini.js?v=cbbb0165';
+import*as Gd from'./gaudi.js?v=cbbb0165';
+import*as Wert from'./wertung.js?v=cbbb0165';
+import*as Sil from'./silvester.js?v=cbbb0165';
+import*as Fl from'./flut.js?v=cbbb0165';
+import*as Kr from'./krake.js?v=cbbb0165';
+import*as KrB from'./krakenbild.js?v=cbbb0165';
+import*as Hu from'./hund.js?v=cbbb0165';
+import*as HuB from'./hundbild.js?v=cbbb0165';
+import*as Bm from'./moment.js?v=cbbb0165';
+import*as Fu from'./fund.js?v=cbbb0165';
+import*as Fw from'./feuerwerk.js?v=cbbb0165';
+import*as See from'./see.js?v=cbbb0165';
+import*as Bl from'./blase.js?v=cbbb0165';
+import*as Pv from'./pvp.js?v=cbbb0165';
+import*as Gg from'./gang.js?v=cbbb0165';
+import*as Rag from'./ragdoll.js?v=cbbb0165';
+import*as Sz from'./spezial.js?v=cbbb0165';
+import*as Bo_ from'./bosse.js?v=cbbb0165';
+import{mutation,HAUT,HAUTGL}from'./mutation.js?v=cbbb0165';
+import*as Soz from'./sozial.js?v=cbbb0165';
+import*as Rang from'./rang.js?v=cbbb0165';
+import*as Erf from'./erfolge.js?v=cbbb0165';
+import*as Tag from'./tag.js?v=cbbb0165';
+import*as Geh from'./geheim.js?v=cbbb0165';
+import*as Off from './offline.js?v=cbbb0165';
+import*as Kt from'./konto.js?v=cbbb0165';
+import*as Led from'./led.js?v=cbbb0165';
+import*as Rei from'./reiter.js?v=cbbb0165';
+import*as Bit from'./bitte.js?v=cbbb0165';
+import*as Azb from'./aufsatz.js?v=cbbb0165';
+import*as Lay from'./layout.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
+import*as LB from'./lookbau.js?v=cbbb0165';
+import*as Gr from'./greif.js?v=cbbb0165';
+import*as Rd from'./rand.js?v=cbbb0165';
+import{VERSION,NEU}from'./version.js?v=cbbb0165';
+import*as Me from'./messung.js?v=cbbb0165';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=800ad5c4';
-import * as Ton from './ton.js?v=800ad5c4';
-import * as Netz from './netz.js?v=800ad5c4';
-import * as Sp from './sprache.js?v=800ad5c4';
-import * as Wa from './waffen.js?v=800ad5c4';
-import * as K_ from './karte.js?v=800ad5c4';
-import * as Ra from './raum.js?v=800ad5c4';
-import * as Look from './look.js?v=800ad5c4';
-import * as Mod from './modelle.js?v=800ad5c4';
-import*as Ha from'./haut.js?v=800ad5c4';
-import*as Zi from'./welten.js?v=800ad5c4';
-import*as Man from'./mantel.js?v=800ad5c4';import*as Schau from'./neujahrsschau.js?v=800ad5c4';import*as Spg from'./spezialschuss.js?v=800ad5c4';import*as Schi from'./schild.js?v=800ad5c4';
-import*as Zl from'./ziele.js?v=800ad5c4';
-import*as Po from'./pose.js?v=800ad5c4';
-import*as Sk from'./spkarte.js?v=800ad5c4';
-import*as Tour from'./tour.js?v=800ad5c4';
-import{dist,B,DREH,EGO,FLN,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,bild,blNeu,blut,bodenM_,brG_,drLos,drehL,drehN,drehZu,groesse,halbK,hsh2_,imBild,inWelt,lookZoom,
- male,pass,schK,setz_blNeu,setz_drLos,setz_spRT,setz_vollWar,spRT,vollB,vollWar,vollWill,wRT,wandM_,zo_}from'./koerper.js?v=800ad5c4';
-import{AUTOART,BODL,ECKE,FUGE_,WBN,hu_,paket,raumMat,schein,tex}from'./raumbild.js?v=800ad5c4';
-import{BV,WG_,aus,blitze,gk,gr_,gw,inst,koerper,res0,res_,setz_blitze,teilchen}from'./effekte.js?v=800ad5c4';
-import{AUFM,AUTOS,FELN,HAUTS,HAUTT,LAC,NAHW,PP,STAN,ZP,gewehr,hautRT,setz_hautRT,tafel}from'./waffenbild.js?v=800ad5c4';
+import * as L from './logik.js?v=cbbb0165';
+import * as Ton from './ton.js?v=cbbb0165';
+import * as Netz from './netz.js?v=cbbb0165';
+import * as Sp from './sprache.js?v=cbbb0165';
+import * as Wa from './waffen.js?v=cbbb0165';
+import * as K_ from './karte.js?v=cbbb0165';
+import * as Ra from './raum.js?v=cbbb0165';
+import * as Look from './look.js?v=cbbb0165';
+import * as Mod from './modelle.js?v=cbbb0165';
+import*as Ha from'./haut.js?v=cbbb0165';
+import*as Zi from'./welten.js?v=cbbb0165';
+import*as Man from'./mantel.js?v=cbbb0165';import*as Schau from'./neujahrsschau.js?v=cbbb0165';import*as Spg from'./spezialschuss.js?v=cbbb0165';import*as Schi from'./schild.js?v=cbbb0165';
+import*as Zl from'./ziele.js?v=cbbb0165';
+import*as Po from'./pose.js?v=cbbb0165';
+import*as Sk from'./spkarte.js?v=cbbb0165';
+import*as Tour from'./tour.js?v=cbbb0165';
+import{distNeu,dist,B,DREH,EGO,FLN,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,bild,blNeu,blut,bodenM_,brG_,drLos,drehL,drehN,drehZu,groesse,halbK,hsh2_,imBild,inWelt,lookZoom,
+ male,pass,schK,setz_blNeu,setz_drLos,setz_spRT,setz_vollWar,spRT,vollB,vollWar,vollWill,wRT,wandM_,zo_}from'./koerper.js?v=cbbb0165';
+import{AUTOART,BODL,ECKE,FUGE_,WBN,hu_,paket,raumMat,schein,tex}from'./raumbild.js?v=cbbb0165';
+import{BV,WG_,aus,blitze,gk,gr_,gw,inst,koerper,res0,res_,setz_blitze,teilchen}from'./effekte.js?v=cbbb0165';
+import{AUFM,AUTOS,FELN,HAUTS,HAUTT,LAC,NAHW,PP,STAN,ZP,gewehr,hautRT,setz_hautRT,tafel}from'./waffenbild.js?v=cbbb0165';
 import{PORT,anzeigen,aushang,beende,blickW,blitzen,botTausch,btSetz,clubSchritt,egoAn,egoWeich,egoX,egoY,gefT,gehWelt,hMax_,haltL,hupP,koopStart,kopiere,legHin,lobby,
  lobbyAuf,lobbyB,lobbyNeu,maus,mausT,mausZiel,merke,nameAendern,nameMeld,nameNimm,name_,poJob,portMale,portQ,portRT,portrait,poseBild,poseMale,rausK,richt,setz_egoX,
  setz_egoY,setz_gefT,setz_hupP,setz_poJob,setz_portRT,setz_wache,springK,sprung,stellung,suche,tafelAn,taster,ult,wachBleiben,wache,wahlBot,wieAuf,zielEnde,zielLos,zielOpt,
- zielStart,zielZieh,zs,zurLobby,zurMaus}from'./lobby.js?v=800ad5c4';
+ zielStart,zielZieh,zs,zurLobby,zurMaus}from'./lobby.js?v=cbbb0165';
 import{LIL,ORG,TKR,allesLos,eing,fangW,fangen,feldF,finger,fingerPruefe,kartNeu,knZeig,knueppelWeg,lauf,lenkWill,los,mausFang,mausFrei,padR,rennWill,schildF,setz_fangW,
- setz_padR,setz_schildF,strgT,strgTipp,tastMod,taste,umlenken}from'./steuerung.js?v=800ad5c4';
+ setz_padR,setz_schildF,strgT,strgTipp,tastMod,taste,umlenken}from'./steuerung.js?v=cbbb0165';
 import{BI,MZ,SCHLOSS,WKB,ZB,aufAlle_,aufTipp,aufW,bilanz,bogenVon,farbSetz,katW,kumpel,laufMerk,laufNach,listDr,lookAuf_,lookMenue,lookRoll,lookSetz,lookTab,lookWaffe,
- lookZ,mehrVon,nurEigen,outfit,schluss,setz_aufW,setz_lookTab,setz_lookWaffe,setz_lookZ,setz_xpEnde,setz_spO,zbTakt,mehrTakt,setz_spF,teileMit,wbAn,werkbank,xpEnde,zbAttr,zbLack}from'./garderobe.js?v=800ad5c4';
-import{TOA,er_,erfHol,freiL,freiPruef,hatS,hatT,melde,toast,zaehl}from'./fortschritt.js?v=800ad5c4';
-import{leichen,rohrZ,sichten,skinVon,teil}from'./lichtregie.js?v=800ad5c4';
-import{FXK,bmAuf,bmEnde,bmLos,bmQ,bmW,bmZ,bmZu,koopSchritt,setz_bmW}from'./mitfx.js?v=800ad5c4';
-import{MI_,duellBild,markenWeg,miniZ,misI,name0,pauseNetz,pauseT,perkI,pvWahl,rueck,schauWeiter,setz_pauseT,setze,statistik,tabelle,tuerWeg,zahlen_}from'./anzeige.js?v=800ad5c4';
-import{DU_,KFD,SCH,dinge,schritte,stimmen,teile}from'./wunder.js?v=800ad5c4';
-import{KMT,ereignisse,misE,misT,setz_misE,setz_misT,zielText}from'./ereignis.js?v=800ad5c4';
-import{ANZ,FINGO,anzListe,anzStil,anz_,aufZeig,dkMat_,drehAn,himM,himNeu,mStart,menue,okB,optAuf,optVon,optionen,schaZeig,tonProz}from'./menue.js?v=800ad5c4';
-import{KAP_,LERN_,LK_,lernA,lernFenster,lernNaechster,lernTakt,miniHud,miniT,setz_miniT}from'./uebung.js?v=800ad5c4';
-import{PU_,bonB,bonT,bonW,bonusZeig,fbBild,fbInfo,fbRein,fbSag,fbSetz,fbStart,geldB,setz_bonT}from'./rueckmeldung.js?v=800ad5c4';
-import{MZ_,feldAn,kitFluss,kitG,kitH,kitKlick,kitMenue,setz_kitG,setz_kitH,tafelAuf,tafelBild}from'./tafeln.js?v=800ad5c4';
-import{drehV,egoF,zeichne}from'./bild.js?v=800ad5c4';
-import * as Auf from './auftrag.js?v=800ad5c4';
+ lookZ,mehrVon,nurEigen,outfit,schluss,setz_aufW,setz_lookTab,setz_lookWaffe,setz_lookZ,setz_xpEnde,setz_spO,zbTakt,mehrTakt,setz_spF,teileMit,wbAn,werkbank,xpEnde,zbAttr,zbLack}from'./garderobe.js?v=cbbb0165';
+import{TOA,er_,erfHol,freiL,freiPruef,hatS,hatT,melde,toast,zaehl}from'./fortschritt.js?v=cbbb0165';
+import{leichen,rohrZ,sichten,skinVon,teil}from'./lichtregie.js?v=cbbb0165';
+import{FXK,bmAuf,bmEnde,bmLos,bmQ,bmW,bmZ,bmZu,koopSchritt,setz_bmW}from'./mitfx.js?v=cbbb0165';
+import{MI_,duellBild,markenWeg,miniZ,misI,name0,pauseNetz,pauseT,perkI,pvWahl,rueck,schauWeiter,setz_pauseT,setze,statistik,tabelle,tuerWeg,zahlen_}from'./anzeige.js?v=cbbb0165';
+import{DU_,KFD,SCH,dinge,schritte,stimmen,teile}from'./wunder.js?v=cbbb0165';
+import{KMT,ereignisse,misE,misT,setz_misE,setz_misT,zielText}from'./ereignis.js?v=cbbb0165';
+import{ANZ,FINGO,anzListe,anzStil,anz_,aufZeig,dkMat_,drehAn,himM,himNeu,mStart,menue,okB,optAuf,optVon,optionen,schaZeig,tonProz}from'./menue.js?v=cbbb0165';
+import{KAP_,LERN_,LK_,lernA,lernFenster,lernNaechster,lernTakt,miniHud,miniT,setz_miniT}from'./uebung.js?v=cbbb0165';
+import{PU_,bonB,bonT,bonW,bonusZeig,fbBild,fbInfo,fbRein,fbSag,fbSetz,fbStart,geldB,setz_bonT}from'./rueckmeldung.js?v=cbbb0165';
+import{MZ_,feldAn,kitFluss,kitG,kitH,kitKlick,kitMenue,setz_kitG,setz_kitH,tafelAuf,tafelBild}from'./tafeln.js?v=cbbb0165';
+import{drehV,egoF,zeichne}from'./bild.js?v=cbbb0165';
+import * as Auf from './auftrag.js?v=cbbb0165';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,MMF=matchMedia('(pointer:fine)'),MMC=matchMedia('(pointer:coarse)');
@@ -204,7 +204,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;
 const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const [OJ,FJ,FD,GJ,ZJ,SPB,ZOB,GRB]=await Promise.all([...['objekte','figuren','daten','garderobe','zombies'].map(n=>holJ('figuren/'+n+'.json?v=800ad5c4')),fetch('figuren/spieler.bin?v=800ad5c4').then(a=>a.arrayBuffer()),fetch('figuren/zombies.bin?v=800ad5c4').then(a=>a.arrayBuffer()),fetch('figuren/griffe.bin?v=800ad5c4').then(a=>a.arrayBuffer())]);
+const [OJ,FJ,FD,GJ,ZJ,SPB,ZOB,GRB]=await Promise.all([...['objekte','figuren','daten','garderobe','zombies'].map(n=>holJ('figuren/'+n+'.json?v=cbbb0165')),fetch('figuren/spieler.bin?v=cbbb0165').then(a=>a.arrayBuffer()),fetch('figuren/zombies.bin?v=cbbb0165').then(a=>a.arrayBuffer()),fetch('figuren/griffe.bin?v=cbbb0165').then(a=>a.arrayBuffer())]);
 const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);
 OJ.b=null;
 Look.lade(GJ);
@@ -761,7 +761,7 @@ try{bestZeit=JSON.parse(localStorage.getItem('kurzschluss-zeit4')||'{}')}catch{}
 const zeige=i=>{for(const k of['start','wahl','halt','ende','shop','lobby','kaempfer','optionen','look','runde','neues','feedb','geldb','bonus','njgr','messung','profil_','karted','freunde','besten','wie','hallo','erfolge','lernb'])$(k).hidden=k!==i;if(modus==='spiel'||modus==='pause'||modus==='ende')i?mausFrei():mausFang();$('mess').style.visibility=i==='messung'?'hidden':'';if(i==='runde')lobbyB()};
 const hudArt=()=>('neu '+s.art)+(s.spl?' spl':'')+(s.pv?' pvp '+s.pv.m:'');
 function neuesSpiel(){bmEnde();bmS=null;Bm.leer();Ton.start();Rd.still();Rd.setzRauschen(RAUSCH);setTimeout(()=>{if(s&&!grafWeg)Rd.vorbereiten(R,s.kit?.c,s.art==='zombie'&&!s.pv)},1500);if((koop.rolle?koop.art:art)==='zombie')setTimeout(()=>Ton.ansageLaden(Sp.lang),3000);bilanz(0);{const k=koop.rolle;const ar=k?koop.art||'endlos':art;const pv=ar==='pvp'?k==='gast'?koop.pv:{m:pvm,g:pvg}:null;s=L.neu(club,Math.random,pv?'zombie':ar,{extra:ar==='duell'||pv?{}:profil.kauf,held:profil.held,nacht:k?koop.nacht||1:art==='endlos'?profil.wahl:1,karte:k?koop.karte||0:karteVon(ar)});s.an_=1;s.ichId=k==='gast'?Netz.ichId():'host';s.njAus=k!=='gast'&&!njs_;if(ar==='zombie'&&!pv&&(k==='host'||!k)&&exp_)s.exp=1;if(ar==='zombie'&&!pv&&(k?koop.hor:hor_)&&!s.test){s.horde=1;s.hMax=hMax_();s.geld=1500;s.w.l.unshift(Wa.neueWaffe('uzi'));s.w.i=0;Da.neu(s)}if(pv)Pv.start(s,{...pv,kl:pvk});if(s.art==='zombie'&&!pv&&(k?koop.spl:spl_)){s.spl=1;s.xpZiel=6;s.truhe=0;setTimeout(()=>modus==='spiel'&&s.spl&&sag('spl',W('Mit Splittern und Upgrades','With shards and upgrades'),3),5200)}if(s.art==='zombie'&&!pv){const v=profil.vt||{};s.geld+=250*(v.geld||0);s.h.pz=Math.min(3,v.panzer||0);s.eq.gran+=v.gran||0}if(s.art==='zombie'&&!pv)Ki.anlegen(s,profil);s.aufs=ar==='zombie'?Azb.alle(profil,Wa.WAFFE):null;feldF.length=0;s.gAlt=s.geld;s.verd=0;scAn=0;groQ.length=0;TWT.length=0;setz_misE(null);setz_xpEnde(0);s.szl=[];s.vor_={boss:profil.st.boss||0,mission:profil.st.mission||0};s.zMax=zMax_;s.ichId=k==='gast'?Netz.ichId():'host';s.saat=(k&&koop.start||Date.now())%1e6;s.fow=ar==='duell'||pv?!pv&&Wa.irr(s)?2:k?koop.fow||0:fow_:0;Netz.setzBots({});if(!k&&(nBots>0||ar==='duell'||pv)){s.koop={rolle:'host',mit:{},lokal:1};Wa.botsNeu(s,pv?pv.g-1:ar==='duell'?Math.max(1,nBots):nBots,false);Object.assign(s.koop.mit,s.bots);for(const q in kumpel)delete kumpel[q]}if(k){s.koop={rolle:k,mit:{}};if(k==='host'){const m=Netz.kollegen().length,n=pv?Math.max(0,pv.g-1-m):Math.max(Math.min(nBots,pz_()-1-m),ar==='duell'&&!m?1:0);if(n>0)Wa.botsNeu(s,n,true);s.netz=true;erb={}}koop.summen={start:koop.start};koop.alt=null;koop.still=0;Netz.yieldSchaden.length=0;for(const q in kumpel)delete kumpel[q]}}if(s.art==='zombie'&&!s.pv&&!s.bots&&allein()){s.zweite++;s.frei1=1;TOA.push([W('Allein unterwegs','On your own'),W('Einmal stehst du von selbst wieder auf','You get back up once for free'),W('Auch ohne Perk. Danach ist Schluss.','No perk needed. After that it is over.')])}$('kfeed').textContent='';for(const k in KFD)delete KFD[k];modus='spiel';markenWeg();farben();gesagt={};strom=0;letztStufe=-1;puffer=null;zug=null;ringe.length=lichter.length=0;setz_blitze([]);zeige('');$('hud').hidden=false;$('hud').className=hudArt();hz={};if(s.art==='zombie'&&!s.pv)tafel();zielLos();Ton.gedaempft(false);titelStart();Ton.kombo(0);
- if(s.art==='zombie'||s.arena)ruf((s.art==='zombie'?K_.ZK:K_.AK_)[s.karte].name,s.h.x,s.h.z-3,'g');sag('a',Pad.p.an?W(`Links laufen, rechts umschauen, ${Pad.taste(6)} zielen, ${Pad.taste(7)} schießen, ${Pad.taste(1)} Dash, ${Pad.taste(0)} kaufen, ${Pad.taste(2)} nachladen, Select halten für die Punktetafel.`,`Left stick to move, right stick to look around, ${Pad.taste(6)} to aim, ${Pad.taste(7)} to shoot, ${Pad.taste(1)} to dash, ${Pad.taste(0)} to buy, ${Pad.taste(2)} to reload, hold Select for the scoreboard.`):MMF.matches?W('WASD laufen, Shift rennen, rechte Maustaste anvisieren, linke schießen, Leertaste springen, C rutschen, X Fähigkeit, Strg hinlegen (beim Laufen hechten), F kaufen und benutzen, E Granate, G Panzerplatte, Q aufstellen, V Perspektive, Mausrad oder 1 bis 3 Waffe wechseln, R nachladen, Tab halten für die Punktetafel.','WASD to move, Shift to sprint, right mouse button to aim, left to shoot, space to jump, C to slide, X for your ability, Ctrl to go prone (dive while moving), F to buy and use, E grenade, G armor plate, Q to place, V view, mouse wheel or 1 to 3 to switch guns, R to reload, hold Tab for the scoreboard.'):W('Links ziehen: laufen. Rechts am Fadenkreuz ziehen: zielen und schießen.','Drag on the left to run. Drag the crosshair on the right to aim and shoot.'),5)}
+ if(s.art==='zombie'||s.arena)ruf((s.art==='zombie'?K_.ZK:K_.AK_)[s.karte].name,s.h.x,s.h.z-3,'g');sag('a',Pad.p.an?W(`Links laufen, rechts umschauen, ${Pad.taste(6)} zielen, ${Pad.taste(7)} schießen, ${Pad.taste(1)} Dash, ${Pad.taste(0)} kaufen, ${Pad.taste(2)} nachladen, Select halten für die Punktetafel.`,`Left stick to move, right stick to look around, ${Pad.taste(6)} to aim, ${Pad.taste(7)} to shoot, ${Pad.taste(1)} to dash, ${Pad.taste(0)} to buy, ${Pad.taste(2)} to reload, hold Select for the scoreboard.`):MMF.matches?W('WASD laufen, Shift rennen, rechte Maustaste anvisieren, linke schießen, Leertaste springen, C rutschen, X Fähigkeit, Strg hinlegen (beim Laufen hechten), F kaufen und benutzen, E Granate, G Panzerplatte, Q aufstellen, V Perspektive, 1 bis 3 Waffe wechseln, Mausrad Kameraabstand, R nachladen, Tab halten für die Punktetafel.','WASD to move, Shift to sprint, right mouse button to aim, left to shoot, space to jump, C to slide, X for your ability, Ctrl to go prone (dive while moving), F to buy and use, E grenade, G armor plate, Q to place, V view, 1 to 3 to switch guns, mouse wheel for camera distance, R to reload, hold Tab for the scoreboard.'):W('Links ziehen: laufen. Rechts am Fadenkreuz ziehen: zielen und schießen.','Drag on the left to run. Drag the crosshair on the right to aim and shoot.'),5)}
 const ICON={kette:'<path d="M8 14 26 24 20 34 42 30 36 44 56 50" /><circle cx="8" cy="14" r="4"/><circle cx="42" cy="30" r="4"/><circle cx="56" cy="50" r="4"/>',welle:'<circle cx="32" cy="32" r="7"/><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="25"/>',kugel:'<circle cx="32" cy="32" r="21" stroke-dasharray="5 8"/><circle cx="32" cy="11" r="6" fill="currentColor"/><circle cx="50" cy="43" r="6" fill="currentColor"/><circle cx="14" cy="43" r="6" fill="currentColor"/>',akku:'<rect x="10" y="20" width="40" height="24" rx="5"/><path d="M55 28v8M19 27v10M28 27v10M37 27v10"/>',spur:'<path d="M8 52C18 40 14 32 26 30S40 20 54 10"/><path d="M20 54c6-5 6-9 13-11M34 50c4-6 9-7 14-14"/>',gewitter:'<path d="M18 28a10 10 0 0 1 3-19 14 14 0 0 1 26 3 8 8 0 0 1 0 16z"/><path d="M34 32 26 44h9l-5 13"/>',echo:'<path d="M12 48 34 26M24 25h11v11"/><path d="M28 52 52 28M41 27h12v12" stroke-dasharray="5 5"/>',laser:'<path d="M10 32h44"/><path d="M10 24v16M46 24l8 8-8 8M20 20l4 4M20 44l4-4"/>',platten:'<circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="8"/><path d="M32 18a14 14 0 0 1 14 14"/>',raketen:'<path d="M42 10c8-2 12 2 10 10L34 38l-10-8zM24 30l-10 2-4 8 12-2M34 38l-2 10-8 6 2-12M14 50l8-8"/>',bass:'<path d="M10 24h8l12-10v36L18 40h-8z"/><path d="M38 24c4 5 4 11 0 16M46 17c8 9 8 21 0 30"/>',drohne:'<circle cx="32" cy="34" r="11"/><circle cx="32" cy="34" r="3" fill="currentColor"/><path d="M12 18h14M38 18h14M19 18l6 8M45 18l-6 8"/>',nebel:'<path d="M12 40c0-8 8-10 11-7 1-9 17-10 18 0 8-2 12 4 10 9"/><path d="M12 48h30M22 55h30"/>',strobo:'<circle cx="32" cy="32" r="9"/><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6"/>',magnet:'<path d="M16 12v22a16 16 0 0 0 32 0V12H38v22a6 6 0 0 1-12 0V12z"/><path d="M16 21h10M38 21h10M10 52l5-5M54 52l-5-5M32 60v-5"/>',tempo:'<path d="M10 42V26l10 4 8-6 12 12c6 3 14 2 14 8v4H10z"/><path d="M28 34l4-4M34 39l4-4"/>',herz:'<rect x="20" y="14" width="24" height="42" rx="5"/><path d="M28 9h8M32 26v18M23 35h18"/>'},KF={laser:'#ff5140',platten:'#ff4a9e',raketen:'#ffb02a',bass:'#b18cff',drohne:'#7dff9e',nebel:'#7dff2a',strobo:'#ffffff',tempo:'#ffc93f',magnet:'#59e6ff',kette:'#59e6ff',welle:'#ff4a9e',kugel:'#ffc93f',akku:'#7dff9e',spur:'#59e6ff',gewitter:'#b18cff',echo:'#ff4a9e',herz:'#7dff9e'};
 let wahlAb=0;
 function karten(){wahlAb=performance.now()+260;$('mischen').hidden=s.mischen<1;$('mischen').textContent=W('Neu mischen','Reroll')+' ('+s.mischen+')';$('karten').className=s.karten.length>3?'vier':'';$('karten').innerHTML=s.karten.map((k,i)=>{if(k.startsWith('evo:')){const w=k.slice(4),e=L.EVO[w];return`<button class="evo" data-k="${k}" style="--f:#ff4350"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ICON[w]}</svg><span><b>${e[1]}</b><u>${W('Verwandlung','Evolution')}</u><small>${e[2]}</small></span></button>`}const n=L.stufe(s,k),pa=L.EVO[k]&&!s.evo[k]?L.KARTEN[L.EVO[k][0]][0]:'';return`<button data-k="${k}" style="--f:${KF[k]};animation-delay:${i*70}ms"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg><span><b>${L.KARTEN[k][0]}</b>${n?'':`<u>${W('Neu','New')}</u>`}<small>${n?L.KARTEN[k][2]:L.KARTEN[k][1]}${pa&&n>1?` <i class="pa">${W(`Mit ${pa} auf Stufe 5: Verwandlung`,`Evolves with ${pa} at level 5`)}</i>`:''}</small><em>${[1,2,3,4,5].map(j=>`<i class="${j<=n?'an':j===n+1?'neu':''}"></i>`).join('')}</em></span></button>`}).join('');zeige('wahl');K('stufe',{laut:.8});Ton.gedaempft(true);knueppelWeg()}
@@ -882,7 +882,7 @@ const portK=new T.PerspectiveCamera(27,.8,.1,12);
 portK.layers.set(5);
 const poM4=new T.Matrix4(),poM5=new T.Matrix4();
 const poV=new T.Vector3();
-setInterval(()=>{try{portMale()}catch{portQ.shift();setz_poJob(null)}},70);
+setInterval(()=>{try{portMale()}catch(e){window.__pf=String(e?.stack||e);portQ.shift();setz_poJob(null)}},70);
 $('hleute').onclick=e=>{rausK(e,haltL)};
 Netz.an(()=>{if(!$('halt').hidden)haltL()});
 $('sicht_').onclick=e=>{const q=e.target.closest('button')?.dataset.o;if(!q||koop.rolle!=='host'||!Netz.imSaal())return;Netz.zeigAn(q==='1'?aushang():null);lobbyB()};
@@ -1052,7 +1052,10 @@ $('lfarb').addEventListener('scroll',e=>{if(e.target.className==='flg_')flagS=e.
 let lookAlt='',lookNF={};
 /* Mausrad im Spiel: Waffe wechseln, je Raste eine */
 let radS=0,radT=0;
-addEventListener('wheel',e=>{if(modus!=='spiel'||e.ctrlKey||!s.w?.l||s.w.l.length<2||e.target.closest?.('.blatt,#layz,#stand,#tafel')||!$('halt').hidden)return;const t=performance.now();if(t-radT>250)radS=0;radT=t;radS+=e.deltaMode?e.deltaY*40:e.deltaY;if(Math.abs(radS)<45||t-radL<110)return;const n=s.w.l.length;Wa.wechsle(s,(s.w.i+(radS>0?1:n-1))%n);radL=t;radS=0},{passive:true});
+/* Von oben und schraeg: Mausrad stellt den Kameraabstand ein, Umschalt + Mausrad wechselt die Waffe. In der Ego-Ansicht wechselt das Rad die Waffe */
+let radZ=0,radL_=0;const radLauf=()=>{const d=radZ-kamAb;if(Math.abs(d)<.004){kamAb=radZ;radL_=0;merke('sr-kamab3',kamAb)}else{kamAb+=d*.22;requestAnimationFrame(radLauf)}distNeu()};
+addEventListener('wheel',e=>{if(modus!=='spiel'||e.ctrlKey||e.shiftKey||EGO()||e.target.closest?.('.blatt,#layz,#stand,#tafel')||!$('halt').hidden)return;const y=e.deltaMode?e.deltaY*40:e.deltaY;radZ=clamp((radL_?radZ:kamAb)*Math.exp(clamp(y,-120,120)*.0009),.5,1);if(!radL_){radL_=1;requestAnimationFrame(radLauf)}},{passive:true});
+addEventListener('wheel',e=>{if(modus!=='spiel'||e.ctrlKey||!EGO()&&!e.shiftKey||!s.w?.l||s.w.l.length<2||e.target.closest?.('.blatt,#layz,#stand,#tafel')||!$('halt').hidden)return;const t=performance.now();if(t-radT>250)radS=0;radT=t;{const y=e.deltaY||e.deltaX;radS+=e.deltaMode?y*40:y}if(Math.abs(radS)<45||t-radL<110)return;const n=s.w.l.length;Wa.wechsle(s,(s.w.i+(radS>0?1:n-1))%n);radL=t;radS=0},{passive:true});
 let radL=0;
 addEventListener('wheel',e=>{const w=e.target.closest?.('.lz,.lseg,.wisch,#ltabs,.fr_>div');if(w&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&w.scrollWidth>w.clientWidth+2){w.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 $('waffk').onclick=()=>{lookAuf_(true);if(!window.__halt&&!tourWar('waff')){tourMerk('waff');setTimeout(()=>{if(!$('look').hidden&&lookTab==='waffen')Tour.starte(TOUR_WAFF(),g=>g&&tutFertig('waffen'))},450)}};
@@ -1124,7 +1127,7 @@ function bmSchritt(dt){if(bmS&&(setz_bmW(bmW-(dt)))<=0){const b=Bm.nimm();bmS=nu
  const r=(r0+r1)/2,d=(d0+d1)/2-.75/sn*.5,hh=Math.max(((r1-r0)/2+1.5)/cam.aspect,((d1-d0)/2*sn+1.55)/.84,2.1),tx=r*cr+d*sr,tz=-r*sr+d*cr,f=q.cx===undefined?1:1-Math.exp(-dt*5);
  q.cx=lerp(q.cx??tx,tx,f);q.cz=lerp(q.cz??tz,tz,f);const zo=hh/Math.tan(cam.fov*Math.PI/360)/(dist*1.12*Math.tan(23*Math.PI/180)/Math.tan(10*Math.PI/180))*(1.04-.10*u);q.zo=lerp(q.zo??zo,zo,f)}
  bmAuf();try{ereignisse();dinge(d)}finally{bmZu()}if(q.n!==q.nz){q.nz=q.n;const e=$('bm').querySelector('strong');if(q.b.n>1&&q.n){e.textContent='×'+q.n;e.classList.remove('p');void e.offsetWidth;e.classList.add('p')}}}
-for(const a of['keydown','pointerdown'])addEventListener(a,e=>{if(!Db.film||modus!=='spiel')return;if(a==='keydown'&&(e.repeat||!['Space','Enter','KeyF','KeyE'].includes(e.code)))return;if(Db.ueber()){e.preventDefault();e.stopPropagation()}},true);
+for(const a of['keydown','pointerdown'])addEventListener(a,e=>{if(!Db.film||modus!=='spiel'&&!Db.film.nj)return;if(a==='keydown'&&(e.repeat||!['Space','Enter','KeyF','KeyE'].includes(e.code)))return;if(Db.ueber()){e.preventDefault();e.stopPropagation()}},true);
 for(const a of['keydown','pointerdown'])addEventListener(a,e=>{if(!bmQ||bmQ.echt<.4)return;if(a==='keydown'){if(e.repeat||!['Space','Enter','Escape','KeyF','KeyE'].includes(e.code))return}bmQ.aus=1;e.preventDefault();e.stopPropagation()},true);
 function spielSchritt(dt){if(s.lern&&modus==='spiel')lernTakt(dt);s.solo=allein();if(s.modus==='wahl'&&!s.solo){s.modus=s.vorher;s.wahlT=L.WAHLT}if(s.art==='zombie'&&modus==='spiel'){const g=s.geld;if(g>s.gAlt)s.verd+=g-s.gAlt;s.gAlt=g}
  if(modus!=='spiel')return;if(langsam>0){langsam-=dt;if(!s.koop)dt*=faktor}if(eing())mausZiel();else{s.ziel.x=s.ziel.z=0;s.ziel.an=s.ziel.fest=false;s.ziel.schau=null;s.ziel.hebel=0}if(!zug){const q=lauf();if(q.x||q.z||s.tast){gehA=null;s.geh=q;s.tast=q.x||q.z}}

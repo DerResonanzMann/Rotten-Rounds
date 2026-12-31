@@ -1,6 +1,6 @@
 // Eigene Geschosse der Spezial-Tarnungen: Feuerball, Blitz, Tentakel, Saegeblatt ... Nur zum Ansehen: Treffer und Schaden rechnet weiter waffen.js.
 // Alle Geschosse sind ein Zeichenaufruf. Jedes ist eine Tafel vom Lauf zum Ziel, die Grafikkarte bewegt sie und malt die Form.
-import*as T from'./lib/three.module.min.js';import{ART}from'./mantel.js?v=800ad5c4';
+import*as T from'./lib/three.module.min.js';import{ART}from'./mantel.js?v=cbbb0165';
 const MAX=64,TEMPO=30;let N=null,nr=0,bis=0;const E_=new Float64Array(MAX);
 const VS=`attribute vec4 a0,b0,d0;attribute vec3 f1,f2;uniform float t;varying vec2 u;varying vec4 z_;varying vec3 c1,c2;varying float al_;
 void main(){float g=(t-a0.w)/b0.w,l=d0.y;c1=f1;c2=f2;z_=vec4(d0.x,t-a0.w,d0.z,d0.w);if(g<0.||g>1.){gl_Position=vec4(2.,2.,2.,1.);return;}

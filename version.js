@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
 export const VERSION='0.146.0';
-export const NEU=[{v:'0.146.0',d:'31.12.2026',z:'23:10',neu:[
+export const NEU=[{v:'0.146.0',d:'31.12.2026',z:'23:48',neu:[
+  ['Silvester ist jetzt ein kleiner Film: Eine Minute vorher brennt eine Lunte am Bildschirmrand ab, die letzten zehn Sekunden laufen als Filmszene, ab null Uhr folgt fast eine Minute mit Totenkopf, Raketen für alle Zombies, Riesenfeuerwerk, Lichterkette und Regenbogenrand. Auch im Hauptmenü','New Year is now a short film: a fuse burns around the screen edge for the last minute, the final ten seconds play as a cutscene, and midnight brings almost a minute of skull, rockets for every zombie, giant fireworks, fairy lights and rainbow edges. In the main menu too'],
+  ['Testraum: viel größer und geordnet. Alle 106 Waffen als eigene Tafel zum Mitnehmen, nach Art sortiert, mit Platz dazwischen. Neue Knöpfe: Bot dazu und Bot weg','Test Room: much larger and tidy. All 106 guns on their own panel, sorted by type, with space between them. New buttons: add bot and remove bot'],
+  ['PC: Mausrad stellt den Kameraabstand ein. Waffen wechselst du mit 1 bis 3 oder Umschalt + Mausrad, in der Ego-Ansicht weiter mit dem Mausrad','PC: the mouse wheel sets the camera distance. Switch guns with 1 to 3 or Shift + wheel; in first person the wheel still switches guns'],
+  ['Niedrige Hindernisse zeigen ein kleines Zeichen, wenn du darüber springen kannst','Low obstacles show a small icon when you can jump over them'],
   ['Horde ist jetzt ein Story-Modus für allein oder im Koop: „Dammbruch“. Mara führt euch am Funk durch 10 Kapitel mit kurzen Filmszenen, bis der Hubschrauber landet. Danach geht es endlos weiter','Horde is now a story mode for solo or co-op: “Dam Break”. Mara guides you over the radio through 10 chapters with short cutscenes until the helicopter lands. After that it goes on forever'],
   ['50 verschiedene Fluten: Nebel, Stromausfall, brennende Horde, Angriff von zwei Seiten und mehr. Die Tür leuchtet vorher rot, davor verschanzt ihr euch. Jede dritte Flut führt ein Boss an','50 different floods: fog, power cut, burning horde, attack from two sides and more. The door glows red first, so you can barricade. A boss leads every third flood'],
   ['50 Verbesserungen: Nach jeder Flut wählst du 1 von 3 Karten, zum Beispiel Abpraller, Kettenblitz oder eine Kampfdrohne. Sie stapeln sich','50 upgrades: after every flood you pick 1 of 3 cards, such as ricochet, chain lightning or a combat drone. They stack'],
@@ -31,6 +35,9 @@ export const NEU=[{v:'0.146.0',d:'31.12.2026',z:'23:10',neu:[
   ['Bei allem, was du trägst, steht jetzt, wodurch du es freigeschaltet hast','Everything you wear now shows how you unlocked it'],
   ['Alle Listen zeigen, wie viel du schon hast und wie viel es insgesamt gibt','Every list shows how much you own and how much there is in total'],
   ['Lange Namen sind im Banner immer ganz zu sehen','Long names are always fully visible on the banner']],fix:[
+  ['Ego-Ansicht: Schüsse fliegen jetzt genau durchs Fadenkreuz, auch nach oben und unten','First person: shots now fly exactly through the crosshair, up and down too'],
+  ['Spielerkarte, Level und Prestige hingen beim Scrollen: Die Vorschauen sind jetzt fertige Bilder','Player card, level and prestige lists stuttered while scrolling: previews are now ready-made images'],
+  ['Gewählte Pose ist sofort auf der Karte zu sehen und bewegt sich kurz danach','A chosen pose shows on the card at once and starts moving shortly after'],
   ['Ego-Ansicht: In oberen Stockwerken verdeckte eine graue Platte den Boden','First person: a grey slab covered the floor on upper levels'],
   ['Titel laden auf dem iPhone ihre Schrift jetzt vor dem Zeichnen','Titles on iPhone now load their font before being drawn'],
   ['Einschusslöcher, Funken und Einschlag-Geräusche an Wänden fehlten','Bullet holes, sparks and impact sounds on walls were missing'],

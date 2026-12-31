@@ -1,10 +1,10 @@
 // Horde "Dammbruch": Regeln. Der Gastgeber fuehrt Fluten, Tuer, Druck, Rueckzug und Ende (s.db). Verbesserungen, Blutrausch und Fallen rechnet jeder fuer sich (s.hv, s.hr).
 // Bild, Anzeige und Filmszenen stehen in dammbild.js, Texte in dammtext.js
-import{E,schaden,verletzt,spieler}from'./logik.js?v=800ad5c4';
-import*as K from'./karte.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as Auf from'./auftrag.js?v=800ad5c4';
-import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=800ad5c4';
+import{E,schaden,verletzt,spieler}from'./logik.js?v=cbbb0165';
+import*as K from'./karte.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as Auf from'./auftrag.js?v=cbbb0165';
+import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=cbbb0165';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),gast=s=>s.koop?.rolle==='gast';
 const leute=s=>[...(s.unten||s.geist?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist):[])];
 export const ERST=26,BAU=30,RUECK=14,ZIELFLUT=10,HELI=60;
@@ -12,7 +12,7 @@ const HP=s=>Wa.zHP(Math.max(1,s.z.runde))*Wa.HORDE_HP;
 export const chef=n=>n%3===0||n>ZIELFLUT&&n%3===1;
 export function neu(s){s.db={ph:'bau',t:ERST,fl:0,R:-1,N:-1,N2:-1,tu:-1,tu2:-1,z:-1,dr:0,be:0,fallen:[],nr:0,mul:1,hx:0,hz:0,da:[]};s.hv={};s.hr={n:0,t:0,st:0};s.hk={n:0,tr:0};s.dbI=[0];s.z.pause=ERST;s.wahl_=null;Wa.stromAn(s)}
 /* Neujahrs-Moment laeuft: Pause, damit ihn jeder sieht */
-export const schau=s=>{if(typeof s.nj==='number'&&s.nj<4){s.njL=s.zeit;return s.nj>-20}return s.njL!==undefined&&s.zeit-s.njL<8};
+export const schau=s=>{if(typeof s.nj==='number'&&s.nj<4){s.njL=s.zeit;return s.nj>-61}return s.njL!==undefined&&s.zeit-s.njL<3};
 export const flut=s=>FLUT[s.db?.fl||0];
 /* ---------- Karte: Raum, Tueren, Rueckzug */
 const andere=(t,r)=>t.a===r?t.b:t.a,tuerenVon=r=>K.TUER.map((t,i)=>[t,i]).filter(([t])=>(t.a===r||t.b===r)&&!t.tor);

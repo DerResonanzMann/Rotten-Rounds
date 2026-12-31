@@ -613,8 +613,8 @@ body.tast.spr_ #hud#hud#hud#hud #blitz::after{content:'C';font-size:13px}html[la
 .loz_ em{font-style:normal;font-weight:800;font-size:12px;color:var(--leise)}.loz_ span{font-weight:700;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto;grid-column:3}.loz_ small{display:block;font-weight:500;font-size:11px}
 .loz_.da_{box-shadow:inset 0 0 0 1.5px #3ddc6a80}.loz_.da_ em{color:#7fe8a0}
 .loz_.lozh_{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;width:100%;box-sizing:border-box}.loz_.lozh_ span{grid-column:1}
-canvas.lob_[data-z]{position:relative;inset:auto;flex:none}
-.lob_{display:block;width:58px;height:24px;border-radius:5px;justify-self:center}canvas.lob_:is(.lo_hg,.lo_ra,.lo_re,.lo_rf){width:30px;height:44px}.lozh_ canvas.lob_{width:96px;height:32px}.lozh_ canvas.lob_:is(.lo_hg,.lo_ra,.lo_re,.lo_rf){width:44px;height:64px}
+i.lob_{position:relative;inset:auto;flex:none}
+.lob_{display:block;width:58px;height:24px;border-radius:5px;justify-self:center}i.lob_:is(.lo_hg,.lo_ra,.lo_re,.lo_rf){width:30px;height:44px}.lozh_ i.lob_{width:96px;height:32px}.lozh_ i.lob_:is(.lo_hg,.lo_ra,.lo_re,.lo_rf){width:44px;height:64px}
 .kt i.tn_ s.spm_{inset:6% 1%;mix-blend-mode:screen}.spz_ var{letter-spacing:.02em}.spz_.sr1 var{background:#4a4d57;box-shadow:none}.spz_.sr2 var{background:#2c6f4a;box-shadow:none}.spz_.sr3 var{background:#2359b8;box-shadow:none}.spz_.sr4 var{background:#7a2bd0;box-shadow:none}.spz_.sr5 var{background:linear-gradient(90deg,#d0641a,#d3172b);box-shadow:none}
 /* Was ausgewaehlt ist, sieht man sofort: gruener Rahmen und gruener Haken. Ueberall gleich */
 :root{--wa:#39e07a;--hk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2339e07a'/%3E%3Cpath d='M6.500 12.500l3.700 3.700 7.300-8' fill='none' stroke='%23062413' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -677,3 +677,6 @@ canvas.lob_[data-z]{position:relative;inset:auto;flex:none}
 .kt :is(b,small){position:relative;z-index:2}.kt:has(.spz_) b{text-shadow:0 0 3px #000,0 0 6px #000}
 .mehr_{grid-column:1/-1;height:1px}.kamehr{opacity:.5}
 .kt i.tn_>s:not(.spm_){z-index:2}.kt i.tn_>s.spm_{z-index:1;opacity:1}
+.ks_{position:relative;overflow:hidden}.ks_>canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s}
+
+body.dfilm.njs #njm,body.dfilm.njs #njc{opacity:0!important}

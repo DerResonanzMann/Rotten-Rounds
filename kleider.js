@@ -2898,4 +2898,4 @@ const teil=(J,d)=>{const i=d.lastIndexOf('_'),k=d.slice(1,i),g=d.slice(i+1);retu
 export async function netz(d,J,bin){const m=await lade(),q=teil(J,d),r=await m.netz(q.k,q.g,q.s,J,bin);Object.assign(q.e,r.e);return r.dv}
 export async function stoff(d,J,bin,bild){const m=await lade(),q=teil(J,d);return m.stoff(q.k,q.g,q.s,J,bin,bild)}
 /* Vorschaubild: Bogen und Platz darin, 64 Kacheln je Bild, 8 Spalten */
-const NACHG=['haar','top','hose'];export function kachel(bogen,n){const q=INFO[n];if(!q)return null;const g=bogen[0],s=q.s==='anbau'?'ruecken':q.s,i=+q.k.slice(3)-1,b=i>>6,p=i&63;return{url:`figuren/bilder/n_${s}${NACHG.includes(s)?'_'+g:''}_${b}.webp?v=800ad5c4`,x:p%8/7*100,y:(p>>3)/7*100}}
+const NACHG=['haar','top','hose'];export function kachel(bogen,n){const q=INFO[n];if(!q)return null;const g=bogen[0],s=q.s==='anbau'?'ruecken':q.s,i=+q.k.slice(3)-1,b=i>>6,p=i&63;return{url:`figuren/bilder/n_${s}${NACHG.includes(s)?'_'+g:''}_${b}.webp?v=cbbb0165`,x:p%8/7*100,y:(p>>3)/7*100}}

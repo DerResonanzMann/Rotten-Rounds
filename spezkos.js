@@ -1,5 +1,5 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{LISTE as SP,DAZU,KRAFT}from'./spezialtarn.js?v=800ad5c4';
+import{LISTE as SP,DAZU,KRAFT}from'./spezialtarn.js?v=cbbb0165';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
 export const teuer=p=>{const v=p<=50?p*2:p<=200?100+(p-50)*3.33:p<=400?600+(p-200)*3:1200+(p-400),s=v<1000?10:50;return Math.round(v/s)*s};
 export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back']];

@@ -1,34 +1,34 @@
 // Waffen in der Hand, Tarnungen, Deckung, Kaufstationen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
 import*as T from'./lib/three.module.min.js';
-import*as Mod from'./modelle.js?v=800ad5c4';
-import*as Azb from'./aufsatz.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as Look from'./look.js?v=800ad5c4';
-import*as Ha from'./haut.js?v=800ad5c4';
-import*as Zi from'./welten.js?v=800ad5c4';
-import*as Ra from'./raum.js?v=800ad5c4';
-import*as Rag from'./ragdoll.js?v=800ad5c4';
-import*as Bo_ from'./bosse.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as Sz from'./spezial.js?v=800ad5c4';
-import*as Sp from'./sprache.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Fl from'./flut.js?v=800ad5c4';
-import*as See from'./see.js?v=800ad5c4';
-import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=800ad5c4';
+import*as Mod from'./modelle.js?v=cbbb0165';
+import*as Azb from'./aufsatz.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as Look from'./look.js?v=cbbb0165';
+import*as Ha from'./haut.js?v=cbbb0165';
+import*as Zi from'./welten.js?v=cbbb0165';
+import*as Ra from'./raum.js?v=cbbb0165';
+import*as Rag from'./ragdoll.js?v=cbbb0165';
+import*as Bo_ from'./bosse.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as Sz from'./spezial.js?v=cbbb0165';
+import*as Sp from'./sprache.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Fl from'./flut.js?v=cbbb0165';
+import*as See from'./see.js?v=cbbb0165';
+import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=cbbb0165';
 import{$,FIG,FLU,GE,GJ,HANDY,HCAP,HFIG,HP,K,KIEL,KM2,KM_,KMe,LICHT,MUEND,MUT,NEIG,R,RB,RS_,RU,S,SPF,TAF,TAU,TP,TRK,U,VC,W,WP,auE,auM,auN,auV,cam,clamp,dosM,etB,felM,figur,
  gesagt,hautG,held,hoB,hpos,knochenM,kx,kz,lacM,lerp,leucht,lin,lookSkin,modus,muA,muB,ring,s,sag,setz_MUT,setz_hoB,setz_wackel,staM,stufe,tafT,wackel,waffM,weggesteckt,
- zahl,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{EGO,imBild}from'./koerper.js?v=800ad5c4';
-import{fern,kumpel,lookWaffe}from'./garderobe.js?v=800ad5c4';
-import{sichten,skinVon}from'./lichtregie.js?v=800ad5c4';
-import{raumMat,schein}from'./raumbild.js?v=800ad5c4';
-import{auraD,hoR}from'./bild.js?v=800ad5c4';
-import{HAUT,mutation}from'./mutation.js?v=800ad5c4';
-import{hutLos,krB}from'./wunder.js?v=800ad5c4';
-import{er_}from'./fortschritt.js?v=800ad5c4';
-import{fb,ladE}from'./anzeige.js?v=800ad5c4';
-import{netzD}from'./steuerung.js?v=800ad5c4';
+ zahl,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{EGO,imBild}from'./koerper.js?v=cbbb0165';
+import{fern,kumpel,lookWaffe}from'./garderobe.js?v=cbbb0165';
+import{sichten,skinVon}from'./lichtregie.js?v=cbbb0165';
+import{raumMat,schein}from'./raumbild.js?v=cbbb0165';
+import{auraD,hoR}from'./bild.js?v=cbbb0165';
+import{HAUT,mutation}from'./mutation.js?v=cbbb0165';
+import{hutLos,krB}from'./wunder.js?v=cbbb0165';
+import{er_}from'./fortschritt.js?v=cbbb0165';
+import{fb,ladE}from'./anzeige.js?v=cbbb0165';
+import{netzD}from'./steuerung.js?v=cbbb0165';
 // ================= Waffen, Deckung, Kaufstationen
 const NAHW={value:1},HAUTT={value:null},HAUTS={value:1};
 const DUCK=k=>k>.04?64+Math.round(Math.min(1,k)*10):0,SLE=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)},SLID=k=>k>.02?80+Math.round(SLE(k)*(k>.98?1-.045*(.5+.5*Math.sin(performance.now()*.021)):1)*60):0;
@@ -174,15 +174,15 @@ function spezBild(dt){hutLos();lachen();stachBild(dt);felsen();mutLos();if(s.art
   if(e.art==='zheil')schein(e.x,e.z,1.8,[.25,1.1,.4],.35);if(e.art==='zmagn'){flach(5,e.x,e.z,Sz.MAGR,Sz.MAGR,[1.1,.12,.12],.30,.97);if(Math.random()<dt*8){const w=Math.random()*TAU,r=Sz.MAGR;TP.neu(e.x+Math.sin(w)*r,zuf(.6,1.6),e.z+Math.cos(w)*r,-Math.sin(w)*r*1.6,0,-Math.cos(w)*r*1.6,.55,[.8,.85,.95],zuf(.03,.05),9,0)}}if(e.art==='zweck'){const u=clamp(e.alter/Sz.TICK,0,1),f=1.2+u*u*9,p=(e.tk_=(e.tk_||0)+dt*f);if(Math.floor(p)!==e.tp_){e.tp_=Math.floor(p);K('klick',{laut:(.12+.4*u)*fern(e),rate:1.1+u*.7,min:.03})}schein(e.x,e.z,2.2+u*2,[1.9,.45,.08],(.25+.9*u)*(p%1<.5?1:.25));if(u>.7)flach(5,e.x,e.z,3.9,3.9,[1.8,.25,.08],.5*(p%1<.5?1:.4),.97)}if(e.art==='zspiegl'&&Math.random()<dt*2.2)stern(e.x+zuf(-.25,.25),zuf(.9,1.7),e.z+zuf(-.25,.25),[1.3,1.7,2],.45,.12);if(e.art==='zdieb'&&s.raub?.[e.id]){flach(5,e.x,e.z,.8,.8,GE,.9,.9);strahl(e.x,3.2,e.z,e.x,2.1,e.z,.02,.16,GE,1);if(Math.random()<dt*9)TP.neu(e.x,1.4,e.z,zuf(-.8,.8),zuf(.6,1.6),zuf(-.8,.8),.6,[.35,.9,.3],zuf(.05,.09),9,4)}if(e.art==='zkleb'&&Math.random()<dt*4)TP.neu(e.x+zuf(-.4,.4),zuf(.5,1.4),e.z+zuf(-.4,.4),0,-.3,0,.5,[.8,.95,.2],zuf(.04,.09),9,7)}}
 const hordeF=(e,v)=>{const F=FIG[v.m];if(!s.horde||e.art==='boss'||HAUT[e.art])return F;if(F.n<Math.min(F.cap,stufe>1?9:4)&&Math.hypot(e.x-s.h.x,e.z-s.h.z)<hoR)return F;const H=HFIG[v.m]??=hpos+60<=HCAP?figur(v.m,60,'tief',false,1):null;setz_hoB(1);if(H&&H.n<H.cap)return H;for(const k in HFIG){const q=HFIG[k];if(q&&q.n<q.cap)return q}return F};
 /* Testraum: Erklaerung und Werte zum Schalter, vor dem man steht */
-const tText=q=>{const i=Wa.TINFO[q.id.slice(2)],w=Wa.tWerte(s,q.id),k=v=>v.toFixed(1).replace('.',Sp.lang==='de'?',':'.');let t=i?W(...i):'';if(w)t+='\n'+W('Leben ','Health ')+zahl(w.hp)+' · '+W('Tempo ','Speed ')+(Array.isArray(w.v)?k(w.v[0])+'–'+k(w.v[1]):k(w.v))+W(' (du 4,7)',' (you 4.7)')+' · '+W('Treffer −1 Leben','Hit −1 life')+' · '+zahl(w.p)+W(' Punkte',' points');return t};
+const tText=q=>{if(q.id.startsWith('t_w_'))return W('Nimm die Waffe sofort in die Hand. Kostet nichts','Take this gun right away. Free');if(q.id==='t_bplus'||q.id==='t_bminus')return W('Bots im Raum: ','Bots in the room: ')+Object.keys(s.bots||{}).length+' / 3';const i=Wa.TINFO[q.id.slice(2)],w=Wa.tWerte(s,q.id),k=v=>v.toFixed(1).replace('.',Sp.lang==='de'?',':'.');let t=i?W(...i):'';if(w)t+='\n'+W('Leben ','Health ')+zahl(w.hp)+' · '+W('Tempo ','Speed ')+(Array.isArray(w.v)?k(w.v[0])+'–'+k(w.v[1]):k(w.v))+W(' (du 4,7)',' (you 4.7)')+' · '+W('Treffer −1 Leben','Hit −1 life')+' · '+zahl(w.p)+W(' Punkte',' points');return t};
 /* Testraum: Schalttafeln an der Wand, eine Leinwand fuer alle */
 let tstM=null,tstZ='';
-const twAn=q=>{const id=q.id.slice(2);return id==='gott'?!!s.tGott:id==='muni'?!!s.tMuni:id==='frier'?!!s.z.frier:null},twName=q=>W(...Wa.TNAME[q.id])+(q.id==='t_stufe'?' '+s.z.runde:''),twFarbe=id=>/^t_(brecher|springer|mutter|speier|giftbauch)$/.test(id)?'#ff3b30':/^t_z(spiegl|strom|kleb|dieb|puppe|deck|spalt|schat|heil|ramm|magn|weck)$/.test(id)?'#b06bff':/^t_z/.test(id)?'#6fcf4a':'#ffb21c';
-function testWand(){const an=s.art==='zombie'&&!!s.test;if(!an){if(tstM){S.remove(tstM);tstM.geometry.dispose();tstM.material.uniforms.t.value.dispose();tstM.material.dispose();tstM=null;tstZ=''}return}const l=K_.STATION.filter(q=>q.id[1]==='_'),z=l.map(q=>twAn(q)).join()+s.z.runde+Sp.lang;if(z===tstZ&&tstM)return;tstZ=z;const c=tstM?.material.uniforms.t.value.image||document.createElement('canvas'),N=6,R_=300;c.width=N*R_;c.height=Math.ceil(l.length/N)*R_;const g=c.getContext('2d');
- l.forEach((q,i)=>{const x=(i%N)*R_,y=(i/N|0)*R_,f=twFarbe(q.id),a=twAn(q);g.save();g.translate(x,y);g.fillStyle='#24262b';g.fillRect(0,0,R_,R_);g.fillStyle='#34373d';g.fillRect(10,10,R_-20,R_-20);/* Kratzer und Rost */for(let k=0;k<26;k++){const u=(k*97+i*53)%280+10,v=(k*61+i*31)%280+10;g.fillStyle=k%3?'#00000030':'#8a4a2038';g.fillRect(u,v,4+(k*13)%46,2+(k*7)%5)}g.fillStyle='#0c0c10';for(const[u,v]of[[24,24],[276,24],[24,276],[276,276]]){g.beginPath();g.arc(u,v,7,0,7);g.fill()}
-  /* Knopf */g.fillStyle='#101116';g.beginPath();g.arc(150,196,64,0,7);g.fill();const G=g.createRadialGradient(134,176,6,150,196,52);G.addColorStop(0,a===false?'#80848c':'#ffffff');G.addColorStop(.25,a===false?'#5c6068':f);G.addColorStop(1,a===false?'#2c2f35':f+'a0');g.fillStyle=G;g.beginPath();g.arc(150,196,50,0,7);g.fill();if(a!==null){g.fillStyle='#fff';g.font='900 32px "Exo 2",sans-serif';g.textAlign='center';g.fillText(a?W('AN','ON'):W('AUS','OFF'),150,207)}
+const twAn=q=>{const id=q.id.slice(2);return id==='gott'?!!s.tGott:id==='muni'?!!s.tMuni:id==='frier'?!!s.z.frier:null},twWa=id=>id.startsWith('t_w_')?id.slice(4):'',TWF={pistole:'#ffd34d',mp:'#59e6ff',schrot:'#ff8a3c',sturm:'#7dff9e',sniper:'#8fb4ff',mg:'#ff6a7a',spezial:'#d18bff'},twName=q=>twWa(q.id)?Wa.WAFFE[twWa(q.id)].name:W(...Wa.TNAME[q.id])+(q.id==='t_stufe'?' '+s.z.runde:''),twFarbe=id=>twWa(id)?TWF[Wa.WAFFE[twWa(id)].typ]||'#ffb21c':/^t_b(plus|minus)$/.test(id)?'#59e6ff':/^t_(brecher|springer|mutter|speier|giftbauch)$/.test(id)?'#ff3b30':/^t_z(spiegl|strom|kleb|dieb|puppe|deck|spalt|schat|heil|ramm|magn|weck)$/.test(id)?'#b06bff':/^t_z/.test(id)?'#6fcf4a':'#ffb21c';
+function testWand(){const an=s.art==='zombie'&&!!s.test;if(!an){if(tstM){S.remove(tstM);tstM.geometry.dispose();tstM.material.uniforms.t.value.dispose();tstM.material.dispose();tstM=null;tstZ=''}return}const l=K_.STATION.filter(q=>q.id[1]==='_'),z=l.map(q=>twAn(q)).join()+s.z.runde+Sp.lang;if(z===tstZ&&tstM)return;tstZ=z;const c=tstM?.material.uniforms.t.value.image||document.createElement('canvas'),N=10,R_=300,Q_=200;c.width=N*Q_;c.height=Math.ceil(l.length/N)*Q_;const g=c.getContext('2d');
+ l.forEach((q,i)=>{const x=(i%N)*Q_,y=(i/N|0)*Q_,f=twFarbe(q.id),a=twAn(q);g.save();g.translate(x,y);g.scale(Q_/R_,Q_/R_);g.fillStyle='#24262b';g.fillRect(0,0,R_,R_);g.fillStyle='#34373d';g.fillRect(10,10,R_-20,R_-20);/* Kratzer und Rost */for(let k=0;k<26;k++){const u=(k*97+i*53)%280+10,v=(k*61+i*31)%280+10;g.fillStyle=k%3?'#00000030':'#8a4a2038';g.fillRect(u,v,4+(k*13)%46,2+(k*7)%5)}g.fillStyle='#0c0c10';for(const[u,v]of[[24,24],[276,24],[24,276],[276,276]]){g.beginPath();g.arc(u,v,7,0,7);g.fill()}
+  /* Waffe: Umriss statt Knopf */if(twWa(q.id)){g.save();g.fillStyle='#101116';g.beginPath();g.roundRect(22,126,256,140,18);g.fill();g.translate(150-32*3.7,196-17*3.7);g.scale(3.7,3.7);g.fillStyle='#f4f1e8';g.fill(new Path2D(WP[twWa(q.id)]));g.restore()}else{g.fillStyle='#101116';g.beginPath();g.arc(150,196,64,0,7);g.fill();const G=g.createRadialGradient(134,176,6,150,196,52);G.addColorStop(0,a===false?'#80848c':'#ffffff');G.addColorStop(.25,a===false?'#5c6068':f);G.addColorStop(1,a===false?'#2c2f35':f+'a0');g.fillStyle=G;g.beginPath();g.arc(150,196,50,0,7);g.fill();if(a!==null){g.fillStyle='#fff';g.font='900 32px "Exo 2",sans-serif';g.textAlign='center';g.fillText(a?W('AN','ON'):W('AUS','OFF'),150,207)}else if(/^t_b(plus|minus)$/.test(q.id)){g.fillStyle='#0b0b0f';g.font='900 84px "Exo 2",sans-serif';g.textAlign='center';g.fillText(q.id==='t_bplus'?'+':'−',150,225)}}
   g.fillStyle=f;g.fillRect(18,30,R_-36,84);g.fillStyle='#0b0b0f';g.textAlign='center';const t=twName(q),w=t.length>12&&t.includes(' ')?[t.slice(0,t.lastIndexOf(' ')),t.slice(t.lastIndexOf(' ')+1)]:[t];w.forEach((q,j)=>{let k=w.length>1?37:44;do{g.font=`900 ${k}px "Exo 2",sans-serif`;k-=2}while(g.measureText(q).width>R_-50);g.fillText(q,150,w.length>1?66+j*37:87)});g.restore()});
- if(tstM){tstM.material.uniforms.t.value.needsUpdate=true;return}const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;const P=[],V=[],I=[],H=c.height;l.forEach((q,i)=>{const w=.405,x=-16.70,k=P.length/3;/* leicht nach oben gekippt, damit man es auch von oben lesen kann */for(const[a,b,u,v]of[[-1,1,0,0],[1,1,1,0],[1,-1,1,1],[-1,-1,0,1]]){P.push(x+(b<0?.42:0),b>0?2.0:1.12,q.z-a*w);V.push(((i%N)+u)/N,1-((i/N|0)+v)*R_/H)}I.push(k,k+3,k+2,k,k+2,k+1)});const G_=new T.BufferGeometry();G_.setAttribute('position',new T.Float32BufferAttribute(P,3));G_.setAttribute('uv',new T.Float32BufferAttribute(V,2));G_.setIndex(I);tstM=new T.Mesh(G_,new T.ShaderMaterial({uniforms:{t:{value:t}},side:T.DoubleSide,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 v;void main(){vec3 c=texture2D(t,v).rgb;gl_FragColor=vec4(c*c*.95,1.);}'}));tstM.frustumCulled=false;S.add(tstM)}
+ if(tstM){tstM.material.uniforms.t.value.needsUpdate=true;return}const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;const P=[],V=[],I=[],H=c.height;l.forEach((q,i)=>{const w=.62,x=q.x-.6;/* Pfosten */{const o=P.length/3,u=((i%N)+.02)/N,v=1-((i/N|0)+.02)*Q_/H;for(const[a,y]of[[-.09,1.25],[.09,1.25],[.09,0],[-.09,0]]){P.push(x+.2,y,q.z-a);V.push(u,v)}I.push(o,o+3,o+2,o,o+2,o+1)}const k2=P.length/3;/* leicht nach oben gekippt, damit man es auch von oben lesen kann */for(const[a,b,u,v]of[[-1,1,0,0],[1,1,1,0],[1,-1,1,1],[-1,-1,0,1]]){P.push(x+(b<0?.55:0),b>0?2.25:1.12,q.z-a*w);V.push(((i%N)+u)/N,1-((i/N|0)+v)*Q_/H)}I.push(k2,k2+3,k2+2,k2,k2+2,k2+1)});const G_=new T.BufferGeometry();G_.setAttribute('position',new T.Float32BufferAttribute(P,3));G_.setAttribute('uv',new T.Float32BufferAttribute(V,2));G_.setIndex(I);tstM=new T.Mesh(G_,new T.ShaderMaterial({uniforms:{t:{value:t}},side:T.DoubleSide,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 v;void main(){vec3 c=texture2D(t,v).rgb;gl_FragColor=vec4(c*c*.95,1.);}'}));tstM.frustumCulled=false;S.add(tstM)}
 /* ---------- Meer: Wasserflaeche, fahrende Boote, Drahtseile */
 let seeM=null,seilM=null,seilNR='';
 const FAHR=[];

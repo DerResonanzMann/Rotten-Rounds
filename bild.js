@@ -1,46 +1,47 @@
 // Malt ein Bild: Kamera, Figuren, Zombies. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=800ad5c4';
-import*as Rk from'./reaktiv.js?v=800ad5c4';
-import*as Db from'./dammbild.js?v=800ad5c4';
-import*as Man from'./mantel.js?v=800ad5c4';import*as Spg from'./spezialschuss.js?v=800ad5c4';
-import*as Pr from'./prof.js?v=800ad5c4';
-import*as See from'./see.js?v=800ad5c4';
-import*as Gg from'./gang.js?v=800ad5c4';
-import*as Rag from'./ragdoll.js?v=800ad5c4';
-import*as Led from'./led.js?v=800ad5c4';
-import*as Azb from'./aufsatz.js?v=800ad5c4';
-import*as Pad from'./pad.js?v=800ad5c4';
+import*as Kz from'./spezkos.js?v=cbbb0165';
+import*as Rk from'./reaktiv.js?v=cbbb0165';
+import*as Hue from'./huerdbild.js?v=cbbb0165';
+import*as Db from'./dammbild.js?v=cbbb0165';
+import*as Man from'./mantel.js?v=cbbb0165';import*as Spg from'./spezialschuss.js?v=cbbb0165';
+import*as Pr from'./prof.js?v=cbbb0165';
+import*as See from'./see.js?v=cbbb0165';
+import*as Gg from'./gang.js?v=cbbb0165';
+import*as Rag from'./ragdoll.js?v=cbbb0165';
+import*as Led from'./led.js?v=cbbb0165';
+import*as Azb from'./aufsatz.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=cbbb0165';
 import*as T from'./lib/three.module.min.js';
-import*as L from'./logik.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Ra from'./raum.js?v=800ad5c4';
-import*as Look from'./look.js?v=800ad5c4';
-import*as Mod from'./modelle.js?v=800ad5c4';
-import*as Po from'./pose.js?v=800ad5c4';
-import*as Auf from'./auftrag.js?v=800ad5c4';
-import{HAUT}from'./mutation.js?v=800ad5c4';
-import{NJSCH,HANDY,$,AA,ARTFIG,BO,C,CY,D,DP,EU,FIG,FJ,FL,FP,FP2,GE,GG,GR,HFIG,HO,IY,K,KUGI,LADE_,LADH,LADM,LADV,LARM,LI,LK,MT,MUEND,NEIG,OBJ,OPT_,OR,PKL,PUB,RANDL,RB,SG,SPF,SPn,TAU,
+import*as L from'./logik.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Ra from'./raum.js?v=cbbb0165';
+import*as Look from'./look.js?v=cbbb0165';
+import*as Mod from'./modelle.js?v=cbbb0165';
+import*as Po from'./pose.js?v=cbbb0165';
+import*as Auf from'./auftrag.js?v=cbbb0165';
+import{HAUT}from'./mutation.js?v=cbbb0165';
+import{S,NJSCH,HANDY,$,AA,ARTFIG,BO,C,CY,D,DP,EU,FIG,FJ,FL,FP,FP2,GE,GG,GR,HFIG,HO,IY,K,KUGI,LADE_,LADH,LADM,LADV,LARM,LI,LK,MT,MUEND,NEIG,OBJ,OPT_,OR,PKL,PUB,RANDL,RB,SG,SPF,SPn,TAU,
  TP,TRK,TS,TW,U,WE,ZB_,ZFIG,ZKT,ZPFIG,ab,akW,anlM,auE,auV,bPV,batM,brettM,cam,clamp,deckM,deckS,dekM,dreh,drohnen,druM,egoA_,egoD,egoP,egoW,fertig,fundM,genM,granM,hebM,
  held,herzen,hoAn,hoB,hoK,holM,kamAb,kanM,kippen,kistM,knochenM,ko,kx,kz,lerp,lichter,liegDr,lin,lookNeu,lookSkin,lookY,mineM,modus,mund,objekte,platten,profil,rak,regM,ringe,
  rotor,s,saegen,schnittU,schwingM,setz_ab,setz_egoA_,setz_egoD,setz_hoB,setz_hoK,setz_ko,setz_kx,setz_kz,setz_rotor,setz_wackel,setz_yF,setz_zeit,setz_zfW,setz_zoom,sgM,
- sicM,sichM,sprW,stTuM,still,strobo,stufe,tuerM,turmM,visier,vonOben,wM,wV,wackel,wagM,weggesteckt,wenigB,yF,zeit,zfW,zoom,zuf}from'./spiel.js?v=800ad5c4';
-import{DK,lichtring,raeume,raumJetzt,rutschB,schein,strecke,wandBlutBild}from'./raumbild.js?v=800ad5c4';
-import{aus,bildchen,blitz,flach,flachLos,funken,gw,rauch,spritz,strahl,zeichneBlitze}from'./effekte.js?v=800ad5c4';
+ sicM,sichM,sprW,stTuM,still,strobo,stufe,tuerM,turmM,visier,vonOben,wM,wV,wackel,wagM,weggesteckt,wenigB,yF,zeit,zfW,zoom,zuf}from'./spiel.js?v=cbbb0165';
+import{DK,lichtring,raeume,raumJetzt,rutschB,schein,strecke,wandBlutBild}from'./raumbild.js?v=cbbb0165';
+import{aus,bildchen,blitz,flach,flachLos,funken,gw,rauch,spritz,strahl,zeichneBlitze}from'./effekte.js?v=cbbb0165';
 import{hautFarb,AKG,AUFM,AUTOS,DUCK,GRI,OHV,SLE,SLID,SLY,SLZ,WG,ZO_,anleg,aufSetz,aura,bossFx,dickS,dosen,dropBild,gewehr,halt_,hautPlatz,hordeF,huerdeY,ichOu,lNetz,ladLage,
- ladStand,magNetz,mutEi,mutTot,mutZ,nLad,nPat,nPmag,ohneVis,schild,seeBild,spezBild,testWand,trPose,trinkT,trinke,wandG,zugLage,zugNeu,zugT}from'./waffenbild.js?v=800ad5c4';
-import{B,DREH,EGO,FOKUS,H,ISO,backe,bild,dist,drehL,drehN,etage,fetzenBild,fleck,hoehenBild,imBild,lichtTakt,lkR,male,ruestBild,ruestZ,truemmer,wetter,zo_}from'./koerper.js?v=800ad5c4';
-import{egoK,setz_egoK}from'./ereignis.js?v=800ad5c4';
-import{PJ,bmAuf,bmQ,bmZ,bmZu,fernSp}from'./mitfx.js?v=800ad5c4';
-import{DAUER,HUEFTEN,LAUF,MZ,WKB,WKBH,aufVorschau,fern,kumpel,lookTab,lookWaffe,lookZ,wbWaffe,werkbank}from'./garderobe.js?v=800ad5c4';
-import{buehneM,himmelB}from'./menue.js?v=800ad5c4';
-import{maus,pkWaffe,zs}from'./lobby.js?v=800ad5c4';
-import{FIG_spaet,KA_,LIL,ORG,feldRand,fxz,tentakel,wkRand,zombieBild}from'./steuerung.js?v=800ad5c4';
-import{DFA,DISZ,RAKH,geldBild,geldWurf,huete,hutAn,hutTot,krB_,krK,krake,ragWand,silMenue,stoss,teileBild,zielSicht,zielZeig}from'./wunder.js?v=800ad5c4';
-import{LGK,beine,leichen,lgDuck,lgMix,lgU,lichtregie,randVon,sichten,skinVon}from'./lichtregie.js?v=800ad5c4';
-import{akM,bpf,hbK,hbT,hilfBild,hud,jagdBild,pkL,pvFigur,pvLeute,schauM,setze,siB,suchOrt,teilNah,tuerWeg,zielA}from'./anzeige.js?v=800ad5c4';
-import{gehBild,gehWeg}from'./uebung.js?v=800ad5c4';
+ ladStand,magNetz,mutEi,mutTot,mutZ,nLad,nPat,nPmag,ohneVis,schild,seeBild,spezBild,testWand,trPose,trinkT,trinke,wandG,zugLage,zugNeu,zugT}from'./waffenbild.js?v=cbbb0165';
+import{B,DREH,EGO,FOKUS,H,ISO,backe,bild,dist,drehL,drehN,etage,fetzenBild,fleck,hoehenBild,imBild,lichtTakt,lkR,male,ruestBild,ruestZ,truemmer,wetter,zo_}from'./koerper.js?v=cbbb0165';
+import{egoK,setz_egoK}from'./ereignis.js?v=cbbb0165';
+import{PJ,bmAuf,bmQ,bmZ,bmZu,fernSp}from'./mitfx.js?v=cbbb0165';
+import{DAUER,HUEFTEN,LAUF,MZ,WKB,WKBH,aufVorschau,fern,kumpel,lookTab,lookWaffe,lookZ,wbWaffe,werkbank}from'./garderobe.js?v=cbbb0165';
+import{buehneM,himmelB}from'./menue.js?v=cbbb0165';
+import{maus,pkWaffe,zs}from'./lobby.js?v=cbbb0165';
+import{FIG_spaet,KA_,LIL,ORG,feldRand,fxz,tentakel,wkRand,zombieBild}from'./steuerung.js?v=cbbb0165';
+import{DFA,DISZ,RAKH,geldBild,geldWurf,huete,hutAn,hutTot,krB_,krK,krake,ragWand,silMenue,stoss,teileBild,zielSicht,zielZeig}from'./wunder.js?v=cbbb0165';
+import{LGK,beine,leichen,lgDuck,lgMix,lgU,lichtregie,randVon,sichten,skinVon}from'./lichtregie.js?v=cbbb0165';
+import{akM,bpf,hbK,hbT,hilfBild,hud,jagdBild,pkL,pvFigur,pvLeute,schauM,setze,siB,suchOrt,teilNah,tuerWeg,zielA}from'./anzeige.js?v=cbbb0165';
+import{gehBild,gehWeg}from'./uebung.js?v=cbbb0165';
 let nsp=0;
 let fk=4,fkL=4,fkH=null;
 let pkM=null;
@@ -189,7 +190,7 @@ if(lichtTakt(dt))U.lmo.value.set(ZM?Math.round(kx/.1875)*.1875:0,ZM?Math.round(k
  Spg.takt(dt);zeichneBlitze(dt);TS.ende(aus.teilchen?0:Math.min(180,nsp));TS.los();TP.los();TP.m.visible=TP.knapp()&&!aus.teilchen;TW.los();TW.an=TW.knapp()&&!aus.teilchen;flachLos();sgM.visible=SG.los()>0;
  setz_ab(Math.max(0,ab-dt*.05));const f=fertig.uniforms;f.ab.value=still?0:ab;f.not.value=modus!=='spiel'||s.geist?0:s.unten&&s.art==='zombie'?.42+.45*(1-clamp((s.blut??Wa.BLUT)/Wa.BLUT,0,1))+.12*Math.sin(zeit*7):h.hp===1?.35+.15*Math.sin(zeit*6):0;{/* Aufhelfen: Der Rand wird gruen, fuer den Liegenden kraeftig, fuer den Helfer leicht. Kommt niemand mehr voran, wird er wieder rot */const an=modus==='spiel'&&hbK&&hbT>0,ich=hbK==='ich';grR=lerp(grR,an?1:0,Math.min(1,dt*9));/* gruen, wenn man selbst aufgehoben wird, blau wie der Schriftzug, wenn man jemandem hilft */if(an)grB=ich?0:1;setze('hbq',an?ich?2:1:0,v=>{$('hud').dataset.hb=v});const g=grR;if(g>.01){f.not.value=lerp(f.not.value,(ich||s.unten?.72+.14*Math.sin(zeit*5):.40),g)}f.rf_.value.set(lerp(.8,grB?.05:.03,g),lerp(.03,grB?.60:.72,g),lerp(.02,grB?.85:.16,g));setze('grr',an&&!bild?ich?2:1:0,v=>{$('hud').dataset.gr=v})}f.satt.value=1.08;f.zeit_.value=zeit%7;f.gift&&0;
  Led.male(dt,beat,!strobo||wenigB.matches);hilfBild(dt);if(modus!=='start')feldRand(dt);jagdBild(dt);
- silMenue(dt);NJSCH.takt(Math.min(dt,.1),cam,EGO()&&modus==='spiel'?egoW:0);if(modus==='start'&&!$('start').hidden){document.documentElement.style.setProperty('--puls',!strobo?0:beat.toFixed(2));const u=$('teq').children;for(let i=0;i<3;i++)u[i].style.transform=`scaleY(${(.15+.85*[beat,TK.hoch*Math.exp(-(TK.p*2%1)*3),Ton.impuls('l',7)][i]).toFixed(2)})`}
+ silMenue(dt);Hue.takt(S,cam,s,dt,zeit,modus==='spiel'&&s.art==='zombie'&&!s.pv&&!s.unten&&!s.geist&&!s.fa&&!s.huerde&&!Db.film&&!bmZ,(x,z)=>hoAn?HO(x,z):0);NJSCH.takt(Math.min(dt,.1),cam,EGO()&&modus==='spiel'?egoW:0);if(modus==='start'&&!$('start').hidden){document.documentElement.style.setProperty('--puls',!strobo?0:beat.toFixed(2));const u=$('teq').children;for(let i=0;i<3;i++)u[i].style.transform=`scaleY(${(.15+.85*[beat,TK.hoch*Math.exp(-(TK.p*2%1)*3),Ton.impuls('l',7)][i]).toFixed(2)})`}
  male(dt);if((modus==='spiel'||modus==='pause')&&!aus.hud){Pr.auf('hud');hud(beat);Pr.zu('hud')}
 }
 let zielM=null;

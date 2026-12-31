@@ -1,6 +1,6 @@
 // Spezial-Tarnungen: Um die ganze Waffe liegt ein lebender Mantel aus Flammen, Blitzen, Tentakeln, Eis ...
 // Alle Maentel im Bild sind EIN Zeichenaufruf: ein Rohr um die Waffe, die Grafikkarte malt je nach Art etwas anderes darauf.
-import*as T from'./lib/three.module.min.js';import{KRAFT}from'./spezialtarn.js?v=800ad5c4';
+import*as T from'./lib/three.module.min.js';import{KRAFT}from'./spezialtarn.js?v=cbbb0165';
 export const ART=['flamme','blitz','tentakel','eis','runen','blut','schatten','laser','disko','ranke','glitch','sog','sterne','schall','ketten','netz','augen','zaehne','schleim','helix','code','waben','galaxie','draht','gitter','sirene','funken','saege','blasen','holo'];
 const MAX=44,M=new T.Matrix4(),D=new T.Matrix4(),P=new T.Vector3(),Q=new T.Quaternion(),S=new T.Vector3(),E=new T.Euler();let N=null;
 const VS=`attribute vec4 art,zu;attribute vec3 f1,f2;uniform float t;varying vec2 u;varying float a_,st;varying vec4 z_;varying float tt;varying vec3 c1,c2;varying vec3 nn;

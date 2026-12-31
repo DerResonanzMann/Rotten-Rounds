@@ -1,16 +1,18 @@
 // Silvester: laeuft vom 31.12. bis 3.1. nach der Uhr des Geraets. Hier steht nur die Rechnung, Bild und Ton machen feuerwerk.js und spiel.js.
 // s.nj = Sekunden bis Mitternacht (negativ = danach), nur in der Minute davor und danach. Der Gastgeber gibt den Takt vor (netz.js: nj), damit alle zusammen feiern
-import*as K from'./karte.js?v=800ad5c4';import*as Wa from'./waffen.js?v=800ad5c4';import*as Gd from'./gaudi.js?v=800ad5c4';import{E}from'./logik.js?v=800ad5c4';
+import*as K from'./karte.js?v=cbbb0165';import*as Wa from'./waffen.js?v=cbbb0165';import*as Gd from'./gaudi.js?v=cbbb0165';import{E}from'./logik.js?v=cbbb0165';
 const hyp=Math.hypot,jetzt=()=>new Date;
 export const an=(d=jetzt())=>d.getMonth()===11&&d.getDate()===31||d.getMonth()===0&&d.getDate()<4;
 /* Welches Jahr wird gefeiert? */
 export const jahr=(d=jetzt())=>d.getFullYear()+(d.getMonth()===11?1:0);
 /* Sekunden bis zum Jahreswechsel, nach Mitternacht negativ */
 export const rest=(d=jetzt())=>(new Date(jahr(d),0,1)-d)/1000;
-export const VOR=60,NACH=60;
+export const VOR=60,NACH=64;
 export function takt(s,dt){if(s.art!=='zombie'||s.pv||s.njAus&&s.njP===undefined){s.nj=null;return}const gast=s.koop?.rolle==='gast';let r=null;
  if(gast)r=s.koop.mit?.host?.nj??null;else if(s.njP!==undefined){s.njP-=dt;r=s.njP;if(r<-NACH){delete s.njP;r=null}}else if(an()){const q=rest();if(q<=VOR&&q>-NACH){r=q;s.njD=1}/* Bis 3. Januar feiert jede Zombie-Runde einmal nach */else if(q<=-NACH&&!s.njD&&!s.test&&s.z?.runde>=2&&s.zeit>75&&!s.boss&&!s.unten){s.njD=1;s.njF=1;s.njP=12.5}}
  const alt=s.nj;s.nj=r;if(r===null)return;
+ /* Waehrend der Filmszenen stehen die Zombies still und niemand wird verletzt */if(r<=10.2&&r>-60||r<=58&&r>46.5){s.h.schutz=Math.max(s.h.schutz||0,.5);if(!gast){for(const e of s.g)if(e.art!=='boss'&&e.hp>0)e.starr=Math.max(e.starr||0,.3);if(r<0&&s.bots)for(const m of Object.values(s.bots))if(!m.unten&&!m.geist){m.jub=Math.max(m.jub||0,1);m.jubE??=1}}}
+ if(s.njR>0&&(s.njR-=dt)<=0)raketen(s,gast);
  if(!gast&&s.bots&&r<=10&&r>-1.2){const n=Math.ceil(r);if(n!==s.njN){s.njN=n;const l=Object.values(s.bots).filter(m=>!m.unten&&!m.geist);if(n>0)l.forEach((m,i)=>{if((i+n)%3===0||l.length<3)rufe(m,2990,n)});else l.forEach((m,i)=>{rufe(m,2991,s.njF?ERST*2+(i+Math.floor(s.rnd()*9))%9:(i+Math.floor(s.rnd()*9))%ERST);m.jub=5+s.rnd()*4;m.jubE=1+i%3})}}
  if(typeof alt==='number'&&alt>0&&r<=0&&r>-8)mitternacht(s,gast)}
 const rufe=(m,c,i)=>{m.sb=[(m.sb?.[0]||0)+1,c,i,'',0,'']};
@@ -19,7 +21,9 @@ const ERST=9,NACHF=9;
 /* Mitten in der Schau ruft ab und zu ein Bot etwas */
 export function staun(s,i){if(!s.bots||s.koop?.rolle==='gast')return;const l=Object.values(s.bots).filter(m=>!m.unten&&!m.geist);if(!l.length)return;const m=l[i%l.length];rufe(m,2991,ERST+Math.floor(s.rnd()*NACHF));m.jub=3;m.jubE=1+i%3}
 /* Schlag zwoelf: Jeder Zombie bekommt eine Rakete auf den Ruecken */
-function mitternacht(s,gast){const l=s.g.filter(e=>e.hp>0&&e.art!=='boss'&&!(e.hirn>0)).slice(0,24);l.sort((a,b)=>hyp(a.x-s.h.x,a.z-s.h.z)-hyp(b.x-s.h.x,b.z-s.h.z));l.forEach((e,i)=>rakete(s,e,.9+i*.16,gast?'fern':'ich',1e5,i,!gast));s.geld+=jahr()%1e4;s.h.schutz=Math.max(s.h.schutz||0,8);if(!gast){s.spZ=Math.max(s.spZ||0,17);if(s.bots&&Object.values(s.bots).length>1)Gd.starte(s,'laola')}E(s,'neujahr',{x:s.h.x,z:s.h.z})}
+/* Jeder Zombie bekommt eine Rakete auf den Ruecken: passend zur Filmszene nach dem Totenkopf */
+function raketen(s,gast){const l=s.g.filter(e=>e.hp>0&&e.art!=='boss'&&!(e.hirn>0)).slice(0,24);l.sort((a,b)=>hyp(a.x-s.h.x,a.z-s.h.z)-hyp(b.x-s.h.x,b.z-s.h.z));l.forEach((e,i)=>rakete(s,e,.9+i*.26,gast?'fern':'ich',1e5,i,!gast))}
+function mitternacht(s,gast){s.njR=20.4;s.geld+=jahr()%1e4;s.h.schutz=Math.max(s.h.schutz||0,8);if(!gast){s.spZ=Math.max(s.spZ||0,17);if(s.bots&&Object.values(s.bots).length>1)Gd.starte(s,'laola')}E(s,'neujahr',{x:s.h.x,z:s.h.z})}
 /* Eine Rakete an einem Zombie: hebt ihn hoch und platzt oben. T = Dauer, eid = wen */
 export function rakete(s,e,T,wer,E_,f,halten){if(halten&&e.art!=='boss')e.starr=Math.max(e.starr||0,T+.1);s.mw.push({id:'zuend',rak:1,eid:e.id,T,t:T,f:f%7,x:e.x,z:e.z,r:2.3,n:9,H:0,E:E_,wer,boss:1,wun:1,qu:'',folg:e})}
 export const text=(c,i)=>c===2990?[String(i)+'!',String(i)+'!']:NEUJAHR[i]||NEUJAHR[0];

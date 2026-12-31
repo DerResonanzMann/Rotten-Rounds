@@ -1,25 +1,25 @@
 // Ruestung, Leichen, Zerlegen, Boden, Wetter, Truemmer. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Db from'./dammbild.js?v=800ad5c4';
-import*as St from'./raumstil.js?v=800ad5c4';import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=800ad5c4';
-import*as Ton from'./ton.js?v=800ad5c4';
-import*as L from'./logik.js?v=800ad5c4';
-import*as Wa from'./waffen.js?v=800ad5c4';
-import*as Pr from'./prof.js?v=800ad5c4';
-import*as Rd from'./rand.js?v=800ad5c4';
+import*as Db from'./dammbild.js?v=cbbb0165';
+import*as St from'./raumstil.js?v=cbbb0165';import*as T from'./lib/three.module.min.js';
+import*as K_ from'./karte.js?v=cbbb0165';
+import*as Ton from'./ton.js?v=cbbb0165';
+import*as L from'./logik.js?v=cbbb0165';
+import*as Wa from'./waffen.js?v=cbbb0165';
+import*as Pr from'./prof.js?v=cbbb0165';
+import*as Rd from'./rand.js?v=cbbb0165';
 import{$,BKD,BKP,BKQ,BKS,BLP,BLS,BODF,CLUB,D,DT,ETA,ETD,F,FIG,FVL,HALLE,HANDY,HF,HOU,HOY,IY,K,KMe,LBS,LI,MMC,R,RB,RG,RMA,RMB,RP,RQ,RS_,RT,RU,S,SL,SPF,TAU,TIEF_,TP,TS,TW,U,
  VC,VS,WS,bPV,blutT,boden,brM,cam,clamp,dekM,dekSpar,dekVoll,drAb,drTr,dreh,ego,egoW,etB,etU,etX,feinA,fein_,fertig,flM,fleM,foM,glF,grafWeg,held,hell,hoAn,hoK,hoNr,iso,
  kamAb,knochenM,kx,kz,lboden,lei_,mess_,modus,objekte,regM,s,setz_IY,setz_etB,setz_hoAn,setz_hoNr,setz_kx,sgM,spA_,spB_,spOrt,still,strobo,stufe,tropG,tropM,tropU,unsch,
- voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=800ad5c4';
-import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=800ad5c4';
-import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=800ad5c4';
-import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=800ad5c4';
-import{blende,setz_blende}from'./ereignis.js?v=800ad5c4';
-import{amRand}from'./form.js?v=800ad5c4';
-import{bmZ}from'./mitfx.js?v=800ad5c4';
-import{zielSicht}from'./wunder.js?v=800ad5c4';
-import{fxz}from'./steuerung.js?v=800ad5c4';
-import{schattenmaske}from'./lichtregie.js?v=800ad5c4';
+ voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=cbbb0165';
+import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=cbbb0165';
+import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=cbbb0165';
+import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=cbbb0165';
+import{blende,setz_blende}from'./ereignis.js?v=cbbb0165';
+import{amRand}from'./form.js?v=cbbb0165';
+import{bmZ}from'./mitfx.js?v=cbbb0165';
+import{zielSicht}from'./wunder.js?v=cbbb0165';
+import{fxz}from'./steuerung.js?v=cbbb0165';
+import{schattenmaske}from'./lichtregie.js?v=cbbb0165';
 let wRT=null;
 // ---------- Ruestung und Schilde der Panzer-Zombies. Jedes Teil sitzt an seinem Knochen, faellt bei genug Schaden ab, prallt auf und bleibt eine Weile liegen
 const RSTA='#5b6470',RDUN='#232a33',RGELB='#c9a227',RSTAH='#8a939e',halbK=(c,sx,sy,sz,y=0)=>F(new T.SphereGeometry(1,14,8,0,TAU,0,Math.PI*.56).scale(sx,sy,sz).translate(0,y,0),c),schK=(c,x,y,b,h,rz=0)=>F(new T.BoxGeometry(b,h,.012).rotateZ(rz).translate(x,y,.032),c);
@@ -107,6 +107,7 @@ const lookZoom=k=>{setz_lookZ(clamp(lookZ*k,.4,3))},lkR=()=>{const r=$('lflaeche
 const zo_=[1.02,2.1,0],FOKUS={koerper:[.93,2.05],haar:[1.70,.62],hut:[1.74,.66],brille:[1.68,.50],ohr:[1.67,.44],schmuck:[1.36,.72],top:[1.24,1.02],guertel:[1.0,.62],hose:[.55,1.22],schuh:[.12,.78],hand:[.88,1.12],ruecken:[1.30,1.35],waffen:[1.36,1.15]};
 let B=1,H=1,dist=20;
 const STUFEN=[{d:1.1,b:0,m:0},{d:1.35,b:1,m:0},{d:1.65,b:1,m:0,k:1},{d:2.8,b:1,m:4}];
+function distNeu(){dist=.82*kamAb*Math.max(cam.aspect>1.35&&H<560?13.6:16.4,4.7/(Math.tan(23*Math.PI/180)*cam.aspect))}
 function groesse(){B=innerWidth;H=innerHeight;{// iOS 26 gibt der App vom Home-Bildschirm weniger Hoehe als dem Bildschirm und zeichnet oben einen unscharfen Rand darueber
  const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,g=B>H?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),fehlt=g-H;const e=document.createElement('div');e.style.cssText='position:fixed;height:env(safe-area-inset-top)';document.body.append(e);const rand=!!navigator.standalone&&B<H&&e.offsetHeight>20;e.remove();document.documentElement.classList.toggle('weich',rand);document.documentElement.classList.toggle('knapp',rand&&fehlt>20&&fehlt<80);if(app)document.documentElement.style.setProperty('--ganz',H+'px');else document.documentElement.style.removeProperty('--ganz')}const q=STUFEN[stufe],p=Math.min(DPR()*res_()/100*feinA*(gr_.akku?.85:1)*(aus.klein?.6:1),Math.sqrt(16e6/Math.max(1,B*H)));U.fein.value=stufe>1?1:0;FVL.value=stufe>2?0:1;U.spar.value=stufe<2?1:0;dekM.material=stufe<1?dekSpar:dekVoll;R.setPixelRatio(p);R.setSize(B,H,false);const w=Math.round(B*p),h=Math.round(H*p);cam.aspect=B/H;dist=.82*kamAb*Math.max(cam.aspect>1.35&&H<560?13.6:16.4,4.7/(Math.tan(23*Math.PI/180)*cam.aspect));cam.updateProjectionMatrix();
  for(const r of[bild,gl1,gl2,wRT]){r?.depthTexture?.dispose();r?.dispose()}bild=gl1=gl2=wRT=null;if(q.b){/* Auf dem Handy wird die Welt etwas kleiner gerechnet und beim Schaerfen auf volle Groesse gebracht. Das spart ein Viertel der Arbeit, mit der Schaerfe sieht man es kaum */const kl=MMC.matches&&stufe<3?.87:1,W0=w,H0=h;{const w=Math.round(W0*kl),h=Math.round(H0*kl);bild=new T.WebGLRenderTarget(w,h,{stencilBuffer:true,resolveDepthBuffer:false,resolveStencilBuffer:false,samples:aus.kanten?0:q.m,minFilter:T.LinearFilter,magFilter:T.LinearFilter});if(!bild.samples){bild.depthTexture=new T.DepthTexture(w,h,T.UnsignedInt248Type);bild.depthTexture.format=T.DepthStencilFormat;wRT=new T.WebGLRenderTarget(Math.ceil(w/2),Math.ceil(h/2),{depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter})}const a=Math.round(w/5),b=Math.round(h/5);gl1=new T.WebGLRenderTarget(a,b,RT);gl2=new T.WebGLRenderTarget(a,b,RT)}}objekte.x=99}
@@ -139,6 +140,6 @@ function male_(dt){if(grafWeg)return;R.info.reset();lagen();blutkarte(dt);if(lic
  if(!gw('leucht')){f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=0;quad(fertig,null);return}hell.uniforms.t.value=bild.texture;hell.uniforms.px.value.set(1.2/bild.width,1.2/bild.height);quad(hell,gl1);w.t.value=gl1.texture;w.d.value.set(1/gl1.width,0);quad(weich,gl2);w.t.value=gl2.texture;w.d.value.set(0,1/gl1.height);quad(weich,gl1);f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=gw('leucht')?1:0;quad(fertig,null)}
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_blNeu=v=>blNeu=v,setz_drLos=v=>drLos=v,setz_spRT=v=>spRT=v,setz_vollWar=v=>vollWar=v;
-export{B,DREH,EGO,FLN,FOKUS,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,backe,bespritz,bild,blNeu,blut,bodenM_,brG_,bro,brocken,dist,drLos,drehL,drehLR,drehN,drehZu,
+export{B,DREH,EGO,FLN,FOKUS,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,backe,bespritz,bild,blNeu,blut,bodenM_,brG_,bro,brocken,dist,drLos,drehL,drehLR,drehN,drehZu,distNeu,
  einschuss,etage,fetzen,fetzenBild,fleck,flz,groesse,halbK,hoehenBild,hsh2_,imBild,inWelt,lichtTakt,lkR,lookZoom,male,pass,quad,ruestBild,ruestZ,schK,setz_blNeu,setz_drLos,
  setz_spRT,setz_vollWar,spRT,sprengt,tropft,truemmer,vollB,vollWar,vollWill,wRT,wandM_,we,wetter,zo_};

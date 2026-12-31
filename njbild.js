@@ -1,4 +1,4 @@
-// Neujahr: Effekte auf dem Bildschirm. Kurz und kraeftig, danach ist das Bild wieder frei. Konfettikanonen aus den Ecken, Lichtring, Goldregen am Rand
+// Neujahr: Effekte auf dem Bildschirm. Konfettikanonen, Lichtringe, eine Lunte, die am Bildschirmrand bis Mitternacht abbrennt, Lichterkette, Rand in Rot oder Regenbogen, Feuerwerk ueber dem ganzen Bild und Schrift
 let C=null,G=null,L=[],R=[],an=0,t0=0,dpr=1,glanz=0;const TAU=6.2832,zuf=(a,b)=>a+Math.random()*(b-a),FARB=['#ffd34d','#fff3c4','#ff4a7a','#59e6ff','#b98cff','#7dff9e'];
 function los(){if(!C){C=document.createElement('canvas');C.id='njfx';C.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35';document.body.append(C);G=C.getContext('2d')}C.hidden=false;dpr=Math.min(1.5,devicePixelRatio||1);if(C.width!==Math.round(innerWidth*dpr)||C.height!==Math.round(innerHeight*dpr)){C.width=Math.round(innerWidth*dpr);C.height=Math.round(innerHeight*dpr)}if(!an){an=1;t0=performance.now();requestAnimationFrame(bild)}}
 const menge=n=>Math.round(n*(innerWidth<700||innerHeight<500?.6:1));
@@ -7,12 +7,40 @@ function kanone(links,n,kraft=1){const x=links?-10:innerWidth+10,y=innerHeight*.
 /* Lichtring aus der Mitte */
 const ring=(f,b,d,v=0)=>R.push({f,b,d,t:-v});
 /* Countdown: jede Zahl schlaegt einen feinen Ring, die letzten drei staerker */
-export function zahl(n){if(n<1||n>10)return;los();ring(n<4?'#ff5a4a':'#ffd34d',n<4?9:3.5,n<4?.75:.6)}
-export function knall(){los();ring('#ffffff',16,.8);ring('#ffd34d',9,1.1,.12);glanz=1}
+export function zahl(n){if(n<1||n>10)return;los();if(film_())SCH={t:String(n),u:'',d:.98,z:0,r:n<4};ring(n<4?'#ff5a4a':'#ffd34d',n<4?9:3.5,n<4?.75:.6)}
+export function knall(){los();LU=-1;ring('#ffffff',16,.8);ring('#ffd34d',9,1.1,.12);glanz=1}
 export function jahr(){los();ring('#ffe9a0',14,1.2);ring('#ff4a7a',6,1.3,.18);ring('#59e6ff',5,1.4,.34);kanone(1,95);kanone(0,95);glanz=1;setTimeout(()=>{los();kanone(1,40,.8);kanone(0,40,.8)},900)}
 export function salve(i){los();kanone(i%2,22,.85);ring('#ffd34d',3,.9)}
+/* ---------- Rand, Feuerwerk, Schrift */
+const film_=()=>document.body.classList.contains('dfilm');
+let LU=-1,SCH=null;const P2=[],RAK=[],AN={licht:0,rot:0,sog:0,bogen:0},ZI={licht:0,rot:0,sog:0,bogen:0},SPR={};
+/* fertige Lichtpunkte: malen geht damit auch am Handy schnell */
+const spr=f=>{if(SPR[f])return SPR[f];const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),v=g.createRadialGradient(24,24,0,24,24,24);v.addColorStop(0,'#fff');v.addColorStop(.16,f);v.addColorStop(.42,f+'66');v.addColorStop(1,f+'00');g.fillStyle=v;g.fillRect(0,0,48,48);return SPR[f]=c};
+const punkt=(x,y,r,f,a)=>{G.globalAlpha=a>1?1:a;G.drawImage(spr(f),x-r,y-r,r*2,r*2)};
+/* r = Sekunden bis Mitternacht. Zwei Flammen laufen von unten Mitte am Rand entlang und treffen sich oben */
+export function lunte(r){if(r>60||r<=0){LU=-1;return}LU=1-r/60;los()}
+export function rand(o){Object.assign(ZI,o);los()}
+export function schrift(t,u='',d=4){SCH={t,u,d,z:0};los()}
+export function feuer(x=zuf(.08,.92),y=zuf(.12,.5),gr=1){los();RAK.push({x:innerWidth*(x+zuf(-.05,.05)),y:innerHeight,x1:innerWidth*x,y1:innerHeight*y,t:0,d:zuf(.45,.75),f:FARB[Math.floor(Math.random()*FARB.length)],g:gr})}
+export function aus(){for(const k in ZI)ZI[k]=0;SCH=null;RAK.length=0;LU=-1}
+const kante=(u,B,H,o,e)=>{/* 0..1 = von unten Mitte rechts herum bis oben Mitte */const b=B/2-e,h=H-2*o,l=b*2+h,p=u*l;return p<b?[B/2+p,H-o]:p<b+h?[B-e,H-o-(p-b)]:[B-e-(p-b-h),o]};
+function platz2(q){const n=menge(q.g>1?120:74),z=q.f===FARB[1]?'#ffb84a':FARB[Math.floor(Math.random()*FARB.length)],v0=Math.min(innerWidth,innerHeight)*.62*q.g,art=Math.random();if(P2.length>menge(1500))P2.splice(0,n);punktB.push({x:q.x1,y:q.y1,t:0,r:v0*.55,f:q.f});for(let i=0;i<n;i++){const w=i/n*TAU*(art<.3?1:7.3),v=v0*(art<.3?1:Math.sqrt(Math.random())*.95+.1);P2.push({x:q.x1,y:q.y1,vx:Math.cos(w)*v,vy:Math.sin(w)*v,l:zuf(.9,1.7),g:art>.75?.26:.13,f:i%3?q.f:z,r:zuf(3,6)*(q.g>1?1.25:1)})}}
+const punktB=[];
+function randBild(j,dt,B,H){let an=0;const o=film_()?H*.13+7:7,e=7;for(const k in AN){AN[k]+=(ZI[k]-AN[k])*Math.min(1,dt*3);if(!ZI[k]&&AN[k]<.02)AN[k]=0;if(AN[k])an=1}
+ if(AN.rot){const p=AN.rot*(.55+.2*Math.sin(j/240)),g=G.createRadialGradient(B/2,H/2,Math.min(B,H)*.34,B/2,H/2,Math.hypot(B,H)*.54);g.addColorStop(0,'rgba(160,0,0,0)');g.addColorStop(1,`rgba(190,8,10,${p.toFixed(3)})`);G.globalAlpha=1;G.fillStyle=g;G.fillRect(0,0,B,H)}
+ G.globalCompositeOperation='lighter';
+ if(AN.bogen){const d=Math.min(B,H)*.16,n=26;for(let i=0;i<n*2;i++){const s=i<n?1:-1,[x,y]=kante((i%n+.5)/n,B,H,o,e),X=s>0?x:B-x;punkt(X,y,d*(1+.25*Math.sin(j/260+i*1.7)),FARB[(i%n+Math.floor(j/170))%FARB.length],AN.bogen*.34)}}
+ if(AN.licht){const l=B-2*e+H-2*o,n=Math.max(10,Math.round(l/2/(B<700||H<500?30:44)));for(let i=0;i<n*2;i++){const s=i<n?1:-1,[x,y]=kante((i%n+.5)/n,B,H,o,e),X=s>0?x:B-x,a=.35+.65*Math.max(0,Math.sin(j/210-(i%n)*1.05));punkt(X,y,13+5*a,FARB[(i%n)%FARB.length],AN.licht*a)}}
+ if(AN.sog){G.lineCap='round';for(let i=0;i<46;i++){const w=i*2.39996,u=(j/520+i*.137)%1,R0=Math.hypot(B,H)*.58,r=R0*(1-u*u*.72),q=r+R0*.10*(1-u+.25);G.globalAlpha=AN.sog*u*.75;G.strokeStyle=FARB[i%FARB.length];G.lineWidth=1.5+2.5*u;G.beginPath();G.moveTo(B/2+Math.cos(w)*r,H/2+Math.sin(w)*r);G.lineTo(B/2+Math.cos(w)*q,H/2+Math.sin(w)*q);G.stroke()}}
+ if(LU>=0){an=1;const n=60;for(const s of[1,-1]){G.globalCompositeOperation='source-over';G.globalAlpha=.8;G.strokeStyle='#8a6a3c';G.lineWidth=4;G.lineCap='round';G.beginPath();let da=0;for(let i=0;i<=n;i++){const u=i/n;if(u<LU)continue;const[x,y]=kante(u,B,H,o,e);G[da?'lineTo':'moveTo'](s>0?x:B-x,y);da=1}G.stroke();G.globalCompositeOperation='lighter';for(let i=0;i<22;i++){const u=LU-i*.007;if(u<0)break;const[x,y]=kante(u,B,H,o,e);punkt(s>0?x:B-x,y,9*(1-i/26),'#ff5a2a',(1-i/22)*.8)}const[x,y]=kante(LU,B,H,o,e),X=s>0?x:B-x;punkt(X,y,24+7*Math.sin(j/31),'#ffb84a',1);punkt(X,y,11,'#fff3c4',1);if(P2.length<900)for(let i=0;i<(Math.random()<dt*70?2:1);i++)P2.push({x:X,y,vx:zuf(-150,150),vy:zuf(-190,90),l:zuf(.25,.6),g:.5,f:Math.random()<.5?'#ffd34d':'#ff9a3a',r:zuf(2,4)})}}
+ for(let i=RAK.length;i--;){const q=RAK[i];q.t+=dt;const u=Math.min(1,q.t/q.d),v=1-(1-u)**2,x=q.x+(q.x1-q.x)*v,y=q.y+(q.y1-q.y)*v;punkt(x,y,8,'#ffd34d',1);P2.push({x,y,vx:zuf(-20,20),vy:zuf(20,90),l:.35,g:.1,f:'#ff9a3a',r:3});if(u>=1){platz2(q);RAK.splice(i,1)}}
+ for(let i=punktB.length;i--;){const q=punktB[i];q.t+=dt;if(q.t>.5){punktB.splice(i,1);continue}punkt(q.x,q.y,q.r*(.6+q.t),q.f,(1-q.t*2)*.7)}
+ for(let i=P2.length;i--;){const p=P2[i];if((p.l-=dt)<0){P2[i]=P2[P2.length-1];P2.pop();continue}const l=Math.exp(-dt*2.1);p.vx*=l;p.vy=p.vy*l+H*p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;punkt(p.x,p.y,p.r*2,p.f,p.l*1.7*(p.l<.5&&(i+(j/60|0))%3===0?.4:1))}
+ G.globalCompositeOperation='source-over';
+ if(SCH){const q=SCH;q.z+=dt;if(q.z>q.d)SCH=null;else{const a=Math.min(1,q.z*6)*Math.min(1,(q.d-q.z)*(q.u?1.6:5)),k=1+.8*Math.max(0,1-q.z*5)**2;G.save();G.globalAlpha=a;G.translate(B/2,H*(q.u?.40:.42));G.scale(k,k);let f=Math.min(H*(q.u?.2:.42),B*(q.u?.15:.5));G.font=`900 ${f}px ${q.u?"'Rubik Wet Paint','Exo 2'":"'Exo 2'"},Impact,sans-serif`;const w=G.measureText(q.t).width;if(w>B*.9){f*=B*.9/w;G.font=G.font.replace(/[\d.]+px/,f+'px')}G.textAlign='center';G.textBaseline='middle';const v=G.createLinearGradient(0,-f/2,0,f/2);v.addColorStop(0,'#fff6cf');v.addColorStop(.5,q.r?'#ff5a4a':'#ffc22a');v.addColorStop(1,q.r?'#b3101c':'#ff6a2a');G.lineJoin='round';G.lineWidth=f*.07;G.strokeStyle='#1a0508';G.strokeText(q.t,0,0);G.fillStyle=v;G.fillText(q.t,0,0);if(q.u){G.font=`900 ${f*.42}px 'Exo 2',Impact,sans-serif`;G.lineWidth=f*.05;G.strokeText(q.u,0,f*.78);G.fillStyle='#fff';G.fillText(q.u,0,f*.78)}G.restore()}}
+ return an||SCH||RAK.length||P2.length||punktB.length}
 function bild(j){const dt=Math.min(.04,(j-t0)/1000);t0=j;const B=innerWidth,H=innerHeight;G.setTransform(dpr,0,0,dpr,0,0);G.clearRect(0,0,B,H);
  if(glanz>0){glanz=Math.max(0,glanz-dt*.8);const g=G.createRadialGradient(B/2,H/2,Math.min(B,H)*.45,B/2,H/2,Math.hypot(B,H)*.55);g.addColorStop(0,'rgba(255,205,80,0)');g.addColorStop(1,`rgba(255,190,60,${(.55*glanz*glanz).toFixed(3)})`);G.fillStyle=g;G.fillRect(0,0,B,H)}
  for(let i=R.length;i--;){const q=R[i];q.t+=dt;if(q.t<0)continue;const u=q.t/q.d;if(u>=1){R.splice(i,1);continue}const e=1-(1-u)**3,r=e*Math.hypot(B,H)*.56;G.globalAlpha=(1-u)**1.6;G.strokeStyle=q.f;G.lineWidth=q.b*(1-u*.6)+1;G.beginPath();G.arc(B/2,H*.46,r,0,TAU);G.stroke()}
  for(let i=L.length;i--;){const p=L[i];p.l-=dt;p.vy+=p.g*dt;const l=Math.exp(-dt*(p.vy>0?4.6:1.5));p.vx*=l;p.vy*=l;p.x+=(p.vx+Math.sin(j/300+p.ph)*(p.vy>0?46:0))*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.l<0||p.y>H+60){L.splice(i,1);continue}G.globalAlpha=Math.min(1,p.l*1.4);if(p.band){G.strokeStyle=p.f;G.lineWidth=3;G.lineCap='round';G.beginPath();const w=Math.atan2(p.vy,p.vx),c=Math.cos(w),s=Math.sin(w);for(let k=0;k<=8;k++){const a=-k/8*p.band,o=Math.sin(k*1.5+j/110+p.ph)*5;G[k?'lineTo':'moveTo'](p.x+c*a-s*o,p.y+s*a+c*o)}G.stroke()}else{G.save();G.translate(p.x,p.y);G.rotate(p.r);G.scale(1,Math.cos(j/90+p.k));G.fillStyle=p.f;G.fillRect(-p.b/2,-p.b*.32,p.b,p.b*.64);G.restore()}}
- G.globalAlpha=1;if(L.length||R.length||glanz>0)requestAnimationFrame(bild);else{an=0;C.hidden=true;C.width=C.height=1}}
+ const an2=randBild(j,dt,B,H);G.globalAlpha=1;if(an2||L.length||R.length||glanz>0)requestAnimationFrame(bild);else{an=0;C.hidden=true;C.width=C.height=1}}
