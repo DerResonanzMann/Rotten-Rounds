@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.143.1';
-export const NEU=[{v:'0.143.1',d:'31.12.2026',z:'10:23',neu:[],besser:[
+export const VERSION='0.143.2';
+export const NEU=[{v:'0.143.2',d:'31.12.2026',z:'11:52',neu:[],besser:[
+  ['Hinlegen und Aufstehen sind jetzt richtige Bewegungen: erst in die Hocke, dann auf den Bauch, und zurück genauso','Lying down and getting up are proper moves now: into a crouch first, then onto your belly, and back the same way'],
+  ['Im Liegen: Stick kurz ziehen heißt kriechen, weit ziehen heißt aufstehen und losrennen','While prone: a short pull on the stick crawls, a full pull gets you up and running'],
+  ['Slide-Knopf beim Zielen oder Schießen: Nach hinten hechtest du jetzt rückwärts und behältst den Gegner im Blick, nach vorn rutschst du','Slide button while aiming or shooting: pull back to dive backwards with your eyes on the enemy, push forward to slide']],fix:[
+  ['Über niedrige Hindernisse springst du jetzt sofort, statt erst dagegen zu laufen und zu warten. Auch schräg klappt es','You now vault low obstacles right away instead of bumping into them and waiting. It works at an angle too']]},
+{v:'0.143.1',d:'31.12.2026',z:'10:23',neu:[],besser:[
   ['Mehr als vier Spieler auf dem Handy: Die Liste der Mitspieler ist jetzt schlank und liegt nicht mehr unter der Minimap','More than four players on a phone: the teammate list is now slim and no longer slides under the minimap'],
   ['Bots laufen dir seltener hinterher. Wer mit dir redet, bleibt stehen, wenn du weitergehst','Bots follow you around less. Whoever talks to you stays put when you walk on']],fix:[
   ['Bei mehr als vier Spielern waren einige unsichtbar. Jetzt sind alle acht zu sehen','With more than four players some were invisible. Now all eight show up']]},

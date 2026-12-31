@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=3e084d40';
-import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=3e084d40';
-import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=3e084d40';
+import*as Pr from'./prof.js?v=5ffc2894';
+import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=5ffc2894';
+import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=5ffc2894';
 // Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
 export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
 export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
@@ -81,8 +81,9 @@ export function wegpunkt(s,f,x,z,passt){const g=s.z.netz;let c=zelle(x,z);if(g[c
 export function richtung(s,f,x,z){const c=zelle(x,z),i=c%GX,j=(c-i)/GX,g=s.z.netz;let b=g[c]?9998:f[c],q=-1;for(let a=-1;a<2;a++)for(let o=-1;o<2;o++){if(!a&&!o)continue;const I=i+o,J=j+a;if(I<0||J<0||I>=GX||J>=GZ)continue;const k=J*GX+I;if(g[k])continue;if(a&&o?!schraeg(s,c,o,a):!darf(s,c,k))continue;const v=f[k]+(a&&o?.4:0);if(v<b){b=v;q=k}}
  if(q<0)return null;const dx=q%GX+X0+.5-x,dz=Math.floor(q/GX)+Z0+.5-z,l=hyp(dx,dz)||1;return[dx/l,dz/l]}
 export const frei=(s,x,z,m=0)=>{if(raumVon(x,z)<0)return false;for(const k of s.deckung)if(drin(k,x,z,.45+m))return false;for(const a of s.autos)if(hyp(x-a.x,z-a.z)<1.6)return false;return true};
+/* Laeuft man genau auf etwas Niedriges zu? */export const niedVor=(s,x,z,ux,uz)=>s.deckung.some(k=>k.nied&&!k.wand&&drin(k,x+ux*.62,z+uz*.62,.06));
 // Niedriges Hindernis direkt voraus? Liefert die Stelle dahinter, wenn dort Platz ist und nichts Hohes dazwischen steht
-export function drueber(s,x,z,ux,uz){let da=null;for(const k of s.deckung)if(k.nied&&!k.wand&&(drin(k,x+ux*.55,z+uz*.55,.30)||drin(k,x+ux*.8,z+uz*.8,.12))){da=k;break}if(!da)return null;for(let t=.5;t<3.6;t+=.12){const a=x+ux*t,b=z+uz*t;let nied=0;for(const k of s.deckung)if(drin(k,a,b,.36)){if(!k.nied||k.wand)return null;nied=1}if(raumVon(a,b)<0)return null;for(const q of s.autos)if(hyp(a-q.x,b-q.z)<1.35)return null;if(!nied&&t>.7)return[a+ux*.08,b+uz*.08,t]}return null}
+export function drueber(s,x,z,ux,uz){let da=null;for(const k of s.deckung)if(k.nied&&!k.wand&&(drin(k,x+ux*.55,z+uz*.55,.30)||drin(k,x+ux*.8,z+uz*.8,.12))){da=k;break}if(!da)return null;for(let t=.5;t<3.6;t+=.12){const a=x+ux*t,b=z+uz*t;let nied=0;for(const k of s.deckung)if(drin(k,a,b,k.nied&&!k.wand?.36:.31)){if(!k.nied||k.wand)return null;nied=1}if(raumVon(a,b)<0)return null;for(const q of s.autos)if(hyp(a-q.x,b-q.z)<1.35)return null;if(!nied&&t>.7)return[a+ux*.08,b+uz*.08,t]}return null}
 // Freier Platz in einem offenen Bereich, a bis b Meter entfernt
 export function ort(s,a=3,b=9,rand=.2,nur){const h=s.h,l=[...s.z.da];for(let i=0;i<60;i++){const r=RAUM[nur??l[Math.floor(s.rnd()*l.length)]],x=r.x0+1.2+s.rnd()*(r.x1-r.x0-2.4),z=r.z0+1.2+s.rnd()*(r.z1-r.z0-2.4),d=hyp(x-h.x,z-h.z);if((i>45||d>a&&d<b)&&frei(s,x,z,rand)&&(!s.stat||s.stat.every(q=>hyp(q.x-x,q.z-z)>1.6)))return[x,z]}return[h.x+1,h.z]}
 
