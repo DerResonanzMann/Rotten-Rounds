@@ -1,6 +1,6 @@
 // Upgrades: Charakter-Upgrades, Perks und Munitions-Mods. Je Teil neun Verbesserungen in drei Gruppen (Minor, Bonus, Major), die man beim Spielen nacheinander freischaltet; aus jeder Gruppe ist eine aktiv.
 // In jeder Gruppe sammelt immer nur EIN gewaehltes Teil Fortschritt. Gilt nur im Zombie-Modus.
-import*as Fu from'./fund.js?v=a46f581a';import{E,schaden}from'./logik.js?v=a46f581a';import*as Wa from'./waffen.js?v=a46f581a';import*as Mo from'./mods.js?v=a46f581a';
+import*as Fu from'./fund.js?v=3e084d40';import{E,schaden}from'./logik.js?v=3e084d40';import*as Wa from'./waffen.js?v=3e084d40';import*as Mo from'./mods.js?v=3e084d40';
 const hyp=Math.hypot,min=Math.min,max=Math.max;
 export const GRUPPE={c:['Field Upgrades','Field Upgrades'],p:['Perks','Perks'],m:['Munition','Ammo']},MAXAN=3,KITS=3;
 // XP bis zur ersten bis neunten Verbesserung (zusammengezaehlt). Jede Stufe kostet mehr als die davor. Die meisten XP bringt das Teil selbst (siehe xpKill), Runden, Missionen, Bosse und Geheimnisse geben nur ein Zehntel dazu

@@ -1,6 +1,6 @@
 // Bloedsinn der Bots: Sie kommen bei echten Spielern vorbei und fuehren in kleinen Gruppen etwas auf. Laeuft nur beim Gastgeber.
 // s.gd = {k:Nummer, u:Schluessel des Menschen, l:Bots, ph:'hin'|'los'|'ende', t}. Jede Nummer sagt, wo Bot i von n zum Zeitpunkt t steht und was er dabei tut.
-import{E}from'./logik.js?v=a46f581a';import*as K from'./karte.js?v=a46f581a';import*as Wa from'./waffen.js?v=a46f581a';
+import{E}from'./logik.js?v=3e084d40';import*as K from'./karte.js?v=3e084d40';import*as Wa from'./waffen.js?v=3e084d40';
 const hyp=Math.hypot,TAU=Math.PI*2,sin=Math.sin,cos=Math.cos;
 // Rueckgabe: [Winkel um den Menschen, Abstand, {hk hocken, li liegen, em Tanz 1 bis 3, w Blickrichtung dazu, dash}]. Winkel relativ zu seinem Blick beim Start
 const reihe=(i,n,r=2.6,s=.95)=>{const x=(i-(n-1)/2)*s;return[Math.atan2(x,r),hyp(x,r)]};
@@ -28,7 +28,7 @@ function los(s){const ruhig=!s.boss&&!s.auftrag&&!s.unten;if(!ruhig)return;const
 export function starte(s,k,u='ich'){const l=Object.values(s.bots).filter(lebt).slice(0,NUMMER[k].n[1]);s.gd={k,u,l,ph:'hin',t:0,w:mensch(s,u).blick||0,spur:[]}}
 export const NUMMERN=Object.keys(NUMMER);
 export function takt(s,dt){const Z=s.z,p=Z&&Z.pause>0;/* Runde geschafft oder Boss erledigt: kurz jubeln */if(p&&!s.gdP||s.gdB&&!s.boss)for(const m of Object.values(s.bots))if(lebt(m)&&s.rnd()<.45){m.jub=1.2+s.rnd()*1.6;m.jubE=1+Math.floor(s.rnd()*3)}s.gdP=p;s.gdB=s.boss?1:0;
- let g=s.gd;if(!g){s.gdT=(s.gdT??22+s.rnd()*14)-dt;if(s.gdT<=0)s.gdT=los(s)?17+s.rnd()*19:1.5;return}
+ let g=s.gd;if(!g){s.gdT=(s.gdT??22+s.rnd()*14)-dt;if(s.gdT<=0)s.gdT=los(s)?34+s.rnd()*30:1.5;return}
  const U=mensch(s,g.u);g.l=g.l.filter(m=>lebt(m)&&!m.not_&&Object.values(s.bots).includes(m)&&!gegner(s,m,4.5));if(!lebt(U)||g.u==='ich'&&(s.unten||s.geist)||!g.l.length||s.boss||s.auftrag&&g.ph==='hin'||gegner(s,U,4)){ende(s);return}
  g.t+=dt;const N=NUMMER[g.k];
  if(N.spur){const a=g.spur;if(!a.length||hyp(a[0][0]-U.x,a[0][1]-U.z)>.16)a.unshift([U.x,U.z]);if(a.length>90)a.pop()}

@@ -1,7 +1,7 @@
 // PVP auf den grossen Karten: Team Deathmatch, Jeder gegen jeden und Schwarzmarkt (Waffen, Perks und Munitions-Mods kaufen, ohne Stufen).
 // Laeuft auf dem Unterbau der Zombie-Karten (s.art='zombie', s.pv gesetzt), nur ohne Zombies. Jeder rechnet sich selbst, der Gastgeber fuehrt Teams, Punkte und Bots.
-import{E}from'./logik.js?v=a46f581a';
-import*as K from'./karte.js?v=a46f581a';import*as Wa from'./waffen.js?v=a46f581a';import*as Du from'./duell.js?v=a46f581a';import*as Mo from'./mods.js?v=a46f581a';
+import{E}from'./logik.js?v=3e084d40';
+import*as K from'./karte.js?v=3e084d40';import*as Wa from'./waffen.js?v=3e084d40';import*as Du from'./duell.js?v=3e084d40';import*as Mo from'./mods.js?v=3e084d40';
 const TUP=()=>K.TUER.some(t=>t.fz)?K.TUER.filter(t=>!t.fz):K.TUER;/* Boote gibt es nur gegen Zombies */
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 export const MODI=['tdm','ffa','markt'],GROESSE=[2,4,8,12,16,24],MENSCHEN=8,ZEIT=600,TOTT=3.5;

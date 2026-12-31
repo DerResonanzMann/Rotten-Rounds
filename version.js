@@ -1,6 +1,10 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.143.0';
-export const NEU=[{v:'0.143.0',d:'31.12.2026',z:'08:06',neu:[
+export const VERSION='0.143.1';
+export const NEU=[{v:'0.143.1',d:'31.12.2026',z:'10:23',neu:[],besser:[
+  ['Mehr als vier Spieler auf dem Handy: Die Liste der Mitspieler ist jetzt schlank und liegt nicht mehr unter der Minimap','More than four players on a phone: the teammate list is now slim and no longer slides under the minimap'],
+  ['Bots laufen dir seltener hinterher. Wer mit dir redet, bleibt stehen, wenn du weitergehst','Bots follow you around less. Whoever talks to you stays put when you walk on']],fix:[
+  ['Bei mehr als vier Spielern waren einige unsichtbar. Jetzt sind alle acht zu sehen','With more than four players some were invisible. Now all eight show up']]},
+{v:'0.143.0',d:'31.12.2026',z:'08:06',neu:[
   ['Der Krake: ein eigener Boss für die Sturmfeste. Erst schlägt er mit Fangarmen auf die Kaimauern, dann taucht sein Kopf auf und spuckt Tinte. Vom Boot aus triffst du ihn härter, aber pass auf seinen Strudel auf','The Kraken: a boss just for Storm Keep. First his tentacles hammer the quay walls, then his head comes up and spits ink. You hit him harder from a boat, but watch out for his whirlpool'],
   ['Zombiehund: Auf jeder Karte wartet einer im Zwinger. Bring ihm drei Knochen, die Zombies manchmal fallen lassen, und er gehört dir. Er beißt Zombies, holt Power-ups und bellt, wenn etwas von hinten kommt. Mit mehr Knochen steigt er bis Stufe 5','Zombie dog: one is waiting in a kennel on every map. Bring him three bones that zombies sometimes drop and he is yours. He bites zombies, fetches power-ups and barks when something comes from behind. More bones raise him up to level 5'],
   ['Bester Moment: Nach jeder Runde siehst du deine beste Szene in Zeitlupe. Überspringen geht jederzeit, abschalten in den Einstellungen unter Bild','Best moment: after every round you see your best scene in slow motion. Skip it any time, or turn it off in the settings under Graphics'],
