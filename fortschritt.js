@@ -1,26 +1,26 @@
 // Erfolge, Ziele, Freischalten. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Look from'./look.js?v=cbbb0165';
-import*as Zi from'./welten.js?v=cbbb0165';
-import*as Zl from'./ziele.js?v=cbbb0165';
-import*as Erf from'./erfolge.js?v=cbbb0165';
-import*as Mod from'./modelle.js?v=cbbb0165';
-import*as Sp from'./sprache.js?v=cbbb0165';
-import*as Lay from'./layout.js?v=cbbb0165';
-import*as Tag from'./tag.js?v=cbbb0165';
-import*as Mo from'./mods.js?v=cbbb0165';
-import*as Ki from'./kits.js?v=cbbb0165';
-import*as Wa from'./waffen.js?v=cbbb0165';
-import*as Azb from'./aufsatz.js?v=cbbb0165';
-import*as Ton from'./ton.js?v=cbbb0165';
-import*as Sk from'./spkarte.js?v=cbbb0165';
-import{HANDY,$,K,W,ZIEL,ego,lookAlt,modus,profil,s,sichern,zahl,zeit}from'./spiel.js?v=cbbb0165';
-import{bmZ}from'./mitfx.js?v=cbbb0165';
-import{poseBild}from'./lobby.js?v=cbbb0165';
-import{bogenVon,zbShader}from'./garderobe.js?v=cbbb0165';
-import{hautTod}from'./waffenbild.js?v=cbbb0165';
-import{lernEreignis}from'./uebung.js?v=cbbb0165';
-import{kitLohn}from'./tafeln.js?v=cbbb0165';
-import{zielText}from'./ereignis.js?v=cbbb0165';
+import*as Look from'./look.js?v=61160334';
+import*as Zi from'./welten.js?v=61160334';
+import*as Zl from'./ziele.js?v=61160334';
+import*as Erf from'./erfolge.js?v=61160334';
+import*as Mod from'./modelle.js?v=61160334';
+import*as Sp from'./sprache.js?v=61160334';
+import*as Lay from'./layout.js?v=61160334';
+import*as Tag from'./tag.js?v=61160334';
+import*as Mo from'./mods.js?v=61160334';
+import*as Ki from'./kits.js?v=61160334';
+import*as Wa from'./waffen.js?v=61160334';
+import*as Azb from'./aufsatz.js?v=61160334';
+import*as Ton from'./ton.js?v=61160334';
+import*as Sk from'./spkarte.js?v=61160334';
+import{HANDY,$,K,W,ZIEL,ego,lookAlt,modus,profil,s,sichern,zahl,zeit}from'./spiel.js?v=61160334';
+import{bmZ}from'./mitfx.js?v=61160334';
+import{poseBild}from'./lobby.js?v=61160334';
+import{bogenVon,zbShader}from'./garderobe.js?v=61160334';
+import{hautTod}from'./waffenbild.js?v=61160334';
+import{lernEreignis}from'./uebung.js?v=61160334';
+import{kitLohn}from'./tafeln.js?v=61160334';
+import{zielText}from'./ereignis.js?v=61160334';
 let meinF=[];
 // ---------- Erfolge: zaehlen im Spiel, alle halbe Sekunde nachsehen, melden, was neu ist
 let freiL=[],erfL=[],erfT=0,erfS=0,erfNeu=0;
@@ -69,7 +69,7 @@ function melde(a,i,p,id){if(a==='te'){const n=Look.NAMEN[i][Sp.lang==='de'?0:1],
 function freiPruef(){if(!geae.size)return;if(!FZ)fzBau();const l=[...geae];geae.clear();for(const[k,alt]of l){const neu=profil.st[k]||0,pr=(z,id)=>{for(const[n,a,i]of FZ.get(z)||[])if(n>alt&&n<=neu){if(a==='ca'?profil.lack.includes(i):a==='te'?profil.teile.includes(i):profil.pkt.includes(a+i))continue;melde(a,i,[z,n],id)}};pr(k);const m=WKEY.exec(k);if(m&&Wa.WAFFE[m[2]])pr(ZWK[m[1]]||'w'+m[1],m[2])}}
 function kwNeu(){}
 function zaehl(k,n,max=0){if(ohneW()||bmZ)return;const v=profil.st[k]||0,neu=max?Math.max(v,n):v+n;if(!max)em_(k,n);if(neu===v)return;if(!geae.has(k))geae.set(k,v);erfNeu=1;profil.st[k]=neu;const alle=Object.keys(Look.NAMEN).filter(q=>Look.preis(q)?.[0]===k).map(q=>[Look.preis(q),Look.NAMEN[q][Sp.lang==='de'?0:1]]);for(const[p,name]of alle)if(Array.isArray(p)&&p[0]===k&&v<p[1]&&neu>=p[1]&&!Erf.hatStufe(k,p[1])){freiL.push([name,ZIEL[k](p[1])]);if(modus!=='spiel')continue;toast(W('Neu im Look','New in Look'),name,ZIEL[k](p[1]),'')}sichern()}
-const ALIAS={a_schlaeger_l:'a_schlaeger',a_schlaeger:'a_schlaeger_l',a_umhang:'umhang'},hatT=n=>{const p=Look.preis(n);return!p||ALIAS[n]&&profil.teile.includes(ALIAS[n])||(Array.isArray(p)?(profil.st[p[0]]||0)>=p[1]&&!Erf.wartet(profil,p[0],p[1]):profil.teile.includes(n))},hatS=(i,id)=>{const p=Mod.SKINS[i][3];return!p||profil.lack.includes(i)||id&&profil.skins[id]===i||(Array.isArray(p)?Mod.WZ.test(p[0])?!!id&&(profil.st[Mod.wz(p[0],id)]||0)>=p[1]:(profil.st[p[0]]||0)>=p[1]&&!Erf.wartet(profil,p[0],p[1]):profil.lack.includes(i))};
+const ALIAS={a_schlaeger_l:'a_schlaeger',a_schlaeger:'a_schlaeger_l',a_umhang:'umhang'},hatT=n=>{const p=Look.preis(n);if(p?.[0]==='macher')return Sk.istMacher();return!p||ALIAS[n]&&profil.teile.includes(ALIAS[n])||(Array.isArray(p)?(profil.st[p[0]]||0)>=p[1]&&!Erf.wartet(profil,p[0],p[1]):profil.teile.includes(n))},hatS=(i,id)=>{const p=Mod.SKINS[i][3];return!p||profil.lack.includes(i)||id&&profil.skins[id]===i||(Array.isArray(p)?Mod.WZ.test(p[0])?!!id&&(profil.st[Mod.wz(p[0],id)]||0)>=p[1]:(profil.st[p[0]]||0)>=p[1]&&!Erf.wartet(profil,p[0],p[1]):profil.lack.includes(i))};
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_erfNeu=v=>erfNeu=v;
 export{TOA,er_,erfEnde,erfEreignis,erfHol,erfNeu,erfTakt,freiL,freiPruef,hatS,hatT,melde,ohneW,setz_erfNeu,toast,zaehl,zoA};

@@ -513,7 +513,8 @@ Kraken-Monarch|Kraken monarch robe|zg_12_zgreif:1200|
 Schädelthron-Panzer|Skull throne plate|pl:26010|
 Seuchenherrscher|Plague sovereign|g_zspuck:5500|
 Weltmeister-Robe|Undefeated robe|uk_p_kasse:70000|
-Maschinengott-Hülle|Machine god shell|pl:25050|`,
+Maschinengott-Hülle|Machine god shell|pl:25050|
+Schöpferharnisch|Creator harness|macher:1|`,
 hose:`Dreiviertelhose|Three-quarter pants|0|
 Knielange Jeans|Knee-length jeans|50|
 Kurze Jogger|Jogger shorts|50|
@@ -769,7 +770,8 @@ Kraken-Thronrock|Kraken throne skirt|pl:28045|
 Schädelkönigbeine|Skull king legs|pl:30020|
 Seuchenfürstbeine|Plague lord legs|pl:29005|
 Maschinengott-Beine|Machine god legs|tbau:550|
-Goldener Champion|Golden champion legs|uk_p_kasse:45000|`,
+Goldener Champion|Golden champion legs|uk_p_kasse:45000|
+Schöpferbeine|Creator greaves|macher:1|`,
 guertel:`Schlichter Riemen|Plain strap|40|
 Brauner Riemen|Brown strap|30|
 Breiter Riemen|Wide strap|0|
@@ -1275,7 +1277,8 @@ Krakenherrscher|Kraken lord boots|pl:25010|h
 Schädelkönigstiefel|Skull king boots|1m_zk:1200|h
 Seuchentreter|Plaguebringer boots|pl:27040|h
 Maschinengott-Boots|Machine god boots|1m_uk_c_drohne:180|h
-Goldene Champions|Golden kicks|pl:28000|`,
+Goldene Champions|Golden kicks|pl:28000|
+Schöpferstiefel|Creator boots|macher:1|h`,
 hand:`Strickhandschuhe|Knit gloves|5|
 Ringelhandschuhe|Striped gloves|0|
 Dünne Baumwolle|Cotton gloves|30|
@@ -1527,7 +1530,8 @@ Krakenlord-Griff|Kraken lord grasp|b_krake:25|
 Schädelkönigfäuste|Skull king fists|pl:29020|
 Seuchenfürstklauen|Plague lord claws|pl:28005|
 Maschinengott-Fäuste|Machine god fists|mi_zrepa:120|
-Juwelenhand|Sovereign gem grip|ausg:7500000|`,
+Juwelenhand|Sovereign gem grip|ausg:7500000|
+Schöpferklauen|Creator claws|macher:1|`,
 hut:`Schirmkappe schräg|Tilted ball cap|45|u
 Trucker|Mesh trucker|50|u
 Angelkappe|Long bill cap|0|u
@@ -1783,7 +1787,8 @@ Bastelkrone|Leaf coronet|150|
 Zuckerwatte|Cotton candy|100|u
 Pinguinmütze|Penguin beanie|420|u
 Schrottkrone|Scrap crown|pl:4035|
-Zirkusdirektor|Ringmaster hat|420|u`,
+Zirkusdirektor|Ringmaster hat|420|u
+Schöpferkrone|Creator crown|macher:1|z`,
 brille:`Lesebrille|Reading glasses|0|
 Hornbrille|Horn rims|20|
 Omabrille|Granny glasses|20|
@@ -2884,7 +2889,8 @@ Schneemann|Snowman buddy|mk_frost:500|p
 Ballonstrauß|Balloon bunch|kk_0:4000|
 Hundehütte|Doghouse|320|p
 Ersatzrad|Spare wheel|70|p
-Rettungsinsel|Life raft roll|180|p`};
+Rettungsinsel|Life raft roll|180|p
+Schwingen des Schöpfers|Wings of the Creator|macher:1|f`};
 const KZ={haar:'nha',top:'nto',hose:'nho',guertel:'ngu',schuh:'nsc',hand:'nhd',hut:'nhu',brille:'nge',ohr:'noh',schmuck:'nsm',ruecken:'nru'};
 export const NEU={},NAMEN_N={},PREIS_N={},INFO={},ANB=[];
 for(const s in TEXT){const l=NEU[s]=[];TEXT[s].split('\n').forEach((q,i)=>{const[de,en,p,f='']=q.split('|'),k=KZ[s]+(i+1),n=s==='hand'?'h_'+k:k,a=s==='ruecken'&&f.includes('a');NAMEN_N[n]=[de,en];const c=p.split(':');PREIS_N[n]=c[1]?[c[0],+c[1]]:+p;INFO[n]=INFO[k]={s:a?'anbau':s,k,f,o:(/@(\w+)/.exec(f)||[])[1]||''};if(a)ANB.push(n);else l.push(n)})}
@@ -2898,4 +2904,4 @@ const teil=(J,d)=>{const i=d.lastIndexOf('_'),k=d.slice(1,i),g=d.slice(i+1);retu
 export async function netz(d,J,bin){const m=await lade(),q=teil(J,d),r=await m.netz(q.k,q.g,q.s,J,bin);Object.assign(q.e,r.e);return r.dv}
 export async function stoff(d,J,bin,bild){const m=await lade(),q=teil(J,d);return m.stoff(q.k,q.g,q.s,J,bin,bild)}
 /* Vorschaubild: Bogen und Platz darin, 64 Kacheln je Bild, 8 Spalten */
-const NACHG=['haar','top','hose'];export function kachel(bogen,n){const q=INFO[n];if(!q)return null;const g=bogen[0],s=q.s==='anbau'?'ruecken':q.s,i=+q.k.slice(3)-1,b=i>>6,p=i&63;return{url:`figuren/bilder/n_${s}${NACHG.includes(s)?'_'+g:''}_${b}.webp?v=cbbb0165`,x:p%8/7*100,y:(p>>3)/7*100}}
+const NACHG=['haar','top','hose'];export function kachel(bogen,n){const q=INFO[n];if(!q)return null;const g=bogen[0],s=q.s==='anbau'?'ruecken':q.s,i=+q.k.slice(3)-1,b=i>>6,p=i&63;return{url:`figuren/bilder/n_${s}${NACHG.includes(s)?'_'+g:''}_${b}.webp?v=61160334`,x:p%8/7*100,y:(p>>3)/7*100}}

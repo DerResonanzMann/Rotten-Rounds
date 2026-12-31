@@ -11,7 +11,7 @@
 // zramm   Rammbock   stuermt geradeaus. Rennt er ins Leere oder gegen eine Wand, ist er benommen
 // zmagn   Magnet     zieht Kugeln auf sich, die fuer Zombies neben ihm gedacht sind
 // zweck   Wecker     tickt. Wer ihn nicht rechtzeitig erledigt, erlebt eine grosse Explosion
-import{E,verletzt,spreng,schaden}from'./logik.js?v=cbbb0165';import*as Wa from'./waffen.js?v=cbbb0165';import*as K from'./karte.js?v=cbbb0165';
+import{E,verletzt,spreng,schaden}from'./logik.js?v=61160334';import*as Wa from'./waffen.js?v=61160334';import*as K from'./karte.js?v=61160334';
 const hyp=Math.hypot;
 export const ALLE=['zspiegl','zstrom','zkleb','zdieb','zpuppe','zdeck','zspalt','zschat','zheil','zramm','zmagn','zweck'],IST=new Set(ALLE);
 export const HP={zspiegl:1.7,zstrom:1.15,zkleb:1.9,zdieb:1.0,zpuppe:2.4,zdeck:1.2,zspalt:1.4,zschat:.85,zheil:1.6,zramm:2.6,zmagn:3.2,zweck:1.7},TEMPO={zspiegl:2,zstrom:2.3,zkleb:1.55,zdieb:3.7,zpuppe:2,zdeck:2.9,zspalt:2.1,zschat:2.7,zheil:2,zramm:2,zmagn:1.6,zweck:2.5};

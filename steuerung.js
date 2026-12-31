@@ -1,30 +1,31 @@
 // Finger, Maus, Tasten, Knoepfe. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Lay from'./layout.js?v=cbbb0165';
+import*as Geb from'./geraetebild.js?v=61160334';
+import*as Lay from'./layout.js?v=61160334';
 import*as T from'./lib/three.module.min.js';
-import*as Pad from'./pad.js?v=cbbb0165';
-import*as Wa from'./waffen.js?v=cbbb0165';
-import*as L from'./logik.js?v=cbbb0165';
-import*as K_ from'./karte.js?v=cbbb0165';
-import*as Ra from'./raum.js?v=cbbb0165';
-import*as Geh from'./geheim.js?v=cbbb0165';
-import*as Auf from'./auftrag.js?v=cbbb0165';
-import*as Gr from'./greif.js?v=cbbb0165';
-import*as Rd from'./rand.js?v=cbbb0165';
-import*as Ki from'./kits.js?v=cbbb0165';
+import*as Pad from'./pad.js?v=61160334';
+import*as Wa from'./waffen.js?v=61160334';
+import*as L from'./logik.js?v=61160334';
+import*as K_ from'./karte.js?v=61160334';
+import*as Ra from'./raum.js?v=61160334';
+import*as Geh from'./geheim.js?v=61160334';
+import*as Auf from'./auftrag.js?v=61160334';
+import*as Gr from'./greif.js?v=61160334';
+import*as Rd from'./rand.js?v=61160334';
+import*as Ki from'./kits.js?v=61160334';
 import{$,BLATT,D,DP,GE,GR,HO,IY,K,KR,LOCH,PH,R,RANDL,RB,RO,RT_,RU,TAU,TKmat,TP,U,W,WB,anlM,batM,boxM_,brettM,c,cam,clamp,dekK,droM_,druM,ebene,egoW,fundM,genM,gkA,gkD,gkH,
  gkP,gkS,granM,hebM,hoAn,hsh,kanM,kisM,kistM,kk,kn,lerp,leucht,lin,mineM,modus,odM,peil,pkt,puffer,regM,ring,s,saegM_,sag,setz_puffer,setz_wackel,setz_zug,sicM,sichM,stTuM,
- still,strobo,stufe,teddyM,tkA,tkB,tkM2,tkM3,tkM4,tkM_,tkN,tkO,tkP,tkT,tuerM,turmM,uml,wackel,wagM,zeit,zuf,zug}from'./spiel.js?v=cbbb0165';
-import{blitzen,gefT,laufW,maus,merke,richt,setz_gefT,sprung,zielEnde,zielLos,zs}from'./lobby.js?v=cbbb0165';
-import{B,EGO,H,ISO,LOE,SCHAU,SHAL,backe,blNeu,blut,bro,flz,imBild,setz_blNeu}from'./koerper.js?v=cbbb0165';
-import{bildDt,hbK,hbT,ladE,setze,teilNah}from'./anzeige.js?v=cbbb0165';
-import{SF,autoBild,schild,schildB}from'./waffenbild.js?v=cbbb0165';
-import{DK,KABEL,LE,WBL,krN,raumJetzt,schein,setz_krN,setz_raumJetzt,strecke,wirf}from'./raumbild.js?v=cbbb0165';
-import{lamp,randVon,setz_lamp,sichten}from'./lichtregie.js?v=cbbb0165';
-import{teile}from'./wunder.js?v=cbbb0165';
-import{aus,bildchen,blitz,flach,funken,gr_,gw,inst,rauch,spritz,stern,strahl}from'./effekte.js?v=cbbb0165';
-import{fern,kumpel}from'./garderobe.js?v=cbbb0165';
-import{fallenBild,gehFunk}from'./uebung.js?v=cbbb0165';
-import{er_}from'./fortschritt.js?v=cbbb0165';
+ still,strobo,stufe,teddyM,tkA,tkB,tkM2,tkM3,tkM4,tkM_,tkN,tkO,tkP,tkT,tuerM,turmM,uml,wackel,wagM,zeit,zuf,zug}from'./spiel.js?v=61160334';
+import{blitzen,gefT,laufW,maus,merke,richt,setz_gefT,sprung,zielEnde,zielLos,zs}from'./lobby.js?v=61160334';
+import{B,EGO,H,ISO,LOE,SCHAU,SHAL,backe,blNeu,blut,bro,flz,imBild,setz_blNeu}from'./koerper.js?v=61160334';
+import{bildDt,hbK,hbT,ladE,setze,teilNah}from'./anzeige.js?v=61160334';
+import{SF,autoBild,schild,schildB}from'./waffenbild.js?v=61160334';
+import{DK,KABEL,LE,WBL,krN,raumJetzt,schein,setz_krN,setz_raumJetzt,strecke,wirf}from'./raumbild.js?v=61160334';
+import{lamp,randVon,setz_lamp,sichten}from'./lichtregie.js?v=61160334';
+import{teile}from'./wunder.js?v=61160334';
+import{aus,bildchen,blitz,flach,funken,gr_,gw,inst,rauch,spritz,stern,strahl}from'./effekte.js?v=61160334';
+import{fern,kumpel}from'./garderobe.js?v=61160334';
+import{fallenBild,gehFunk}from'./uebung.js?v=61160334';
+import{er_}from'./fortschritt.js?v=61160334';
 let schildF='';
 let umlT=-9;
 function umlenken(X,Y,t,x,y){const h=zug.h??=[],L_=h[h.length-1];/* Ein ruhender Finger meldet nichts. Er lag also bis eben noch dort, wo er zuletzt war */if(L_&&t-L_[2]>40)L_[2]=t-16;while(h.length&&t-h[0][2]>uml+20)h.shift();const lang=Math.hypot(x,y);
@@ -94,9 +95,9 @@ function zombieBild(dt){{const aus_=s.z.strom&&Math.sin(zeit*.37)+Math.sin(zeit*
  // Mission
  const A=s.auftrag;setz_(anlM,[...(A?.art==='zschutz'?A.p:A?.art==='kschwer'?[A.p[0]]:[]),...(s.z.zu||[]).map(q=>{const e=K_.EIN[q[0]];return e&&{x:e.x+e.nx*.75,z:e.z+e.nz*.75,w:Math.atan2(e.nx,e.nz)}}).filter(Boolean)],o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,o.w||0,0)});setz_(kistM,A?.art==='zliefer'?[A.p[0]]:[],o=>{D.position.set(o.x,o.f>=1?1.9:.0,o.z);D.rotation.set(0,zeit*(o.f>=1?0:.5),0);if(o.f>=1)D.scale.setScalar(.8)});fallenBild(dt);setz_(wagM,[...(A?.art==='zkarre'?[{...A.p[0],w:Math.atan2(A.p[1].x-A.p[0].x,A.p[1].z-A.p[0].z)}]:[]),...(s.gh&&Geh.schrittJetzt(s)?.a==='folge'&&s.gh.p[0]?[s.gh.p[0]]:[])],o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,o.w||0,0)});sichM.visible=false;missBild(A,nah,dt);teilBild(A,nah,dt);if(s.gh)gehFunk();
  // Eigene und fremde Geschuetze, Minen, Granaten
- const tu=s.turm.map(t=>({x:t.x,z:t.z,w:t.w,m:t.mun})),mi=s.minen.map(m=>({x:m.x,z:m.z})),gr=s.wurf.map(g=>({...g,k:g.von?Object.keys(s.bots||{}).find(b=>s.bots[b]===g.von)||'ich':'ich'}));for(const k in s.koop?.mit||{}){const m=s.koop.mit[k],q=kumpel[k]??={ph:0,dr:m.blick,lauf:0};(m.tu||[]).forEach((t,i)=>{tu.push({x:t[0],z:t[1],w:t[2],m:t[3]});const v=q['t'+i];q['t'+i]=t[3];if(v>t[3])for(let j=0;j<Math.min(2,v-t[3]);j++)turmSchuss(t[0],t[1],t[2],7)});for(const e of m.mi||[])mi.push({x:e[0],z:e[1]});if(m.gr){if(q.gr!==undefined&&m.gr[0]>q.gr)fremdG.push({x0:m.x,z0:m.z,x:m.gr[1],z:m.gr[2],t:0,k,bot:m.bot});q.gr=m.gr[0]}}
+ const tu=s.turm.map(t=>({x:t.x,z:t.z,w:t.w,m:t.mun,a:t.a|0})),mi=s.minen.map(m=>({x:m.x,z:m.z})),gr=s.wurf.map(g=>({...g,k:g.von?Object.keys(s.bots||{}).find(b=>s.bots[b]===g.von)||'ich':'ich'}));for(const k in s.koop?.mit||{}){const m=s.koop.mit[k],q=kumpel[k]??={ph:0,dr:m.blick,lauf:0};(m.tu||[]).forEach((t,i)=>{tu.push({x:t[0],z:t[1],w:t[2],m:t[3],a:t[4]|0});if(t[4])return;const v=q['t'+i];q['t'+i]=t[3];if(v>t[3])for(let j=0;j<Math.min(2,v-t[3]);j++)turmSchuss(t[0],t[1],t[2],7)});for(const e of m.mi||[])mi.push({x:e[0],z:e[1]});if(m.gr){if(q.gr!==undefined&&m.gr[0]>q.gr)fremdG.push({x0:m.x,z0:m.z,x:m.gr[1],z:m.gr[2],t:0,k,bot:m.bot});q.gr=m.gr[0]}}
  for(let i=fremdG.length-1;i>=0;i--){const g=fremdG[i];g.t+=dt/.75;if(g.t>=1){fremdG.splice(i,1);s.ereig.push({art:'explosionG',x:g.x,z:g.z,r:3.5,k:g.k})}else gr.push(g)}
- setz_(turmM,tu.slice(0,8),o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,o.w,0)});for(const t of tu){schein(t.x,t.z,1.8,GR,.2);flach(6,t.x,t.z,.75,.75,[.3,1.6,.6],.5,t.m/100)}setz_(mineM,mi.slice(0,24),o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,0,0)});for(const m of mi)schein(m.x,m.z,1.1,RO,.12+.12*Math.sin(zeit*8));
+ Geb.bild(tu,dt);setz_(turmM,tu.filter(t=>!t.a).slice(0,8),o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,o.w,0)});for(const t of tu)if(!t.a){schein(t.x,t.z,1.8,GR,.2);flach(6,t.x,t.z,.75,.75,[.3,1.6,.6],.5,t.m/100)}setz_(mineM,mi.slice(0,24),o=>{D.position.set(o.x,0,o.z);D.rotation.set(0,0,0)});for(const m of mi)schein(m.x,m.z,1.1,RO,.12+.12*Math.sin(zeit*8));
  setz_(granM,gr.slice(0,8),o=>{const t=o.t;D.position.set(lerp(o.x0,o.x,t),1.3+Math.sin(t*Math.PI)*1.9-t*1.15,lerp(o.z0,o.z,t));D.rotation.set(t*14,t*5,0)});for(const g of gr){const c=RANDL[randVon(g.k)]||RANDL[0],f=[c.x*1.7,c.y*1.7,c.z*1.7];flach(11,g.x,g.z,3.5,3.5,f,1,g.t);schein(g.x,g.z,4,f,.22+.2*g.t)}
  // Flecken: fester Schmutz der Raeume plus frisches Blut
  DP.n=0;const lege=q=>{if(DP.n>=DP.cap||!nah(q[0],q[1],15))return;const k=DP.n++*8,a=DP.a;a[k]=q[0];a[k+1]=q[1];a[k+2]=q[2]*(q[6]===undefined?1:Math.min(1,.45+(zeit-q[6])*1.6));a[k+3]=q[3];a[k+4]=q[4];a[k+5]=q[6]===undefined?q[5]:q[5]*Math.min(1,Math.max(0,(104-(zeit-q[6]))/14))};while(blut.length&&zeit-blut[0][6]>104)blut.shift();for(const i in RB)if(!RB[i].bk){backe(i);break}for(const i in DK)if(!RB[i]?.bk)stufe<1?DK[i].forEach((q,j)=>{if(q[4]<4||j%5<2)lege(q)}):DK[i].forEach(lege);LOE.forEach(lege);(stufe<1?blut.slice(-24):stufe<2?blut.slice(-55):blut).forEach(lege);

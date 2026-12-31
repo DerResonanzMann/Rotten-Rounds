@@ -1,6 +1,6 @@
 // Namensschilder ueber den Koepfen: dunkles, schraeges Blech wie die Knoepfe im Spiel, dahinter der Banner von der Spielerkarte.
 // Gemalt wird jeder Banner nur einmal je Nummer, danach ist es ein stehendes Bild und kostet im Kampf nichts mehr.
-import*as Zi from'./welten.js?v=cbbb0165';
+import*as Zi from'./welten.js?v=61160334';
 const BR=360,HO=60,BILD=new Map();let naechst=0;
 /* Banner so ausschneiden, dass sein Motiv rechts neben dem Namen sitzt */
 function male(n){const c=document.createElement('canvas'),W=640,x0=n>Zi.ZOMB?W-BR:62;c.width=BR;c.height=HO;const q=document.createElement('canvas');q.width=W;q.height=HO;if(!Zi.male('ba',n,q.getContext('2d'),W,HO,4.2))return null;c.getContext('2d').drawImage(q,x0,0,BR,HO,0,0,BR,HO);return`url(${c.toDataURL('image/webp',.86)})`}

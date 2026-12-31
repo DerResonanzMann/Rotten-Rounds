@@ -1,6 +1,6 @@
 // Koennen je Modus: ein Wert von 0 bis 100 aus allem, was in dem Modus zaehlt, dazu die Note und die einzelnen Teile.
 // Gezaehlt wird in profil.st: z_ = Zombies, p_ = PVP und Duell. n Runden, k Kills, t Tode oder Stuerze, h Aufhelfer, r erreichte Runden, s Sekunden, w Siege, d Schaden, m Missionen und Bosse, g Kills des ganzen Teams, l so viele waren im Team
-import{W,lang}from'./sprache.js?v=cbbb0165';
+import{W,lang}from'./sprache.js?v=61160334';
 const k1=(v,m)=>v<=0?0:v/(v+m),be=v=>Math.max(0,Math.min(1,v)),st=(P,k)=>P[k]||0;
 const BRAUCHT=2;
 const kom=(v,n=2)=>v.toFixed(n).replace('.',lang==='de'?',':'.');

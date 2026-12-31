@@ -1,14 +1,14 @@
 // Horde "Dammbruch": Bild, Anzeige, Filmszenen, Kartenwahl. Regeln in damm.js, Texte in dammtext.js
-import*as Da from'./damm.js?v=cbbb0165';
-import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=cbbb0165';
+import*as Da from'./damm.js?v=61160334';
+import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=61160334';
 import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=cbbb0165';
-import*as Pad from'./pad.js?v=cbbb0165';
-import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=cbbb0165';
-import{schein}from'./raumbild.js?v=cbbb0165';
-import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=cbbb0165';
-import{fetzen}from'./koerper.js?v=cbbb0165';
-import{fern}from'./garderobe.js?v=cbbb0165';
+import*as K_ from'./karte.js?v=61160334';
+import*as Pad from'./pad.js?v=61160334';
+import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=61160334';
+import{schein}from'./raumbild.js?v=61160334';
+import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=61160334';
+import{fetzen}from'./koerper.js?v=61160334';
+import{fern}from'./garderobe.js?v=61160334';
 const RT=[2.2,.12,.08],OR=[1.9,.7,.12],BL=[.4,1.3,2.2],GN=[.3,1.7,.6],F_=[[1.6,1.6,1.7],BL,OR];
 const an=()=>!!s?.db&&modus!=='start',tuer=i=>K_.TUER[i];
 /* ---------- Koerper: Leichenberg und Hubschrauber, alles aus Kapseln und Kaesten in einem Netz */

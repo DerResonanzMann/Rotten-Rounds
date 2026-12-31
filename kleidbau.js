@@ -1,5 +1,5 @@
 // Baut die gerechneten Kleidungsteile: Netz und Stoffbild aus dem Rezept. Laeuft im Arbeiter, geladen erst beim ersten solchen Teil
-import{Netz,MAT,HAUTI,MATA,MI,holMotive,zufall}from'./kleidform.js?v=cbbb0165';import{REZ}from'./kleidrez.js?v=cbbb0165';import*as Kopf from'./kleidkopf.js?v=cbbb0165';import*as Leib from'./kleidleib.js?v=cbbb0165';import*as Rest from'./kleidrest.js?v=cbbb0165';
+import{Netz,MAT,HAUTI,MATA,MI,holMotive,zufall}from'./kleidform.js?v=61160334';import{REZ}from'./kleidrez.js?v=61160334';import*as Kopf from'./kleidkopf.js?v=61160334';import*as Leib from'./kleidleib.js?v=61160334';import*as Rest from'./kleidrest.js?v=61160334';
 export{MAT,HAUTI};export const bereite=holMotive;
 const BAU={haar:Kopf.haar,hut:Kopf.hut,brille:Kopf.brille,ohr:Kopf.ohr,top:Leib.top,hose:Leib.hose,schuh:Leib.schuh,hand:Leib.hand,ruecken:Rest.ruecken,anbau:Rest.anbau};
 /* Hauptfarbe eines Teils: erster Eintrag im Rezept ist der Werkstoff, der die gewaehlte Farbe annimmt */

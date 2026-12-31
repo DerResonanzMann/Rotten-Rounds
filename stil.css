@@ -680,3 +680,11 @@ i.lob_{position:relative;inset:auto;flex:none}
 .ks_{position:relative;overflow:hidden}.ks_>canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s}
 
 body.dfilm.njs #njm,body.dfilm.njs #njc{opacity:0!important}
+
+/* Banner ab Rang 5: Effekte ragen ueber den Rand */.spban:has(>.spob){overflow:visible}.spban:has(>.spob)>canvas:not(.spob),.spban:has(>.spob)::before{border-radius:12px}.spban>canvas.spob{inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);z-index:1;pointer-events:none}
+
+/* Vorteilsbaeume */#proinh .vtb_{margin:0 0 14px;padding:10px 12px 12px;border-radius:14px;background:#ffffff0a;box-shadow:inset 3px 0 0 var(--f)}#proinh .vtb_ h4{margin:0 0 8px;font-size:17px;color:var(--f);font-weight:900}#proinh .vtb_ h4 small{color:#ffffff99;font-weight:700;font-size:13px;margin-left:6px}#proinh .vtb_ .an_{box-shadow:inset 0 0 0 1.5px var(--f)}#proinh .vtb_ .end_{grid-column:1/-1;background:linear-gradient(90deg,color-mix(in srgb,var(--f) 24%,transparent),#ffffff12)}#proinh .vtb_ .zu_{opacity:.6}.vtz_{margin:0 0 8px}
+#shop .kgr{grid-template-columns:repeat(4,minmax(0,1fr))!important}#shop .kgr button{padding-left:4px;padding-right:4px;min-width:0}
+@media(max-width:480px){#shop .kgr button{font-size:12.5px}}
+@media(min-width:600px){#proinh .vtb_ .vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+@media(max-width:600px) and (orientation:portrait){#runde:not(.gast) #modi{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}

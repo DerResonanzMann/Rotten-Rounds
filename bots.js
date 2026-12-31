@@ -1,11 +1,11 @@
 // Mitspieler-Bots: spielen auf eigene Rechnung. Sie verdienen Punkte, kaufen Tueren, Waffen und Perks, flicken Fenster,
 // suchen sich eigene Ecken, helfen Verletzten und kommen zu Missionen, wenn sie gebraucht werden.
-import*as Kr from'./krake.js?v=cbbb0165';import*as Fl from'./flut.js?v=cbbb0165';import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=cbbb0165';
-import*as K from'./karte.js?v=cbbb0165';
-import*as Wa from'./waffen.js?v=cbbb0165';
-import*as Mo from'./mods.js?v=cbbb0165';import*as Da from'./damm.js?v=cbbb0165';import*as Ki from'./kits.js?v=cbbb0165';
-import*as Gd from'./gaudi.js?v=cbbb0165';import*as See from'./see.js?v=cbbb0165';import*as Az from'./aufsatz.js?v=cbbb0165';
-import{platzFuer,wegOD,druecke,DRUCK,verb,traegt,inZone}from'./auftrag.js?v=cbbb0165';
+import*as Kr from'./krake.js?v=61160334';import*as Fl from'./flut.js?v=61160334';import{KOEN,E,ARTEN,mal,schaden,spieler,SAEULEN,SR,FELD}from'./logik.js?v=61160334';
+import*as K from'./karte.js?v=61160334';
+import*as Wa from'./waffen.js?v=61160334';
+import*as Mo from'./mods.js?v=61160334';import*as Da from'./damm.js?v=61160334';import*as Ki from'./kits.js?v=61160334';
+import*as Gd from'./gaudi.js?v=61160334';import*as See from'./see.js?v=61160334';import*as Az from'./aufsatz.js?v=61160334';
+import{platzFuer,wegOD,druecke,DRUCK,verb,traegt,inZone}from'./auftrag.js?v=61160334';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const STUFE={pistole:0,magnum:2,wueste:2,uzi:2,kurz:2.5,smg:3.2,schrot:3.4,pdw:4,stakk:4,sturm:5,ak:5,dmr:5,auto:5,sniper:4,mg:7,rotor:8,flamme:7,rohr:5,tesla:8,reihe:2,kanone:4,keller:2.5,vektor:4,hebel:2.5,brecher:6,fal:6,bull:5,riegel:7.5,donner:6,schiene:8,werfer:7,schlange:2.2,zwilling:2.4,nagler:3,trommel:3.6,walze:4,stachel:2.2,vierling:4,tuersteher:4.6,alpin:5.2,marine:5.6,bison:6,fluester:5,muskete:3.5,kreissaege:7.6,schnecke:7,bogen:7.5,lichter:7.6,bass:6,orgel:6.5,mahlstrom:9,frostbiss:8.6,orkan:9.2,disco:8.8,armbrust:3.6,taser:2.6,blunder:3.4,derby:2.3,kaiser:2.2,klempner:2.9,zukunft:7.2,gatling:7.8,harpune:6.8,silvester:6.4,laub:5,bolzen:2.4,pfeffer:2.4,dreier:3.2,ksg:6.3,kolibri:2.7,kniehebel:2.1,jagd:2.4,signal:2.8,janus:3.4,oelkanne:2.5,block45:3.5,kompakt:3.0,rohrbruch:2.3,neonmp:4.6,klapp:5,vollgas:6.6,abgesaegt:2.8,fuenfer:5.6,drachen:5.2,durchsicht:5.2,winkel:5.4,wuestenfuchs:5.2,urahn:5.1,honigdachs:5.8,drachenauge:5.4,kurzsicht:5.6,stillepost:5.2,grosswild:5.4,spule:6.4,obenrein:5.8,pfanne:6.7,leichtfuss:6.6,dampf:7.8,taschenrotor:7.3,kegel:6.6,farbbombe:6.7,mikrowelle:7,tacker:7.2,hochdruck:7,kometen:9.1,neujahr:9};
 export const wert=w=>(STUFE[w.id]||0)+w.up*2.5+(w.ak?3:0)+(w.mods?.length||0);
@@ -22,7 +22,7 @@ export function bauKit(s,m){const E_=(m.lv??10)+50*(m.pr||0),T=Ki.TEILE;Ki.richt
  const l=E_<6?['c_feuer','c_schock','c_heil']:LIEB[m.kart]||LIEB[0],c=l[Math.floor(s.rnd()*l.length)],u={[c]:zieh(c)};for(const k in Wa.PERK)u['p_'+k]=zieh('p_'+k);m.kit={c,u};m.kc=null}
 const EIGEN=new Set(['feld','feldDa','feldAus','kitHeil','rettung','erf','zins','platteAn','note','serie','getroffen','geschenk','kasse']),TEILEN=['g','boss','drops','perlen','feuer','linien','felder','kreise'];
 function sicht(s,m,f){let v=m.sv;if(!v||Object.getPrototypeOf(v)!==s){v=Object.create(s);Object.defineProperty(m,'sv',{value:v,enumerable:false,configurable:true,writable:true});v.h=m;v.mw=[];v.kc=m.kc??={heil:[],lad:s.rnd()*30,akt:0,z:0,jagd:0};v.nachG=null}
- if(v.kc!==m.kc){m.kc??={heil:[],lad:10,akt:0,z:0,jagd:0};v.kc=m.kc}m.ladung=3;v.kit=m.kit;v.perk=m.perk;v.w={l:m.l,i:m.wi_,cd:m.cd,lad:m.lad,zielt:m.sieht>0||m.cd>0?1:0,wi:m.blick};v.eq={gran:m.gran,pl:m.plI,mine:0,turm:0};v.unten=m.unten?1:0;v.geist=m.geist?1:0;v.geld=0;v.punkte=0;v.kills=0;v.wer=m;m.w.mag=m.mag;
+ if(v.kc!==m.kc){m.kc??={heil:[],lad:10,akt:0,z:0,jagd:0};v.kc=m.kc}m.ladung=3;v.kit=m.kit;v.vt=null;v.perk=m.perk;v.w={l:m.l,i:m.wi_,cd:m.cd,lad:m.lad,zielt:m.sieht>0||m.cd>0?1:0,wi:m.blick};v.eq={gran:m.gran,pl:m.plI,mine:0,turm:0};v.unten=m.unten?1:0;v.geist=m.geist?1:0;v.geld=0;v.punkte=0;v.kills=0;v.wer=m;m.w.mag=m.mag;
  const n=s.ereig.length,r=f(v);if(s.ereig.length>n)s.ereig.push(...s.ereig.splice(n).filter(e=>!EIGEN.has(e.art)).map(e=>e.art==='tod'||e.art==='treffer'?e:{...e,fremd:1}));
  for(const k of TEILEN)if(Object.hasOwn(v,k)){s[k]=v[k];delete v[k]}if(v.mw.length){for(const q of v.mw)s.mw.push({...q,wer:m});v.mw.length=0}
  if(v.geld>0)rein(m,v.geld);if(v.kills>0)m.kills=(m.kills||0)+v.kills;m.mag=m.w.mag;m.pz=Math.min(3,m.pz);return r}

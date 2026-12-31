@@ -1,41 +1,41 @@
 // Lobby, Mitspieler, Bots und Menschen tauschen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Sil from'./silvester.js?v=cbbb0165';
-import*as Netz from'./netz.js?v=cbbb0165';
-import*as Kt from'./konto.js?v=cbbb0165';
-import*as Soz from'./sozial.js?v=cbbb0165';
-import*as Pv from'./pvp.js?v=cbbb0165';
-import*as L from'./logik.js?v=cbbb0165';
-import*as K_ from'./karte.js?v=cbbb0165';
-import*as Po from'./pose.js?v=cbbb0165';
+import*as Sil from'./silvester.js?v=61160334';
+import*as Netz from'./netz.js?v=61160334';
+import*as Kt from'./konto.js?v=61160334';
+import*as Soz from'./sozial.js?v=61160334';
+import*as Pv from'./pvp.js?v=61160334';
+import*as L from'./logik.js?v=61160334';
+import*as K_ from'./karte.js?v=61160334';
+import*as Po from'./pose.js?v=61160334';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=cbbb0165';
-import*as Wa from'./waffen.js?v=cbbb0165';
-import*as Mod from'./modelle.js?v=cbbb0165';
-import*as Zi from'./welten.js?v=cbbb0165';
-import*as Sk from'./spkarte.js?v=cbbb0165';
-import*as Rang from'./rang.js?v=cbbb0165';
-import*as Pad from'./pad.js?v=cbbb0165';
-import*as Sp from'./sprache.js?v=cbbb0165';
-import*as Look from'./look.js?v=cbbb0165';
-import*as Bots_ from'./bots.js?v=cbbb0165';
-import*as Bit from'./bitte.js?v=cbbb0165';
-import*as Mo from'./mods.js?v=cbbb0165';
-import*as Ton from'./ton.js?v=cbbb0165';
-import*as Du from'./duell.js?v=cbbb0165';
+import*as Rag from'./ragdoll.js?v=61160334';
+import*as Wa from'./waffen.js?v=61160334';
+import*as Mod from'./modelle.js?v=61160334';
+import*as Zi from'./welten.js?v=61160334';
+import*as Sk from'./spkarte.js?v=61160334';
+import*as Rang from'./rang.js?v=61160334';
+import*as Pad from'./pad.js?v=61160334';
+import*as Sp from'./sprache.js?v=61160334';
+import*as Look from'./look.js?v=61160334';
+import*as Bots_ from'./bots.js?v=61160334';
+import*as Bit from'./bitte.js?v=61160334';
+import*as Mo from'./mods.js?v=61160334';
+import*as Ton from'./ton.js?v=61160334';
+import*as Du from'./duell.js?v=61160334';
 import{$,ARTEN_,C,CLUB,EMPF,FIG,FJ,FP,GG,GJ,HANDY,HO,HP,K,KFE,MMC,R,RUHT,S,SPF,U,W,alt,art,btuer,c,cam,clamp,club,drAb,dreh,ebeneB,ego,egoA_,egoD,egoP,egoW,erb,exp_,
  farben,fow_,freiB,gehA,held,hoAn,njs_,hor_,hz,kListe,karteVon,koop,lernNeu,lobbyZu,mZ,mausL,modus,nBots,neuesSpiel,pMax,peil,platz_,poM4,poV,portK,profil,puffer,pvN,pvg,pvm,
- pz_,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=cbbb0165';
-import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=cbbb0165';
-import{menue}from'./menue.js?v=cbbb0165';
-import{welt}from'./form.js?v=cbbb0165';
-import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=cbbb0165';
-import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=cbbb0165';
-import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=cbbb0165';
-import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=cbbb0165';
-import{er_}from'./fortschritt.js?v=cbbb0165';
-import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=cbbb0165';
-import{boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=cbbb0165';
-import{LK_,lernZaehl}from'./uebung.js?v=cbbb0165';
+ pz_,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=61160334';
+import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=61160334';
+import{menue}from'./menue.js?v=61160334';
+import{welt}from'./form.js?v=61160334';
+import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=61160334';
+import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=61160334';
+import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=61160334';
+import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=61160334';
+import{er_}from'./fortschritt.js?v=61160334';
+import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=61160334';
+import{boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=61160334';
+import{LK_,lernZaehl}from'./uebung.js?v=61160334';
 let loA='';
 const wieAuf=()=>{if(Netz.imSaal()||koop.rolle){lobbyZu();return}try{$('wname_').value=localStorage.getItem('kurzschluss-name')||''}catch{}{const n=lernNeu()||!profil.lernd&&(profil.st.spiele||0)<5;$('lernk').classList.toggle('neu_',n);$('lernk').style.order=n?0:9}zeige('wie')};
 // Name aendern. Mit Konto entscheidet die Datenbank, denn jeden Namen gibt es nur einmal
@@ -85,13 +85,13 @@ function lobbyB(){if($('runde').hidden)return;Soz.lobbyListe();const q=stellung(
  for(let i=alleL.length;i<max;i++){const b=i<alleL.length+bots;if(b&&botL[i-alleL.length]){zz.push(botK(botL[i-alleL.length],i));continue}zz.push(`<button class="sl ${b?'bot':'frei'}" data-sl="${i}" data-an="${b?1:0}"${gast?' disabled':''}>${b?BOTI_:'<svg class="sf_" viewBox="0 0 48 60"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M24 18v24M12 30h24"/></svg>'}<b>${b?'Bot':W('Frei','Open')}</b><small>${gast?'':b?W('Tippen: raus','Tap to remove'):W('Tippen: Bot','Tap to add bot')}</small></button>`)}
  const pv_=q.art==='pvp',pb=pv_?Math.max(0,q.pg-alleL.length):0;if(pv_){zz.length=alleL.length;if(pb)zz.push(`<div class="sl bot pvb">${BOTI_}<b>${pb} Bots</b><small>${koop.rolle?W('machen Platz für Freunde','make room for friends'):W('füllen auf','fill up')}</small></div>`)}$('slots').innerHTML=zz.join('');$('slots').style.setProperty('--n',max>4||pv_?Math.min(4,zz.length||4):max);$('slott').textContent=im||koop.rolle?W(`${alleL.length} von ${pv_?Math.min(Pv.MENSCHEN,q.pg):max}`,`${alleL.length} of ${pv_?Math.min(Pv.MENSCHEN,q.pg):max}`):bots?bots===1?'1 Bot':bots+' Bots':'';$('slotf').hidden=!host||!bots||pv_;
  {const pz=pv_||q.art==='duell',pn=pvN();$('pvz').hidden=!pz;if(pz){const m=pv_?q.pm:'duell';for(const b of $('pvm').children){b.setAttribute('aria-checked',b.dataset.m===m);b.disabled=gast}$('pvgz').hidden=!pv_;for(const b of $('pvgw').children){const n=+b.dataset.n;b.textContent=q.pm==='ffa'?n:n/2+W(' gegen ',' vs ')+n/2;b.setAttribute('aria-pressed',n===q.pg);b.disabled=gast||n<1+leute.length}$('pvt').textContent={tdm:W(`Zwei Teams. Das erste mit ${Pv.zielVon('tdm',q.pg)} Kills gewinnt.`,`Two teams. First to ${Pv.zielVon('tdm',q.pg)} kills wins.`),ffa:W(`Alle gegen alle. Wer zuerst ${Pv.zielVon('ffa',q.pg)} Kills hat, gewinnt.`,`Everyone for themselves. First to ${Pv.zielVon('ffa',q.pg)} kills wins.`),markt:W(`Teams. Du startest mit Pistole und 1.000. Kills und Treffer bringen Geld für Wandwaffen, Perks und Munitions-Mods. Stirbst du, ist dein letzter Perk weg. Ziel: ${Pv.zielVon('markt',q.pg)} Kills.`,`Teams. You start with a pistol and 1,000. Kills and hits earn cash for wall guns, perks and ammo mods. Die and you lose your latest perk. Goal: ${Pv.zielVon('markt',q.pg)} kills.`),duell:W('Bis zu vier Spieler, jede Runde ein Leben. Wer zuerst fünfmal gewinnt.','Up to four players, one life per round. First to five wins.')}[m]}}
- for(const b of document.querySelectorAll('#modi [data-art]')){b.setAttribute('aria-checked',b.dataset.art===q.art||b.dataset.art==='pvp'&&q.art==='duell');b.disabled=gast;b.classList.toggle('ruht',RUHT(b.dataset.art))}$('modt').textContent={zombie:W('Überlebt Runde um Runde. Kauft Waffen, Türen und Perks.','Survive round after round. Buy guns, doors and perks.'),endlos:W('Immer mehr Gegner, immer mehr Upgrades. Wie lange haltet ihr durch?','More and more enemies, more and more upgrades. How long can you last?'),tour:W('6 Wellen und ein Boss, Club für Club. Allein oder zusammen.','6 waves and a boss, club by club. Solo or together.'),duell:W('Gegen Menschen und Bots.','Against people and bots.'),pvp:W('Gegen Menschen und Bots.','Against people and bots.')}[q.art];
+ for(const b of document.querySelectorAll('#modi [data-art]')){b.setAttribute('aria-checked',b.dataset.art===q.art&&!(q.art==='zombie'&&q.hor)||b.dataset.art==='pvp'&&q.art==='duell');b.disabled=gast;b.classList.toggle('ruht',RUHT(b.dataset.art))}$('modt').textContent=q.art==='zombie'&&q.hor?W('Story allein oder im Koop: Mara am Funk, 10 Kapitel, 50 Fluten, 50 Verbesserungen. Noch ohne XP und Freischaltungen.','Story, solo or co-op: Mara on the radio, 10 chapters, 50 floods, 50 upgrades. No XP or unlocks yet.'):{zombie:W('Überlebt Runde um Runde. Kauft Waffen, Türen und Perks.','Survive round after round. Buy guns, doors and perks.'),endlos:W('Immer mehr Gegner, immer mehr Upgrades. Wie lange haltet ihr durch?','More and more enemies, more and more upgrades. How long can you last?'),tour:W('6 Wellen und ein Boss, Club für Club. Allein oder zusammen.','6 waves and a boss, club by club. Solo or together.'),duell:W('Gegen Menschen und Bots.','Against people and bots.'),pvp:W('Gegen Menschen und Bots.','Against people and bots.')}[q.art];
  const l=mZ(q.art)?K_.ZK:kListe(q.art),kw=$('kartenw'),z=q.art+Sp.lang+(gast?q.ka:'');if(kw.dataset.z!==z){kw.dataset.z=z;kw.innerHTML=l.map((k,i)=>gast&&i!==q.ka?'':`<button data-k="${i}" style="--kf:${KF_[mZ(q.art)?'z':'a'][i%7]}"${gast?' disabled':''}>${kartenBild(q.art,i)}<b>${k.name}</b>${k.text?`<small>${k.text}</small>`:''}</button>`).join('');requestAnimationFrame(()=>kw.querySelector('[data-k="'+q.ka+'"]')?.scrollIntoView({inline:'center',block:'nearest'}))}
  for(const b of kw.children)b.setAttribute('aria-pressed',+b.dataset.k===q.ka);
- {const z=q.art==='zombie'&&!gast&&bots>0;$('btz').hidden=!z;$('splz').hidden=q.art!=='zombie';$('splj').setAttribute('aria-checked',!!q.spl);$('splj').disabled=!!gast;$('horz').hidden=q.art!=='zombie'||!!l[q.ka]?.test;$('horj').setAttribute('aria-checked',!!q.hor);$('horj').disabled=!!gast;$('njsz').hidden=q.art!=='zombie'||!Sil.an()||!!l[q.ka]?.test;$('njsj').setAttribute('aria-checked',!!q.njs);$('njsj').disabled=!!gast;$('expz').hidden=q.art!=='zombie'||!!l[q.ka]?.test;$('expj').setAttribute('aria-checked',!!q.exp);$('expj').disabled=!!gast;if(z){$('btj').setAttribute('aria-checked',btuer===1);$('btn').setAttribute('aria-checked',btuer===2);$('btj').disabled=btuer===2}}
+ {const z=q.art==='zombie'&&!gast&&bots>0;$('btz').hidden=!z;$('splz').hidden=q.art!=='zombie';$('splj').setAttribute('aria-checked',!!q.spl);$('splj').disabled=!!gast;$('horz').hidden=true;$('horm').setAttribute('aria-checked',q.art==='zombie'&&!!q.hor);$('horm').disabled=!!gast;$('horj').setAttribute('aria-checked',!!q.hor);$('horj').disabled=!!gast;$('njsz').hidden=q.art!=='zombie'||!Sil.an()||!!l[q.ka]?.test;$('njsj').setAttribute('aria-checked',!!q.njs);$('njsj').disabled=!!gast;$('expz').hidden=q.art!=='zombie'||!!l[q.ka]?.test;$('expj').setAttribute('aria-checked',!!q.exp);$('expj').disabled=!!gast;if(z){$('btj').setAttribute('aria-checked',btuer===1);$('btn').setAttribute('aria-checked',btuer===2);$('btj').disabled=btuer===2}}
  $('fowz').hidden=q.art!=='duell'&&q.art!=='pvp';{const irr=!!l[q.ka]?.irr;for(const b of $('fow').children){b.setAttribute('aria-pressed',+b.dataset.f===(irr?1:q.fow));b.disabled=gast||irr}$('fow').classList.toggle('fest',irr);$('fowt').textContent=irr?W('Im Keller siehst du Gegner nur im Licht deiner Taschenlampe.','In the basement you only see enemies in your flashlight beam.'):q.fow?W('Was hinter Wänden und hoher Deckung liegt, bleibt dunkel.','Everything behind walls and tall cover stays dark.'):W('Du siehst die ganze Karte und alle Gegner.','You see the whole map and every enemy.')}
  $('nachtz').hidden=gast||profil.nacht<2||q.art!=='endlos';$('musikz').hidden=gast;$('maus_').hidden=!koop.rolle;$('maus_').textContent=host?W('Lobby auflösen','Close lobby'):W('Lobby verlassen','Leave lobby');
- const M={zombie:'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:'PVP · '+W('Duell','Duel'),pvp:'PVP · '+pvN()[q.pm]};$('losk').disabled=warte||gast;$('losk').firstElementChild.textContent=gast?W('WARTEN','WAITING'):W('STARTEN','START');$('losb').textContent=gast?W('Der Gastgeber startet die Runde','The host starts the round'):M[q.art]+' · '+l[q.ka].name+' · '+(q.art==='pvp'?(q.pm==='ffa'?W(q.pg+' Spieler',q.pg+' players'):q.pg/2+W(' gegen ',' vs ')+q.pg/2):1+leute.length+bots===1?W('Allein','Solo'):W(`${1+leute.length} Spieler`,`${1+leute.length} ${leute.length?'players':'player'}`)+(bots?` + ${bots} Bot${bots>1?'s':''}`:''));
+ const M={zombie:q.hor?W('Horde','Horde'):'Zombies',endlos:W('Endlos','Endless'),tour:'Tour',duell:'PVP · '+W('Duell','Duel'),pvp:'PVP · '+pvN()[q.pm]};$('losk').disabled=warte||gast;$('losk').firstElementChild.textContent=gast?W('WARTEN','WAITING'):W('STARTEN','START');$('losb').textContent=gast?W('Der Gastgeber startet die Runde','The host starts the round'):M[q.art]+' · '+l[q.ka].name+' · '+(q.art==='pvp'?(q.pm==='ffa'?W(q.pg+' Spieler',q.pg+' players'):q.pg/2+W(' gegen ',' vs ')+q.pg/2):1+leute.length+bots===1?W('Allein','Solo'):W(`${1+leute.length} Spieler`,`${1+leute.length} ${leute.length?'players':'player'}`)+(bots?` + ${bots} Bot${bots>1?'s':''}`:''));
  if(host&&im){Netz.setzPlatz(q.art==='pvp'?Math.min(Pv.MENSCHEN,q.pg):pz_());const lo={pm:pvm,pg:pvg,a:koop.art,k:karteVon(koop.art),c:club,p:pz_(),b:Math.min(nBots,pz_()-1),f:fow_,s:spl_?1:0,x:exp_?1:0,h:hor_?1:0,g:njs_?1:0,o:q.offen?1:0,n:profil.wahl,bl:botL.map(b=>[b.name,b.lv,b.pr,b.ou,b.karte])},j=Netz.code+JSON.stringify(lo);if(j!==loA){loA=j;Netz.lobbyStand({lo})}}Pad.halte($('runde'))}
 /* Wie viele Zombies zugleich: je nach Geraet des Gastgebers */
 const hMax_=()=>HANDY?[70,90,110,130][stufe]:[110,170,240,300][stufe];

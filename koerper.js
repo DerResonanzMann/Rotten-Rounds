@@ -1,25 +1,25 @@
 // Ruestung, Leichen, Zerlegen, Boden, Wetter, Truemmer. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Db from'./dammbild.js?v=cbbb0165';
-import*as St from'./raumstil.js?v=cbbb0165';import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=cbbb0165';
-import*as Ton from'./ton.js?v=cbbb0165';
-import*as L from'./logik.js?v=cbbb0165';
-import*as Wa from'./waffen.js?v=cbbb0165';
-import*as Pr from'./prof.js?v=cbbb0165';
-import*as Rd from'./rand.js?v=cbbb0165';
+import*as Db from'./dammbild.js?v=61160334';
+import*as St from'./raumstil.js?v=61160334';import*as T from'./lib/three.module.min.js';
+import*as K_ from'./karte.js?v=61160334';
+import*as Ton from'./ton.js?v=61160334';
+import*as L from'./logik.js?v=61160334';
+import*as Wa from'./waffen.js?v=61160334';
+import*as Pr from'./prof.js?v=61160334';
+import*as Rd from'./rand.js?v=61160334';
 import{$,BKD,BKP,BKQ,BKS,BLP,BLS,BODF,CLUB,D,DT,ETA,ETD,F,FIG,FVL,HALLE,HANDY,HF,HOU,HOY,IY,K,KMe,LBS,LI,MMC,R,RB,RG,RMA,RMB,RP,RQ,RS_,RT,RU,S,SL,SPF,TAU,TIEF_,TP,TS,TW,U,
  VC,VS,WS,bPV,blutT,boden,brM,cam,clamp,dekM,dekSpar,dekVoll,drAb,drTr,dreh,ego,egoW,etB,etU,etX,feinA,fein_,fertig,flM,fleM,foM,glF,grafWeg,held,hell,hoAn,hoK,hoNr,iso,
  kamAb,knochenM,kx,kz,lboden,lei_,mess_,modus,objekte,regM,s,setz_IY,setz_etB,setz_hoAn,setz_hoNr,setz_kx,sgM,spA_,spB_,spOrt,still,strobo,stufe,tropG,tropM,tropU,unsch,
- voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=cbbb0165';
-import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=cbbb0165';
-import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=cbbb0165';
-import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=cbbb0165';
-import{blende,setz_blende}from'./ereignis.js?v=cbbb0165';
-import{amRand}from'./form.js?v=cbbb0165';
-import{bmZ}from'./mitfx.js?v=cbbb0165';
-import{zielSicht}from'./wunder.js?v=cbbb0165';
-import{fxz}from'./steuerung.js?v=cbbb0165';
-import{schattenmaske}from'./lichtregie.js?v=cbbb0165';
+ voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=61160334';
+import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=61160334';
+import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=61160334';
+import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=61160334';
+import{blende,setz_blende}from'./ereignis.js?v=61160334';
+import{amRand}from'./form.js?v=61160334';
+import{bmZ}from'./mitfx.js?v=61160334';
+import{zielSicht}from'./wunder.js?v=61160334';
+import{fxz}from'./steuerung.js?v=61160334';
+import{schattenmaske}from'./lichtregie.js?v=61160334';
 let wRT=null;
 // ---------- Ruestung und Schilde der Panzer-Zombies. Jedes Teil sitzt an seinem Knochen, faellt bei genug Schaden ab, prallt auf und bleibt eine Weile liegen
 const RSTA='#5b6470',RDUN='#232a33',RGELB='#c9a227',RSTAH='#8a939e',halbK=(c,sx,sy,sz,y=0)=>F(new T.SphereGeometry(1,14,8,0,TAU,0,Math.PI*.56).scale(sx,sy,sz).translate(0,y,0),c),schK=(c,x,y,b,h,rz=0)=>F(new T.BoxGeometry(b,h,.012).rotateZ(rz).translate(x,y,.032),c);

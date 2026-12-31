@@ -1,5 +1,5 @@
 // Neue Kleidung: Ketten, Guertel, Rueckenteile
-import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,zufall,Z}from'./kleidform.js?v=cbbb0165';
+import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,zufall,Z}from'./kleidform.js?v=61160334';
 // ---------- Ketten: r[0]={k Art, d Dicke, t Tiefe, m Werkstoff}, danach Anhaenger [Zier, Groesse, Werkstoffe, {x Versatz in Gliedern, n Anzahl, l Abstand}]
 export const ketteInfo=r=>({dick:r[0].d??.005,tief:r[0].t??.13,eng:(r[0].t??.13)<.05});
 export function kette(r,x,k){const n=new Netz(),o=r[0],{R,hz,vorn}=x,N=R.length,m=o.m||'s',d=o.d??.005,R_=zufall(k),at=i=>R[((Math.round(i))%N+N)%N],an=i=>{/* Lage auf der Kette: nach aussen gedreht */const p=at(i),q=nor([p[0],0,p[2]-hz]);return{p,a:Math.atan2(q[0],q[2]),q,t:nor(sub(at(i+1),at(i-1)))}},rund=(f,fein=1)=>{for(let i=0;i<N*fein;i++){const u=i/fein,a=at(Math.floor(u)),b=at(Math.floor(u)+1),t=u%1;f([0,1,2].map(q=>mix(a[q],b[q],t)),an(u),i)}},ringe=(rr,ab=0)=>R.map((p,i)=>{const q=an(i);return plus(p,q.q,ab)});
