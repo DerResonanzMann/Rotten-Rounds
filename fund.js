@@ -1,6 +1,6 @@
 // Fundstuecke: Wer das Geheimnis einer Karte loest, bekommt etwas, das es nur dort gibt. Es wirkt bis zum Ende der Partie, fuer jeden im Team.
 // s.fund = Menge der Karten-Nummern. Die Wirkung haengt an den Stellen in kits.js, waffen.js und logik.js. Dazu gibt es je Karte eine eigene Tarnung (haut.js, gh_<Karte>)
-import{E,schaden}from'./logik.js?v=5ffc2894';import*as Wa from'./waffen.js?v=5ffc2894';
+import{E,schaden}from'./logik.js?v=95e4ee1c';import*as Wa from'./waffen.js?v=95e4ee1c';
 const hyp=Math.hypot;
 export const FUND=[
  [['Goldene Platte','Golden Record'],['Jeder zehnte Kill löst eine Druckwelle aus','Every tenth kill sets off a shockwave'],'#ffc93f','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],

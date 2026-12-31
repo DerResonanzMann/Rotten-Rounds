@@ -1,9 +1,9 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=5ffc2894';
-import{umriss,kurz,wandK,weg}from'./form.js?v=5ffc2894';
-import{PERK}from'./waffen.js?v=5ffc2894';
-import moebel,{rund}from'./moebel.js?v=5ffc2894';
+import*as K from'./karte.js?v=95e4ee1c';
+import{umriss,kurz,wandK,weg}from'./form.js?v=95e4ee1c';
+import{PERK}from'./waffen.js?v=95e4ee1c';
+import moebel,{rund}from'./moebel.js?v=95e4ee1c';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -126,6 +126,8 @@ Object.assign(MOB,{
  reifen2:q=>{for(const[x,z,n]of[[-.4,-.35,4],[.42,-.2,3],[0,.42,3]])for(let y=0;y<n;y++)for(let i=0;i<6;i++){const a=i*Math.PI/3+y*.3;q(.4,.27,.24,'#1a1a1e',x+Math.sin(a)*.3,.15+y*.29,z+Math.cos(a)*.3,2,a)}},
  autowrack:(q,w,d)=>{const c=aus(['#7a3a22','#5a4a3a','#3a5a68']);q(w-.15,.55,d,c,0,.6,0);q(w-.35,.5,d*.45,'#1c2228',0,1.1,.1);q(w-.3,.05,d*.4,c,0,1.37,.1);q(w-.3,.06,1.0,'#4a2c1c',0,.95,-d*.34,2,0,.12);for(const a of[-1,1]){q(.2,.4,.6,'#101013',a*(w/2-.12),.25,d*.3);if(rn()<.5)q(.2,.4,.6,'#101013',a*(w/2-.12),.25,-d*.3)}q(.9,.3,.6,'#5a3a24',.1,.95,-d*.35)}});
 Object.assign(MOB,moebel({rn,zu,aus}));
+/* Echte Hoehen, gemessen an der Figur (sie ist im Spiel 2 m gross, alles andere also gut ein Achtel groesser als in Wirklichkeit). Fahrzeuge wachsen oberhalb der Raeder, damit die rund bleiben: [Faktor bis .75 m, Faktor darueber] */
+const HOEHE={krankenwagen:[1.1,1.44],laster:[1.1,1.48],bagger:[1.08,1.22],waggon:[1.06,1.14],panzer:[1.06,1.16],autowrack:[1.1,1.24],container:[1.18],zelt:[1.28],schrank:[1.16],spind:[1.07],baum:[1.22],hocker:[1.35],rutsche:[1.1]},hoeher=o=>{const f=HOEHE[o];if(!f)return null;const[a,b=a]=f;return y=>y<=0?y:y<.75?y*a:.75*a+(y-.75)*b};
 const mixF=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 // Aufsatz je Perk: Man erkennt den Automaten schon an der Form
 const AUFSATZ={tonic:(q,f)=>{for(const a of[-.27,.27]){q.r(.23,.23,.18,'#15161b',a,2.30,0,2,'z',12);q.r(.17,.08,.05,f,a,2.30,.11,4,'z',12)}},mate:(q,f)=>{for(let i=0;i<3;i++)q.t(.30,.10,.5,f,-.30+i*.28,2.16+i*.02,0,4,.02,.5,.16)},doppel:(q,f)=>{for(const a of[-.2,.2]){q.r(.10,.10,.34,f,a,2.24,0,3,'y',10);q.r(.10,.02,.14,'#e9c27a',a,2.48,0,2,'y',10)}},wind:(q,f)=>{q.k(.30,.30,.12,f,0,2.32,0,4);q.k(.26,.26,.14,'#10141c',.13,2.38,.02,2)},
@@ -210,7 +212,7 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
   wt(s,ende)}
  b.zs=null;
  // Moebel und Stationen
- for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz);Object.assign(q,rund(b,C,rn)(([x,y,z],[a,e,g])=>[[p.x+x*co+z*si,y,p.z+z*co-x*si],[a*co+g*si,e,g*co-a*si]]));MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
+ for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const H=hoeher(p.o),q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>{if(H){const u=H(y-h/2),v=H(y+h/2);h=v-u;y=(u+v)/2}b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz)};Object.assign(q,rund(b,C,rn)(([x,y,z],[a,e,g])=>[[p.x+x*co+z*si,H?H(y):y,p.z+z*co-x*si],[a*co+g*si,e,g*co-a*si]]));MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
  // Missionsorte: fester Teil. Hebel, Lampen und die Platte selbst bewegen sich und kommen aus spiel.js
  for(const o of K.MISO)if(o.r===i){const w=o.q*1.5708,co=Math.cos(w),si=Math.sin(w),q=(a,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(a,h,d,f,o.x+x*co+z*si,y,o.z+z*co-x*si,art,ry+w,rz);
   if(o.art==='hebel'){q(.86,1.5,.26,'#3a3f49',0,.95,-.12);q(.94,.12,.34,'#ffc93f',0,1.74,-.1);q(.94,.12,.34,'#ffc93f',0,.18,-.1);q(.5,.72,.05,'#15161b',0,.92,.03);q(.10,.6,.04,'#8d959c',0,.92,.06);for(const x of[-.34,.34])for(let n=0;n<4;n++)q(.1,.12,.03,n%2?'#15161b':'#ffc93f',x,.62+n*.2,.03)}

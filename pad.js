@@ -26,7 +26,7 @@ addEventListener('pointerdown',e=>{if(e.isTrusted)document.body.classList.remove
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>3)document.body.classList.remove('steu')},true);
 // ---------- Menues
 const sichtbar=e=>{if(e.disabled||e.closest('[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&getComputedStyle(e).visibility!=='hidden'};
-function markiere(e){if(fok===e)return;fok?.classList.remove('pf_ok');fok=e;if(e){e.classList.add('pf_ok');e.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}}
+function markiere(e){if(fok===e)return;fok?.classList.remove('pf_ok');fok=e;if(e){e.classList.add('pf_ok');e.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})}dispatchEvent(new CustomEvent('padwahl',{detail:e}))}
 const alle=w=>[...w.querySelectorAll('button,a[href],input,select')].filter(sichtbar);
 function menue(dt,O,b,neu,x,y,rx,ry){const w=O.blatt();if(!w)return;const l=alle(w);if(!l.length)return;if(!fok||!l.includes(fok))markiere(w.querySelector('[data-pad]:not([hidden])')&&l.includes(w.querySelector('[data-pad]'))?w.querySelector('[data-pad]'):l.find(e=>!e.matches('.zu,input'))||l[0]);
  let r=b[12]?'o':b[13]?'u':b[14]?'l':b[15]?'r':Math.abs(x)>.5||Math.abs(y)>.5?Math.abs(x)>Math.abs(y)?x<0?'l':'r':y<0?'o':'u':'';wT-=dt;

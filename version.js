@@ -1,6 +1,23 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.143.2';
-export const NEU=[{v:'0.143.2',d:'31.12.2026',z:'11:52',neu:[],besser:[
+export const VERSION='0.144.0';
+export const NEU=[{v:'0.144.0',d:'31.12.2026',z:'14:31',neu:[
+  ['Spielerkarte: Gestalte dein Spielerbild mit Hintergrund, Rahmen, Randfarbe, Effekt, Pose, Banner und Titel. In jeder der sieben Kategorien gibt es 250 stille und 150 bewegte Designs zum Kaufen oder Freispielen. Zu finden im Profil und im Look unter Karte','Player card: style your player picture with a background, frame, edge colour, effect, pose, banner and title. Each of the seven categories has 250 still and 150 animated designs to buy or unlock. Find it in your profile and in Look under Card'],
+  ['500 neue Waffentarnungen, 250 still und 250 bewegt, jede mit eigenem Motiv. Insgesamt sind es jetzt 728','500 new gun camos, 250 still and 250 animated, each with its own motif. That makes 728 in total'],
+  ['Waffe zeigen: Deine Figur hält deine Lieblingswaffe im Menü, in der Lobby und auf deinem Bild, mit Skin und Aufsätzen. Dafür gibt es bei jeder Waffe den Knopf „Tragen“','Show your gun: your character carries your favourite gun in the menu, in the lobby and in your picture, with skin and attachments. Use the Carry button on any gun'],
+  ['Eigener Knopf zum Springen: über Hindernisse oder einfach so. Am PC Leertaste, am Controller A. Am PC rutschst du jetzt mit C, die Fähigkeit liegt auf X','A jump button: over obstacles or just because. Space on PC, A on a controller. On PC you now slide with C and use your ability with X'],
+  ['Highscore im Profil: dein bestes Zombies-Spiel und dein bestes PVP-Match mit Karte, Kills, Punkten, Zeit und Datum','Highscore in your profile: your best zombies game and best PVP match with map, kills, points, time and date'],
+  ['Statistik erklärt sich selbst: Zeile antippen oder mit der Maus darüberfahren, dann steht da, was sie bedeutet','Statistics explain themselves: tap a line or hover over it to see what it means']],besser:[
+  ['Autos, Laster, Krankenwagen, Bagger, Bahnwagen, Container, Zelte und Bäume haben jetzt echte Größen. Die Autos sind ganz neu gebaut','Cars, trucks, ambulances, diggers, trams, containers, tents and trees now have real-life sizes. The cars are completely new'],
+  ['Silvester: Der Countdown steht groß in der Mitte, im Menü und in der Runde. Um Mitternacht feiert jetzt auch das Menü mit','New Year: the countdown is big and centred, in the menu and in the round. The menu now celebrates at midnight too'],
+  ['Zahlen im Profil sind nach Zombies und PVP sortiert, mit neuen Rekorden: höchste Runde, meiste Punkte, meiste Kills und längstes Spiel. Die Werte stehen sauber untereinander','Profile numbers are sorted into Zombies and PVP, with new records: highest round, most points, most kills and longest game. Values line up neatly'],
+  ['Ganz oben in der Statistik stehen jetzt deine gesamte Spielzeit und deine Erfolge. Die Spielzeit gibt es auch einzeln für Zombies und PVP','Your total play time and achievements now sit at the top of the statistics. Play time is also split into Zombies and PVP'],
+  ['Alte Tarnungen, die sich zu ähnlich sahen oder zu wenig hergaben, haben ein neues Design. Kupfer, Silber, Gold und Platin sind jetzt graviert und glänzen','Old camos that looked too alike or too plain have a new design. Copper, silver, gold and platinum are now engraved and shine']],fix:[
+  ['Breite Figuren stecken die Hand nicht mehr in die eigene Hüfte','Wide characters no longer put a hand through their own hip'],
+  ['Ego-Ansicht: Rutschen, Hechten und der Ruck am Stick gehen jetzt immer in die Richtung, in die du ziehst','First person: sliding, diving and the stick flick now always go where you pull'],
+  ['Die neuesten Waffen sehen jetzt auch bei deinen Mitspielern richtig aus','The newest guns now look right to your teammates too'],
+  ['Mitspieler sehen jetzt auch die Skins deiner weggesteckten Waffen, und wann du nachlädst','Teammates now also see the skins of your holstered guns, and when you reload'],
+  ['Ego-Ansicht: Im Liegen ist die Waffe wieder zu sehen','First person: your gun is visible again while prone']]},
+{v:'0.143.2',d:'31.12.2026',z:'11:52',neu:[],besser:[
   ['Hinlegen und Aufstehen sind jetzt richtige Bewegungen: erst in die Hocke, dann auf den Bauch, und zurück genauso','Lying down and getting up are proper moves now: into a crouch first, then onto your belly, and back the same way'],
   ['Im Liegen: Stick kurz ziehen heißt kriechen, weit ziehen heißt aufstehen und losrennen','While prone: a short pull on the stick crawls, a full pull gets you up and running'],
   ['Slide-Knopf beim Zielen oder Schießen: Nach hinten hechtest du jetzt rückwärts und behältst den Gegner im Blick, nach vorn rutschst du','Slide button while aiming or shooting: pull back to dive backwards with your eyes on the enemy, push forward to slide']],fix:[

@@ -24,8 +24,8 @@ export function bau({TP,leucht,schein,ton,stufe,rechts}){const R=[],SP=[];let n_
  return{start,platze,takt,zahl,konfetti,leer:()=>{R.length=SP.length=0},get n(){return R.length}}}
 /* Startbild: Feuerwerk hinter dem Menue auf einer eigenen kleinen Flaeche */
 export function flaeche(c){const g=c.getContext('2d'),P=[],R=[];let t=0,w=0,h=0;const F=['#ff5a4a','#5aa8ff','#ffd23c','#4dffa0','#c77bff','#ff9a3c','#59e6ff'];
- return{takt(dt){const W=c.clientWidth>>1,H=c.clientHeight>>1;if(!W||!H)return;if(W!==w||H!==h){c.width=w=W;c.height=h=H}
-  if((t-=dt)<0&&R.length<4){t=zuf(.5,1.7);R.push({x:zuf(.08,.92)*w,y:h,v:-zuf(.75,1.05)*h,z:zuf(.12,.45)*h,f:wahl(F)})}
+ return{takt(dt,viel=1){const W=c.clientWidth>>1,H=c.clientHeight>>1;if(!W||!H)return;if(W!==w||H!==h){c.width=w=W;c.height=h=H}
+  if((t-=dt)<0&&R.length<4*viel){t=zuf(.5,1.7)/viel;R.push({x:zuf(.08,.92)*w,y:h,v:-zuf(.75,1.05)*h,z:zuf(.12,.45)*h,f:wahl(F)})}
   g.globalCompositeOperation='destination-out';g.fillStyle=`rgba(0,0,0,${Math.min(1,dt*4.5)})`;g.fillRect(0,0,w,h);g.globalCompositeOperation='lighter';
-  for(let i=R.length;i--;){const q=R[i];q.y+=q.v*dt;q.v*=Math.exp(-dt*.7);g.fillStyle='#ffe2a0';g.fillRect(q.x-.7,q.y,1.4,3);if(q.y<q.z||q.v>-h*.12){R.splice(i,1);const n=w<260?34:52,r=zuf(.10,.19)*Math.min(w,h*1.2);for(let k=0;k<n&&P.length<420;k++){const a=k/n*TAU*3,u=Math.sqrt(1-((k+.5)/n)**2*.96);P.push({x:q.x,y:q.y,vx:Math.cos(a)*u*r*2.6,vy:Math.sin(a)*u*r*2.6,l:zuf(.9,1.5),m:1.5,f:k%5?q.f:'#fff3d0'})}}}
+  for(let i=R.length;i--;){const q=R[i];q.y+=q.v*dt;q.v*=Math.exp(-dt*.7);g.fillStyle='#ffe2a0';g.fillRect(q.x-.7,q.y,1.4,3);if(q.y<q.z||q.v>-h*.12){R.splice(i,1);const n=w<260?34:52,r=zuf(.10,.19)*Math.min(w,h*1.2);for(let k=0;k<n&&P.length<420*Math.min(2.5,viel);k++){const a=k/n*TAU*3,u=Math.sqrt(1-((k+.5)/n)**2*.96);P.push({x:q.x,y:q.y,vx:Math.cos(a)*u*r*2.6,vy:Math.sin(a)*u*r*2.6,l:zuf(.9,1.5),m:1.5,f:k%5?q.f:'#fff3d0'})}}}
   for(let i=P.length;i--;){const q=P[i];if((q.l-=dt)<=0){P[i]=P[P.length-1];P.pop();continue}const d=Math.exp(-dt*2.3);q.vx*=d;q.vy=q.vy*d+dt*h*.11;q.x+=q.vx*dt;q.y+=q.vy*dt;g.globalAlpha=Math.min(1,q.l);g.fillStyle=q.f;g.fillRect(q.x-.8,q.y-.8,1.6,1.6)}g.globalAlpha=1},leer(){P.length=R.length=0;g.clearRect(0,0,w,h)}}}

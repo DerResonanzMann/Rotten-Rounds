@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as Pr from'./prof.js?v=5ffc2894';
-import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=5ffc2894';
-import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=5ffc2894';
+import*as Pr from'./prof.js?v=95e4ee1c';
+import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=95e4ee1c';
+import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=95e4ee1c';
 // Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
 export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
 export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
@@ -15,8 +15,19 @@ export{TSCHALT,ZK,AK_,TB,grundriss,drin as drin_};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
 let LK=null,WAND=[],X0=0,Z0=0,GX=1,GZ=1,Q=new Int32Array(1);
+/* Fahrzeuge in echter Groesse: Breite und Laenge. Passt es nicht, ruecken sie ein Stueck, sonst eine Nummer kleiner. Nichts versperrt danach Tueren, Fenster oder Automaten */
+const GROSS={auto:[2.08,4.75],autowrack:[2.15,4.7],krankenwagen:[2.5,6.3],laster:[2.8,6.9],bagger:[2.6,5]};
+function groesser(K){if(PROP.gr_)return;PROP.gr_=1;const S_=(K.stat||[]).map(q=>[q[2],q[3],1.25]).concat((K.kiste||[]).map(q=>[q[0],q[1],1.2]),(K.fass||[]).map(q=>[q[0],q[1],1.1]),(K.fahrt||[]).map(q=>[q.x,q.z,1.5]),K.tuer.map(t=>[t.x,t.z,2.1]),K.ein.map(e=>[e.x,e.z,1.6])),hw=(w,d,ry)=>{const c=Math.abs(Math.cos(ry)),s=Math.abs(Math.sin(ry));return[(w*c+d*s)/2,(w*s+d*c)/2]};
+ for(const p of PROP){const G=GROSS[p.o],r=RAUM[p.r];if(!G||!r||!p.w)continue;const l0=p.lw??p.w,d0=p.ld??p.d,ry=p.ry||0,quer=Math.abs(Math.cos(ry))<.7,alt=hw(l0,d0,ry);let gut=null;
+  for(const f of[1,.94,.88]){const w=Math.max(l0,G[0]*f),d=Math.max(d0,G[1]*f),[a,b]=hw(w,d,ry);for(const[dx,dz]of[[0,0],[.35,0],[-.35,0],[0,.35],[0,-.35],[.7,0],[-.7,0],[0,.7],[0,-.7],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]]){const x=p.x+dx,z=p.z+dz;
+    if([[-1,-1],[1,-1],[-1,1],[1,1],[0,1],[0,-1],[1,0],[-1,0]].some(([i,j])=>raumVon(x+i*(a+.24),z+j*(b+.24))!==p.r))continue;
+    if(S_.some(([u,v,m])=>Math.max(Math.abs(u-x)-a,Math.abs(v-z)-b)<m-.45&&hyp(Math.max(0,Math.abs(u-x)-a),Math.max(0,Math.abs(v-z)-b))<m-.45))continue;
+    /* zu Nachbarn: entweder ein Durchgang von gut einem Meter oder schon vorher eng */if(PROP.some(o=>{if(o===p||!o.w)return false;const[c,e]=o.dr?[o.w/2,o.d/2]:[o.w/2,o.d/2],g=Math.max(Math.abs(o.x-x)-a-c,Math.abs(o.z-z)-b-e),g0=Math.max(Math.abs(o.x-p.x)-alt[0]-c,Math.abs(o.z-p.z)-alt[1]-e);return g<.05||g<1.05&&g0>1.05}))continue;
+    /* zur Wand: durchlaufen koennen oder ganz dran */const wa=[x-a-r.x0,r.x1-x-a,z-b-r.z0,r.z1-z-b],w0=[p.x-alt[0]-r.x0,r.x1-p.x-alt[0],p.z-alt[1]-r.z0,r.z1-p.z-alt[1]];if(wa.some((g,i)=>g<1.1&&w0[i]>1.1&&g>.5))continue;gut={x,z,w,d,a,b};break}if(gut)break}
+  if(!gut)continue;p.x=gut.x;p.z=gut.z;p.lw=gut.w;p.ld=gut.d;if(p.dr){p.w=gut.a*2;p.d=gut.b*2}else if(ry&&Math.abs(Math.sin(2*ry))>.02){p.w=gut.w;p.d=gut.d}else{p.w=quer?gut.d:gut.w;p.d=quer?gut.w:gut.d}}}
 export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saat||''):'');if(k===NR)return;NR=k;const K=art==='arena'?arena(nr,duell,saat):zombieKarte(nr);ET=K.et||null;TORE=K.tore||[];SEE=K.see||null;RAUM=K.raum;TUER=K.tuer;/* Niemand faellt mehr mitten im Raum aus der Luft: Diese Stellen sind jetzt Schaechte im Boden */EIN=K.ein.map(e=>e.art==='decke'?{...e,art:'gully'}:e);PROP=K.prop;FASS=K.fass;KISTENORT=K.kiste;DECKUNG=K.deckung||[];SAEULE=K.saeulen||[];
  for(const p of PROP)p.r=raumVon(p.x,p.z);
+ groesser(K);
  /* Schmale Gaenge: Was im Weg steht, rueckt an die naechste Wand */for(const p of PROP){const r=RAUM[p.r];if(!p.w||!r||Math.min(r.x1-r.x0,r.z1-r.z0)>5.5||Math.abs(Math.sin(2*(p.ry||0)))>.2)continue;const v=r.x1-r.x0<r.z1-r.z0,q=Math.abs(Math.cos(p.ry||0))>.7,h=(v===q?p.w:p.d||p.w)/2,k=v?'x':'z',m=(r[k+0]??r[k+'0']);const lo=r[k+'0']+h+.26,hi=r[k+'1']-h-.26;if(hi>lo)p[k]=p[k]<(lo+hi)/2?Math.max(lo,p[k]-.7):Math.min(hi,p[k]+.7);void m}
  STATION=[...K.stat.map(([art,id,x,z,q])=>({art,id,x,z,q,e:art==='perk'||art==='bar'||art==='turm'||art==='verst'||art==='ding'&&id!=='melder'?1:0})),...KISTENORT.map(([x,z,q],i)=>({art:'kiste',id:'kiste',x,z,q,nr:i}))].concat(K.fahrt||[]).map(q=>({...q,r:raumVon(q.x,q.z),...(q.id==='schranke'?{tn:TUER.map((t,i)=>[hyp(t.x-q.x,t.z-q.z),i]).sort((a,b)=>a[0]-b[0])[0]?.[1]}:{})}));
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;if(SEE){const a=X0+GX,b=Z0+GZ;X0=Math.floor(Math.min(X0,SEE.x0-1));Z0=Math.floor(Math.min(Z0,SEE.z0-1));GX=Math.ceil(Math.max(a,SEE.x1+1))-X0;GZ=Math.ceil(Math.max(b,SEE.z1+1))-Z0}Q=new Int32Array(GX*GZ*(K.fahrt?3:1));

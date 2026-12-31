@@ -3,7 +3,7 @@
 const ADR='https://pxnzlkidhyzblzkdudyg.supabase.co',KEY='sb_publishable_VRULPgvD8pu1psvNrG_RZg_ZtNbbCX3';
 const Z=window.__sb||{url:ADR,key:KEY};
 export const bereit=()=>!!(Z.url&&Z.key);
-import{entschaerfe}from'./netz.js?v=5ffc2894';
+import{entschaerfe}from'./netz.js?v=95e4ee1c';
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',zuf=(n,a)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>a[b%a.length]).join('');
 let ich=null;try{ich=JSON.parse(localStorage.getItem('sr-ich')||'null')}catch{}
 if(!ich||!/^[A-Z2-9]{8}$/.test(ich.code)||!(ich.geheim?.length>=20)){ich={code:zuf(8,ABC),geheim:zuf(40,ABC+ABC.toLowerCase())};try{localStorage.setItem('sr-ich',JSON.stringify(ich))}catch{}}

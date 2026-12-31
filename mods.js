@@ -1,6 +1,6 @@
 // Overdrive: Waffen bis Stufe 5 verstaerken und mit bis zu zwei Munitions-Mods laden. Jede Mod loest beim Treffer aus und muss sich danach erholen.
-import*as Sil from'./silvester.js?v=5ffc2894';import{E,schaden,trf}from'./logik.js?v=5ffc2894';
-import*as Wa from'./waffen.js?v=5ffc2894';import*as Ki from'./kits.js';
+import*as Sil from'./silvester.js?v=95e4ee1c';import{E,schaden,trf}from'./logik.js?v=95e4ee1c';
+import*as Wa from'./waffen.js?v=95e4ee1c';import*as Ki from'./kits.js';
 const hyp=Math.hypot;
 export const VPREIS=[2500,4500,7500,12000,18000],VMAX=5,VF=[1,2.1,3.4,5,7,9.5],MPREIS=2500;
 export const STUFE=[['Standard','Standard'],['Säure','Acid'],['Blaupause','Blueprint'],['Amethyst','Amethyst'],['Goldrausch','Gold Rush'],['Magma','Magma']],SFARBE=['#ffffff','#5dea4a','#3fa8ff','#b36bff','#ffd23c','#ff3b3b'];
