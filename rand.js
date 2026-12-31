@@ -70,7 +70,6 @@ export function takt(dt,{art='',v=0,z=0,hilfe=0,gepackt=false,ruhig=false,beat=0
  heilT=Math.max(0,heilT-dt);const hz=heilT>0?Math.min(1,heilT/.9):0;hilf+=(hilfe-hilf)*Math.min(1,dt*6);heilV=Math.max(hz,hilf*.75);if(heilV>.02&&art!=='c_heil')LAGEN.push(['c_heil',heilV,hz,1,beat,ruhig]);
  druck=Math.max(0,druck-dt*2.2);if(gepackt){if(!hatte){wuerfel();griff=0;los=0}griff+=dt;hatte=true;los=0}else if(hatte){los+=dt;if(los>2.7){hatte=false;griff=los=0}}
  if(hatte)LAGEN.push(['greif',Math.min(1,griff*3.5),0,Math.max(0,1-Math.max(0,los-.1)/2.1),beat,ruhig]);return LAGEN.length}
-export const mitTentakeln=()=>hatte;
 export const setzRauschen=t=>{RAU.value=t};
 export function male(R){if(!LAGEN.length)return;const ac=R.autoClear;R.autoClear=false;R.setRenderTarget(null);for(const[a,v,z,e,b,ru]of LAGEN){const u=(netz.material=mat(a)).uniforms;u.v.value=v;u.z.value=z;u.ein.value=e;u.beat.value=b;u.ruhig.value=ru?1:0;R.render(S1,K0)}if(hatte){const u=TM.uniforms;u.g.value=griff;u.los.value=los;u.dr.value=druck+.35;R.render(S2,K0)}R.autoClear=ac}
 /* Vor der Runde uebersetzen, damit beim ersten Einsatz nichts ruckelt */

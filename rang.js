@@ -5,7 +5,7 @@ export const bonus=p=>1+.1*(p.vt?.erf||0);
 // Erfahrung einer Runde, Teil fuer Teil, damit man sieht, wofuer es was gab
 export function ertrag(e){const t=[['toete',e.toete*10],['boss',e.boss*250],['mission',e.mission*120]];
  if(e.art==='zombie')t.push(['runde',e.runde*(60+e.runde*6)]);if(e.art==='endlos')t.push(['zeit',Math.floor(e.sek*3.2)]);if(e.art==='tour'){t.push(['welle',e.welle*110]);if(e.sieg)t.push(['sieg',600])}
- if(e.art==='duell'){t.push(['punkt',e.punkte*110]);t.push([e.sieg?'sieg':'dabei',e.fertig?e.sieg?450:120:0])}return t.filter(q=>q[1]>0)}
+ if(e.art==='duell'){t.push(['punkt',e.punkte*110]);t.push([e.sieg?'sieg':'dabei',e.fertig?e.sieg?450:120:0])}/* Horde: sehr viele leichte Kills, darum nur gut ein Zehntel */if(e.horde)for(const q of t)q[1]=Math.round(q[1]*.12);return t.filter(q=>q[1]>0)}
 export function gib(p,n){const a=p.stufe;p.xp+=Math.round(n);let marken=0;while(p.stufe<MAXLV&&p.xp>=braucht(p.stufe)){p.xp-=braucht(p.stufe);p.stufe++;marken+=2+(p.stufe%10===0?25:0)}if(p.stufe>=MAXLV)p.xp=0;p.marken+=marken;return{von:a,bis:p.stufe,marken}}
 // Vorteile: ein Punkt je Prestige. Im Duell wirken sie nicht, dort zaehlt nur Koennen.
 export const VT={geld:[['Startkapital','Starting cash'],['Zombies: +250 Punkte zum Start','Zombies: start with +250 points']],panzer:[['Vorbereitet','Prepared'],['Zombies: +1 Panzerplatte zum Start','Zombies: start with +1 armor plate']],gran:[['Taschen voll','Deep pockets'],['Zombies: +1 Granate zum Start','Zombies: start with +1 grenade']],mark:[['Sammler','Collector'],['+15 % Marken nach jeder Runde','+15% tokens after every run']],erf:[['Fleißig','Dedicated'],['+10 % Erfahrung','+10% XP']]};

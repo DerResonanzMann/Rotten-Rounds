@@ -1,6 +1,31 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.141.0';
-export const NEU=[{v:'0.141.0',d:'31.12.2026',z:'00:32',neu:[
+export const VERSION='0.142.0';
+export const NEU=[{v:'0.142.0',d:'31.12.2026',z:'04:48',neu:[
+  ['Silvester (bis 3. Januar): Feuerwerk über den Karten, Zombies mit Partyhut und die Wunderwaffe „Neujahrsrakete“, die Zombies in den Himmel schießt. Um Mitternacht zählen alle Bots mit dir runter, dann fliegt jeder Zombie als Feuerwerk hoch. Zum Ausprobieren: Schalter „Mitternacht“ im Testraum','New Year (until January 3): fireworks over the maps, zombies in party hats and the wonder weapon “New Year Rocket” that shoots zombies into the sky. At midnight all bots count down with you, then every zombie goes up as a firework. To try it out: the “Midnight” switch in the Test Room'],
+  ['Sechs neue Karten: Sperrgebiet, Waldbunker, Grenzstraße, Dschungelposten, Bohrinsel und Sturmfeste. Mit echten Stockwerken übereinander, Treppen, Geländern und einem Keller','Six new maps: Restricted Zone, Forest Bunker, Border Street, Jungle Outpost, Oil Rig and Storm Keep. With real floors on top of each other, stairs, railings and a basement'],
+  ['Sturmfeste: eine Festung im Meer. Du steuerst Boote zu den Inseln und rutschst an Seilen über das Wasser','Storm Keep: a fortress in the sea. Steer boats to the islands and ride zip lines across the water'],
+  ['Sturmflut: Auf der Sturmfeste läuft ab Runde 4 in jeder vierten Runde der Keller voll. Im Wasser bist du langsam, unter Wasser geht dir die Luft aus. Wer es übersteht, bekommt Strandgut','Storm surge: on Storm Keep the basement floods every fourth round from round 4. Water slows you down, and under water you run out of air. Survivors get flotsam'],
+  ['Lobby bis 8 Spieler, auch mit bis zu 7 Bots','Lobbies for up to 8 players, or up to 7 bots'],
+  ['Sechs weitere experimentelle Zombies: Spalter, Rammbock, Schatten, Heiler, Magnet und Wecker','Six more experimental zombies that split, charge, hide in the shadows, heal, pull and wake others'],
+  ['Dein Können: ein Wert von 0 bis 100 mit Note für Zombies und für PVP, aus allem, was im Modus zählt. Du findest ihn im Profil unter Statistik und nach jeder Runde','Your skill: a rating from 0 to 100 with a grade for zombies and for PVP, built from everything that counts in that mode. See it in your profile under Statistics and after every game'],
+  ['Über 300 neue Dialoge: Bots reden mit dir und miteinander, und deine Figur antwortet','Over 300 new lines: bots talk to you and to each other, and your character answers'],
+  ['Bots machen zusammen Blödsinn: Kreis um dich, Laola, Polonaise und mehr. Sie kommen dich auch mal besuchen','Bots goof around together: circle around you, do the wave, form a conga line and more. They also come by to visit'],
+  ['Kleines Geheimnis: Leg dich mal vor einen Perk-Automaten','A little secret: try lying down in front of a perk machine']],besser:[
+  ['Deine Figur springt und rutscht von allein über Tische, Kisten und Bänke. Abschaltbar in den Einstellungen','Your character jumps and slides over tables, crates and benches by itself. Can be turned off in the settings'],
+  ['Einstellungen neu geordnet: Spiel, Steuern, Kamera, Bild, Anzeige, Ton und Profil','Settings reorganised: Game, Controls, Camera, Graphics, HUD, Sound and Profile'],
+  ['Zombie-Bosse sind größer, schwerer und haben eine zweite Phase','Zombie bosses are bigger, tougher and have a second phase'],
+  ['Bots spielen wie echte Spieler: Aufsätze nach Level, alle Perks, Field Upgrades nur wenn es sich lohnt','Bots play like real players: attachments by level, all perks, field upgrades only when it pays off'],
+  ['Mitspieler bewegen sich online viel flüssiger','Teammates move much more smoothly online'],
+  ['Waffen neu abgestimmt: Schwache Waffen und Wunderwaffen sind stärker, Overdrive wirkt bei allen gleich gut','Guns rebalanced: weak guns and wonder weapons are stronger, Overdrive helps every gun equally'],
+  ['Testraum: An jedem Knopf steht, was der Zombie oder Boss macht und welche Werte er hat','Test Room: every button tells you what the zombie or boss does and its stats'],
+  ['Tabelle: Stürze und K/D stehen jetzt dabei','Scoreboard: now shows downs and K/D'],
+  ['PC: Hinlegen und Hechten liegt jetzt auf Strg, X geht weiter','PC: prone and dive is now on Ctrl, X still works'],
+  ['Hechten geht jetzt in jede Laufrichtung, und im Liegen kommst du schneller voran','You can now dive in any direction, and crawling is faster'],
+  ['Horde: deutlich weniger XP und Marken','Horde: far less XP and tokens'],
+  ['Weniger Rechenarbeit, wenn Mitspieler am Boden liegen','Less work for your device when teammates are down']],fix:[
+  ['Testraum: gibt keine XP, Marken und Erfolge mehr','Test Room: no longer gives XP, tokens or achievements'],
+  ['Tastatur: Am Knopf zum Hinlegen steht jetzt die richtige Taste','Keyboard: the prone button now shows the right key']]},
+{v:'0.141.0',d:'31.12.2026',z:'00:32',neu:[
   ['Testraum: ein einziger Saal mit allen Perks, Waffen und Geräten, Punkten ohne Ende und Schaltern an der Wand für jeden Zombie und jeden Boss. Du findest ihn als letzte Karte bei Zombies','Test Room: one hall with every perk, gun and device, endless points and wall switches for every zombie and boss. Find it as the last map in Zombies'],
   ['Horde (Test): Hunderte schwache Zombies auf einmal. Der Schalter ist in der Lobby','Horde (test): hundreds of weak zombies at once. The switch is in the lobby'],
   ['Sechs neue Zombies zum Ausprobieren: Spiegler, Stromer, Kleber, Dieb, Puppenspieler und Deckenkriecher. In der Lobby „Experimentelle Zombies“ einschalten','Six new zombies to try: Mirror, Sparker, Gluer, Thief, Puppeteer and Ceiling Crawler. Turn on "Experimental zombies" in the lobby'],

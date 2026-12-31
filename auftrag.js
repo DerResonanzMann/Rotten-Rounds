@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=5d2289ab';
-import*as K from'./karte.js?v=5d2289ab';
-import*as Wa from'./waffen.js?v=5d2289ab';import*as Geh from'./geheim.js?v=5d2289ab';
+import{E,spieler}from'./logik.js?v=a83d47a3';
+import*as K from'./karte.js?v=a83d47a3';
+import*as Wa from'./waffen.js?v=a83d47a3';import*as Geh from'./geheim.js?v=a83d47a3';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -31,7 +31,6 @@ export const radius=a=>RAD[a]||1.4;
 // Zonen sehen jedes Mal anders aus: [Form k Kreis / r Rechteck, halbe Breite, halbe Tiefe, Art '' fest / 'w' wandert / 's' zieht sich zusammen, Ausgangsmass]
 const ZONE_=new Set(['zhalten','zsperr','zgen','zod','kteil','zschutz','kkreis']);
 export const inZone=(A,m,q=A.p[0],plus=0)=>{const z=A.zo,dx=Math.abs(m.x-q.x),dz=Math.abs(m.z-q.z);if(!z)return hyp(dx,dz)<radius(A.art)+plus;return z[0]==='r'?dx<z[1]+plus&&dz<z[2]+plus:hyp(dx,dz)<z[1]+plus};
-export const masse=A=>A.zo?[A.zo[0],A.zo[1],A.zo[2]]:['k',radius(A.art),radius(A.art)];
 function zone(s,A){if(!ZONE_.has(A.art)||!A.p[0])return;const q=A.p[0],R=K.RAUM[K.raumVon(q.x,q.z)],n=leute(s).length,frei=A.art==='zsperr',W=R?R.x1-R.x0:10,D=R?R.z1-R.z0:10,x=s.rnd();let f='k',a=2.3+s.rnd()*2.1+Math.min(.6,(n-1)*.2),b=a,m='';
  if(A.art==='kkreis'){a=b=2.7+s.rnd()*1.3}else if(A.art==='kteil'){a=b=2.2+s.rnd()*1.3}else if(x<.5&&R){f='r';const gr=frei||s.rnd()<.35;a=Math.min(W/2-.7,gr?3.2+s.rnd()*2.4:1.8+s.rnd()*2.2);b=Math.min(D/2-.7,gr?2.4+s.rnd()*2:1.6+s.rnd()*2);if(a*b<3.6){a=Math.max(a,2);b=Math.max(b,1.8)}q.zx=q.x;if(frei){q.x=clamp(q.x,R.x0+a+.6,R.x1-a-.6);q.z=clamp(q.z,R.z0+b+.6,R.z1-b-.6)}}
  if(frei){const y=s.rnd();m=y<.33?'w':y<.62?'s':'';if(m==='s'){a*=1.25;b*=1.25}if(m==='w'&&f==='r'){f='k';a=b=3.1}}else if((A.art==='zhalten'||wieGen(A.art))&&s.rnd()<.35){m='s';a*=1.15;b*=1.15}
