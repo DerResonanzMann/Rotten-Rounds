@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.145.0';
-export const NEU=[{v:'0.145.0',d:'31.12.2026',z:'16:06',neu:[
+export const VERSION='0.145.1';
+export const NEU=[{v:'0.145.1',d:'31.12.2026',z:'16:42',neu:[],besser:[
+  ['Banner im Profil ist flach wie im Editor, mit Name und Titel darauf. Der Name hat einen dunklen Verlauf und ist besser zu lesen','Profile banner is as slim as in the editor, with name and title on it. The name sits on a dark fade and is easier to read'],
+  ['Rahmen ohne die runden Bilder, Randfarbe liegt jetzt über dem Rahmen, Effekte lassen die Figur in der Mitte frei','Frames without the round badges, edge colour now sits on top of the frame, effects keep the character in the middle clear'],
+  ['Pfeile zeigen, dass man bei der Spielerkarte weiterwischen kann','Arrows show that you can swipe further on the player card']],fix:[
+  ['Titel hatten auf dem iPhone eine falsche Schrift','Titles used the wrong font on iPhone'],
+  ['Countdown im Menü steht hochkant jetzt direkt über den täglichen Aufgaben','In portrait, the menu countdown now sits right above the daily tasks']]},
+{v:'0.145.0',d:'31.12.2026',z:'16:06',neu:[
   ['Spielerkarte komplett neu gestaltet: 51 Welten aus dem Spiel von Blut über Tentakel bis Strobo, alle mit echtem Leuchten. Je Bereich 255 stehende und 255 bewegte Designs','Player card completely redesigned: 51 worlds from the game, from blood to tentacles to strobe, all with real glow. 255 still and 255 animated designs per category'],
   ['Über 650 Waffentarnungen, 350 davon bewegt. Was nicht zum Spiel gepasst hat, ist ersetzt','More than 650 gun camos, 350 of them animated. Everything that did not fit the game has been replaced'],
   ['500 neue Posen, 250 davon bewegt, mit über 90 Tänzen. Auch liegend, im Handstand, im Sprung und von hinten','500 new poses, 250 of them animated, with more than 90 dances. Lying down, in a handstand, mid-air and from behind'],

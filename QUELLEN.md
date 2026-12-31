@@ -23,7 +23,7 @@ Alle Teile geändert: vereinfacht, an unsere Bewegungen angepasst, neu eingefär
 Poly Haven, CC0 (polyhaven.com): concrete_floor_worn_001, concrete_wall_008, metal_plate, dark_brick_wall, rubber_tiles, hangar_concrete_floor, factory_brick
 
 ## Technik
-three.js 0.180 (MIT), PeerJS 1.5.5 (MIT), Schriften Exo 2 und New Rocker (SIL Open Font License). Lizenztexte in lib/ und schrift/.
+three.js 0.180 (MIT), PeerJS 1.5.5 (MIT), Schriften Exo 2, New Rocker und Anton (SIL Open Font License). Lizenztexte in lib/ und schrift/.
 
 Waffenklänge: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) von Ben Jaszczak, Brian Nelson, Kevin Heras und Matthew Nanney, CC0. Geschnitten, gemischt und verdichtet. Die Waffenmodelle sind selbst gebaut, die Namen erfunden.
 

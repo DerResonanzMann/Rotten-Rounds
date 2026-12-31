@@ -1,6 +1,6 @@
 // Fallende Koerper: Jeder Tote ist ein kleines Gestell aus 15 Punkten und Stangen und faellt nach den Gesetzen der Bewegung.
 // Am Anfang wehrt sich der Koerper noch: Er taumelt, setzt die Fuesse nach, greift an die Wunde und sackt erst dann zusammen. Kostet fast nichts, weil nur bewegte Koerper gerechnet werden.
-import{RUHE,gelenke}from'./gang.js?v=2d22e617';
+import{RUHE,gelenke}from'./gang.js?v=02f6125f';
 export const PLATZ=26,POSEN=10,REIHE=8192;const S=Math.sin,C=Math.cos,ab=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],zu=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mal=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],pk=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],kr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len=a=>Math.hypot(a[0],a[1],a[2]),no=a=>mal(a,1/(len(a)||1)),mitte=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 const sp=(M,v)=>[M[0][0]*v[0]+M[1][0]*v[1]+M[2][0]*v[2],M[0][1]*v[0]+M[1][1]*v[1]+M[2][1]*v[2],M[0][2]*v[0]+M[1][2]*v[1]+M[2][2]*v[2]],mm=(A,B)=>[sp(A,B[0]),sp(A,B[1]),sp(A,B[2])],tr=M=>[0,1,2].map(i=>[M[0][i],M[1][i],M[2][i]]);
 /* Rahmen aus Querachse und Hochachse */const rahmen=(x,o)=>{o=no(o);const z=no(kr(x,o));return[kr(o,z),o,z]};
