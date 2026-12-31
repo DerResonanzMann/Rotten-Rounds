@@ -1,13 +1,13 @@
 // Eine Figur anziehen: Stoffbild, feines und grobes Netz in einem Rutsch. Das dauert je Figur mehrere hundert Millisekunden,
 // darum laeuft es in einem eigenen Arbeiter (lookarbeit.js) und nicht dort, wo das Spiel laeuft. Kann der Browser das nicht, rechnet es hier.
-import*as Look from'./look.js?v=02f6125f';
+import*as Look from'./look.js?v=800ad5c4';
 let MS=null,msP=null;const vereinfacher=()=>msP??=import('./lib/meshopt_simplifier.js').then(async m=>{await m.MeshoptSimplifier.ready;if(m.MeshoptSimplifier.supported)MS=m.MeshoptSimplifier}).catch(()=>{});
 const duenn=(n,I0,teil,fehler)=>{if(!MS)return I0;try{const I=new Uint32Array(I0),[q]=MS.simplify(I,n.P,3,Math.floor(I.length*teil/3)*3,fehler,[]);if(q.length>=I.length*.92)return I0;return n.P.length/3<65536?new Uint16Array(q):new Uint32Array(q)}catch{return I0}};
 /* kl: 0 = alles, 1 = kleine Figur fuers Menue, 2 = Handy, dort ist das Netz fuer die Ansicht von oben noch schlanker */
 export async function rechne(ou,art){const kl=art===1;await Promise.all([Look.hole(ou),vereinfacher()]);if(!Look.bereit(ou))throw Error('Look');
  let px=Look.bild(ou),gr=1024;if(kl){/* halbe Groesse: je vier Punkte ein Mittel */const o=new Uint8Array(512*512*4);for(let y=0;y<512;y++)for(let x=0;x<512;x++){const i=(y*2048+x*2)*4,j=(y*512+x)*4;for(let k=0;k<4;k++)o[j+k]=(px[i+k]+px[i+4+k]+px[i+4096+k]+px[i+4100+k]+2)>>2}px=o;gr=512}else px=new Uint8Array(px.buffer);
- const fein=Look.netz(ou,true);if(!fein)throw Error('Netz');if(kl){fein.I=duenn(fein,fein.I,.40,.008);return{ou,px,gr,fein}}
- const grob=Look.netz(ou,false);grob.I=duenn(grob,grob.I,.42,.012);return{ou,px,gr,fein,grob,liegt:art===2?duenn(fein,fein.I,.15,.018):duenn(fein,fein.I,.26,.012)}}
+ /* Neue Kleidung (Text beginnt mit 2 oder 3) kann aus vielen Einzelteilen bestehen: feste Obergrenze an Dreiecken */const neu_=/^[23]/.test(ou),hoch=(n,t,z)=>neu_?Math.min(t,z*3/n.I.length):t;const fein=Look.netz(ou,true);if(!fein)throw Error('Netz');if(hoch(fein,1,42000)<1)fein.I=duenn(fein,fein.I,hoch(fein,1,42000),.006);if(kl){fein.I=duenn(fein,fein.I,hoch(fein,.40,13000),.008);return{ou,px,gr,fein}}
+ const grob=Look.netz(ou,false);grob.I=duenn(grob,grob.I,hoch(grob,.42,9000),neu_?.018:.012);return{ou,px,gr,fein,grob,liegt:art===2?duenn(fein,fein.I,hoch(fein,.15,5000),.018):duenn(fein,fein.I,hoch(fein,.26,9000),neu_?.018:.012)}}
 // ---------- Auf der Seite des Spiels
 let A=null,aus=0,nr=0;const offen=new Map(),da=new Map();
 export function starte(){if(A||aus)return;try{A=new Worker(new URL('./lookarbeit.js'+new URL(import.meta.url).search,import.meta.url),{type:'module'});A.onmessage=({data:d})=>{const q=offen.get(d.id);if(!q)return;offen.delete(d.id);d.e?q.ok(d.e):q.nein(Error(d.f||'Look'))};A.onerror=()=>{/* Kein Arbeiter moeglich: alles Offene hier rechnen */aus=1;try{A.terminate()}catch{}A=null;for(const q of offen.values())rechne(q.ou,q.kl).then(q.ok,q.nein);offen.clear()};A.postMessage({j:Look.daten()})}catch{aus=1;A=null}}

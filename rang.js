@@ -1,5 +1,9 @@
 // Spielerlevel bis 1000, Prestige ab 50, Abzeichen. Nur Regeln, keine Anzeige von Blaettern.
 export const MAXLV=1000,PRAB=50,MAXVT=3;
+/* pl = Prestige und Level in einer Zahl: 3025 = Prestige 3, Level 25 */
+export const pl=p=>(p.pr||0)*1000+Math.min(999,p.stufe||0),plText=n=>{const p=Math.floor(n/1000),l=n%1000;return p?`Prestige ${p}`+(l?`, Level ${l}`:''):`Level ${l}`};
+/* So steht es neben dem Balken: Zahlen mit Trennpunkt, Prestige-Ziele in Worten. Anteil fuer den Balken */
+export const stand=(k,v,z,zahl)=>k==='pl'?plText(Math.min(v,z)):zahl(Math.min(v,z)),anteil=(k,v,z)=>{if(k!=='pl')return Math.min(1,v/z);const w=n=>Math.floor(n/1000)*PRAB+Math.min(PRAB,n%1000);return v>=z?1:Math.min(.99,w(v)/w(z))};
 export const braucht=l=>Math.min(6000,600+60*l);
 export const bonus=p=>1+.1*(p.vt?.erf||0);
 // Erfahrung einer Runde, Teil fuer Teil, damit man sieht, wofuer es was gab
@@ -22,6 +26,6 @@ export const abz=(lv,pr,gr='')=>`<i class="rg ${gr}" style="--g:${klasse(lv)}">$
 
 // Bots: Was koennte jemand mit diesem Level und Prestige schon freigeschaltet haben? p ist eine Zahl (Marken) oder [Art, Menge]
 const ERF={runde:.5,boss:.4,mission:.6,toete:150,zk:120,verd:2e4,stueck:.4,kw:120,geheim:.025,ghalle:.04};
-export function denkbar(p,lv,pr=0){const E=lv+PRAB*pr;if(!Array.isArray(p))return(p||0)<=15+E*6;if(p[0]==='lv')return Math.max(lv,pr?PRAB:0)>=p[1];if(p[0]==='pr')return pr>=p[1];if(/^(k?w[a-z\d]\d*|kw)$/.test(p[0]))return E*25>=p[1];if(p[0].startsWith('1m_'))return E*4>=p[1];return ERF[p[0]]?E*ERF[p[0]]>=p[1]:false}
+export function denkbar(p,lv,pr=0){const E=lv+PRAB*pr;if(!Array.isArray(p))return(p||0)<=15+E*6;if(p[0]==='lv')return Math.max(lv,pr?PRAB:0)>=p[1];if(p[0]==='pr')return pr>=p[1];if(/^(k?w[a-z\d]\d*|kw)$/.test(p[0]))return E*25>=p[1];if(p[0].startsWith('1m_'))return E*4>=p[1];return ERF[p[0]]?E*ERF[p[0]]>=p[1]:p[0]==='pl'?pr*1000+Math.min(50,lv)>=p[1]:/^(k_|uk_|kk_)/.test(p[0])?E*60>=p[1]:/^(mk_|g_)/.test(p[0])?E*6>=p[1]:/^(p_|pu_|b_|kb_|mi_|km_|kr_)/.test(p[0])?E*.3>=p[1]:E*1.5>=p[1]}
 // Bots sind wie echte Leute gemischt: Neulinge, welche auf deinem Stand, alte Hasen mit mehr Prestige und irgendwer dazwischen
 export function botRang(lv,pr,r){const x=r(),g=(a,b)=>a+Math.floor(r()*(b-a+1));if(x<.3)return[g(1,Math.min(15,Math.max(4,lv+50*pr))),0];if(x<.58)return[Math.max(1,Math.min(MAXLV,Math.round(lv*(.65+r()*.7))+g(-2,3))),pr];if(x<.8)return[g(1,60),pr+g(1,pr?4:2)];return[g(1,49),g(0,pr+1)]}

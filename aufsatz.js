@@ -1,17 +1,17 @@
 // Waffen-Level und Aufsaetze. Jede Waffe steigt mit ihren eigenen Kills auf. Level schalten Aufsaetze und Plaetze frei, danach kauft man sie mit Marken.
-import{W}from'./sprache.js?v=02f6125f';
+import{W}from'./sprache.js?v=800ad5c4';
 export const MAXLV=30,KILLS=n=>n<2?0:Math.round(6*(n-1)**1.7),level=k=>{let n=1;while(n<MAXLV&&k>=KILLS(n+1))n++;return n};
 // Plaetze: [Level, Preis]. Von jeder Art passt ein Aufsatz an die Waffe
-export const PLATZ=[[2,100],[6,250],[11,500],[18,900],[26,1500]];
-export const ART={m:['Mündung','Muzzle'],o:['Visier','Optic'],g:['Griff','Grip'],z:['Magazin','Magazine'],s:['Schaft und Abzug','Stock and trigger']};
+export const PLATZ=[[2,100],[6,250],[11,500],[18,900],[26,1500],[30,2200]];
+export const ART={m:['Mündung','Muzzle'],l:['Lauf','Barrel'],o:['Visier','Optic'],g:['Griff','Grip'],z:['Magazin','Magazine'],s:['Schaft und Abzug','Stock and trigger']};
 const LANG=['mp','sturm','mg','sniper','schrot'],OHNE=['pistole',...LANG];
 // Neue immer hinten anhaengen: die Reihenfolge geht uebers Netz. e = Wirkung als Faktor (durch: dazu)
 export const LISTE=[
  {k:'komp',a:'m',lv:2,p:160,n:['Kompensator','Compensator'],t:['pistole','mp','sturm','mg'],e:{streu:.75,w:.94}},
  {k:'schall',a:'m',lv:5,p:230,n:['Schalldämpfer','Suppressor'],t:['pistole','mp','sturm','sniper'],e:{streu:.85,w:1.08,dmg:.94}},
- {k:'lauf',a:'m',lv:9,p:360,n:['Langer Lauf','Long barrel'],t:['pistole','mp','sturm','mg','sniper'],e:{w:1.2,dmg:1.08,lahm:.96}},
+ {k:'lauf',a:'l',lv:9,p:360,n:['Langer Lauf','Long barrel'],t:['pistole','mp','sturm','mg','sniper'],e:{w:1.2,dmg:1.08,lahm:.96}},
  {k:'choke',a:'m',lv:3,p:210,n:['Würgebohrung','Choke'],t:['schrot'],e:{streu:.65,w:1.12,t:1.06}},
- {k:'schwer',a:'m',lv:15,p:570,n:['Schwerer Lauf','Heavy barrel'],t:LANG,e:{dmg:1.18,t:1.1,lahm:.97}},
+ {k:'schwer',a:'l',lv:15,p:570,n:['Schwerer Lauf','Heavy barrel'],t:LANG,e:{dmg:1.18,t:1.1,lahm:.97}},
  {k:'rot',a:'o',lv:3,p:180,n:['Rotpunktvisier','Red dot sight'],t:OHNE,e:{streu:.82,lade:1.04}},
  {k:'laser',a:'o',lv:8,p:310,n:['Laser','Laser'],t:['pistole','mp','schrot','sturm','mg'],e:{streu:.68,w:.92}},
  {k:'fern',a:'o',lv:12,p:440,n:['Zielfernrohr','Scope'],z:1,t:['sturm','mg','sniper'],e:{w:1.25,streu:.8,lahm:.94}},
@@ -37,7 +37,33 @@ export const LISTE=[
  {k:'weit',a:'o',lv:26,p:1050,z:1,n:['Zielfernrohr 8x','Scope 8x'],t:['sturm','sniper'],e:{w:1.4,streu:.6,dmg:1.06,lahm:.88}},
  {k:'bremse',a:'m',lv:12,p:420,n:['Mündungsbremse','Muzzle brake'],t:['pistole',...LANG],e:{t:.94,streu:.9,w:.95}},
  {k:'stummel',a:'g',lv:11,p:360,n:['Stummelgriff','Stubby grip'],t:['mp','sturm','mg','schrot'],e:{streu:.84,lahm:1.05}},
- {k:'lampe',a:'g',lv:6,p:240,n:['Taktische Lampe','Tactical light'],t:OHNE,e:{streu:.88,w:1.04}}];
+ {k:'lampe',a:'g',lv:6,p:240,n:['Taktische Lampe','Tactical light'],t:OHNE,e:{streu:.88,w:1.04}},
+ // 0.146: Muendung und Lauf sind zwei Plaetze. Dazu mehr Muendungen, Laeufe, Griffe und Schaefte
+ {k:'flammd',a:'m',lv:2,p:140,n:['Flammendämpfer','Flash hider'],t:['pistole',...LANG],e:{streu:.88,lahm:1.02}},
+ {k:'kurzd',a:'m',lv:4,p:200,n:['Kurzer Schalldämpfer','Short suppressor'],t:['pistole','mp','sturm'],e:{streu:.9,lahm:1.02,dmg:.97}},
+ {k:'trich',a:'m',lv:7,p:290,n:['Entenschnabel','Duckbill'],t:['schrot'],e:{dmg:1.12,streu:1.12,w:1.04}},
+ {k:'hai',a:'m',lv:10,p:370,n:['Haifischbremse','Shark brake'],t:['sturm','mg','sniper'],e:{streu:.7,lahm:.97}},
+ {k:'krone',a:'m',lv:14,p:500,n:['Zackenkrone','Breacher crown'],t:OHNE,e:{dmg:1.07,w:.94}},
+ {k:'titan',a:'m',lv:20,p:760,n:['Titan-Schalldämpfer','Titanium suppressor'],t:['mp','sturm','sniper'],e:{streu:.72,w:1.12,lahm:.95}},
+ {k:'stutz',a:'l',lv:3,p:180,n:['Kurzer Lauf','Short barrel'],t:LANG,e:{lahm:1.07,lade:.96,w:.88}},
+ {k:'riffel',a:'l',lv:6,p:270,n:['Geriffelter Lauf','Fluted barrel'],t:OHNE,e:{streu:.86,lahm:1.03}},
+ {k:'karb',a:'l',lv:12,p:430,n:['Karbonlauf','Carbon barrel'],t:LANG,e:{w:1.1,lahm:1.04,dmg:.97}},
+ {k:'kuehl',a:'l',lv:17,p:620,n:['Kühllauf','Cooled barrel'],t:['mp','sturm','mg'],e:{t:.92,lahm:.97}},
+ {k:'praez',a:'l',lv:19,p:700,n:['Präzisionslauf','Match barrel'],t:['pistole','mp','sturm','sniper'],e:{streu:.62,w:1.15,t:1.05}},
+ {k:'verst',a:'l',lv:25,p:980,n:['Verstärkter Lauf','Reinforced barrel'],t:LANG,e:{dmg:1.15,w:1.08,lahm:.93}},
+ {k:'winkel',a:'g',lv:9,p:320,n:['Winkelgriff','Angle foregrip'],t:['mp','sturm','mg','schrot'],e:{streu:.82,lade:.96}},
+ {k:'gummi',a:'g',lv:3,p:170,n:['Gummigriff','Rubber grip'],t:OHNE,e:{streu:.87}},
+ {k:'finger',a:'g',lv:13,p:450,n:['Fingerstopp','Hand stop'],t:['mp','sturm','schrot','sniper'],e:{lahm:1.06,lade:.94}},
+ {k:'panzg',a:'g',lv:20,p:740,n:['Schwerer Griff','Heavy grip'],t:['mp','sturm','mg','schrot'],e:{streu:.62,lahm:.94}},
+ {k:'klinge',a:'g',lv:24,p:900,n:['Klingengriff','Blade grip'],t:['mp','sturm','mg','schrot'],e:{dmg:1.08,lahm:1.03,streu:1.06}},
+ {k:'draht',a:'s',lv:3,p:170,n:['Drahtschaft','Wire stock'],t:LANG,e:{lahm:1.05,streu:1.05}},
+ {k:'skel',a:'s',lv:9,p:330,n:['Skelettschaft','Skeleton stock'],t:LANG,e:{lahm:1.06,lade:.94,streu:1.08}},
+ {k:'polst',a:'s',lv:8,p:300,n:['Gepolsterter Schaft','Padded stock'],t:LANG,e:{streu:.82}},
+ {k:'takt',a:'s',lv:18,p:660,n:['Taktischer Schaft','Tactical stock'],t:LANG,e:{streu:.76,lade:.93}},
+ {k:'schuetz',a:'s',lv:22,p:850,n:['Schützenschaft','Marksman stock'],t:['sturm','sniper','mg'],e:{streu:.55,w:1.1,lahm:.93}}];
+/* 0.146: Preise angehoben */for(const q of LISTE)if(q.p)q.p=Math.round(q.p*1.7/10)*10;
+/* So viel laenger wird die Waffe durch den Lauf: Die Muendung sitzt vorn darauf */
+export const LANGL={lauf:.115,schwer:.095,stutz:.032,riffel:.075,karb:.105,kuehl:.085,praez:.130,verst:.090};
 export const NR=Object.fromEntries(LISTE.map((q,i)=>[q.k,i]));
 export const passt=(A,q)=>(!q.t||q.t.includes(A.typ))&&!(q.e.mag&&A.mag<3)&&!(q.a==='z'&&q.e.mag===1.8&&A.mag<15);
 export const fuer=A=>LISTE.filter(q=>passt(A,q)).sort((a,b)=>a.lv-b.lv);
@@ -48,7 +74,7 @@ const Z=new Map();export const werte=(A,l)=>{const s=A.name+l.join();let o=Z.get
 export const stand=(P,id)=>{const o=P.auf?.[id];return{p:Math.max(0,Math.min(PLATZ.length,o?.p|0)),k:Array.isArray(o?.k)?o.k.filter(k=>k in NR):[],a:Array.isArray(o?.a)?o.a.filter(k=>k in NR):[]}};
 export function an(P,id,A){const o=stand(P,id),r=[],art=new Set();for(const k of o.a){const q=LISTE[NR[k]];if(r.length>=o.p||art.has(q.a)||!o.k.includes(k)||!passt(A,q))continue;art.add(q.a);r.push(k)}return r}
 export const alle=(P,WA)=>{const o={};for(const id in P.auf||{})if(WA[id]){const l=an(P,id,WA[id]);if(l.length)o[id]=l}return o};
-export const maske=l=>(l||[]).reduce((a,k)=>a|1<<NR[k],0),ausMaske=m=>LISTE.filter((q,i)=>m>>i&1).map(q=>q.k);
+export const maske=l=>(l||[]).reduce((a,k)=>a+(k in NR?2**NR[k]:0),0),/* ueber 32 Aufsaetze: rechnen statt Bits schieben, geht bis 53 */ausMaske=m=>LISTE.filter((q,i)=>Math.floor(m/2**i)%2===1).map(q=>q.k);
 // Anlegen: gleiche Art wird getauscht. Gibt false zurueck, wenn kein Platz frei ist
 export function schalte(P,id,A,k){const o=stand(P,id);let l=an(P,id,A);if(l.includes(k))l=l.filter(q=>q!==k);else{const a=LISTE[NR[k]].a;l=l.filter(q=>LISTE[NR[q]].a!==a);if(l.length>=o.p)return false;l.push(k)}(P.auf??={})[id]={p:o.p,k:o.k,a:l};return true}
 export function kaufe(P,id,k){const o=stand(P,id);if(k===undefined)o.p++;else if(!o.k.includes(k))o.k.push(k);(P.auf??={})[id]=o}
@@ -56,7 +82,7 @@ export const name=q=>W(...q.n),artName=a=>W(...ART[a]);
 // Anzeige: [Name, Wert, Text, 1 = mehr ist besser, Vollausschlag]
 export const zeilen=A=>[[W('Schaden','Damage'),A.dmg*A.n+(A.expl||0),1,v=>v>=100?Math.round(v):v.toFixed(1),120],[W('Schuss je Minute','Rounds per minute'),60/A.t,1,v=>Math.round(v),1300],[W('Präzision','Accuracy'),100*(1-Math.min(1,A.streu/.4)),1,v=>Math.round(v)+' %',100],[W('Reichweite','Range'),A.w,1,v=>v.toFixed(1)+' m',22],[W('Magazin','Magazine'),A.mag,1,v=>v,120],[W('Nachladen','Reload'),A.lade,0,v=>v.toFixed(2)+' s',5],[W('Durchschlag','Penetration'),A.durch,1,v=>v,8],[W('Beweglichkeit','Mobility'),100*(A.lahm||1),1,v=>Math.round(v)+' %',115]];
 const EN={dmg:['Schaden','Damage'],t:['Feuerrate','Fire rate'],streu:['Präzision','Accuracy'],w:['Reichweite','Range'],mag:['Magazin','Magazine'],lade:['Nachladen','Reload'],lahm:['Beweglichkeit','Mobility'],durch:['Durchschlag','Penetration']},KLEIN={t:1,streu:1,lade:1};
-export const wirkung=q=>Object.entries(q.e).map(([k,v])=>{const gut=k==='durch'?v>0:KLEIN[k]?v<1:v>1,p=k==='durch'?(v>0?'+':'−')+Math.abs(v):(gut?'+':'−')+Math.round(Math.abs(k==='t'?1/v-1:v-1)*100)+' %';return[gut,W(...EN[k]),p]}).sort((a,b)=>b[0]-a[0]);
+export const wirkung=(q,A)=>Object.entries(q.e).map(([k,v])=>{if(k==='mag'&&A){const n=Math.max(1,Math.round(A.mag*v)),d=n-A.mag;return[d>=0,W('Magazin','Magazine'),W(`${n} Schuss`,`${n} rounds`)+` (${d<0?'−':'+'}${Math.abs(d)})`]}const gut=k==='durch'?v>0:KLEIN[k]?v<1:v>1,p=k==='durch'?(v>0?'+':'−')+Math.abs(v):(gut?'+':'−')+Math.round(Math.abs(k==='t'?1/v-1:v-1)*100)+' %';return[gut,W(...EN[k]),p]}).sort((a,b)=>b[0]-a[0]);
 // Aussehen: gebaut wie die Waffen (modelle.js), Ursprung ist die Stelle an der Waffe
 const F0=['#26282e','#3a3d45','#17181c','#8d929e','#ff3838'];
 export const FORMEN={komp:['m',F0,[['r',0,.019,0,.058,0],['k',3,.012,.008,.020,.023,.030],['k',3,.032,.008,.040,.023,.030]]],schall:['m',F0,[['r',2,.022,0,.150,0],['r',1,.0235,.004,.016,0],['r',1,.0235,.134,.146,0]]],lauf:['m',F0,[['r',3,.011,0,.115,0],['r',0,.016,.090,.120,0]]],choke:['m',F0,[['r',3,.025,0,.040,0],['r',0,.021,.040,.056,0]]],schwer:['m',F0,[['r',0,.018,0,.100,0],['r',1,.024,.012,.030,0],['r',1,.024,.044,.062,0],['r',1,.024,.076,.094,0]]],
@@ -79,4 +105,26 @@ trommel:['z',F0,[['d',0,.056,.004,.020,.050],['d',1,.040,.004,.020,.056],['d',3,
 panzer:['z',['#26282e','#3a3d45','#17181c','#8d929e','#3ddf7c'],[['k',4,-.024,.010,.024,.020,.034],['k',0,-.024,-.010,.024,.002,.034]]],
 hohl:['z',['#26282e','#3a3d45','#17181c','#8d929e','#ffb02e'],[['k',4,-.024,.010,.024,.020,.034],['k',0,-.024,-.010,.024,.002,.034]]],
 abzug:['a',['#26282e','#3a3d45','#17181c','#8d929e','#ff3838'],[['v',4,.010,-.006,.012,.004,.012,.003,-.006,.010,-.018,.003,-.020,-.005,-.006]]],
-leicht:['s',F0,[['k',3,-.016,-.036,.002,.030,.018]]],fest:['s',F0,[['k',2,-.030,-.058,.002,.040,.042],['k',1,-.020,.040,.075,.054,.030]]]};
+leicht:['s',F0,[['k',3,-.016,-.036,.002,.030,.018]]],flammd:['m',F0,[['r',0,.015,0,.020,0],['k',0,.018,.006,.062,.013,.006],['k',0,.018,-.013,.062,-.006,.006],['k',0,.018,-.003,.062,.003,.026],['r',1,.017,.018,.024,0]]],
+kurzd:['m',F0,[['r',2,.024,0,.078,0],['r',1,.0255,.004,.014,0],['r',3,.0255,.066,.072,0]]],
+trich:['m',F0,[['r',0,.022,0,.018,0],['v',2,.060,.014,-.012,.060,-.016,.060,.016,.014,.012],['k',1,.054,-.018,.062,.018,.066]]],
+hai:['m',F0,[['r',0,.021,0,.062,0],['v',3,.046,.006,-.014,.020,-.022,.020,.022,.006,.014],['v',3,.046,.026,-.014,.040,-.022,.040,.022,.026,.014],['v',3,.040,.046,-.012,.058,-.018,.058,.018,.046,.012]]],
+krone:['m',F0,[['r',0,.022,0,.040,0],['r',3,.0235,.006,.014,0],['v',3,.008,.038,.008,.066,.016,.038,.022],['v',3,.008,.038,-.022,.066,-.016,.038,-.008],['v',3,.040,.038,-.005,.064,.000,.038,.005]]],
+titan:['m',['#8d929e','#c9ced8','#6d727d','#e6eaf2','#ff3838'],[['r',0,.027,0,.185,0],['r',1,.0285,.004,.020,0],['r',2,.0285,.050,.056,0],['r',2,.0285,.090,.096,0],['r',2,.0285,.130,.136,0],['r',3,.0285,.172,.182,0]]],
+stutz:['m',F0,[['r',0,.020,0,.034,0],['r',3,.0215,.022,.030,0]]],
+riffel:['m',F0,[['r',3,.013,0,.078,0],['r',0,.0165,.006,.012,0],['r',0,.0165,.020,.026,0],['r',0,.0165,.034,.040,0],['r',0,.0165,.048,.054,0],['r',0,.0165,.062,.068,0]]],
+karb:['m',['#101216','#23262d','#17181c','#8d929e','#ff3838'],[['r',0,.017,0,.108,0],['r',1,.0178,.010,.030,0],['r',1,.0178,.050,.070,0],['r',3,.0185,.096,.108,0]]],
+kuehl:['m',['#26282e','#3a3d45','#17181c','#8d929e','#59c8ff'],[['r',3,.012,0,.088,0],['r',0,.024,.006,.012,0],['r',0,.024,.020,.026,0],['r',0,.024,.034,.040,0],['r',0,.024,.048,.054,0],['r',0,.024,.062,.068,0],['r',4,.0135,.074,.080,0]]],
+praez:['m',F0,[['r',3,.0145,0,.133,0],['r',0,.018,0,.030,0],['r',1,.0165,.118,.133,0]]],
+verst:['m',F0,[['r',0,.023,0,.092,0],['k',1,.010,-.026,.080,-.018,.030],['k',1,.010,.018,.080,.026,.030],['r',3,.0245,.078,.090,0]]],
+winkel:['g',F0,[['k',0,-.028,-.010,.034,.002,.026],['v',2,.028,.032,-.008,-.026,-.008,-.030,-.030,-.010,-.050,.012,-.044]]],
+gummi:['g',['#17181c','#2a2c32','#101114','#8d929e','#ff3838'],[['k',0,-.040,-.010,.044,.002,.038],['k',1,-.034,-.014,-.026,.004,.041],['k',1,-.014,-.014,-.006,.004,.041],['k',1,.006,-.014,.014,.004,.041],['k',1,.026,-.014,.034,.004,.041]]],
+finger:['g',F0,[['k',0,-.022,-.009,.022,.002,.026],['v',2,.026,.004,-.008,.020,-.008,.022,-.034,.010,-.032]]],
+panzg:['g',F0,[['k',0,-.030,-.014,.030,.002,.034],['v',2,.036,-.018,-.012,.018,-.012,.022,-.096,-.018,-.098],['k',3,-.021,-.106,.025,-.094,.040]]],
+klinge:['g',['#26282e','#3a3d45','#17181c','#d5dbe6','#ff3838'],[['k',0,-.024,-.012,.024,.002,.026],['v',2,.026,-.014,-.010,.012,-.010,.014,-.070,-.012,-.070],['v',3,.006,.012,-.060,.014,-.070,.120,-.052,.090,-.044]]],
+draht:['s',F0,[['k',3,-.090,.026,.004,.033,.008],['k',3,-.086,-.046,.004,-.039,.008],['k',3,-.096,-.050,-.088,.034,.030]]],
+skel:['s',F0,[['v',0,.018,.004,.026,-.110,.030,-.114,.018,.004,.012],['v',0,.018,.004,-.030,-.100,-.066,-.112,-.064,.004,-.044],['k',2,-.124,-.070,-.108,.036,.030]]],
+polst:['s',['#26282e','#3a3d45','#5a3a28','#8d929e','#ff3838'],[['k',2,-.030,-.058,.002,.040,.040],['k',2,-.026,.038,.062,.052,.034]]],
+takt:['s',F0,[['k',0,-.050,-.010,.004,.030,.026],['k',1,-.100,-.050,-.046,.040,.034],['k',2,-.112,-.056,-.098,.046,.038],['k',3,-.088,-.030,-.060,-.018,.037]]],
+schuetz:['s',['#3a3226','#4b4030','#17181c','#8d929e','#ff3838'],[['v',0,.034,.004,.028,-.120,.032,-.124,-.070,-.090,-.072,.004,-.026],['k',1,-.110,.032,-.030,.052,.030],['k',2,-.138,-.074,-.122,.038,.038]]],
+fest:['s',F0,[['k',2,-.030,-.058,.002,.040,.042],['k',1,-.020,.040,.075,.054,.030]]]};

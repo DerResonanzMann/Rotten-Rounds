@@ -1,7 +1,7 @@
 // Missionen im Zombie-Modus. Der Gastgeber rechnet, die anderen sehen Punkte, Fortschritt und Ziel.
-import{E,spieler}from'./logik.js?v=02f6125f';
-import*as K from'./karte.js?v=02f6125f';
-import*as Wa from'./waffen.js?v=02f6125f';import*as Geh from'./geheim.js?v=02f6125f';
+import{E,spieler}from'./logik.js?v=800ad5c4';
+import*as K from'./karte.js?v=800ad5c4';
+import*as Wa from'./waffen.js?v=800ad5c4';import*as Geh from'./geheim.js?v=800ad5c4';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // t Zeit, team = erst ab so vielen Leuten, pf = taugt als Pflichtmission
 export const MIS={zhalten:{t:70},zschutz:{t:42},zrepa:{t:115,pf:1},zgen:{t:120,pf:1},zsammel:{t:80,pf:1},zjagd:{t:45},zliefer:{t:95,pf:1},zsperr:{t:60,pf:1},zboeller:{t:60},zmesser:{t:55},zbrett:{t:70},zsauber:{t:75},zlauf:{t:55},zkarre:{t:95,pf:1},
@@ -71,8 +71,8 @@ export function starte(s,art,pf=0){const M=MIS[art]||{t:99},n=leute(s).length,A=
 export function tot(s,e){const A=s.auftrag;if(A?.art==='zsperr'&&inZone(A,e,A.p[0],.6))A.n++}
 function fahre(s,A,dt,wer,mind){const q=A.p[0],z=A.p[1],nah=wer.filter(m=>hyp(m.x-q.x,m.z-q.z)<radius(A.art)+.3).length;q.f=nah>=mind?1:nah/mind*.99;if(nah<mind)return false;if((A.fT=(A.fT||0)-dt)<=0){A.fT=.6;A.feld=K.feld(s,[z],A.feld)}const r=K.richtung(s,A.feld,q.x,q.z),d=hyp(z.x-q.x,z.z-q.z),v=(mind>1?1.2:1.05)*(1+.25*Math.min(2,nah-mind));if(d<1.2)return true;const g=r||[(z.x-q.x)/d,(z.z-q.z)/d];q.x+=g[0]*v*dt;q.z+=g[1]*v*dt;z.f=clamp(1-d/20,0,.99);return false}
 export function schritt(s,dt){const A=s.auftrag,Z=s.z,alle=leute(s);
- if(!A&&Z.strom&&!Z.od&&!s.boss&&!s.lern&&s.g){if(!K.STATION.some(q=>q.art==='verst'))Z.od=1;else{starte(s,'zod');return}}
- if(!A){if(Z.pause>0||Z.runde<2||!Z.strom)return;const n=spieler(s);
+ if(!A&&Z.strom&&!Z.od&&!s.db&&!s.boss&&!s.lern&&s.g){if(!K.STATION.some(q=>q.art==='verst'))Z.od=1;else{starte(s,'zod');return}}
+ if(!A){if(s.db||Z.pause>0||Z.runde<2||!Z.strom)return;const n=spieler(s);
   // Je Runde wird einmal gewuerfelt: nie zwei Runden hintereinander, im Schnitt etwa jede dritte, spaetestens nach vier ohne
   if(Z.miR!==Z.runde){Z.miR=Z.runde;const seit=Z.runde-(Z.miL??Z.runde-2);Z.miOk=seit>=2&&(seit>=4||s.rnd()<.42)&&!pflichtRunde(Z.runde);Z.misT=12+s.rnd()*25}
   if(pflichtRunde(Z.runde)&&Z.pfR!==Z.runde&&Z.rest<Z.ges*.4){Z.pfR=Z.miL=Z.runde;const l=Object.keys(MIS).filter(k=>MIS[k].pf&&k!==Z.misAlt&&(MIS[k].team||1)<=alle.length);const t=l.filter(k=>MIS[k].team),w=t.length&&s.rnd()<.7?t:l;starte(s,w[Math.floor(s.rnd()*w.length)],1);return}

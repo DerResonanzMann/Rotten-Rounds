@@ -1,9 +1,9 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=02f6125f';
-import{umriss,kurz,wandK,weg}from'./form.js?v=02f6125f';
-import{PERK}from'./waffen.js?v=02f6125f';
-import moebel,{rund}from'./moebel.js?v=02f6125f';
+import*as K from'./karte.js?v=800ad5c4';
+import{umriss,kurz,wandK,weg}from'./form.js?v=800ad5c4';
+import{PERK}from'./waffen.js?v=800ad5c4';
+import moebel,{rund}from'./moebel.js?v=800ad5c4';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -192,6 +192,7 @@ export const AUTO=new Set(['muni','bar','perk','verst','platte','turm','minen','
 export const HOCH={muni:1.0,bar:2.15,perk:2.06,verst:.93,platte:.89,turm:.90,minen:.70,automat:1.78,radio:1.18,melder:1.66,schranke:1.8};
 export function automat(s){const b=new Bau();sd=77;const q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(w,h,d,f,x,y,z,art,ry,rz);Object.assign(q,rund(b,C,rn)((p,n)=>[p,n]),{roh:l=>roh(b,l)});STAT[s.art](q,s);return b.geo()}
 export function seite(s){const r=K.RAUM[s.r];return s.w!==undefined?s.w*1.5708:s.q!==undefined?s.q*1.5708:Math.abs(s.x-r.x0)<1.4?1.57:Math.abs(s.x-r.x1)<1.4?-1.57:s.z>(r.z0+r.z1)/2?3.14:0}
+/* Zufall aus der Stelle, damit der Zierrat den festen Zufall der Raeume nicht verschiebt */const rz_=x=>{const v=Math.sin(x*12.9898+4.1)*43758.5453;return v-Math.floor(v)};
 export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D=r.z1-r.z0,cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,H=r.aussen?2.5:3.1,c='#ffffff';
  // Boden
  if(r.treppe){const n=Math.round(D/.36),st=r.st;for(let k=0;k<n;k++){const z1=r.z1-k*D/n,z0=r.z1-(k+1)*D/n,y=(k+.12)/n*st,f=z=>y-st*(r.z1-z)/D,fl=(l,N)=>{const m=b.P.length/3;for(const[x,yy,z]of l){b.P.push(x,yy,z);b.N.push(...N);b.F.push(1,1,1);b.A.push(0);b.Z.push(-1e3,0,0)}b.I.push(m,m+1,m+2,m,m+2,m+3)};fl([[r.x0,f(z1),z1],[r.x1,f(z1),z1],[r.x1,f(z0),z0],[r.x0,f(z0),z0]],[0,1,0]);fl([[r.x0,f(z1)-st/n,z1],[r.x1,f(z1)-st/n,z1],[r.x1,f(z1),z1],[r.x0,f(z1),z1]],[0,.25,.97]);b.q(W-.5,.035,.06,k%2?'#b8923a':'#a07c2c',cx,f(z1-.03)+.012,z1-.03,2)}
@@ -205,7 +206,16 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
  for(const[v,k,a,e,n]of[[1,r.x0,r.z0,r.z1,1],[1,r.x1,r.z0,r.z1,-1],[0,r.z0,r.x0,r.x1,1],[0,r.z1,r.x0,r.x1,-1]]){b.zs=[k,0,v?1:0];const l=[];const teil=(p,q,y0,y1,f=c,art=1)=>{if(q-p<.02)return;const h=y1-y0,m=(p+q)/2,o=k+n*.11;v?b.q(.22,h,q-p,f,o,y0+h/2,m,art):b.q(q-p,h,.22,f,m,y0+h/2,o,art)};
   /* Balkone und Galerien: Wo dahinter nichts mehr kommt, steht ein Gelaender. So sieht man auf die Etage darunter */const luft=m=>{const x=v?k-n*.6:m,z=v?m:k-n*.6;return r.gel&&!K.RAUM.some(o=>x>o.x0&&x<o.x1&&z>o.z0&&z<o.z1)&&!K.STATION.some(q=>q.r===i&&q.art==='waffe'&&Math.abs((v?q.x:q.z)-k)<1.6&&Math.abs((v?q.z:q.x)-m)<1.5)};
   /* Steg oder Seil: Luecke im Gelaender */const auf_=m=>K.STATION.some(q=>(q.id==='boot'||q.id==='seil')&&q.r===i&&Math.abs((v?q.x:q.z)-k)<1.9&&Math.abs((v?q.z:q.x)-m)<1.05);const ufer=(p,q)=>{/* Inselrand: Felsbrocken statt Gelaender */const RU=rund(b,C,rn)((x,n)=>[x,n]);for(let m=p+.3;m<q;m+=zu(.55,.95)){if(auf_(m))continue;const g=zu(.35,.62),x=v?k-n*zu(-.05,.35):m,z=v?m:k-n*zu(-.05,.35);RU.k(g,g*zu(.7,1.15),g,aus(['#5d5a52','#6a675f','#4f4c45']),x,zu(-.15,.12),z,2,.38,7,5)}};
-  const wt=(p,q)=>{if(!r.gel)return teil(p,q,0,H);let s=p;while(s<q-.02){const art_=m=>luft(m)?auf_(m)?2:1:0,g=art_(Math.min(q-.01,s+.3));let e_=s;while(e_<q-.01&&art_(Math.min(q-.01,e_+.3))===g)e_+=.6;e_=Math.min(q,e_);if(!g)teil(s,e_,0,H);else if(r.mu===5)ufer(s,e_);else if(K.STATION.some(q=>(q.id==='boot'||q.id==='seil')&&q.r===i)&&auf_((s+e_)/2)){}else{teil(s,e_,0,.34);teil(s,e_,.70,.75,'#8d959c',2);teil(s,e_,1.04,1.12,'#b8923a',2);const N=Math.max(1,Math.round((e_-s)/1.3));for(let j=0;j<=N;j++){const m=s+(e_-s)*j/N;teil(Math.max(s,m-.04),Math.min(e_,m+.04),.3,1.08,'#5f676f',2)}}s=e_}};
+  /* Zierrat an freien Wandstuecken: Leisten, Handlauf, Rohre, Balken, Lichtband. Traegt nur wenige Zentimeter auf und steht niemandem im Weg */
+  const zier=(p,q)=>{const Z=r.sti?.z;if(!Z||q-p<.5||r.arena)return;const F=r.sti.w.h.map(h=>'#'+[...h].map(c=>c+c).join('')),dk=h=>'#'+[...h.slice(1)].map((c,i)=>i%2?'0':Math.round(parseInt(c,16)*.55).toString(16)).join(''),hin=n*.11,L=(y0,y1,t,f,a=p,b=q,art=2)=>{const h=y1-y0,m=(a+b)/2,o=k+hin+n*t/2+n*.11;v?b_(t,h,b-a,f,o,y0+h/2,m,art):b_(b-a,h,t,f,m,y0+h/2,o,art)},b_=(w,h,d,f,x,y,z,art)=>b.q(w,h,d,f,x,y,z,art),l=q-p;
+   if(Z.includes('s')){L(0,.14,.05,dk(F[1]))}if(Z.includes('h')){L(.92,1.0,.10,F[2]);for(let m=p+.4;m<q;m+=1.6)L(.80,.92,.07,'#6b727d',m-.03,m+.03)}if(Z.includes('k')){L(H-.17,H-.05,.10,F[2]);L(H-.27,H-.20,.05,dk(F[1]))}
+   if(Z.includes('p')&&l>1.6){const N=Math.max(1,Math.round(l/3.2));for(let j=0;j<N;j++){const m=p+l*(j+.5)/N;if(K.STATION.some(q=>q.r===i&&Math.abs((v?q.x:q.z)-k)<1.7&&Math.abs((v?q.z:q.x)-m)<1.2))continue;L(0,H-.05,.12,F[0],m-.22,m+.22);L(0,.28,.17,dk(F[1]),m-.27,m+.27);L(H-.32,H-.05,.17,F[2],m-.27,m+.27)}}
+   if(Z.includes('r')){L(2.56,2.68,.12,dk(F[2]));L(2.74,2.82,.08,'#7a4426');for(let m=p+.5;m<q;m+=2.1)L(2.50,2.86,.15,'#33363d',m-.04,m+.04)}
+   if(Z.includes('w')){const N=Math.max(1,Math.round(l/.42));for(let j=0;j<N;j++)L(2.18,2.30,.03,j%2?'#15161b':F[2],p+l*j/N,p+l*(j+1)/N)}
+   if(Z.includes('l')){L(2.44,2.50,.05,F[2],p+.12,q-.12,4);L(2.40,2.54,.03,'#1b1d23')}
+   if(Z.includes('b')){for(let m=p+.3;m<q-.2;m+=2.4)L(0,H-.02,.13,dk(F[1]),m-.09,m+.09);L(H-.24,H-.04,.16,dk(F[0]))}
+   if(Z.includes('g')){L(2.30,2.36,.05,'#8a6f45');for(let m=p+.5;m<q;m+=1.3)if(rz_(m)<.6)L(1.55+rz_(m*3)*.4,2.32,.04,F[Math.floor(rz_(m*7)*3)],m-.16,m+.16)}};
+  const wt=(p,q)=>{zier(p,q);if(!r.gel)return teil(p,q,0,H);let s=p;while(s<q-.02){const art_=m=>luft(m)?auf_(m)?2:1:0,g=art_(Math.min(q-.01,s+.3));let e_=s;while(e_<q-.01&&art_(Math.min(q-.01,e_+.3))===g)e_+=.6;e_=Math.min(q,e_);if(!g)teil(s,e_,0,H);else if(r.mu===5)ufer(s,e_);else if(K.STATION.some(q=>(q.id==='boot'||q.id==='seil')&&q.r===i)&&auf_((s+e_)/2)){}else{teil(s,e_,0,.34);teil(s,e_,.70,.75,'#8d959c',2);teil(s,e_,1.04,1.12,'#b8923a',2);const N=Math.max(1,Math.round((e_-s)/1.3));for(let j=0;j<=N;j++){const m=s+(e_-s)*j/N;teil(Math.max(s,m-.04),Math.min(e_,m+.04),.3,1.08,'#5f676f',2)}}s=e_}};
   for(const t of K.TUER)if(!!t.v===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,K.TB/2,'t',t]);
   for(const t of K.EIN)if(t.nx!==undefined&&(!!t.nx)===!!v&&Math.abs((v?t.x:t.z)-k)<.1&&(v?t.z:t.x)>a&&(v?t.z:t.x)<e)l.push([v?t.z:t.x,t.art==='fenster'?.95:.85,t.art,t]);
   l.sort((p,q)=>p[0]-q[0]);const kz_=kurz(r,v?(n>0?0:1):(n>0?2:3)),ende=e-kz_[1];let s=a+kz_[0];for(const[m,w,t,e_]of l){wt(s,m-w);s=m+w;if(t!=='t'&&luft(m)){for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,0,1.15,'#5f676f',2)}else if(t==='t'){teil(m-w,m+w,2.35,H);for(const g of[-1,1])teil(m+g*w-.09,m+g*w+.09,0,2.4,'#6b727d',2);if(e_?.e){const q=(a,y,h,d,f,art)=>v?b.q(.34,h,d,f,k+n*.16,y,m+a,art):b.q(d,h,.34,f,m+a,y,k+n*.16,art);for(let j=0;j<10;j++)q(-w+.13+j*(2*w-.26)/9,2.44,.16,(2*w-.2)/10,j%2?'#15161b':'#ffc93f',2);for(const g of[-1,1]){q(g*(w+.02),1.95,.2,.2,'#ff2a1a',5);q(g*(w+.02),1.68,.2,.2,'#3dff8a',4);q(g*(w+.02),1.05,1.0,.08,'#2f6f8f',2)}}}else if(t==='fenster'){teil(m-w,m+w,0,.55);teil(m-w,m+w,2.2,H);for(const g of[-1,1])teil(m+g*w-.06,m+g*w+.06,.5,2.25,'#4a4f58',2)}else{teil(m-w,m+w,2.15,H);for(let j=0;j<9;j++){const g=j%2?1:-1,y=zu(0,2.1),o=zu(.1,.36);teil(Math.min(m+g*w,m+g*(w-o)),Math.max(m+g*w,m+g*(w-o)),y,y+zu(.2,.5))}for(let j=0;j<9;j++){const y=zu(.12,.4),d=zu(.2,1.1),o=zu(-.9,.9),x=v?k+n*(d+.2):m+o,z=v?m+o:k+n*(d+.2);b.q(y,y*.8,y,'#8a8a88',x,y*.4,z,2,rn()*3)}}}

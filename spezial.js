@@ -11,13 +11,13 @@
 // zramm   Rammbock   stuermt geradeaus. Rennt er ins Leere oder gegen eine Wand, ist er benommen
 // zmagn   Magnet     zieht Kugeln auf sich, die fuer Zombies neben ihm gedacht sind
 // zweck   Wecker     tickt. Wer ihn nicht rechtzeitig erledigt, erlebt eine grosse Explosion
-import{E,verletzt,spreng,schaden}from'./logik.js?v=02f6125f';import*as Wa from'./waffen.js?v=02f6125f';import*as K from'./karte.js?v=02f6125f';
+import{E,verletzt,spreng,schaden}from'./logik.js?v=800ad5c4';import*as Wa from'./waffen.js?v=800ad5c4';import*as K from'./karte.js?v=800ad5c4';
 const hyp=Math.hypot;
 export const ALLE=['zspiegl','zstrom','zkleb','zdieb','zpuppe','zdeck','zspalt','zschat','zheil','zramm','zmagn','zweck'],IST=new Set(ALLE);
 export const HP={zspiegl:1.7,zstrom:1.15,zkleb:1.9,zdieb:1.0,zpuppe:2.4,zdeck:1.2,zspalt:1.4,zschat:.85,zheil:1.6,zramm:2.6,zmagn:3.2,zweck:1.7},TEMPO={zspiegl:2,zstrom:2.3,zkleb:1.55,zdieb:3.7,zpuppe:2,zdeck:2.9,zspalt:2.1,zschat:2.7,zheil:2,zramm:2,zmagn:1.6,zweck:2.5};
 export const REIF=7.2,LEIMR=.95,FADEN=8,FADN=5;
 /* Welcher kommt? Mit der Runde kommen neue Arten dazu */const AB={zkleb:3,zdieb:4,zspiegl:5,zstrom:6,zdeck:7,zpuppe:8,zspalt:4,zschat:5,zheil:6,zramm:7,zmagn:8,zweck:9};
-export function wahl(s){const r=s.z.runde,l=ALLE.filter(a=>r>=AB[a]&&s.g.filter(e=>e.art===a).length<(a==='zstrom'?3:a==='zpuppe'||a==='zdieb'?1:2));if(!l.length||s.g.filter(e=>IST.has(e.art)).length>=2+Math.floor(r/6)+(Wa.anzahlSp?.(s)||0))return null;return l[Math.floor(s.rnd()*l.length)]}
+export function wahl(s){const r=s.z.runde,l=ALLE.filter(a=>r>=AB[a]&&s.g.filter(e=>e.art===a).length<(a==='zstrom'?3:a==='zpuppe'||a==='zdieb'?1:2));if(!l.length||s.g.filter(e=>IST.has(e.art)).length>=2+Math.floor(r/6))return null;return l[Math.floor(s.rnd()*l.length)]}
 export const TICK=14,MAGR=3.4,HEILR=6;
 const gast=s=>s.koop?.rolle==='gast',drin=(s,e)=>{const r=K.RAUM[K.raumVon(e.x,e.z)];return!!r&&!r.aussen&&!r.treppe};
 /* Eigene Zuege. Rueckgabe: Laufrichtung, oder undefined = wie jeder Zombie */

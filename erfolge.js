@@ -1,5 +1,5 @@
 // Erfolge: viele Ziele in Stufen, jede Stufe gibt Marken und Erfahrung. Gezaehlt wird in profil.st, erreichte Stufen stehen in profil.erf.
-import{W,zahl,lang}from'./sprache.js?v=02f6125f';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=02f6125f';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=02f6125f';import{MODS,BASIS}from'./mods.js?v=02f6125f';import{TEILE}from'./kits.js';import*as K from'./karte.js?v=02f6125f';import*as Tag from'./tag.js?v=02f6125f';import{GEH}from'./geheim.js?v=02f6125f';import{SKINS}from'./modelle.js?v=02f6125f';import{NAMEN,preis}from'./look.js?v=02f6125f';import*as Rei from'./reiter.js?v=02f6125f';
+import{W,zahl,lang}from'./sprache.js?v=800ad5c4';import{WAFFE,WL,PERK,DROP}from'./waffen.js?v=800ad5c4';import{KARTEN,EVO,HELDEN,AUFTRAG}from'./logik.js?v=800ad5c4';import{MODS,BASIS}from'./mods.js?v=800ad5c4';import{TEILE}from'./kits.js?v=800ad5c4';import*as K from'./karte.js?v=800ad5c4';import*as Tag from'./tag.js?v=800ad5c4';import{GEH}from'./geheim.js?v=800ad5c4';import{SKINS}from'./modelle.js?v=800ad5c4';import{NAMEN,preis}from'./look.js?v=800ad5c4';import*as Rei from'./reiter.js?v=800ad5c4';
 // Besondere Belohnung (Lackierung oder Kleidung), die an einer Stufe haengt
 const EXTRA=(()=>{const m=new Map(),d=(p,n)=>{if(Array.isArray(p)){const k=p[0]+'/'+p[1];(m.get(k)||m.set(k,[]).get(k)).push(n)}};for(const q of SKINS)d(q[3],[q[1],q[2],1]);for(const n in NAMEN)d(preis(n),[...NAMEN[n],0]);return m})();
 export const extra=(e,i)=>(EXTRA.get(e.k+'/'+e.st[i])||[]).map(q=>(q[2]?W('Lackierung ','Skin ')+W('„'+q[0]+'“',q[1]):W(q[0],q[1]))).join(', ');
@@ -192,7 +192,7 @@ const L=[
  ['kistn','team','Werkzeugkasten','Toolbox',[5,40,150,600],n=>`${n} Werkzeugkisten öffnen`,n=>`Open ${n} toolboxes`],
  ['flut','zombie','Land unter','High Water',[1,5,20,60],n=>`Auf der Sturmfeste ${n} Sturmfluten überstehen`,n=>`Survive ${n} storm surges on Storm Keep`],
  ['hund','zombie','Bester Freund','Best Friend',[1,10,50],n=>n===1?'Einen Zombiehund zähmen':`${n} Zombiehunde zähmen`,n=>n===1?'Tame a zombie dog':`Tame ${n} zombie dogs`],['hund5','zombie','Guter Junge','Good Boy',[1,10],n=>n===1?'Deinen Zombiehund auf Stufe 5 bringen':`${n} Zombiehunde auf Stufe 5 bringen`,n=>n===1?'Raise your zombie dog to level 5':`Raise ${n} zombie dogs to level 5`],
- ['neujahr','mehr','Prost Neujahr','Happy New Year',[1],()=>'Um Mitternacht am 31. Dezember in einer Zombie-Runde sein',()=>'Be in a zombie game at midnight on December 31',4],
+ ['neujahr','mehr','Prost Neujahr','Happy New Year',[1],()=>'Zwischen dem 1. und 3. Januar spielen',()=>'Play between January 1 and 3',4],
 ['schlep','zombie','Haltet den Dieb','Stop, Thief',[3,25,100,400],n=>`${n} Zombies erledigen, die ein Missionsteil schleppen`,n=>`Kill ${n} zombies carrying a mission part`,1]
 ].map(e=>{const s=ST(e[0]);if(s)e[4]=s;return e}).map(([k,g,de,en,st,t,te,plus=0])=>({k,g,get de(){return typeof de==='string'?de:de()},get en(){return typeof en==='string'?en:en()},st,t,te,plus}));
 export const LISTE=L,GESAMT=L.reduce((a,e)=>a+e.st.length,0);
