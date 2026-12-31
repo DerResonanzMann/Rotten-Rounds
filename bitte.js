@@ -1,6 +1,6 @@
 // An einer Tuer die anderen fragen: "Kauf du sie" oder "Teilen wir die Kosten". Regeln fuer Menschen (ueber das Netz) und Bots (rechnet der Gastgeber).
 // s.ta = eigene Anfrage {nr, i Tuer, t 0 kaufen 1 teilen, bis, mit}, s.tj = eigene Antwort [wer, nr, ja]. Beides reist mit der Sendung, bezahlt wird erst, wenn der Partner feststeht
-import*as K from'./karte.js?v=a83d47a3';import*as Wa from'./waffen.js?v=a83d47a3';import{E}from'./logik.js?v=a83d47a3';
+import*as K from'./karte.js?v=a46f581a';import*as Wa from'./waffen.js?v=a46f581a';import{E}from'./logik.js?v=a46f581a';
 const hyp=Math.hypot,ich=s=>s.ichId||'host',ib=m=>!!m&&(m.bot||/ \(BOT\)$/.test(m.name||'')),/* beim Gast traegt der Bot kein Kennzeichen, nur den Namen */lebt=m=>m&&!m.unten&&!m.geist;
 export const haelfte=i=>Math.ceil(K.TUER[i].preis/20)*10;
 const andere=s=>Object.entries(s.koop?.mit||{});

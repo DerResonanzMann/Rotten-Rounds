@@ -4,7 +4,7 @@
 // Brueterin   legt Eier und ist geschuetzt, solange eins davon steht. Dornen brechen in einer Reihe aus dem Boden
 // Speier      schwenkt einen Saeurestrahl durch den Raum: hinlegen, rutschen oder hinter Deckung. Danach hustet er
 // Giftbauch   saugt alles an und frisst es. Granaten frisst er auch
-import{E,verletzt,spreng,spawn,schaden,FELD}from'./logik.js?v=a83d47a3';import*as Wa from'./waffen.js?v=a83d47a3';import*as K from'./karte.js?v=a83d47a3';
+import{E,verletzt,spreng,spawn,schaden,FELD}from'./logik.js?v=a46f581a';import*as Wa from'./waffen.js?v=a46f581a';import*as K from'./karte.js?v=a46f581a';
 const hyp=Math.hypot,TAU=Math.PI*2,S=Math.sin,C=Math.cos,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),dif=(a,b)=>Math.atan2(S(a-b),C(a-b));
 /* Der zweite Eintrag kommt zuerst. PLAN = ruhig, WUT = ab zwei Dritteln Leben: neue Angriffe kommen dazu */
 export const PLAN={brecher:['schlag','sturm','zuend','sturm'],springer:['spring','zielt','spring','spring'],mutter:['pump','ruf','salve','pump'],speier:['ziel','zielt','ziel','zielt'],giftbauch:['schlag','pump','bass','pump']};
@@ -50,6 +50,6 @@ export function denkt(s,e,dt,wut){const b=s.bossArt,h=s.h,z=e.zust,d=hyp(h.x-e.x
 export function takt(s,dt){const h=s.h,l=s.saeu;if(l?.length){let dr=0;for(let i=l.length;i--;){const p=l[i];if((p.t-=dt)<=0){l.splice(i,1);continue}if(p.t<p.t0-.35&&hyp(p.x-h.x,p.z-h.z)<.95*p.g)dr=1}if(dr&&!s.unten&&!s.sprung&&!spreng(s)){s.saT=(s.saT||0)+dt;if(s.saT>.55){s.saT=0;verletzt(s)}}else s.saT=Math.max(0,(s.saT||0)-dt)}
  for(const e of s.g)if(e.art==='zei'&&e.hp>0&&!gast(s)&&e.t<=0){e.hp=0;e.weg_=1;E(s,'eiAuf',{x:e.x,z:e.z});for(let i=0;i<2;i++){const o=Wa.zNeu(s,'zkrabb');o.x=e.x+(i?.35:-.35);o.z=e.z;o.zust='komm';o.t=0;o.frei=0}}}
 /* Ein Warnkreis ist abgelaufen: Saeure bleibt liegen */
-export const nachher=(s,k)=>{if(k.sl)lache(s,k.x,k.z,1.05,7)};
+export const nachher=(s,k)=>{if(k.sl){lache(s,k.x,k.z,1.05,7);if(k.ti)s.saeu[s.saeu.length-1].ti=1}};
 /* Schwachstellen: vorn 1 = von vorn getroffen */
 export function schwach(s,e,vorn){const b=s.bossArt,z=e.zust,w=z==='benommen';if(b==='brecher')return w?2.5:vorn>.35?.55:1.15;if(b==='springer')return z==='zielt'&&e.t<3.9&&e.t>.12?0:w?2.3:1;if(b==='mutter')return s.g.some(o=>o.art==='zei'&&o.hp>0)?.22:z==='pump'||z==='zielt'?1.6:1;if(b==='speier')return w?2.5:z==='zielt'||z==='salve'?1.5:.9;if(b==='giftbauch')return z==='pump'?vorn>.3?2.5:1:vorn<-.2?2:vorn>.4?.6:1;return 1}
