@@ -1,6 +1,8 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.151.0';
-export const NEU=[{v:'0.151.0',d:'01.01.2027',z:'13:05',neu:[
+export const VERSION='0.151.1';
+export const NEU=[{v:'0.151.1',d:'01.01.2027',z:'14:09',neu:[],besser:[
+  ['Handy, Ego-Ansicht: Lass den Finger auf dem Knopf zum Anvisieren liegen und zieh. So schaust du dich um und schießt, wenn ein Gegner im Fadenkreuz steht. Kurz antippen legt die Waffe wieder ab','Phone, first person: keep your finger on the aim button and drag. You look around and fire when an enemy is in the crosshair. A short tap lowers the gun again']],fix:[]},
+{v:'0.151.0',d:'01.01.2027',z:'13:05',neu:[
   ['Handy: Neuer Knopf zum Anvisieren in der Ego-Ansicht. Antippen: durchs Visier schauen, noch mal antippen: zurück. Verschieben geht unter „Knöpfe und Anzeigen verschieben“','Phone: new button to aim down sights in first person. Tap to look through the sight, tap again to go back. You can move it under “Move buttons and displays”']],besser:[
   ['Handy, Ego-Ansicht: Du schießt nur, solange dein rechter Finger aufliegt und das Fadenkreuz auf einem Gegner steht','Phone, first person: you only fire while your right finger is down and the crosshair is on an enemy'],
   ['Kampfdrohne: Du siehst sie jetzt als richtige Drohne neben dir, auch in der Ego-Ansicht, mit eigenem Schuss und Ton','Combat drone: you now see a real drone next to you, in first person too, with its own shot and sound'],

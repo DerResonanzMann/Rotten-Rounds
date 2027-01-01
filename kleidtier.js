@@ -1,5 +1,5 @@
 // Der neunschwaenzige Sonnenfuchs (0.148.0): ganzer Kostuemkopf und der Faecher aus neun Schweifen
-import{TAU,PI,sin,cos,mix,zier,lage}from'./kleidform.js?v=0a330d88';import{schweif}from'./kleiddev.js?v=0a330d88';
+import{TAU,PI,sin,cos,mix,zier,lage}from'./kleidform.js?v=e07f95d6';import{schweif}from'./kleiddev.js?v=e07f95d6';
 /* Zotteln: spitze Fellbueschel, die vom Koerper abstehen. p Punkt, d Richtung (Laenge = Laenge), r Dicke */
 const zot=(n,p,d,r,m,k=5)=>n.rohr([p,[p[0]+d[0]*.55,p[1]+d[1]*.55+.004,p[2]+d[2]*.55],[p[0]+d[0],p[1]+d[1]-.006,p[2]+d[2]]],[r,r*.72,.0008],m,k);
 export function fuchskopf(n,x,o){const g=o.gl||'c',C=o.c||'4';

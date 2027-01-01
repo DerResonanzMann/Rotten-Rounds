@@ -1,7 +1,7 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{schweif,nurFuer}from'./kleiddev.js?v=0a330d88';import{FX as PFX}from'./prestige.js?v=0a330d88';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=0a330d88';import{zielNeu}from'./ziele.js?v=0a330d88';
+import{schweif,nurFuer}from'./kleiddev.js?v=e07f95d6';import{FX as PFX}from'./prestige.js?v=e07f95d6';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=e07f95d6';import{zielNeu}from'./ziele.js?v=e07f95d6';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
-export{teuer}from'./preise.js?v=0a330d88';
+export{teuer}from'./preise.js?v=e07f95d6';
 export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Ganzer Körper','Whole body'],['Kopf und Rücken','Head and back'],['Schweife','Tails']];
 /* Wort de|en, Rang je Ort */
 const W=`flamme|Flammen|Flame|5

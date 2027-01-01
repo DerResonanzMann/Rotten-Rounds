@@ -1,6 +1,6 @@
 // Silvester: laeuft vom 31.12. bis 3.1. nach der Uhr des Geraets. Hier steht nur die Rechnung, Bild und Ton machen feuerwerk.js und spiel.js.
 // s.nj = Sekunden bis Mitternacht (negativ = danach), nur in der Minute davor und danach. Der Gastgeber gibt den Takt vor (netz.js: nj), damit alle zusammen feiern
-import*as K from'./karte.js?v=0a330d88';import*as Wa from'./waffen.js?v=0a330d88';import*as Gd from'./gaudi.js?v=0a330d88';import{E}from'./logik.js?v=0a330d88';
+import*as K from'./karte.js?v=e07f95d6';import*as Wa from'./waffen.js?v=e07f95d6';import*as Gd from'./gaudi.js?v=e07f95d6';import{E}from'./logik.js?v=e07f95d6';
 const hyp=Math.hypot,jetzt=()=>new Date;
 export const an=(d=jetzt())=>d.getMonth()===11&&d.getDate()===31||d.getMonth()===0&&d.getDate()<4;
 /* Welches Jahr wird gefeiert? */

@@ -1,41 +1,41 @@
 // Lobby, Mitspieler, Bots und Menschen tauschen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import{VERSION}from'./version.js?v=0a330d88';import*as LB from'./lookbau.js?v=0a330d88';import*as Wb from'./weltbild.js?v=0a330d88';import*as Sil from'./silvester.js?v=0a330d88';
-import*as Netz from'./netz.js?v=0a330d88';
-import*as Kt from'./konto.js?v=0a330d88';
-import*as Soz from'./sozial.js?v=0a330d88';
-import*as Pv from'./pvp.js?v=0a330d88';
-import*as L from'./logik.js?v=0a330d88';
-import*as K_ from'./karte.js?v=0a330d88';
-import*as Po from'./pose.js?v=0a330d88';
+import{VERSION}from'./version.js?v=e07f95d6';import*as LB from'./lookbau.js?v=e07f95d6';import*as Wb from'./weltbild.js?v=e07f95d6';import*as Sil from'./silvester.js?v=e07f95d6';
+import*as Netz from'./netz.js?v=e07f95d6';
+import*as Kt from'./konto.js?v=e07f95d6';
+import*as Soz from'./sozial.js?v=e07f95d6';
+import*as Pv from'./pvp.js?v=e07f95d6';
+import*as L from'./logik.js?v=e07f95d6';
+import*as K_ from'./karte.js?v=e07f95d6';
+import*as Po from'./pose.js?v=e07f95d6';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=0a330d88';
-import*as Wa from'./waffen.js?v=0a330d88';
-import*as Mod from'./modelle.js?v=0a330d88';
-import*as Zi from'./welten.js?v=0a330d88';
-import*as Sk from'./spkarte.js?v=0a330d88';
-import*as Rang from'./rang.js?v=0a330d88';
-import*as Pad from'./pad.js?v=0a330d88';
-import*as Sp from'./sprache.js?v=0a330d88';
-import*as Look from'./look.js?v=0a330d88';
-import*as Bots_ from'./bots.js?v=0a330d88';
-import*as Bit from'./bitte.js?v=0a330d88';
-import*as Mo from'./mods.js?v=0a330d88';
-import*as Ton from'./ton.js?v=0a330d88';
-import*as Du from'./duell.js?v=0a330d88';
+import*as Rag from'./ragdoll.js?v=e07f95d6';
+import*as Wa from'./waffen.js?v=e07f95d6';
+import*as Mod from'./modelle.js?v=e07f95d6';
+import*as Zi from'./welten.js?v=e07f95d6';
+import*as Sk from'./spkarte.js?v=e07f95d6';
+import*as Rang from'./rang.js?v=e07f95d6';
+import*as Pad from'./pad.js?v=e07f95d6';
+import*as Sp from'./sprache.js?v=e07f95d6';
+import*as Look from'./look.js?v=e07f95d6';
+import*as Bots_ from'./bots.js?v=e07f95d6';
+import*as Bit from'./bitte.js?v=e07f95d6';
+import*as Mo from'./mods.js?v=e07f95d6';
+import*as Ton from'./ton.js?v=e07f95d6';
+import*as Du from'./duell.js?v=e07f95d6';
 import{$,ARTEN_,C,CLUB,EMPF,FIG,FJ,FP,GG,GJ,HANDY,HO,HP,K,KFE,MMC,R,RUHT,S,SPF,U,W,alt,art,btuer,c,cam,clamp,club,drAb,dreh,ebeneB,ego,egoA_,egoD,egoP,egoW,erb,exp_,
  farben,fow_,freiB,gehA,held,hoAn,njs_,hor_,weltNeu,hz,kListe,karteVon,koop,lernNeu,lobbyZu,mZ,mausL,modus,nBots,neuesSpiel,pMax,peil,platz_,poM4,poV,portK,profil,puffer,pvN,pvg,pvm,
- pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=0a330d88';
-import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=0a330d88';
-import{menue}from'./menue.js?v=0a330d88';
-import{welt}from'./form.js?v=0a330d88';
-import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=0a330d88';
-import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=0a330d88';
-import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=0a330d88';
-import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=0a330d88';
-import{er_}from'./fortschritt.js?v=0a330d88';
-import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=0a330d88';
-import{WISCH,autoSchuss,boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=0a330d88';
-import{LK_,lernZaehl}from'./uebung.js?v=0a330d88';
+ pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=e07f95d6';
+import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=e07f95d6';
+import{menue}from'./menue.js?v=e07f95d6';
+import{welt}from'./form.js?v=e07f95d6';
+import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=e07f95d6';
+import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=e07f95d6';
+import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=e07f95d6';
+import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=e07f95d6';
+import{er_}from'./fortschritt.js?v=e07f95d6';
+import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=e07f95d6';
+import{WISCH,autoSchuss,boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=e07f95d6';
+import{LK_,lernZaehl}from'./uebung.js?v=e07f95d6';
 let loA='';
 const wieAuf=()=>{if(Netz.imSaal()||koop.rolle){lobbyZu();return}try{$('wname_').value=localStorage.getItem('kurzschluss-name')||''}catch{}{const n=lernNeu()||!profil.lernd&&(profil.st.spiele||0)<5;$('lernk').classList.toggle('neu_',n);$('lernk').style.order=n?0:9}zeige('wie')};
 // Name aendern. Mit Konto entscheidet die Datenbank, denn jeden Namen gibt es nur einmal
@@ -52,7 +52,7 @@ const KB={};
 function kartenBild(a,i){if(a==='pvp')a='zombie';const k=a==='zombie'?'z'+i:'a'+i;if(KB[k])return KB[k];let g='';if(a==='zombie'){const u=K_.grundriss(i),[x,z,w,h]=u.b;g=`<svg viewBox="${x-1} ${z-1} ${w+2} ${h+2}" preserveAspectRatio="xMidYMid meet">${u.l.map(([a,b,c,d,o,p,n])=>`<polygon points="${p.map(([x,z])=>[(a+c/2+(x-a-c/2)*(1-.8/c)).toFixed(1),(b+d/2+(z-b-d/2)*(1-.8/d)).toFixed(1)]).join(' ')}" fill="currentColor" fill-opacity="${o?.16:.42}" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/>${n.map(w=>`<path d="M${w[0]} ${w[1]}L${w[2]} ${w[3]}" stroke="currentColor" stroke-width=".8"/>`).join('')}`).join('')}</svg>`}else{const u=K_.aufsicht(i);g=`<svg viewBox="-16 -12 32 24" preserveAspectRatio="xMidYMid meet"><polygon points="${(u.u||[[-11,-15],[-11,15],[11,15],[11,-15]]).map(([x,z])=>z.toFixed(1)+' '+x.toFixed(1)).join(' ')}" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width=".5"/>${u.k.map(q=>`<polygon points="${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>welt(q,a*q.w/2,b*q.d/2).reverse().map(v=>v.toFixed(1)).join(' ')).join(' ')}" fill="currentColor" fill-opacity="${q.hoch||q.wand?.85:.5}"/>`).join('')}${u.s.map(q=>`<circle cx="${q[1]}" cy="${q[0]}" r=".9" fill="currentColor"/>`).join('')}</svg>`}return KB[k]=g}
 const KF_={z:['#ff5a3c','#7dd0a0','#c9a26a','#59e6ff','#ffc93f','#b46bff','#ff4a9e'],a:['#ff4a9e','#7de0c8','#8fb0ff','#b46bff','#7dff9e','#ff9a3c','#ffe08a']};
 // Echte Bilder der Mitspieler fuer die Plaetze in der Lobby: Die Figur steht kurz fuer eine eigene Kamera Modell, das Bild bleibt gemerkt
-import*as Man from'./mantel.js?v=0a330d88';import{koerperEin}from'./bild.js?v=0a330d88';
+import*as Man from'./mantel.js?v=e07f95d6';import{koerperEin}from'./bild.js?v=e07f95d6';
 const PORT=new Map(),portQ=[],PORT0=new Map();/* erstes Bild einer bewegten Pose, damit sofort etwas zu sehen ist */
 let portN=0,portRT=null;
 /* Dauert das Anziehen zu lange, kommt erst jemand anderes dran. Das Bild darf spaeter noch einmal: Frueher blieb es dann fuer immer leer */

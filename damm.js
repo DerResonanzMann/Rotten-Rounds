@@ -1,10 +1,10 @@
 // Horde "Dammbruch": Regeln. Der Gastgeber fuehrt Fluten, Tuer, Druck, Rueckzug und Ende (s.db). Verbesserungen, Blutrausch und Fallen rechnet jeder fuer sich (s.hv, s.hr).
 // Bild, Anzeige und Filmszenen stehen in dammbild.js, Texte in dammtext.js
-import{E,schaden,verletzt,spieler}from'./logik.js?v=0a330d88';
-import*as K from'./karte.js?v=0a330d88';
-import*as Wa from'./waffen.js?v=0a330d88';
-import*as Auf from'./auftrag.js?v=0a330d88';import*as We from'./welt.js?v=0a330d88';import*as Wg from'./wagen.js?v=0a330d88';
-import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=0a330d88';
+import{E,schaden,verletzt,spieler}from'./logik.js?v=e07f95d6';
+import*as K from'./karte.js?v=e07f95d6';
+import*as Wa from'./waffen.js?v=e07f95d6';
+import*as Auf from'./auftrag.js?v=e07f95d6';import*as We from'./welt.js?v=e07f95d6';import*as Wg from'./wagen.js?v=e07f95d6';
+import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=e07f95d6';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),gast=s=>s.koop?.rolle==='gast';
 const leute=s=>[...(s.unten||s.geist?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist):[])];
 export const ERST=26,BAU=30,RUECK=14,ZIELFLUT=10,HELI=60;

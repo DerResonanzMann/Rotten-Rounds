@@ -1,6 +1,6 @@
 // Aufstellbare Geraete (Ausruestung): Flammenturm, Blitzspule, Heilstation, Lockpuppe, Kampfdrohne, Saegefalle, Schutzkuppel, Frostmine. Das Geschuetz selbst steht in waffen.js.
 // Ein Geraet liegt in s.turm: {x,z,w,mun,a}. mun = Rest in Prozent, a = Platz in Ki.ART. Verbesserungen und Auswahl in kits.js, Bild in geraetebild.js
-import{E}from'./logik.js?v=0a330d88';import*as Wa from'./waffen.js?v=0a330d88';import*as Ki from'./kits.js?v=0a330d88';import*as K from'./karte.js?v=0a330d88';
+import{E}from'./logik.js?v=e07f95d6';import*as Wa from'./waffen.js?v=e07f95d6';import*as Ki from'./kits.js?v=e07f95d6';import*as K from'./karte.js?v=e07f95d6';
 const hyp=Math.hypot,min=Math.min,max=Math.max,HP=s=>Wa.zHP(max(1,s.z.runde)),host=s=>s.koop?.rolle!=='gast';
 export const DAUER=[0,22,26,24,9,26,20,14,0],WEIT=[9.5,4.6,5.5,3.4,3.8,9,1.75,2.7,3.2];
 const LADUNG=(s,t)=>Ki.gu(s,t,1)?6:4,nah=(s,x,z,r)=>s.g.filter(e=>e.hp>0&&e.zust!=='steigt'&&hyp(e.x-x,e.z-z)<r+(e.r||.4));
