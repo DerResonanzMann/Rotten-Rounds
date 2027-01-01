@@ -1,6 +1,6 @@
 // Posen fuer Menue, Lobby und Profil. Jede Pose ist ein kleiner Bauplan aus Armen, Beinen und Oberkoerper; daraus entstehen 15 Gelenkpunkte,
 // aus denen ragdoll.js dieselben 20 Knochen rechnet wie bei einem fallenden Koerper. 1 bis 250 stehen, 251 bis 500 bewegen sich.
-import*as Rag from'./ragdoll.js?v=c2b680d2';import{TAENZE}from'./taenze.js?v=c2b680d2';
+import*as Rag from'./ragdoll.js?v=0a330d88';import{TAENZE}from'./taenze.js?v=0a330d88';
 /* Richtungen: nach aussen, nach oben, nach vorn. Oberarm, Unterarm */
 const ARM={0:[.15,-1,0,.08,-1,.12],1:[.75,-.65,-.15,-.8,-.45,.35],2:[.12,-.85,.45,-.9,.12,.32],3:[.25,1,0,.1,1,0],4:[.95,.12,.1,0,1,.1],5:[1,0,0,1,0,0],6:[.1,0,1,0,.05,1],7:[.85,.45,.1,.15,1,.1],8:[.9,.2,.35,-.85,.45,.12],9:[.75,.75,-.1,-.85,-.05,-.5],a:[.3,-.85,.35,-.5,.6,.65],b:[.15,-.8,.55,.1,.15,1],c:[.7,.6,.35,.7,.65,.3],d:[.35,-.9,-.35,-.7,-.35,-.5],e:[.15,-.75,.65,-.35,.95,.2],f:[.1,.1,1,.05,-.12,1],g:[-.15,-.3,.9,-.35,.12,1],h:[-.5,.35,.8,-.8,.5,.25],i:[.75,-.65,0,.7,-.7,.1],j:[.6,-.7,.4,-.6,-.3,.75],k:[.25,.1,.95,-.45,.65,-.45],l:[.35,-.6,.6,-.1,.5,.85],m:[.25,-.75,.6,-.65,.6,.45],n:[.35,-.85,.1,.85,.25,.45],o:[.55,-.45,.4,-.25,1,-.05],p:[.55,-.6,.45,-.7,-.5,.55],q:[.35,-.8,.45,-.9,.2,.38],r:[.55,-.2,-.8,.45,-.1,-.85],s:[.7,.7,0,.75,.7,0],t:[.7,.4,.6,-.55,.8,-.05]};
 /* Beine: links Oberschenkel, links Unterschenkel, rechts beides, wie hoch er schwebt */

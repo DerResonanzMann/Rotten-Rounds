@@ -1,32 +1,32 @@
 // Menue, Einstellungen, Buehne, Bilder der Figuren. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Rang from'./rang.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as Look from'./look.js?v=c2b680d2';
-import*as Tour from'./tour.js?v=c2b680d2';
-import*as Soz from'./sozial.js?v=c2b680d2';
-import*as Pad from'./pad.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as Ton from'./ton.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Netz from'./netz.js?v=c2b680d2';
-import*as Sp from'./sprache.js?v=c2b680d2';
-import*as Bl from'./blase.js?v=c2b680d2';
+import*as Rang from'./rang.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as Look from'./look.js?v=0a330d88';
+import*as Tour from'./tour.js?v=0a330d88';
+import*as Soz from'./sozial.js?v=0a330d88';
+import*as Pad from'./pad.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as Ton from'./ton.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Netz from'./netz.js?v=0a330d88';
+import*as Sp from'./sprache.js?v=0a330d88';
+import*as Bl from'./blase.js?v=0a330d88';
 import*as T from'./lib/three.module.min.js';
 import{$,CLUB,D,EMPF,FIG,FINGM,GJ,HSYM,K,LICHT,MMC,MMF,MT,MTX,RB,S,TP,U,W,art,bestZeit,cam,clamp,club,drAb,drTr,dreh,drehW,dunM,ego,egoW,guete,kListe,kamAb,kartName,
  koop,lin,mZ,modus,mp,nBots,neuGelesen,okSicher,optPad,pMax,profil,punkteB,s,setz_dreh,setz_egoW,setz_okSicher,spielerFig,strobo,tonAn,uhr,uml,unsch,wahlTitel,
- zMax_,zRek,zahl,zeige,zeit,zuf}from'./spiel.js?v=c2b680d2';
-import{DPR,F_MF,aus,gr_,gw,mfeuer,rauch,res_,scharf_,stern}from'./effekte.js?v=c2b680d2';
-import{MZ,TANZ,werkbank}from'./garderobe.js?v=c2b680d2';
-import{lbS,marke,mk}from'./anzeige.js?v=c2b680d2';
-import{schein}from'./raumbild.js?v=c2b680d2';
-import{DUCK,halt_}from'./waffenbild.js?v=c2b680d2';
-import{B,EGO,H,vollWill}from'./koerper.js?v=c2b680d2';
-import{zpx}from'./wunder.js?v=c2b680d2';
-import{beine}from'./lichtregie.js?v=c2b680d2';
-import{VERSION}from'./version.js?v=c2b680d2';
-import{lobbyB,mausLos_,zielLos,zielOpt}from'./lobby.js?v=c2b680d2';
-import{kitMenue}from'./tafeln.js?v=c2b680d2';
-import{umriss}from'./form.js?v=c2b680d2';
+ zMax_,zRek,zahl,zeige,zeit,zuf}from'./spiel.js?v=0a330d88';
+import{DPR,F_MF,aus,gr_,gw,mfeuer,rauch,res_,scharf_,stern}from'./effekte.js?v=0a330d88';
+import{MZ,TANZ,werkbank}from'./garderobe.js?v=0a330d88';
+import{lbS,marke,mk}from'./anzeige.js?v=0a330d88';
+import{schein}from'./raumbild.js?v=0a330d88';
+import{DUCK,halt_}from'./waffenbild.js?v=0a330d88';
+import{B,EGO,H,vollWill}from'./koerper.js?v=0a330d88';
+import{zpx}from'./wunder.js?v=0a330d88';
+import{beine}from'./lichtregie.js?v=0a330d88';
+import{VERSION}from'./version.js?v=0a330d88';
+import{lobbyB,mausLos_,zielLos,zielOpt}from'./lobby.js?v=0a330d88';
+import{kitMenue}from'./tafeln.js?v=0a330d88';
+import{umriss}from'./form.js?v=0a330d88';
 const MSP={weg:[['AAAAH! Nicht mein Gehirn!','AAAAH! Not my brain!'],['Ich hab doch gar nichts gemacht!','I did not even do anything!'],['Das ist kein Marathon, das ist Mord!','This is not a marathon, this is murder!'],['Hat jemand eine Waffe? Irgendwer?!','Does anyone have a gun? Anyone?!'],['Ich schmecke nicht! Fragt meine Ex!','I taste bad! Ask my ex!'],['Warum immer ich?!','Why is it always me?!'],['Ich kündige! Sofort!','I quit! Right now!'],['Meine Schuhe sind neu, ihr Idioten!','My shoes are new, you idiots!']],
  kam:[['Na, was guckst du?','What are you looking at?'],['Drück endlich auf Spielen, du Lauch!','Just hit play, you noodle!'],['Ist das Ding an? Hallooo?','Is this thing on? Hellooo?'],['Mama, ich bin im Hauptmenü!','Mom, I am in the main menu!'],['Du triffst doch eh nix.','You could not hit a barn door.'],['Runde 5 und schon tot, ja?','Dead by round 5, right?'],['Ich bin viel hübscher als deine Figur.','I am way prettier than your character.'],['Schönes Menü. Wär schade, wenn einer reinläuft.','Nice menu. Shame if someone walked in.']],
  ab:[['Tschüssikowski!','See ya!'],['Und weg!','And gone!'],['Küsschen!','Kisses!'],['Bis dann, du Pfeife!','Later, loser!']],

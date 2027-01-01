@@ -1,41 +1,41 @@
 // Lobby, Mitspieler, Bots und Menschen tauschen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import{VERSION}from'./version.js?v=c2b680d2';import*as LB from'./lookbau.js?v=c2b680d2';import*as Wb from'./weltbild.js?v=c2b680d2';import*as Sil from'./silvester.js?v=c2b680d2';
-import*as Netz from'./netz.js?v=c2b680d2';
-import*as Kt from'./konto.js?v=c2b680d2';
-import*as Soz from'./sozial.js?v=c2b680d2';
-import*as Pv from'./pvp.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Po from'./pose.js?v=c2b680d2';
+import{VERSION}from'./version.js?v=0a330d88';import*as LB from'./lookbau.js?v=0a330d88';import*as Wb from'./weltbild.js?v=0a330d88';import*as Sil from'./silvester.js?v=0a330d88';
+import*as Netz from'./netz.js?v=0a330d88';
+import*as Kt from'./konto.js?v=0a330d88';
+import*as Soz from'./sozial.js?v=0a330d88';
+import*as Pv from'./pvp.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Po from'./pose.js?v=0a330d88';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as Mod from'./modelle.js?v=c2b680d2';
-import*as Zi from'./welten.js?v=c2b680d2';
-import*as Sk from'./spkarte.js?v=c2b680d2';
-import*as Rang from'./rang.js?v=c2b680d2';
-import*as Pad from'./pad.js?v=c2b680d2';
-import*as Sp from'./sprache.js?v=c2b680d2';
-import*as Look from'./look.js?v=c2b680d2';
-import*as Bots_ from'./bots.js?v=c2b680d2';
-import*as Bit from'./bitte.js?v=c2b680d2';
-import*as Mo from'./mods.js?v=c2b680d2';
-import*as Ton from'./ton.js?v=c2b680d2';
-import*as Du from'./duell.js?v=c2b680d2';
+import*as Rag from'./ragdoll.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as Mod from'./modelle.js?v=0a330d88';
+import*as Zi from'./welten.js?v=0a330d88';
+import*as Sk from'./spkarte.js?v=0a330d88';
+import*as Rang from'./rang.js?v=0a330d88';
+import*as Pad from'./pad.js?v=0a330d88';
+import*as Sp from'./sprache.js?v=0a330d88';
+import*as Look from'./look.js?v=0a330d88';
+import*as Bots_ from'./bots.js?v=0a330d88';
+import*as Bit from'./bitte.js?v=0a330d88';
+import*as Mo from'./mods.js?v=0a330d88';
+import*as Ton from'./ton.js?v=0a330d88';
+import*as Du from'./duell.js?v=0a330d88';
 import{$,ARTEN_,C,CLUB,EMPF,FIG,FJ,FP,GG,GJ,HANDY,HO,HP,K,KFE,MMC,R,RUHT,S,SPF,U,W,alt,art,btuer,c,cam,clamp,club,drAb,dreh,ebeneB,ego,egoA_,egoD,egoP,egoW,erb,exp_,
  farben,fow_,freiB,gehA,held,hoAn,njs_,hor_,weltNeu,hz,kListe,karteVon,koop,lernNeu,lobbyZu,mZ,mausL,modus,nBots,neuesSpiel,pMax,peil,platz_,poM4,poV,portK,profil,puffer,pvN,pvg,pvm,
- pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=c2b680d2';
-import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=c2b680d2';
-import{menue}from'./menue.js?v=c2b680d2';
-import{welt}from'./form.js?v=c2b680d2';
-import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=c2b680d2';
-import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=c2b680d2';
-import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=c2b680d2';
-import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=c2b680d2';
-import{er_}from'./fortschritt.js?v=c2b680d2';
-import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=c2b680d2';
-import{boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=c2b680d2';
-import{LK_,lernZaehl}from'./uebung.js?v=c2b680d2';
+ pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=0a330d88';
+import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=0a330d88';
+import{menue}from'./menue.js?v=0a330d88';
+import{welt}from'./form.js?v=0a330d88';
+import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=0a330d88';
+import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=0a330d88';
+import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=0a330d88';
+import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=0a330d88';
+import{er_}from'./fortschritt.js?v=0a330d88';
+import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=0a330d88';
+import{WISCH,autoSchuss,boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=0a330d88';
+import{LK_,lernZaehl}from'./uebung.js?v=0a330d88';
 let loA='';
 const wieAuf=()=>{if(Netz.imSaal()||koop.rolle){lobbyZu();return}try{$('wname_').value=localStorage.getItem('kurzschluss-name')||''}catch{}{const n=lernNeu()||!profil.lernd&&(profil.st.spiele||0)<5;$('lernk').classList.toggle('neu_',n);$('lernk').style.order=n?0:9}zeige('wie')};
 // Name aendern. Mit Konto entscheidet die Datenbank, denn jeden Namen gibt es nur einmal
@@ -52,7 +52,7 @@ const KB={};
 function kartenBild(a,i){if(a==='pvp')a='zombie';const k=a==='zombie'?'z'+i:'a'+i;if(KB[k])return KB[k];let g='';if(a==='zombie'){const u=K_.grundriss(i),[x,z,w,h]=u.b;g=`<svg viewBox="${x-1} ${z-1} ${w+2} ${h+2}" preserveAspectRatio="xMidYMid meet">${u.l.map(([a,b,c,d,o,p,n])=>`<polygon points="${p.map(([x,z])=>[(a+c/2+(x-a-c/2)*(1-.8/c)).toFixed(1),(b+d/2+(z-b-d/2)*(1-.8/d)).toFixed(1)]).join(' ')}" fill="currentColor" fill-opacity="${o?.16:.42}" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/>${n.map(w=>`<path d="M${w[0]} ${w[1]}L${w[2]} ${w[3]}" stroke="currentColor" stroke-width=".8"/>`).join('')}`).join('')}</svg>`}else{const u=K_.aufsicht(i);g=`<svg viewBox="-16 -12 32 24" preserveAspectRatio="xMidYMid meet"><polygon points="${(u.u||[[-11,-15],[-11,15],[11,15],[11,-15]]).map(([x,z])=>z.toFixed(1)+' '+x.toFixed(1)).join(' ')}" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width=".5"/>${u.k.map(q=>`<polygon points="${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>welt(q,a*q.w/2,b*q.d/2).reverse().map(v=>v.toFixed(1)).join(' ')).join(' ')}" fill="currentColor" fill-opacity="${q.hoch||q.wand?.85:.5}"/>`).join('')}${u.s.map(q=>`<circle cx="${q[1]}" cy="${q[0]}" r=".9" fill="currentColor"/>`).join('')}</svg>`}return KB[k]=g}
 const KF_={z:['#ff5a3c','#7dd0a0','#c9a26a','#59e6ff','#ffc93f','#b46bff','#ff4a9e'],a:['#ff4a9e','#7de0c8','#8fb0ff','#b46bff','#7dff9e','#ff9a3c','#ffe08a']};
 // Echte Bilder der Mitspieler fuer die Plaetze in der Lobby: Die Figur steht kurz fuer eine eigene Kamera Modell, das Bild bleibt gemerkt
-import*as Man from'./mantel.js?v=c2b680d2';import{koerperEin}from'./bild.js?v=c2b680d2';
+import*as Man from'./mantel.js?v=0a330d88';import{koerperEin}from'./bild.js?v=0a330d88';
 const PORT=new Map(),portQ=[],PORT0=new Map();/* erstes Bild einer bewegten Pose, damit sofort etwas zu sehen ist */
 let portN=0,portRT=null;
 /* Dauert das Anziehen zu lange, kommt erst jemand anderes dran. Das Bild darf spaeter noch einmal: Frueher blieb es dann fuer immer leer */
@@ -168,11 +168,11 @@ let zs=null;
 const maus={x:0,y:0,d:false,r:false,auf:false,nach:-9,t:-9},mausT=e=>{const b=maus.auf?e.buttons:0;maus.d=!!(b&1);maus.r=!!(b&2)};
 function zielLos(){zs=null;maus.d=maus.r=maus.auf=false;if(s?.ziel){s.ziel.fest=false;s.ziel.schau=null;s.ziel.x=s.ziel.z=0;s.ziel.an=false}zk.style.transform=''}
 function zielStart(e,frei){if(modus!=='spiel'||s.modus==='wahl')return;Ton.start();try{(frei?c:$('ziel')).setPointerCapture(e.pointerId)}catch{}const q=$('ziel').getBoundingClientRect();zs={id:e.pointerId,x:frei?e.clientX:q.left+q.width/2,y:frei?e.clientY:q.top+q.height/2,r:q.width/2,t:e.timeStamp,zog:0,frei,neu_:1,lx:e.clientX,ly:e.clientY};if(!frei)zielZieh(e)}
-function zielZieh(e){if(!zs||e.pointerId!==zs.id)return;if(SCHAU()){const dx=e.clientX-(zs.lx??zs.x),dy=e.clientY-(zs.ly??zs.y);zs.lx=e.clientX;zs.ly=e.clientY;if(zs.neu_){zs.neu_=0;return}/* langsam = fein, schnell = weit. Der Rest wird weich nachgezogen (egoWeich) */const q=EMPF*.0062*Math.min(1,390/Math.min(B,H))*(.62+Math.min(1.6,Math.hypot(dx,dy)*.065));egoX-=dx*q;egoY-=dy*q*.75;const m=Math.min(zs.r*.62,Math.hypot(e.clientX-zs.x,e.clientY-zs.y)),w=Math.atan2(e.clientY-zs.y,e.clientX-zs.x);if(!zs.frei)zk.style.transform=`translate(${Math.cos(w)*m}px,${Math.sin(w)*m}px)`;return}const x=e.clientX-zs.x,y=e.clientY-zs.y,l=Math.hypot(x,y);if(l<11)return;zs.zog=1;[s.ziel.x,s.ziel.z]=inWelt(x/l,y/l);s.ziel.an=true;s.ziel.hilf=true;s.ziel.hebel=l;const m=Math.min(l,zs.r*.62);zs.k=Math.min(1,Math.max(0,(l-11)/(zs.r*.62-11)));zk.style.transform=`translate(${x/l*m}px,${y/l*m}px)`}
+function zielZieh(e){if(!zs||e.pointerId!==zs.id)return;if(SCHAU()){const dx=e.clientX-(zs.lx??zs.x),dy=e.clientY-(zs.ly??zs.y);zs.lx=e.clientX;zs.ly=e.clientY;if(zs.neu_){zs.neu_=0;return}/* langsam = fein, schnell = weit. Der Rest wird weich nachgezogen (egoWeich) */const q=(1-.5*(EGO()?egoA_:0))*EMPF*.0062*Math.min(1,390/Math.min(B,H))*(.62+Math.min(1.6,Math.hypot(dx,dy)*.065));egoX-=dx*q;egoY-=dy*q*.75;const m=Math.min(zs.r*.62,Math.hypot(e.clientX-zs.x,e.clientY-zs.y)),w=Math.atan2(e.clientY-zs.y,e.clientX-zs.x);if(!zs.frei)zk.style.transform=`translate(${Math.cos(w)*m}px,${Math.sin(w)*m}px)`;return}const x=e.clientX-zs.x,y=e.clientY-zs.y,l=Math.hypot(x,y);if(l<11)return;zs.zog=1;[s.ziel.x,s.ziel.z]=inWelt(x/l,y/l);s.ziel.an=true;s.ziel.hilf=true;s.ziel.hebel=l;const m=Math.min(l,zs.r*.62);zs.k=Math.min(1,Math.max(0,(l-11)/(zs.r*.62-11)));zk.style.transform=`translate(${x/l*m}px,${y/l*m}px)`}
 function zielEnde(e){if(!zs||e.pointerId!==zs.id)return;zielLos()}
 const taster=(i,f)=>$(i).onpointerdown=e=>{e.preventDefault();e.stopPropagation();if(modus==='spiel'){Ton.start();f()}};
 const zielOpt=()=>{$('gruhe').value=Math.round(Wa.ZIELEN.ruhe*100);$('gruhew').textContent=Math.round(Wa.ZIELEN.ruhe*100)+' %';for(const b of $('gzhilf').children)b.setAttribute('aria-pressed',+b.dataset.s===Wa.ZIELEN.hilfe)};
-function egoZiel(){s.ziel.ego=1;s.ziel.schau=null;s.ziel.x=Math.sin(egoW);s.ziel.z=Math.cos(egoW);s.ziel.maus=0;const m=document.pointerLockElement===c;s.ziel.an=Pad.p.an&&!zs?Pad.p.feuer:m?maus.d:!!zs&&!nurSchau();s.ziel.fest=Pad.p.an&&!zs?Pad.p.fest:m&&maus.r;s.ziel.hilf=!m;s.ziel.wurf=null;s.ziel.kreuz=0;s.ziel.nurT=0;if(EGO()){/* Keine Zielhilfe: Es zaehlt nur, was wirklich im Fadenkreuz steht, auch nach oben und unten. Mit dem Finger loest die Waffe erst aus, wenn dort ein Gegner steht */const st=Math.tan(clamp(egoP+egoK*(1-.6*egoA_),-1.35,1.35)),y0=1.83+egoD,bo=st<-.02?y0/-st:99,mx=Wa.WAFFE[Wa.aktiv(s).id].w;Object.assign(s.ziel,{hilf:false,kreuz:1,nurT:!m&&!(Pad.p.an&&!zs)?1:0,st,y0,hy:hoAn?(x,z)=>HO(x,z)-HO(s.h.x,s.h.z):null,weit:bo<mx?bo+.25:0,boden:bo<mx?1:0,wurf:{w:egoW,l:s.w.trifft?s.w.weit:bo,k:1}})}/* Drehbare Kamera: Umschauen allein ist noch kein Zielen. Sonst laeuft man dauernd langsam und mit Waffe im Anschlag */if(!EGO()){const[mx,W_]=drehLR();s.ziel.boden=0;s.ziel.weit=drehL>=W_-.15?mx:drehL;if(s.ziel.weit<mx){/* Ein Zombie knapp hinter dem Kreuz zaehlt noch */const X=s.ziel.x,Z=s.ziel.z;let b=99;for(const e of s.g||[]){if(e.hp<=0||e.hirn>0)continue;const dx=e.x-s.h.x,dz=e.z-s.h.z,t=dx*X+dz*Z;if(t>drehL-.6&&t<drehL+1.7&&t<b&&Math.abs(dx*Z-dz*X)<(e.r||.42)+.2)b=t}if(b<99)s.ziel.weit=Math.min(mx,Math.max(drehL,b+.3));else s.ziel.boden=1}if(s.ziel.an)maus.nach=zeit;if(!(s.ziel.an||s.ziel.fest||zs&&!nurSch_||zeit-(maus.nach??-9)<.45&&zeit>=maus.nach)){s.ziel.schau=egoW;s.ziel.wurf={w:egoW,l:drehL};s.ziel.x=s.ziel.z=0}}}
+function egoZiel(){s.ziel.ego=1;s.ziel.schau=null;s.ziel.x=Math.sin(egoW);s.ziel.z=Math.cos(egoW);s.ziel.maus=0;const m=document.pointerLockElement===c;s.ziel.an=Pad.p.an&&!zs?Pad.p.feuer:m?maus.d:EGO()&&!document.body.classList.contains('tast')?autoSchuss():!!zs&&!nurSchau();s.ziel.fest=Pad.p.an&&!zs?Pad.p.fest:m?maus.r:!!WISCH.ads&&EGO();s.ziel.hilf=!m;s.ziel.wurf=null;s.ziel.kreuz=0;s.ziel.nurT=0;if(EGO()){/* Keine Zielhilfe: Es zaehlt nur, was wirklich im Fadenkreuz steht, auch nach oben und unten. Mit dem Finger loest die Waffe erst aus, wenn dort ein Gegner steht */const st=Math.tan(clamp(egoP+egoK*(1-.6*egoA_),-1.35,1.35)),y0=1.83+egoD,bo=st<-.02?y0/-st:99,mx=Wa.WAFFE[Wa.aktiv(s).id].w;Object.assign(s.ziel,{hilf:false,kreuz:1,nurT:!m&&!(Pad.p.an&&!zs)?1:0,st,y0,hy:hoAn?(x,z)=>HO(x,z)-HO(s.h.x,s.h.z):null,weit:bo<mx?bo+.25:0,boden:bo<mx?1:0,wurf:{w:egoW,l:s.w.trifft?s.w.weit:bo,k:1}})}/* Drehbare Kamera: Umschauen allein ist noch kein Zielen. Sonst laeuft man dauernd langsam und mit Waffe im Anschlag */if(!EGO()){const[mx,W_]=drehLR();s.ziel.boden=0;s.ziel.weit=drehL>=W_-.15?mx:drehL;if(s.ziel.weit<mx){/* Ein Zombie knapp hinter dem Kreuz zaehlt noch */const X=s.ziel.x,Z=s.ziel.z;let b=99;for(const e of s.g||[]){if(e.hp<=0||e.hirn>0)continue;const dx=e.x-s.h.x,dz=e.z-s.h.z,t=dx*X+dz*Z;if(t>drehL-.6&&t<drehL+1.7&&t<b&&Math.abs(dx*Z-dz*X)<(e.r||.42)+.2)b=t}if(b<99)s.ziel.weit=Math.min(mx,Math.max(drehL,b+.3));else s.ziel.boden=1}if(s.ziel.an)maus.nach=zeit;if(!(s.ziel.an||s.ziel.fest||zs&&!nurSch_||zeit-(maus.nach??-9)<.45&&zeit>=maus.nach)){s.ziel.schau=egoW;s.ziel.wurf={w:egoW,l:drehL};s.ziel.x=s.ziel.z=0}}}
 /* Der Browser meldet jede freigegebene Maus wie Escape. Geben wir sie selbst frei, ist das keine Pause */
 function mausLos_(){try{if(document.pointerLockElement){gefT=0;document.exitPointerLock()}}catch{}}
 function egoAn(v){if(ego===v)return;setz_ego(v);if(modus==='spiel'&&s?.lern&&LK_()==='sicht'&&!s.lern.fertig)lernZaehl();if(v){setz_egoW(s?.h?.blick??0);setz_egoP(0);if(modus==='spiel'&&document.body.classList.contains('tast')&&eing())setTimeout(fangen)}else{if(modus!=='spiel'||!SCHAU())mausLos_();if(s?.ziel){s.ziel.x=s.ziel.z=0;s.ziel.an=false}}zielLos();document.body.classList.toggle('ego',v);hz.ego_=0;merke('sr-ego',v?'1':'0')}

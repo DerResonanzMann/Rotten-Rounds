@@ -1,14 +1,14 @@
 // Horde "Dammbruch": Bild, Anzeige, Filmszenen, Kartenwahl. Regeln in damm.js, Texte in dammtext.js
-import*as Da from'./damm.js?v=c2b680d2';import*as Wa from'./waffen.js?v=c2b680d2';import*as We from'./welt.js?v=c2b680d2';
-import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=c2b680d2';
+import*as Da from'./damm.js?v=0a330d88';import*as Wa from'./waffen.js?v=0a330d88';import*as We from'./welt.js?v=0a330d88';
+import{KARTE,KNR,KAPITEL,ENDLOS,RAUSCH,WERT,zahlW}from'./dammtext.js?v=0a330d88';
 import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Pad from'./pad.js?v=c2b680d2';
-import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=c2b680d2';
-import{schein}from'./raumbild.js?v=c2b680d2';
-import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=c2b680d2';
-import{fetzen}from'./koerper.js?v=c2b680d2';
-import{fern}from'./garderobe.js?v=c2b680d2';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Pad from'./pad.js?v=0a330d88';
+import{$,GE,HO,IY,K,LICHT,S,TP,U,W,WE,CY,clamp,gesagt,leucht,modus,ring,ruf,s,setz_wackel,stufe,wackel,zahl,zeige,zeit,zuf}from'./spiel.js?v=0a330d88';
+import{schein}from'./raumbild.js?v=0a330d88';
+import{blitz,flach,funken,rauch,strahl}from'./effekte.js?v=0a330d88';
+import{fetzen}from'./koerper.js?v=0a330d88';
+import{fern}from'./garderobe.js?v=0a330d88';
 const RT=[2.2,.12,.08],OR=[1.9,.7,.12],BL=[.4,1.3,2.2],GN=[.3,1.7,.6],F_=[[1.6,1.6,1.7],BL,OR];
 const an=()=>!!s?.db&&modus!=='start',tuer=i=>K_.TUER[i];
 /* ---------- Koerper: Leichenberg und Hubschrauber, alles aus Kapseln und Kaesten in einem Netz */
@@ -96,6 +96,7 @@ export function ereignis(e){const D=s.db,k=e.k;if(!D)return;const h=s.h;
  if(k==='steig'){K('sieg',{laut:.6});if(!film&&!s.unten)filmLos('da',['Ich bin unten! Alle in den Kreis.|I am down! Everyone into the circle.'],W('Falke ist gelandet','Falcon has landed')),film.wer=W('Falke','Falcon');ruf(W('Einsteigen oder bleiben?','Board or stay?'),h.x,h.z-3,'g',W('Alle in den Kreis = ihr entkommt. Bleiben = Punkte mal zwei, aber es geht weiter','Everyone in the circle = you escape. Stay = points times two, but it goes on'))}
  if(k==='bleiben'){K('zg',{laut:.8,rate:.6});ruf(W('Ihr bleibt! Punkte ×','You stay! Points ×')+s.db.mul,h.x,h.z-3,'g')}
  if(k==='berg'){const l=fern(e);rauch(e.x,.8,e.z,10,1.8,[.35,.1,.08],1.1);for(let i=0;i<3;i++)fetzen(e.x+zuf(-1,1),zuf(.4,1.2),e.z+zuf(-1,1),zuf(-1,1),zuf(-1,1),7,1);K('zg',{laut:.6*l,rate:.7,var:3})}
+ if(k==='karte'&&e.auto){const q=KARTE[KNR[e.id]];if(q)ruf(W('Automatisch gewählt: ','Picked for you: ')+W(q.de,q.en),h.x,h.z-3,'g')}
  if(k==='karte'){leucht(h.x,1.4,h.z,GE,2,.5);ring(h.x,h.z,2,GE,.5)}
  if(k==='rausch'){const q=RAUSCH[e.n];K('evo',{laut:.8,rate:.9+.12*e.n});K('bereit',{laut:.5,rate:1+.15*e.n});ruf(W(q[1],q[2])+'!',h.x,h.z-3,'g');ring(h.x,h.z,2.4+e.n,RT,.5);leucht(h.x,1.2,h.z,RT,2.4,.6);Pad.rumms(.5,200)}
  if(k==='luft'){K('dash',{laut:.9,rate:.35});ruf(W('LUFTSCHLAG','AIR STRIKE'),h.x,h.z-3,'g');Pad.rumms(.8,500)}
@@ -122,7 +123,7 @@ export function bild(dt){const a=an()&&s.modus!=='sieg';if(!a){if(berg)berg.visi
  const hAn=D.ph==='heli'&&D.t<14||D.ph==='steig'||D.ph==='ende';if(hAn){if(!heli)heliBau();const zi=D.ph==='heli'?2.8+D.t*1.7:D.ph==='ende'?1+Math.pow(3.2-D.t,2)*2.4:0;heH+=(zi-heH)*Math.min(1,dt*(D.ph==='ende'?6:1.8));const dx=D.ph==='ende'?Math.pow(3.2-D.t,2)*1.2:0,w=.7+Math.sin(zeit*.7)*.03;E_.set(D.ph==='ende'?.18:Math.sin(zeit*1.3)*.02,w,Math.sin(zeit*1.7)*.025);Q.setFromEuler(E_);M.compose(V.set(D.hx+dx,heH,D.hz+dx),Q,V1);heli.setMatrixAt(0,M);heli.count=1;heli.instanceMatrix.needsUpdate=true;heli.visible=true;for(let i=0;i<2;i++){E_.set(0,zeit*24+i*.5,0);M.compose(V.set(D.hx+dx,heH+3.2,D.hz+dx),Q.setFromEuler(E_),V1);rotor.setMatrixAt(i,M)}rotor.count=2;rotor.instanceMatrix.needsUpdate=true;rotor.visible=true;schein(D.hx,D.hz,6,WE,.5);if(Math.random()<dt*20)TP.neu(D.hx+zuf(-2,2),.1,D.hz+zuf(-2,2),zuf(-6,6),zuf(.1,.8),zuf(-6,6),.8,[.3,.28,.25],zuf(.4,.9),3,-.4,1);if((fliegT-=dt)<0){fliegT=.13;K('dash',{laut:.22*fern({x:D.hx,z:D.hz}),rate:.4,min:.1})}}else{if(heli)heli.visible=rotor.visible=false;heH=30}
  if(D.ph==='steig'){flach(7,D.hx,D.hz,3.2,3.2,GN,.95,D.t/18);schein(D.hx,D.hz,4.4,GN,.5+.2*pu);strahl(D.hx,14,D.hz,D.hx,0,D.hz,.4,1.6,GN,.35)}
  /* Drohne */
- if(s.hv?.drohne&&!s.unten){const x=h.x-Math.cos(s.zeit*1.6)*.8,z=h.z+Math.sin(s.zeit*1.6)*.8,y=1.9+Math.sin(zeit*3)*.08;for(const o of[-1,1])strahl(x-.16,y,z+o*.12,x+.16,y,z-o*.12,.05,.05,CY,1.3);schein(x,z,1.2,CY,.25)}
+ /* gezeichnet wird sie in bild.js mit den anderen Drohnen */{const o=Da.drohn(s);if(o)schein(o.x,o.z,1.2,CY,.25)}
  if(s.hv?.glut){const r=WERT.glut(s.hv.glut);if(Math.random()<dt*14){const w=Math.random()*6.28;TP.neu(h.x+Math.sin(w)*r,.1,h.z+Math.cos(w)*r,0,zuf(1,2),0,.5,[1.8,.6,.1],.14,1,-.5)}schein(h.x,h.z,r+.6,OR,.22)}
  if(Da.flut(s).brand&&!bau){let n=0;for(const e of s.g)if(e.hp>0&&n<14&&Math.hypot(e.x-h.x,e.z-h.z)<13&&Math.random()<dt*7){n++;TP.neu(e.x+zuf(-.2,.2),zuf(.7,1.7),e.z+zuf(-.2,.2),0,zuf(1,2.2),0,.45,[2,.7,.12],zuf(.14,.28),1,-.6)}}
  anzeige(dt)}
@@ -137,3 +138,5 @@ function anzeige(){const D=s.db,e=$('damm'),bau=D.ph==='bau',f=Da.flut(s),R=s.hr
  const r=$('drausch');r.className=R.st||R.n>3?'an s'+R.st:'';r.querySelector('b').textContent=R.st?W(RAUSCH[R.st][1],RAUSCH[R.st][2]):W('Blutrausch','Blood Frenzy');r.querySelector('u').style.width=Math.min(100,R.n/Da.schwelle(s,Math.min(4,R.st+1))*100)+'%'}
 /* Ende: Punkte */
 export const punkte=()=>Math.round((Da.summe(s)*10+s.z.runde*500)*(s.db.sieg?s.db.mul:s.db.mul>1?s.db.mul/2:1));
+
+export const drohne=()=>s?.db&&s.hv?Da.drohn(s):null;

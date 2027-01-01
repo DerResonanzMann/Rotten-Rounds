@@ -1,5 +1,5 @@
 // Sortieren fuer Tarnungen, Kleidung, Spezial Cosmetics und Spielerkarte: ein Symbol, das eine Zeile mit den Moeglichkeiten auf- und zuklappt
-import{W}from'./sprache.js?v=c2b680d2';
+import{W}from'./sprache.js?v=0a330d88';
 const ART={std:['Standard','Default'],sel:['Seltenste zuerst','Rarest first'],neu:['Neueste zuerst','Newest first'],geld:['Preis','Price'],az:['Name','Name']};
 let an='std',auf=false;try{const q=localStorage.getItem('rr-sortiert');if(Object.hasOwn(ART,q))an=q}catch{}
 export const aktiv=()=>an;

@@ -1,10 +1,10 @@
 // Horde "Dammbruch": Regeln. Der Gastgeber fuehrt Fluten, Tuer, Druck, Rueckzug und Ende (s.db). Verbesserungen, Blutrausch und Fallen rechnet jeder fuer sich (s.hv, s.hr).
 // Bild, Anzeige und Filmszenen stehen in dammbild.js, Texte in dammtext.js
-import{E,schaden,verletzt,spieler}from'./logik.js?v=c2b680d2';
-import*as K from'./karte.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as Auf from'./auftrag.js?v=c2b680d2';import*as We from'./welt.js?v=c2b680d2';import*as Wg from'./wagen.js?v=c2b680d2';
-import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=c2b680d2';
+import{E,schaden,verletzt,spieler}from'./logik.js?v=0a330d88';
+import*as K from'./karte.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as Auf from'./auftrag.js?v=0a330d88';import*as We from'./welt.js?v=0a330d88';import*as Wg from'./wagen.js?v=0a330d88';
+import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=0a330d88';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),gast=s=>s.koop?.rolle==='gast';
 const leute=s=>[...(s.unten||s.geist?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist):[])];
 export const ERST=26,BAU=30,RUECK=14,ZIELFLUT=10,HELI=60;
@@ -96,7 +96,10 @@ export function entpacke(s,o){const D=s.db;if(!D||!Array.isArray(o)||!PH.include
 /* ---------- Verbesserungen: jeder fuer sich. Bots haben dieselbe Liste in m.hv */
 const n_=(s,id)=>s.hv?.[id]||0,w_=(s,id)=>s.hv?.[id]?WERT[id](s.hv[id]):0;
 export function angebot(s){const n=3+n_(s,'auswahl'),l=KARTE.filter(k=>n_(s,k.id)<k.mx&&(k.id!=='risiko'||s.h.max>3)&&(k.id!=='turm'||1)),o=[];while(o.length<n&&l.length)o.push(l.splice(Math.floor(Math.random()*l.length),1)[0].id);return o}
-export function nimm(s,id){const k=KARTE[KNR[id]];if(!k||!s.wahl_?.includes(id))return false;const m=s.dopp>0&&id!=='doppelt'?2:1;if(m>1)s.dopp--;for(let i=0;i<m&&n_(s,id)<k.mx;i++){s.hv[id]=n_(s,id)+1;if(id==='herz'){s.h.max++;s.h.hp=s.h.max}if(id==='risiko'){s.h.max=Math.max(2,s.h.max-1);s.h.hp=Math.min(s.h.hp,s.h.max)}}if(id==='doppelt')s.dopp=2;s.wahl_=null;E(s,'damm',{k:'karte',id});return true}
+/* Kampfdrohne: kreist um die Figur, in der Ego-Ansicht schwebt sie gut sichtbar links vor dem Blick */
+export function drohnOrt(s){const h=s.h;if(s.ziel?.ego){const b=h.blick+.42+.10*Math.sin(s.zeit*1.1);return{x:h.x+Math.sin(b)*2.1,z:h.z+Math.cos(b)*2.1}}return{x:h.x-Math.cos(s.zeit*1.6)*.95,z:h.z+Math.sin(s.zeit*1.6)*.95}}
+export const drohn=s=>s.hv?.drohne&&!s.unten&&!s.geist?{...drohnOrt(s),w:s.hvk.drW>-9&&s.zeit-s.hvk.drZ<1.2?s.hvk.drW:s.h.blick,y:s.ziel?.ego?1.95:1.9}:null;
+export function nimm(s,id,auto=0){const k=KARTE[KNR[id]];if(!k||!s.wahl_?.includes(id))return false;const m=s.dopp>0&&id!=='doppelt'?2:1;if(m>1)s.dopp--;for(let i=0;i<m&&n_(s,id)<k.mx;i++){s.hv[id]=n_(s,id)+1;if(id==='herz'){s.h.max++;s.h.hp=s.h.max}if(id==='risiko'){s.h.max=Math.max(2,s.h.max-1);s.h.hp=Math.min(s.h.hp,s.h.max)}}if(id==='doppelt')s.dopp=2;s.wahl_=null;E(s,'damm',{k:'karte',id,auto});return true}
 export function zuteil(s){/* zu Beginn jeder Bauphase */s.wahl_=angebot(s);const e=s.eq;if(n_(s,'platte'))e.pl=Math.min(5,e.pl+w_(s,'platte'));if(n_(s,'turm'))e.turm=Math.min(3,e.turm+w_(s,'turm'));if(n_(s,'minen'))e.mine=Math.min(9,(e.mine||0)+w_(s,'minen'));if(n_(s,'granat'))e.gran=Math.min(9,e.gran+w_(s,'granat'))}
 function botWahl(s,m){m.hv??={};const l=['kraft','takt','kraft','platz','splitter','krit','takt'],id=l[Math.floor(s.rnd()*l.length)];m.hv[id]=Math.min(KARTE[KNR[id]].mx,(m.hv[id]||0)+1)}
 /* Blutrausch */
@@ -107,7 +110,7 @@ export const wTakt=s=>s.hv?(1+w_(s,'takt')/100+[0,.12,.25,.4,.4][rs(s)]+((s.hvk?
 export const wDurch=s=>w_(s,'durch'),wKrit=s=>w_(s,'krit')/100,wFrei=s=>!!s.hv?.frei&&Math.random()*100<w_(s,'frei'),wTempo=s=>w_(s,'tempo')/100,wGold=s=>w_(s,'gold'),wMesser=s=>1+w_(s,'vampir')/100;
 export function wKraft(s,e){if(!s.hv)return 1;let v=1+(w_(s,'kraft')+w_(s,'risiko'))/100;if(e&&s.h){const d=hyp(e.x-s.h.x,e.z-s.h.z);if(d>8)v+=w_(s,'weit')/100;if(d<4)v+=w_(s,'nah')/100;if(e.hp>=e.max)v+=w_(s,'erst')/100;const a=s.hv.letzt&&Wa.aktiv(s);if(a&&a.mag<w_(s,'letzt'))v*=3}return v}
 const nah=(s,x,z,r,aus)=>s.g.filter(e=>e.hp>0&&e!==aus&&e.zust!=='steigt'&&hyp(e.x-x,e.z-z)<r+e.r).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z));
-function hau(s,e,n){if(e.hp<=0)return;if(e.art==='boss')n*=.25;s.stumm=1;schaden(s,e,n,'mod');s.stumm=0}
+function hau(s,e,n){if(e.hp<=0)return;if(e.art==='boss')n*=.25;s.stumm=s.helf=1;try{schaden(s,e,n,'mod')}finally{s.stumm=s.helf=0}}
 function peng(s,x,z,r,n){E(s,'modKnall',{x,z,r,id:'feld'});for(const e of nah(s,x,z,r))hau(s,e,n);knall(s,x,z,r)}
 function kugeln(s,l,v,q=0){for(const[a,b]of l){E(s,'blitz',{x0:a.x,z0:a.z,x1:b.x,z1:b.z,q,...(q<0?{gelb:1}:{})});hau(s,b,v)}}
 let tief=0;
@@ -138,13 +141,13 @@ export function geladen(s){if(s.hv?.raserei)s.hvk.ras=s.zeit+4}
 export const FALLE=[['Häcksler','Shredder',26],['Stromboden','Electric Floor',22],['Ölspur','Oil Slick',24]];
 export function eigen(s,dt){const D=s.db;if(!D)return;if(s.we)We.eigen(s,dt);const h=s.h,k=s.hvk,R=s.hr;
  if((R.t-=dt)<=0&&R.n>0){R.n=Math.max(0,R.n-dt*22);if(R.n<schwelle(s,R.st)*.5&&R.st>0){R.st--;R.t=.6}}
- if(D.ph==='bau'){if(k.zu!==s.z.runde){k.zu=s.z.runde;zuteil(s)}k.gr=0}else{if(!k.gr){k.gr=1;s.wahl_&&nimm(s,s.wahl_[0]);if(s.hv.gruss){const t=K.TUER[D.tu];if(t)luft(s,t.x,t.z,w_(s,'gruss'))}}}
+ if(D.ph==='bau'){if(k.zu!==s.z.runde){k.zu=s.z.runde;zuteil(s)}k.gr=0}else{if(!k.gr){k.gr=1;s.wahl_&&nimm(s,s.wahl_[0],1);if(s.hv.gruss){const t=K.TUER[D.tu];if(t)luft(s,t.x,t.z,w_(s,'gruss'))}}}
  if(k.ladV&&!(s.w.lad>0))geladen(s);k.ladV=s.w.lad>0;
  if(s.unten||s.geist)return;
  const alleT=(id,f,p)=>{if(!s.hv[id])return;const c='t_'+id;if((k[c]=(k[c]??p??w_(s,id))-dt)<=0){k[c]=p??w_(s,id);f()}};
  alleT('haut',()=>heil(s));if(s.g.length){alleT('glut',()=>{for(const e of nah(s,h.x,h.z,w_(s,'glut'))){e.brennt=.6;hau(s,e,HP(s)*.22)}},.5);
   alleT('wirbel',()=>{const l=nah(s,h.x,h.z,2.1);if(l.length){E(s,'messer',{x:h.x,z:h.z,w:h.blick});for(const e of l)hau(s,e,HP(s)*.9)}});alleT('stoss',()=>{if(nah(s,h.x,h.z,3).length)welle(s);else k.t_stoss=.5});
-  if(s.hv.drohne&&(k.drT=(k.drT||0)-dt)<=0){k.drT=1/w_(s,'drohne');const e=nah(s,h.x,h.z,9).find(q=>Wa.sicht(s,h,q));if(e){E(s,'turmSchuss',{x:h.x-Math.cos(s.zeit*1.6)*.8,z:h.z+Math.sin(s.zeit*1.6)*.8,w:Math.atan2(e.x-h.x,e.z-h.z),x1:e.x,z1:e.z});hau(s,e,HP(s)*.7)}}
+  if(s.hv.drohne&&(k.drT=(k.drT||0)-dt)<=0){k.drT=1/w_(s,'drohne');const e=nah(s,h.x,h.z,9).find(q=>Wa.sicht(s,h,q));if(e){const o=drohnOrt(s);k.drW=Math.atan2(e.x-o.x,e.z-o.z);k.drZ=s.zeit;E(s,'drohneS',{x:o.x,z:o.z,x1:e.x,z1:e.z,kampf:1});hau(s,e,HP(s)*.7)}}
   alleT('moerser',()=>{let b=0,q=null;for(let i=0;i<8;i++){const e=s.g[Math.floor(Math.random()*s.g.length)];if(!e||e.hp<=0||hyp(e.x-h.x,e.z-h.z)>16)continue;const n=nah(s,e.x,e.z,3).length;if(n>b){b=n;q=e}}if(q)s.mw.push({id:'zuend',kom:1,x:q.x,z:q.z,r:2.8,t:.7,n:9,H:0,E:HP(s)*1.8,wer:'ich',qu:''})});alleT('gewitter',()=>blitze(s,w_(s,'gewitter')),3)}
  /* Schaden im verlorenen Raum */
  if(D.ph==='rueck'&&D.t<4&&K.raumVon(h.x,h.z)===D.R&&(k.feT=(k.feT||0)-dt)<=0){k.feT=2;const p=h.schutz;h.schutz=0;verletzt(s,h.x,h.z);h.schutz=Math.max(p,h.schutz)}

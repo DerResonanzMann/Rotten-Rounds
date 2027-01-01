@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.150.0';
-export const NEU=[{v:'0.150.0',d:'01.01.2027',z:'12:16',neu:[
+export const VERSION='0.151.0';
+export const NEU=[{v:'0.151.0',d:'01.01.2027',z:'13:05',neu:[
+  ['Handy: Neuer Knopf zum Anvisieren in der Ego-Ansicht. Antippen: durchs Visier schauen, noch mal antippen: zurück. Verschieben geht unter „Knöpfe und Anzeigen verschieben“','Phone: new button to aim down sights in first person. Tap to look through the sight, tap again to go back. You can move it under “Move buttons and displays”']],besser:[
+  ['Handy, Ego-Ansicht: Du schießt nur, solange dein rechter Finger aufliegt und das Fadenkreuz auf einem Gegner steht','Phone, first person: you only fire while your right finger is down and the crosshair is on an enemy'],
+  ['Kampfdrohne: Du siehst sie jetzt als richtige Drohne neben dir, auch in der Ego-Ansicht, mit eigenem Schuss und Ton','Combat drone: you now see a real drone next to you, in first person too, with its own shot and sound'],
+  ['Schaden durch Verbesserungen wie Drohne oder Feueraura steht in Türkis da. So siehst du, was du selbst getroffen hast','Damage from upgrades such as the drone or fire aura is shown in turquoise, so you can tell which hits are your own']],fix:[
+  ['Kamera dreht mit: Das Fadenkreuz springt beim Zielen nicht mehr an eine andere Stelle','Turning camera: the crosshair no longer jumps somewhere else when you aim'],
+  ['Hast du keine Verbesserung gewählt, kam ohne Hinweis eine dazu. Jetzt steht ihr Name groß im Bild','If you did not pick an upgrade, one was added without a word. Now its name is shown on screen']]},
+{v:'0.150.0',d:'01.01.2027',z:'12:16',neu:[
   ['Prestige-Sets: Alle 5 Prestige gibt es ein komplettes Set mit Outfit, Spielerkarte, Waffen-Tarnung und fünf Effekten. Von der Bronzegarde bis zum Ewigen Champion bei Prestige 50','Prestige sets: every 5 prestiges you get a complete set with outfit, player card, gun camo and five effects. From the Bronze Guard to the Eternal Champion at prestige 50'],
   ['Auf jeder Stufe dazwischen gibt es eine neue Tarnung, einen Effekt und Veteranen-Kleidung. Auch nach Prestige 30 geht es jetzt weiter','Every prestige in between brings a new camo, an effect and veteran clothing. Rewards now continue past prestige 30']],besser:[
   ['Im Profil siehst du alle Belohnungen mit Bild, auch Kleidung, Tarnungen und Effekte','Your profile now shows every reward with a picture, clothing, camos and effects included'],

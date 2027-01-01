@@ -1,5 +1,5 @@
 // Ein Geschenk nur fuer einen Spieler: Meldung beim ersten Start nach dem Anmelden. Wem was gehoert und ob er es schon gesehen hat, steht in der Datenbank
-import{W}from'./sprache.js?v=c2b680d2';import*as Look from'./look.js?v=c2b680d2';import*as Sk from'./spkarte.js?v=c2b680d2';import*as Kz from'./spezkos.js?v=c2b680d2';import{SETS,STUFE,PT0}from'./prestige.js?v=c2b680d2';
+import{W}from'./sprache.js?v=0a330d88';import*as Look from'./look.js?v=0a330d88';import*as Sk from'./spkarte.js?v=0a330d88';import*as Kz from'./spezkos.js?v=0a330d88';import{SETS,STUFE,PT0}from'./prestige.js?v=0a330d88';
 const $=i=>document.getElementById(i);let O,T=0;export const init=o=>{O=o};
 /* Alles aus dem Set auf einmal. Was man vorher anhatte, kommt in einen freien Outfit-Platz */
 /* p0 bis p9: die Prestige-Sets */const nrP=k=>/^p\d+$/.test(k)?+k.slice(1):-1;

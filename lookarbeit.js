@@ -1,7 +1,7 @@
 // Arbeiter: zieht Figuren nacheinander an und schickt die fertigen Daten ohne Kopie zurueck.
 // Die eigene Figur (eil) kommt zuerst dran und wird in zwei Schritten geschickt: erst das, was man sieht, dann der Rest.
 // Wer schnell weitertippt, bekommt nur das letzte Teil gerechnet, alles dazwischen faellt weg. Ist nichts zu tun, werden die sichtbaren Kacheln vorbereitet
-import*as Look from'./look.js?v=c2b680d2';import{rechne,bereite}from'./lookbau.js?v=c2b680d2';
+import*as Look from'./look.js?v=0a330d88';import{rechne,bereite}from'./lookbau.js?v=0a330d88';
 const S=[];let laeuft=null,an=false,V=[];
 const nein=(d,f)=>self.postMessage({id:d.id,f}),luft=()=>new Promise(r=>setTimeout(r,0));
 async function los(){if(an)return;an=true;while(S.length||V.length){if(!S.length){const ou=V.shift();try{await Look.hole(ou)}catch{}await luft();continue}

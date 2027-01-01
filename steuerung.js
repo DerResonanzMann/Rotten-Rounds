@@ -1,31 +1,31 @@
 // Finger, Maus, Tasten, Knoepfe. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Geb from'./geraetebild.js?v=c2b680d2';
-import*as Lay from'./layout.js?v=c2b680d2';
+import*as Geb from'./geraetebild.js?v=0a330d88';
+import*as Lay from'./layout.js?v=0a330d88';
 import*as T from'./lib/three.module.min.js';
-import*as Pad from'./pad.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Ra from'./raum.js?v=c2b680d2';
-import*as Geh from'./geheim.js?v=c2b680d2';
-import*as Auf from'./auftrag.js?v=c2b680d2';
-import*as Gr from'./greif.js?v=c2b680d2';
-import*as Rd from'./rand.js?v=c2b680d2';
-import*as Ki from'./kits.js?v=c2b680d2';
+import*as Pad from'./pad.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Ra from'./raum.js?v=0a330d88';
+import*as Geh from'./geheim.js?v=0a330d88';
+import*as Auf from'./auftrag.js?v=0a330d88';
+import*as Gr from'./greif.js?v=0a330d88';
+import*as Rd from'./rand.js?v=0a330d88';
+import*as Ki from'./kits.js?v=0a330d88';
 import{$,BLATT,D,DP,GE,GR,HO,IY,K,KR,LOCH,PH,R,RANDL,RB,RO,RT_,RU,TAU,TKmat,TP,U,W,WB,anlM,batM,boxM_,brettM,c,cam,clamp,dekK,droM_,druM,ebene,egoW,fundM,genM,gkA,gkD,gkH,
  gkP,gkS,granM,hebM,hoAn,hsh,kanM,kisM,kistM,kk,kn,lerp,leucht,lin,mineM,modus,odM,peil,pkt,puffer,regM,ring,s,saegM_,sag,setz_puffer,setz_wackel,setz_zug,sicM,sichM,stTuM,
- still,strobo,stufe,teddyM,tkA,tkB,tkM2,tkM3,tkM4,tkM_,tkN,tkO,tkP,tkT,tuerM,turmM,uml,wackel,wagM,zeit,zuf,zug}from'./spiel.js?v=c2b680d2';
-import{blitzen,gefT,laufW,maus,merke,richt,setz_gefT,sprung,zielEnde,zielLos,zs}from'./lobby.js?v=c2b680d2';
-import{B,EGO,H,ISO,LOE,SCHAU,SHAL,backe,blNeu,blut,bro,flz,imBild,setz_blNeu}from'./koerper.js?v=c2b680d2';
-import{bildDt,hbK,hbT,ladE,setze,teilNah}from'./anzeige.js?v=c2b680d2';
-import{SF,autoBild,schild,schildB}from'./waffenbild.js?v=c2b680d2';
-import{DK,KABEL,LE,WBL,krN,raumJetzt,schein,setz_krN,setz_raumJetzt,strecke,wirf}from'./raumbild.js?v=c2b680d2';
-import{lamp,randVon,setz_lamp,sichten}from'./lichtregie.js?v=c2b680d2';
-import{teile}from'./wunder.js?v=c2b680d2';
-import{aus,bildchen,blitz,flach,funken,gr_,gw,inst,rauch,spritz,stern,strahl}from'./effekte.js?v=c2b680d2';
-import{fern,kumpel}from'./garderobe.js?v=c2b680d2';
-import{fallenBild,gehFunk}from'./uebung.js?v=c2b680d2';
-import{er_}from'./fortschritt.js?v=c2b680d2';
+ still,strobo,stufe,teddyM,tkA,tkB,tkM2,tkM3,tkM4,tkM_,tkN,tkO,tkP,tkT,tuerM,turmM,uml,wackel,wagM,zeit,zuf,zug}from'./spiel.js?v=0a330d88';
+import{blitzen,gefT,laufW,maus,merke,richt,setz_gefT,sprung,zielEnde,zielLos,zs}from'./lobby.js?v=0a330d88';
+import{B,EGO,H,ISO,LOE,SCHAU,SHAL,backe,blNeu,blut,bro,flz,imBild,setz_blNeu}from'./koerper.js?v=0a330d88';
+import{bildDt,hbK,hbT,ladE,setze,teilNah}from'./anzeige.js?v=0a330d88';
+import{SF,autoBild,schild,schildB}from'./waffenbild.js?v=0a330d88';
+import{DK,KABEL,LE,WBL,krN,raumJetzt,schein,setz_krN,setz_raumJetzt,strecke,wirf}from'./raumbild.js?v=0a330d88';
+import{lamp,randVon,setz_lamp,sichten}from'./lichtregie.js?v=0a330d88';
+import{teile}from'./wunder.js?v=0a330d88';
+import{aus,bildchen,blitz,flach,funken,gr_,gw,inst,rauch,spritz,stern,strahl}from'./effekte.js?v=0a330d88';
+import{fern,kumpel}from'./garderobe.js?v=0a330d88';
+import{fallenBild,gehFunk}from'./uebung.js?v=0a330d88';
+import{er_}from'./fortschritt.js?v=0a330d88';
 let schildF='';
 let umlT=-9;
 function umlenken(X,Y,t,x,y){const h=zug.h??=[],L_=h[h.length-1];/* Ein ruhender Finger meldet nichts. Er lag also bis eben noch dort, wo er zuletzt war */if(L_&&t-L_[2]>40)L_[2]=t-16;while(h.length&&t-h[0][2]>uml+20)h.shift();const lang=Math.hypot(x,y);
@@ -57,6 +57,9 @@ const strgTipp=()=>{strgT=zeit;if(!document.fullscreenElement&&!localStorage.get
 /* Rennen: am PC Shift halten, am Controller den linken Stick druecken, am Handy den Laufstick bis zum Anschlag ziehen. Zielen und Schiessen beendet es */
 let padR=0,knR=0,nurSch_=0,imB_=0;
 /* Handy: Wer rennt und mit dem rechten Daumen ueber den Bildschirm wischt, schaut sich nur um und rennt weiter. Erst wenn ein Gegner im Fadenkreuz steht oder man den Feuerknopf nimmt, wird geschossen */
+/* Handy in der Ego-Ansicht (Olivers Regel): Es schiesst nur, wenn der rechte Finger aufliegt UND das Fadenkreuz wirklich auf einem Gegner steht. Angelegt wird nie von selbst, dafuer gibt es den Knopf */
+const WISCH={ads:0};
+function autoSchuss(){const t=!!zs&&!!s.w.trifft;nurSch_=t?0:1;imB_=0;return t}
 function nurSchau(){nurSch_=0;if(!zs?.frei||!zug||knR<=.22){imB_=0;return false}const x=s.h.x,z=s.h.z,vx=Math.sin(egoW),vz=Math.cos(egoW),W_=Wa.WAFFE[Wa.aktiv(s).id].w;let da=0;for(const e of s.pv||s.art==='duell'?Object.values(s.koop?.mit||{}):s.g){if(e.hp<=0||e.unten||e.hirn>0)continue;const dx=e.x-x,dz=e.z-z,t=dx*vx+dz*vz;if(t<.1||t>W_||Math.abs(dx*vz-dz*vx)>(e.r||.42)+.25)continue;if(Wa.frei_(s,x,z,egoW,t)[0]>=t-.4){da=1;break}}imB_=da?imB_+bildDt:0;if(imB_>.09)return false;nurSch_=1;return true}
 /* Slide lenken: Was sich seit dem Losrutschen an Laufstick, Tasten, Blick oder Maus geaendert hat, biegt den Weg */
 let lkS=null,lkG=null,lkB=0,lkM=null;
@@ -203,6 +206,6 @@ function lochBild(){let i=0;for(const q of s.mw||[]){if(q.id!=='loch'||i>2||!imB
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_fangW=v=>fangW=v,setz_karteNR=v=>karteNR=v,setz_padR=v=>padR=v,setz_schildF=v=>schildF=v,
  setz_wkN=v=>wkN=v;
-export{FF_,FIG_spaet,KA_,LF,LIL,LP,ORG,TKR,allesLos,boden2,eing,fangW,fangen,feldBild,feldF,feldRand,finger,fingerPruefe,fxz,kartNeu,karteNR,knZeig,knueppelWeg,lampZ,lauf,
+export{WISCH,autoSchuss,FF_,FIG_spaet,KA_,LF,LIL,LP,ORG,TKR,allesLos,boden2,eing,fangW,fangen,feldBild,feldF,feldRand,finger,fingerPruefe,fxz,kartNeu,karteNR,knZeig,knueppelWeg,lampZ,lauf,
  lenkWill,lochBild,los,mausFang,mausFrei,netzD,nurSch_,nurSchau,padR,rennWill,schildF,setz_fangW,setz_karteNR,setz_padR,setz_schildF,setz_wkN,strgT,strgTipp,strich,tastMod,
  taste,tentakel,turmSchuss,umlT,umlenken,wkN,wkRand,wkZeig,zombieBild};

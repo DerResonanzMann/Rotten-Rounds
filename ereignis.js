@@ -1,39 +1,39 @@
 // Was bei jedem Ereignis zu sehen und zu hoeren ist. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import{wagenEreignis}from'./wagenbild.js?v=c2b680d2';import{weltEreignis}from'./weltbild.js?v=c2b680d2';import*as Db from'./dammbild.js?v=c2b680d2';
-import*as Mo from'./mods.js?v=c2b680d2';
-import*as Ki from'./kits.js?v=c2b680d2';
-import*as Fu from'./fund.js?v=c2b680d2';
-import*as Bl from'./blase.js?v=c2b680d2';
-import*as Pv from'./pvp.js?v=c2b680d2';
-import*as Rag from'./ragdoll.js?v=c2b680d2';
-import*as Geh from'./geheim.js?v=c2b680d2';
-import*as Pad from'./pad.js?v=c2b680d2';
-import*as Rd from'./rand.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as Ton from'./ton.js?v=c2b680d2';
-import*as Sp from'./sprache.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Bm from'./moment.js?v=c2b680d2';
-import*as Mod from'./modelle.js?v=c2b680d2';
-import{HAUT}from'./mutation.js?v=c2b680d2';import*as Spg from'./spezialschuss.js?v=c2b680d2';
+import{wagenEreignis}from'./wagenbild.js?v=0a330d88';import{weltEreignis}from'./weltbild.js?v=0a330d88';import*as Db from'./dammbild.js?v=0a330d88';
+import*as Mo from'./mods.js?v=0a330d88';
+import*as Ki from'./kits.js?v=0a330d88';
+import*as Fu from'./fund.js?v=0a330d88';
+import*as Bl from'./blase.js?v=0a330d88';
+import*as Pv from'./pvp.js?v=0a330d88';
+import*as Rag from'./ragdoll.js?v=0a330d88';
+import*as Geh from'./geheim.js?v=0a330d88';
+import*as Pad from'./pad.js?v=0a330d88';
+import*as Rd from'./rand.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as Ton from'./ton.js?v=0a330d88';
+import*as Sp from'./sprache.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Bm from'./moment.js?v=0a330d88';
+import*as Mod from'./modelle.js?v=0a330d88';
+import{HAUT}from'./mutation.js?v=0a330d88';import*as Spg from'./spezialschuss.js?v=0a330d88';
 import{EU,$,egoA_,egoW,BO,CLUB,CY,FA,FIG,FJ,GE,GG,GR,K,MA,MMF,MUEND,OR,RANDL,RO,SPF,TAU,TP,W,WE,ZB_,ZFIG,ZIEL,ab,akW,clamp,ego,faktor,gesagt,held,hudArt,karten,koop,kx,kz,langsam,
  leucht,liegDr,lin,modus,neuerClub,profil,raus_,ring,ruf,s,sag,setz_ab,setz_faktor,setz_langsam,setz_tippBis,setz_wackel,sichern,still,strobo,tippBis,wackel,zahl,zeige,
- zeile_,zeit,zuf}from'./spiel.js?v=c2b680d2';
-import{BFX,bodenArt,krater,raumJetzt,schein,wandBlut}from'./raumbild.js?v=c2b680d2';
-import{stufe,aus,F_BL,F_MF,F_NO,blauW,blitz,feuer,flach,funken,geschoss,gr_,gw,klecks,mfeuer,rauch,spritz,stern,upF}from'./effekte.js?v=c2b680d2';
-import{AKG,GRI,STAN,WG,flutTon,hautFarb,ichOu,stal,trinke}from'./waffenbild.js?v=c2b680d2';
-import{EGO,bespritz,brocken,einschuss,fetzen,fleck,imBild,sprengt,tropft}from'./koerper.js?v=c2b680d2';
-import{FF_,LIL,ORG,feldF,fxz,strich,turmSchuss,wkZeig}from'./steuerung.js?v=c2b680d2';
+ zeile_,zeit,zuf}from'./spiel.js?v=0a330d88';
+import{BFX,bodenArt,krater,raumJetzt,schein,wandBlut}from'./raumbild.js?v=0a330d88';
+import{stufe,aus,F_BL,F_MF,F_NO,blauW,blitz,feuer,flach,funken,geschoss,gr_,gw,klecks,mfeuer,rauch,spritz,stern,upF}from'./effekte.js?v=0a330d88';
+import{AKG,GRI,STAN,WG,flutTon,hautFarb,ichOu,stal,trinke}from'./waffenbild.js?v=0a330d88';
+import{EGO,bespritz,brocken,einschuss,fetzen,fleck,imBild,sprengt,tropft}from'./koerper.js?v=0a330d88';
+import{FF_,LIL,ORG,feldF,fxz,strich,turmSchuss,wkZeig}from'./steuerung.js?v=0a330d88';
 import{HART,KEGELW,hoer,huete,hundTon,klagen,knaelle,krAlt,krB,krakeTon,neujahrBild,papSpur,papTon,radio_,rakKnall,regen_,reissAb,setz_radio_,setz_regen_,wunderBild,
- zerleg}from'./wunder.js?v=c2b680d2';
-import{TOA,er_,erfEreignis,erfNeu,setz_erfNeu,toast,zaehl,zoA}from'./fortschritt.js?v=c2b680d2';
-import{fern,hm,kumpel}from'./garderobe.js?v=c2b680d2';
-import{leichen,randVon,sichten,skinVon}from'./lichtregie.js?v=c2b680d2';
-import{arenaNeu,bpf,fb,letztT,name0,nurN,randF,rueckE}from'./anzeige.js?v=c2b680d2';
-import{bmStart,bmZ,fxMerk}from'./mitfx.js?v=c2b680d2';
-import{tafelAn}from'./lobby.js?v=c2b680d2';
-import{kitLohn,tafelAuf}from'./tafeln.js?v=c2b680d2';
+ zerleg}from'./wunder.js?v=0a330d88';
+import{TOA,er_,erfEreignis,erfNeu,setz_erfNeu,toast,zaehl,zoA}from'./fortschritt.js?v=0a330d88';
+import{fern,hm,kumpel}from'./garderobe.js?v=0a330d88';
+import{leichen,randVon,sichten,skinVon}from'./lichtregie.js?v=0a330d88';
+import{arenaNeu,bpf,fb,letztT,name0,nurN,randF,rueckE}from'./anzeige.js?v=0a330d88';
+import{bmStart,bmZ,fxMerk}from'./mitfx.js?v=0a330d88';
+import{tafelAn}from'./lobby.js?v=0a330d88';
+import{kitLohn,tafelAuf}from'./tafeln.js?v=0a330d88';
 let egoK=0;
 // ---------- Steuerung: Finger auflegen und ziehen = sofort volles Tempo. Zweiter Finger, Blitzknopf oder kurzer Wisch = Blitzsprung.
 // Umlenken: Wer schon laeuft und den Stick ruckartig in die Gegenrichtung reisst, springt, ohne den Finger abzusetzen.
@@ -143,7 +143,7 @@ funken(e.x,1,e.z,f,gr?16:6,gr?7:4.5);if(tode<8)klecks(e.x,e.z,gr?.95:zuf(.35,.65
  if(a==='rundeEnde'){bmStart();K('sieg',{laut:.6});ruf(W('Runde geschafft','Round cleared'),s.h.x,s.h.z-2,'g');Ton.wunsch('break',2)}
  if(a==='feld'){const f=FF_[e.c],l=e.fremd?fern(e):1;ring(e.x,e.z,Math.max(2.5,e.r),f,.5);leucht(e.x,1.3,e.z,f,2.4*l,.4);Ton.syn('feld',{l:.9*l,c:e.c});if(e.fremd){feldF.push({c:e.c,x:e.x,z:e.z,r:e.r,t:e.t,w:e.w});if(feldF.length>8)feldF.shift()}else{Pad.rumms(.8,260);zaehl('feldn',1);if(s.kit?.c)er_('un_'+s.kit.c)}}
  if(a==='feldDa'){Ton.syn('feldDa');Pad.rumms(.3,120)}
- if(a==='drohneS'){const l=fern(e);blitz(e.x,e.klon?1.3:2.1,e.z,e.x1,1,e.z1,.09,e.klon?[.4,1.5,1.9]:[1.9,1.3,.4],.09);K('laser',{laut:.22*l,rate:e.klon?1.3:1.7,min:.06});funken(e.x1,1,e.z1,e.klon?CY:GE,2,2.4,1.2,.3)}
+ if(a==='drohneS'&&e.kampf){blitz(e.x,1.9,e.z,e.x1,1,e.z1,.06,[.3,1.9,1.5],.09,0);stern(e.x,1.9,e.z,CY,.4,.06);K('laser',{laut:.13,rate:1.9,min:.09});funken(e.x1,1,e.z1,CY,2,2.2,1,.25);if(!e.fremd)sag('drohn',W('Deine Kampfdrohne schießt von selbst. Ihre Treffer sind türkis.','Your combat drone shoots on its own. Its hits are turquoise.'),4)}else if(a==='drohneS'){const l=fern(e);blitz(e.x,e.klon?1.3:2.1,e.z,e.x1,1,e.z1,.09,e.klon?[.4,1.5,1.9]:[1.9,1.3,.4],.09);K('laser',{laut:.22*l,rate:e.klon?1.3:1.7,min:.06});funken(e.x1,1,e.z1,e.klon?CY:GE,2,2.4,1.2,.3)}
  if(a==='schildW'){K('glas',{laut:.7});ring(e.x,e.z,2.4,[.6,1.2,1.8],.35);leucht(e.x,1.2,e.z,[.6,1.2,1.8],2,.25)}
  if(a==='kitHeil'){ring(e.x,e.z,1.3,[.3,1.6,.6],.3);Ton.syn('gesund',0,1.5)}
  if(a==='rettung'){fb(W('Rettungsring!','Lifebelt!'),W('1 Leben bleibt dir','1 life left'),'#ff3b52','',.6,2.2);K('kurzschluss',{laut:.6});ring(e.x,e.z,4,[1.8,.3,.4],.5)}
@@ -170,8 +170,8 @@ funken(e.x,1,e.z,f,gr?16:6,gr?7:4.5);if(tode<8)klecks(e.x,e.z,gr?.95:zuf(.35,.65
  if(a==='punkt_'){const ich=e.k===s.ichId;K(ich?'sieg':'ende',{laut:.6});ruf(ich?W('Punkt für dich!','Your point!'):W('Punkt für ','Point for ')+(s.koop?.mit[e.k]?.name||'?'),s.h.x,s.h.z-2,ich?'g':'r')}
  if(a==='auf'&&!s.unten&&Math.hypot(e.x-s.h.x,e.z-s.h.z)<.6){randF('#3ddc6a',.9);if(gr_.rand)Rd.heile()};if(a==='botUnten'){delete gesagt.bu;sag('bu',e.name+W(' ist am Boden. Stell dich daneben!',' is down. Stand next to them!'),4)}if(a==='botAuf'){K('kurzschluss',{laut:.4});ruf(W('Wieder da!','Back up!'),e.x,e.z,'g')}
  if(s.art==='zombie'){
-  if(a==='treffer'){const w=Math.atan2(e.x-s.h.x,e.z-s.h.z),nah=Math.hypot(e.x-fxz.x,e.z-fxz.z)<11;if(nah){const gr=e.g==='zknall'||e.g==='zspuck';spritz(e.x,1.15,e.z,4,w,3.4,gr?[.10,.32,.02]:undefined);if(Math.random()<.10)fleck(e.x+Math.sin(w)*zuf(.4,1.2),e.z+Math.cos(w)*zuf(.4,1.2),zuf(.35,.7));if(e.q!=='koop')hm(e.x,e.z,0)}}
-  if(a==='tod'){const gr=e.g==='zfett'||e.g==='boss';spritz(e.x,1.1,e.z,gr?26:12,null,gr?5:3.6);fleck(e.x,e.z,gr?1.9:zuf(.8,1.3));if(e.ich)hm(e.x,e.z,1);if(e.ich&&s.auftrag?.p?.some(q=>q.k===3&&Math.hypot(q.x-e.x,q.z-e.z)<1.3))er_('schlep');if(e.g==='zknall'){fleck(e.x+.4,e.z,1.5);rauch(e.x,.8,e.z,5,1.3,[.3,.6,.1],1.6)}}
+  if(a==='treffer'){const w=Math.atan2(e.x-s.h.x,e.z-s.h.z),nah=Math.hypot(e.x-fxz.x,e.z-fxz.z)<11;if(nah){const gr=e.g==='zknall'||e.g==='zspuck';spritz(e.x,1.15,e.z,4,w,3.4,gr?[.10,.32,.02]:undefined);if(Math.random()<.10)fleck(e.x+Math.sin(w)*zuf(.4,1.2),e.z+Math.cos(w)*zuf(.4,1.2),zuf(.35,.7));if(e.q!=='koop'&&!e.helf)hm(e.x,e.z,0)}}
+  if(a==='tod'){const gr=e.g==='zfett'||e.g==='boss';spritz(e.x,1.1,e.z,gr?26:12,null,gr?5:3.6);fleck(e.x,e.z,gr?1.9:zuf(.8,1.3));if(e.ich&&!e.helf)hm(e.x,e.z,1);if(e.ich&&s.auftrag?.p?.some(q=>q.k===3&&Math.hypot(q.x-e.x,q.z-e.z)<1.3))er_('schlep');if(e.g==='zknall'){fleck(e.x+.4,e.z,1.5);rauch(e.x,.8,e.z,5,1.3,[.3,.6,.1],1.6)}}
   if(a==='brett'){K('brett',{laut:.45*fern(e),rate:zuf(.9,1.1)});if(fern(e)>.3)funken(e.x,1.1,e.z,[.5,.32,.12],5,3)}if(a==='brettRein')K('brettRein',{laut:.6});
   if(a==='plumps'){K('schlag',{laut:.5*fern(e)});rauch(e.x,.3,e.z,3,.9);setz_wackel(Math.max(wackel,.10*fern(e)))}
   if(a==='bitteRaus'){K('wahl',{laut:.5});delete gesagt.bt;sag('bt',e.t?W('Du hast gefragt, ob jemand die Tür mit dir teilt.','You asked if anyone wants to split the door.'):W('Du hast die anderen gebeten, die Tür zu kaufen.','You asked the others to buy the door.'),2.6)}

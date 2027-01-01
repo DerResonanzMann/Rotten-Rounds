@@ -1,36 +1,36 @@
 // Aussehen: Figur, Waffen, Aufsaetze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kac from'./kachel.js?v=c2b680d2';import*as Kz from'./spezkos.js?v=c2b680d2';
-import*as Da from'./damm.js?v=c2b680d2';
-import*as Db from'./dammbild.js?v=c2b680d2';
-import*as Rg from'./rang.js?v=c2b680d2';import*as Man from'./mantel.js?v=c2b680d2';import*as Mod from'./modelle.js?v=c2b680d2';
-import*as Zi from'./welten.js?v=c2b680d2';
+import*as Kac from'./kachel.js?v=0a330d88';import*as Kz from'./spezkos.js?v=0a330d88';
+import*as Da from'./damm.js?v=0a330d88';
+import*as Db from'./dammbild.js?v=0a330d88';
+import*as Rg from'./rang.js?v=0a330d88';import*as Man from'./mantel.js?v=0a330d88';import*as Mod from'./modelle.js?v=0a330d88';
+import*as Zi from'./welten.js?v=0a330d88';
 import*as T from'./lib/three.module.min.js';
-import*as Look from'./look.js?v=c2b680d2';import*as LB from'./lookbau.js?v=c2b680d2';import{NUR,nurFuer}from'./kleiddev.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as Erf from'./erfolge.js?v=c2b680d2';
-import*as Azb from'./aufsatz.js?v=c2b680d2';
-import*as Pad from'./pad.js?v=c2b680d2';
-import*as Sp from'./sprache.js?v=c2b680d2';
-import*as Pv from'./pvp.js?v=c2b680d2';
-import*as Wert from'./wertung.js?v=c2b680d2';
-import*as Soz from'./sozial.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as Ton from'./ton.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as So from'./sortier.js?v=c2b680d2';
+import*as Look from'./look.js?v=0a330d88';import*as LB from'./lookbau.js?v=0a330d88';import{NUR,nurFuer}from'./kleiddev.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';
+import*as Erf from'./erfolge.js?v=0a330d88';
+import*as Azb from'./aufsatz.js?v=0a330d88';
+import*as Pad from'./pad.js?v=0a330d88';
+import*as Sp from'./sprache.js?v=0a330d88';
+import*as Pv from'./pvp.js?v=0a330d88';
+import*as Wert from'./wertung.js?v=0a330d88';
+import*as Soz from'./sozial.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as Ton from'./ton.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as So from'./sortier.js?v=0a330d88';
 import{HANDY,$,C,CLUB,K,PKT,QUER,R,U,VC,W,WP,aufNe_,bestZeit,cam,flagS,hautG,koop,lerp,lookAlt,lookAuf,lookDr,lookFi,lookNF,lookNeu,lookSkin,lookW,lookY,modus,neuA,neuAL,neuCL,
  neuW,ofFrage,profil,pvN,rekord,s,schildN,setz_aufNe_,setz_lookAlt,setz_lookAuf,setz_lookDr,setz_lookFi,setz_lookNeu,setz_lookSkin,setz_lookY,setz_modus,setz_rekord,
- sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=c2b680d2';
-import{ANK,GLEER,hautMat}from'./waffenbild.js?v=c2b680d2';
-import{FIG_,merke,portrait}from'./lobby.js?v=c2b680d2';
-import{endeKnoepfe,zielText}from'./ereignis.js?v=c2b680d2';
-import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=c2b680d2';
-import{skinVon}from'./lichtregie.js?v=c2b680d2';
-import{tabelle,xpJetzt}from'./anzeige.js?v=c2b680d2';
-import{kitEnde}from'./tafeln.js?v=c2b680d2';
-import{fxz}from'./steuerung.js?v=c2b680d2';
-import{bmZ}from'./mitfx.js?v=c2b680d2';
-import{B,H}from'./koerper.js?v=c2b680d2';
+ sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=0a330d88';
+import{ANK,GLEER,hautMat}from'./waffenbild.js?v=0a330d88';
+import{FIG_,merke,portrait}from'./lobby.js?v=0a330d88';
+import{endeKnoepfe,zielText}from'./ereignis.js?v=0a330d88';
+import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=0a330d88';
+import{skinVon}from'./lichtregie.js?v=0a330d88';
+import{tabelle,xpJetzt}from'./anzeige.js?v=0a330d88';
+import{kitEnde}from'./tafeln.js?v=0a330d88';
+import{fxz}from'./steuerung.js?v=0a330d88';
+import{bmZ}from'./mitfx.js?v=0a330d88';
+import{B,H}from'./koerper.js?v=0a330d88';
 let lookZ=1;
 // ---------- Aussehen: Figur und Waffen
 let lookTab='koerper';
@@ -69,7 +69,7 @@ function mehrTakt(){for(const e of document.querySelectorAll('.mehr_,.kamehr,but
 let spF_='alle',spO_=-1;const setz_spF=v=>{spF_=v},setz_spO=v=>{spO_=v};
 /* Erspielte Kleidung: das Seuchenmuster (seuche.js) liegt in der Form des Teils auf der Kachel */
 const seuB_=(q,bi)=>{const[z,hu]=q.b&&bi&&q.b[0]!=='tarn'?Look.seuche(q.b[1]):[0,0];if(!z)return'';const m=bi.slice(7,-1);return`<s class="seu_" style="--z:${z};${hu>=1?`filter:hue-rotate(${Math.floor(hu)*45}deg);`:''}${hu%1?'background-color:#0a0a0e9c;':''}${m.replace(/background-/g,'-webkit-mask-')};${m.replace(/background-/g,'mask-')}"></s>`};
-const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return Kac.stil(q.url,8,8,Math.round(q.x*.07),Math.round(q.y*.07))}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=c2b680d2').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return Kac.stil(`figuren/bilder/${n}.webp?v=c2b680d2`,sp,z,c,y)};
+const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return Kac.stil(q.url,8,8,Math.round(q.x*.07),Math.round(q.y*.07))}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=0a330d88').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return Kac.stil(`figuren/bilder/${n}.webp?v=0a330d88`,sp,z,c,y)};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 const outfit=i=>{const o=profil.outf?.[i];if(typeof o!=='string'||o.length<8||o.length>400)return'';try{return Look.text(Look.lies(o))}catch{return''}};

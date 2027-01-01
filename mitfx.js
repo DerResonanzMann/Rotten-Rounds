@@ -1,32 +1,32 @@
 // Effekte der anderen Spieler. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=c2b680d2';
-import*as L from'./logik.js?v=c2b680d2';
-import*as Mo from'./mods.js?v=c2b680d2';
-import*as Ki from'./kits.js?v=c2b680d2';
-import*as Hu from'./hund.js?v=c2b680d2';
-import*as See from'./see.js?v=c2b680d2';
-import*as Azb from'./aufsatz.js?v=c2b680d2';
-import*as Wa from'./waffen.js?v=c2b680d2';
-import*as Netz from'./netz.js?v=c2b680d2';
-import*as Bots_ from'./bots.js?v=c2b680d2';
-import*as Bl from'./blase.js?v=c2b680d2';
-import*as Pv from'./pvp.js?v=c2b680d2';
-import*as Bit from'./bitte.js?v=c2b680d2';
-import*as Ton from'./ton.js?v=c2b680d2';
-import*as K_ from'./karte.js?v=c2b680d2';
-import*as Auf from'./auftrag.js?v=c2b680d2';
-import*as Sp from'./sprache.js?v=c2b680d2';
-import*as Bm from'./moment.js?v=c2b680d2';
-import{$,CY,FXI,GE,GR,IY,K,MA,RO,TAU,TP,TW,W,WE,ZB_,bmS,held,koop,lerp,leucht,lichter,mess_,modus,profil,ring,ringe,s,sag,setz_bmS,setz_s,test_,zuf}from'./spiel.js?v=c2b680d2';
-import{blitz,feuer,flach,funken,rauch,stern}from'./effekte.js?v=c2b680d2';
-import{ISO,fleck,imBild}from'./koerper.js?v=c2b680d2';
-import{LIL,strich}from'./steuerung.js?v=c2b680d2';
-import{hoer}from'./wunder.js?v=c2b680d2';
-import{fern,kumpel}from'./garderobe.js?v=c2b680d2';
-import{leichen,skinVon}from'./lichtregie.js?v=c2b680d2';
-import{bannerN,name0,pkZ,schuesse,tb_,zp}from'./anzeige.js?v=c2b680d2';
-import{botTausch,erbe,wahlGast}from'./lobby.js?v=c2b680d2';
-import{tast}from'./uebung.js?v=c2b680d2';
+import*as Kz from'./spezkos.js?v=0a330d88';
+import*as L from'./logik.js?v=0a330d88';
+import*as Mo from'./mods.js?v=0a330d88';
+import*as Ki from'./kits.js?v=0a330d88';
+import*as Hu from'./hund.js?v=0a330d88';
+import*as See from'./see.js?v=0a330d88';
+import*as Azb from'./aufsatz.js?v=0a330d88';
+import*as Wa from'./waffen.js?v=0a330d88';import*as Da_ from'./damm.js?v=0a330d88';
+import*as Netz from'./netz.js?v=0a330d88';
+import*as Bots_ from'./bots.js?v=0a330d88';
+import*as Bl from'./blase.js?v=0a330d88';
+import*as Pv from'./pvp.js?v=0a330d88';
+import*as Bit from'./bitte.js?v=0a330d88';
+import*as Ton from'./ton.js?v=0a330d88';
+import*as K_ from'./karte.js?v=0a330d88';
+import*as Auf from'./auftrag.js?v=0a330d88';
+import*as Sp from'./sprache.js?v=0a330d88';
+import*as Bm from'./moment.js?v=0a330d88';
+import{$,CY,FXI,GE,GR,IY,K,MA,RO,TAU,TP,TW,W,WE,ZB_,bmS,held,koop,lerp,leucht,lichter,mess_,modus,profil,ring,ringe,s,sag,setz_bmS,setz_s,test_,zuf}from'./spiel.js?v=0a330d88';
+import{blitz,feuer,flach,funken,rauch,stern}from'./effekte.js?v=0a330d88';
+import{ISO,fleck,imBild}from'./koerper.js?v=0a330d88';
+import{LIL,strich}from'./steuerung.js?v=0a330d88';
+import{hoer}from'./wunder.js?v=0a330d88';
+import{fern,kumpel}from'./garderobe.js?v=0a330d88';
+import{leichen,skinVon}from'./lichtregie.js?v=0a330d88';
+import{bannerN,name0,pkZ,schuesse,tb_,zp}from'./anzeige.js?v=0a330d88';
+import{botTausch,erbe,wahlGast}from'./lobby.js?v=0a330d88';
+import{tast}from'./uebung.js?v=0a330d88';
 let bmZ=null;
 // ---------- Effekte fuer die anderen: Alles, was man bei sich selbst sieht (Dash, Laser, Einschlaege, Platten ...), geht mit laufender Nummer mit.
 // Jede Sendung enthaelt die letzten 0,7 Sekunden, darum schadet eine verlorene Nachricht nicht. Bots schickt der Gastgeber unter seinem Namen mit.
@@ -36,7 +36,7 @@ function fxMerk(e){if(!s.koop||s.koop.lokal||e.fern||modus==='start')return;if(f
  if(e.x0!==undefined)d=[e.x0,e.z0,e.x1,e.z1];else{const x=e.x??s.h.x,z=e.z??s.h.z;d=[x,z,a==='messer'?e.w:a==='schock'?e.r:a==='basswelle'?e.gross?1:0:a==='tausch'?e.x1:0,a==='tausch'?e.z1:0]}
  if(!d.every(Number.isFinite))return;fxN++;fxA.push({t:performance.now(),q:[FXI[a],...d.map(v=>+v.toFixed(1))]});if(fxA.length>24)fxA.shift()}
 const fxPack=()=>{const j=performance.now();while(fxA.length&&j-fxA[0].t>700)fxA.shift();return[fxN,...fxA.map(q=>q.q)]};
-const PJ=['platte','','rakete','bass','schuss'],pjPack=()=>{const l=[],r=v=>+v.toFixed(1);for(const p of s.eigene){if(l.length>13)break;const i=p.art==='platte'&&p.gross?1:PJ.indexOf(p.art);if(i>=0&&p.t>=0)l.push([i,r(p.x),r(p.z),r(p.vx||0),r(p.vz||0),r(p.r||0)])}for(const d of s.drohnen)l.push([5,r(d.x),r(d.z),r(s.h.vx),r(s.h.vz),r(d.w||0)]);return l};
+const PJ=['platte','','rakete','bass','schuss'],pjPack=()=>{const l=[],r=v=>+v.toFixed(1);for(const p of s.eigene){if(l.length>13)break;const i=p.art==='platte'&&p.gross?1:PJ.indexOf(p.art);if(i>=0&&p.t>=0)l.push([i,r(p.x),r(p.z),r(p.vx||0),r(p.vz||0),r(p.r||0)])}{const d=Da_.drohn(s);if(d)l.push([6,r(d.x),r(d.z),r(s.h.vx),r(s.h.vz),r(d.w||0)])}for(const d of s.drohnen)l.push([5,r(d.x),r(d.z),r(s.h.vx),r(s.h.vz),r(d.w||0)]);return l};
 const klPack=()=>Object.keys(L.KARTEN).map(k=>Math.min(9,L.stufe(s,k))).join('');
 // Empfaenger: nur Bild und Ton am Ort. Kein Wackeln, keine Texte, keine Zeitlupe, das gehoert dem, dem es passiert
 const fernSp=[];
