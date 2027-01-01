@@ -1,6 +1,6 @@
 // Eigene Geschosse der Spezial-Tarnungen: Die Flugbahn selbst wird zum Effekt (FX aus mantel.js), mit duennem, farbigem Kern, dazu ein Einschlag in derselben Art. Nur zum Ansehen: Treffer und Schaden rechnet weiter waffen.js.
 // Alle sind ein Zeichenaufruf. d0.w >= 0: Bahn vom Lauf zum Ziel, d0.w < 0: Einschlag am Ziel
-import*as T from'./lib/three.module.min.js';import{ART,FX}from'./mantel.js?v=5103ac81';
+import*as T from'./lib/three.module.min.js';import{ART,FX}from'./mantel.js?v=2972f698';
 const MAX=72,TEMPO=85,NACH=.26;let N=null,nr=0,bis=0;
 const VS=`attribute vec4 a0,b0,d0;attribute vec3 f1,f2;uniform float t;varying vec2 u,up_;varying vec4 z_;varying vec3 c1,c2;varying float D_,T_,G_;
 void main(){float al=t-a0.w;c1=f1;c2=f2;z_=vec4(d0.x,al,d0.z,abs(d0.w));T_=b0.w;vec3 A=a0.xyz,B=b0.xyz,r=B-A,C;float D=max(.05,length(r));r/=D;D_=D;G_=d0.y;

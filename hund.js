@@ -1,7 +1,7 @@
 // Zombiehund als Begleiter. Im Zwinger (s.hz, der Gastgeber sucht den Platz) wartet ein Zombiehund. Wer drei Knochen bringt, zaehmt ihn.
 // Jeder Spieler hat seinen eigenen Hund (s.hu) und rechnet ihn selbst; die anderen bekommen nur Ort und Zustand (netz.js: hd, hz).
 // Er folgt dir, beisst Zombies, holt Power-ups und Knochen und bellt, wenn hinter dir etwas kommt. Weitere Knochen machen ihn staerker.
-import{E,schaden}from'./logik.js?v=5103ac81';import*as Wa from'./waffen.js?v=5103ac81';import*as K from'./karte.js?v=5103ac81';import*as Kr from'./krake.js?v=5103ac81';
+import{E,schaden}from'./logik.js?v=2972f698';import*as Wa from'./waffen.js?v=2972f698';import*as K from'./karte.js?v=2972f698';import*as Kr from'./krake.js?v=2972f698';
 const hyp=Math.hypot,S=Math.sin,C=Math.cos,dreh=(a,b)=>Math.atan2(S(a-b),C(a-b));
 export const PREIS=3,MAXST=5,NAECHST=[0,3,3,4,5],ZL=['folgt','sitz','biss','holt','bringt','bellt','bei','wartet'];
 export const NAMEN=['Rufus','Bello','Brutus','Hasso','Waldi','Knochi','Fiffi','Rex','Morti','Schnuffel','Zerberus','Hektor','Bruno','Moder','Rocky','Krümel','Lumpi','Attila','Strolch','Keks'];

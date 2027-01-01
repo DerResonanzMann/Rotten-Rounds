@@ -3,7 +3,7 @@
 const ADR='https://pxnzlkidhyzblzkdudyg.supabase.co',KEY='sb_publishable_VRULPgvD8pu1psvNrG_RZg_ZtNbbCX3';
 const Z=window.__sb||{url:ADR,key:KEY};
 export const bereit=()=>!!(Z.url&&Z.key);
-import{entschaerfe}from'./netz.js?v=5103ac81';
+import{entschaerfe}from'./netz.js?v=2972f698';
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',zuf=(n,a)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>a[b%a.length]).join('');
 let ich=null;try{ich=JSON.parse(localStorage.getItem('sr-ich')||'null')}catch{}
 if(!ich||!/^[A-Z2-9]{8}$/.test(ich.code)||!(ich.geheim?.length>=20)){ich={code:zuf(8,ABC),geheim:zuf(40,ABC+ABC.toLowerCase())};try{localStorage.setItem('sr-ich',JSON.stringify(ich))}catch{}}
@@ -23,6 +23,7 @@ export const feedback=(art,text,info)=>ruf('rottenrounds_feedback_senden',{...m(
 export const wert=(modus,[w,z,k,p,s])=>ruf('rottenrounds_wert2',{...m(),p_modus:modus,p_wert:Math.floor(w),p_zusatz:Math.floor(z||0),p_kills:Math.floor(k||0),p_punkte:Math.floor(p||0),p_sek:Math.floor(s||0)});
 export const liste=async(modus,nach)=>feld(await ruf('rottenrounds_liste2',{p_modus:modus,p_nach:nach,p_code:ich.code})).map(e=>({kills:zahl(e.kills,0,1e9),punkte:zahl(e.punkte,0,2e9),sek:zahl(e.sek,0,1e9),...leute(e),platz:zahl(e.platz,1,1e9),wert:zahl(e.wert,0,1e9),zusatz:zahl(e.zusatz,0,1e9)}));
 export const freunde=async codes=>codes.length?feld(await ruf('rottenrounds_freunde',{p_codes:codes.slice(0,60)})).map(e=>{const st={},best={};for(const k in e.st||{})st[k.slice(0,10)]=zahl(e.st[k],0,2e9);for(const k in e.best||{})if(Array.isArray(e.best[k]))best[k.slice(0,8)]=[zahl(e.best[k][0],0,1e9),zahl(e.best[k][1],0,1e9)];return{...leute(e),ou:typeof e.ou==='string'?e.ou.replace(/[^\w.,;:|/-]/g,'').slice(0,400):'',st,best,raum:!!e.raum,vor:zahl(e.vor,0,1e9)}}):[];
+/* Was nur einem gehoert (DEV-Set, Geschenke): Das weiss die Datenbank. g = diese Meldung ist gesehen */const namen_=l=>Array.isArray(l)?l.filter(q=>q==='macher'||q==='fluff'):[];export const besitz=async(g='')=>{const r=await ruf('rottenrounds_besitz_stand',{...m(),p_gesehen:g});return r?.ok?{da:namen_(r.da),neu:namen_(r.neu)}:null};
 export const einladen=(an,raum)=>ruf('rottenrounds_einladen',{...m(),p_an:an,p_raum:raum});
 // Freundesanfragen. fAn: null = noch nicht gefragt, false = der Dienst kennt sie noch nicht
 export let fAn=null;const fRuf=async(n,o)=>{try{const r=await ruf(n,o);fAn=true;return r}catch(e){if(e.message==='404'){fAn=false;ok=true}throw e}};

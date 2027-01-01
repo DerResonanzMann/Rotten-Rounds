@@ -1,36 +1,36 @@
 // Aussehen: Figur, Waffen, Aufsaetze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=5103ac81';
-import*as Da from'./damm.js?v=5103ac81';
-import*as Db from'./dammbild.js?v=5103ac81';
-import*as Rg from'./rang.js?v=5103ac81';import*as Man from'./mantel.js?v=5103ac81';import*as Mod from'./modelle.js?v=5103ac81';
-import*as Zi from'./welten.js?v=5103ac81';
+import*as Kac from'./kachel.js?v=2972f698';import*as Kz from'./spezkos.js?v=2972f698';
+import*as Da from'./damm.js?v=2972f698';
+import*as Db from'./dammbild.js?v=2972f698';
+import*as Rg from'./rang.js?v=2972f698';import*as Man from'./mantel.js?v=2972f698';import*as Mod from'./modelle.js?v=2972f698';
+import*as Zi from'./welten.js?v=2972f698';
 import*as T from'./lib/three.module.min.js';
-import*as Look from'./look.js?v=5103ac81';
-import*as Wa from'./waffen.js?v=5103ac81';
-import*as Erf from'./erfolge.js?v=5103ac81';
-import*as Azb from'./aufsatz.js?v=5103ac81';
-import*as Pad from'./pad.js?v=5103ac81';
-import*as Sp from'./sprache.js?v=5103ac81';
-import*as Pv from'./pvp.js?v=5103ac81';
-import*as Wert from'./wertung.js?v=5103ac81';
-import*as Soz from'./sozial.js?v=5103ac81';
-import*as L from'./logik.js?v=5103ac81';
-import*as Ton from'./ton.js?v=5103ac81';
-import*as K_ from'./karte.js?v=5103ac81';
-import*as So from'./sortier.js?v=5103ac81';
+import*as Look from'./look.js?v=2972f698';import{NUR,nurFuer}from'./kleiddev.js?v=2972f698';
+import*as Wa from'./waffen.js?v=2972f698';
+import*as Erf from'./erfolge.js?v=2972f698';
+import*as Azb from'./aufsatz.js?v=2972f698';
+import*as Pad from'./pad.js?v=2972f698';
+import*as Sp from'./sprache.js?v=2972f698';
+import*as Pv from'./pvp.js?v=2972f698';
+import*as Wert from'./wertung.js?v=2972f698';
+import*as Soz from'./sozial.js?v=2972f698';
+import*as L from'./logik.js?v=2972f698';
+import*as Ton from'./ton.js?v=2972f698';
+import*as K_ from'./karte.js?v=2972f698';
+import*as So from'./sortier.js?v=2972f698';
 import{$,C,CLUB,K,PKT,QUER,R,U,VC,W,WP,aufNe_,bestZeit,cam,flagS,hautG,koop,lerp,lookAlt,lookAuf,lookDr,lookFi,lookNF,lookNeu,lookSkin,lookW,lookY,modus,neuA,neuAL,neuCL,
  neuW,ofFrage,profil,pvN,rekord,s,schildN,setz_aufNe_,setz_lookAlt,setz_lookAuf,setz_lookDr,setz_lookFi,setz_lookNeu,setz_lookSkin,setz_lookY,setz_modus,setz_rekord,
- sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=5103ac81';
-import{ANK,GLEER,hautMat}from'./waffenbild.js?v=5103ac81';
-import{FIG_,merke,portrait}from'./lobby.js?v=5103ac81';
-import{endeKnoepfe,zielText}from'./ereignis.js?v=5103ac81';
-import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=5103ac81';
-import{skinVon}from'./lichtregie.js?v=5103ac81';
-import{tabelle,xpJetzt}from'./anzeige.js?v=5103ac81';
-import{kitEnde}from'./tafeln.js?v=5103ac81';
-import{fxz}from'./steuerung.js?v=5103ac81';
-import{bmZ}from'./mitfx.js?v=5103ac81';
-import{B,H}from'./koerper.js?v=5103ac81';
+ sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=2972f698';
+import{ANK,GLEER,hautMat}from'./waffenbild.js?v=2972f698';
+import{FIG_,merke,portrait}from'./lobby.js?v=2972f698';
+import{endeKnoepfe,zielText}from'./ereignis.js?v=2972f698';
+import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=2972f698';
+import{skinVon}from'./lichtregie.js?v=2972f698';
+import{tabelle,xpJetzt}from'./anzeige.js?v=2972f698';
+import{kitEnde}from'./tafeln.js?v=2972f698';
+import{fxz}from'./steuerung.js?v=2972f698';
+import{bmZ}from'./mitfx.js?v=2972f698';
+import{B,H}from'./koerper.js?v=2972f698';
 let lookZ=1;
 // ---------- Aussehen: Figur und Waffen
 let lookTab='koerper';
@@ -69,7 +69,7 @@ function mehrTakt(){for(const e of document.querySelectorAll('.mehr_,.kamehr,but
 let spF_='alle',spO_=-1;const setz_spF=v=>{spF_=v},setz_spO=v=>{spO_=v};
 /* Erspielte Kleidung: das Seuchenmuster (seuche.js) liegt in der Form des Teils auf der Kachel */
 const seuB_=(q,bi)=>{const[z,hu]=q.b&&bi&&q.b[0]!=='tarn'?Look.seuche(q.b[1]):[0,0];if(!z)return'';const m=bi.slice(7,-1);return`<s class="seu_" style="--z:${z};${hu>=1?`filter:hue-rotate(${Math.floor(hu)*45}deg);`:''}${hu%1?'background-color:#0a0a0e9c;':''}${m.replace(/background-/g,'-webkit-mask-')};${m.replace(/background-/g,'mask-')}"></s>`};
-const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return`style="background-image:url(${q.url});background-size:800% 800%;background-position:${q.x.toFixed(3)}% ${q.y.toFixed(3)}%"`}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=5103ac81').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return`style="background-image:url(figuren/bilder/${n}.webp?v=5103ac81);background-size:${sp*100}% ${z*100}%;background-position:${sp>1?(c/(sp-1)*100).toFixed(3):0}% ${z>1?(y/(z-1)*100).toFixed(3):0}%"`};
+const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return Kac.stil(q.url,8,8,Math.round(q.x*.07),Math.round(q.y*.07))}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=2972f698').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return Kac.stil(`figuren/bilder/${n}.webp?v=2972f698`,sp,z,c,y)};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 const outfit=i=>{const o=profil.outf?.[i];if(typeof o!=='string'||o.length<8||o.length>400)return'';try{return Look.text(Look.lies(o))}catch{return''}};
@@ -80,7 +80,7 @@ function lookMenue(){$('look').classList.toggle('qw_',lookTab==='waffen'&&!lookA
  // Eine Kachel: k Kennung, n Name, b Bild [Bogen, Name], p Preis oder Bedingung, an getragen, z kleine Zeile, neu Belohnung wartet
  const kachel=q=>{const f=Array.isArray(q.p),v=f?Math.min(1,wert(q.p,q.id)/q.p[1]):0,tn=q.b?.[0]==='tarn'&&q.id,bi=q.b&&!tn?bogenVon(...q.b):'';/* Tarnung: die gewaehlte Waffe als Schablone ueber dem Muster */const innen=tn?`<s ${bogenVon(...q.b).replace(/"$/,`;-webkit-mask:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 34'><path d='${WP[q.id]}'/></svg>`).replace(/'/g,'%27')}&quot;) center/92% auto no-repeat;mask:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 34'><path d='${WP[q.id]}'/></svg>`).replace(/'/g,'%27')}&quot;) center/92% auto no-repeat"`)}></s>${q.k[0]==='s'&&Mod.spez(+q.k.slice(1))?`<s class="spm_" ${zbAttr('sp'+q.k.slice(1))}></s>`:''}`:seuB_(q,bi);return`<button class="kt${q.p?' zu_':''}${q.breit?' breit_':''}" data-c="${q.k}" aria-pressed="${!!q.an}"${q.an?' data-pad':''}><i ${tn?'class="tn_"':bi}>${q.b?innen:NICHTS}</i><b>${q.n}</b>${q.sn||''}${q.z?`<small>${q.z}</small>`:''}${q.neu?`<u class="da_">${W('Abholen','Collect')}</u>`:f?`<u class="zs_">${SCHLOSS}</u><em style="--v:${v.toFixed(3)}"></em>`:q.p?`<u>${q.p} ◆</u>`:''}</button>`};
  const G={da:[W('Deine','Yours')],kauf:[W('Kaufen','Buy')],frei:[W('Freispielen','Unlock')]},art=q=>q.p&&!q.neu?Array.isArray(q.p)?'frei':'kauf':'da',anteil=q=>wert(q.p,q.id)/q.p[1];
- const raster=(l,breit)=>{l=l.filter(q=>q.p?.[0]!=='macher');const g={da:[],kauf:[],frei:[]};for(const q of l)g[art(q)].push(q);g.kauf.sort((a,b)=>a.p-b.p);g.frei.sort((a,b)=>anteil(b)-anteil(a));if(lookFi!=='alle'&&!g[lookFi].length)setz_lookFi('alle');const da=Object.keys(g).filter(k=>g[k].length),mehr=da.length>1,sort_=l=>{const o=l.filter(q=>q.k==='ohne');return o.concat(So.sortiere(l.filter(q=>q.k!=='ohne'),q=>({i:q.i_,n:q.n,r:q.r_,p:q.op})))};l.forEach((q,i)=>{q.i_=i});return(mehr?seg([['fi:alle',W('Alle ','All ')+l.length,lookFi==='alle'],...da.map(k=>['fi:'+k,G[k][0]+' '+g[k].length,lookFi===k])],'lfi'):'')+(m_=>`<h4 class="insg_">${W('Deine','Yours')}: ${zahl(m_.filter(q=>art(q)==='da').length)} <span>/ ${W('Insgesamt','Total')} ${zahl(m_.length)}</span>${So.knopf('data-c="or')}</h4>${So.zeile('data-c="or')}`)(l.filter(q=>q.k!=='ohne'&&q.b!==null))+`<div class="kr${breit?' kb':''}">${mehrL(sort_(da.filter(k=>lookFi==='alle'||lookFi===k).flatMap(k=>g[k])),[So.aktiv(),lookTab,lookAuf,lookFi,spF_,spO_,lookW,breit?1:0].join(),kachel)}</div>`},kopf=(n,z)=>`<div class="lauf_"><button data-c="zurueck" aria-label="${W('Zurück','Back')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${n}</b>${z?`<small>${z}</small>`:''}</div>`;
+ const marke=q=>{const n=nurFuer(q.op);return n?`<span class="nb_ dev_ dv_${n}"><var>${NUR[n][sp]} ${n==='fluff'?'♥':'★'}</var></span>`:''},raster=(l,breit)=>{l=l.filter(q=>!nurFuer(q.p));for(const q of l){const m=marke(q);if(m)q.sn=m}const g={da:[],kauf:[],frei:[]};for(const q of l)g[art(q)].push(q);g.kauf.sort((a,b)=>a.p-b.p);g.frei.sort((a,b)=>anteil(b)-anteil(a));if(lookFi!=='alle'&&!g[lookFi].length)setz_lookFi('alle');const da=Object.keys(g).filter(k=>g[k].length),mehr=da.length>1,sort_=l=>{const o=l.filter(q=>q.k==='ohne'),d=l.filter(q=>nurFuer(q.op));return o.concat(d,So.sortiere(l.filter(q=>q.k!=='ohne'&&!nurFuer(q.op)),q=>({i:q.i_,n:q.n,r:q.r_,p:q.op})))};l.forEach((q,i)=>{q.i_=i});return(mehr?seg([['fi:alle',W('Alle ','All ')+l.length,lookFi==='alle'],...da.map(k=>['fi:'+k,G[k][0]+' '+g[k].length,lookFi===k])],'lfi'):'')+(m_=>`<h4 class="insg_">${W('Deine','Yours')}: ${zahl(m_.filter(q=>art(q)==='da').length)} <span>/ ${W('Insgesamt','Total')} ${zahl(m_.length)}</span>${So.knopf('data-c="or')}</h4>${So.zeile('data-c="or')}`)(l.filter(q=>q.k!=='ohne'&&q.b!==null))+`<div class="kr${breit?' kb':''}">${mehrL(sort_(da.filter(k=>lookFi==='alle'||lookFi===k).flatMap(k=>g[k])),[So.aktiv(),lookTab,lookAuf,lookFi,spF_,spO_,lookW,breit?1:0].join(),kachel)}</div>`},kopf=(n,z)=>`<div class="lauf_"><button data-c="zurueck" aria-label="${W('Zurück','Back')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b>${n}</b>${z?`<small>${z}</small>`:''}</div>`;
  const pr=n=>{const p=Look.preis(n);return hatT(n)?0:p},neuT=n=>{const p=Look.preis(n);return Array.isArray(p)&&Erf.wartet(profil,p[0],p[1])},g_=a[0]?'w_':'m_',teil=(n,bogen,an,x={})=>({k:n,n:N(n),b:n==='ohne'?null:[g_+bogen,n],p:pr(n),op:Look.preis(n),neu:neuT(n),an,...x});let c='',f='';lookWaffe='';
  if(lookTab==='outfits'){/* Drei Plaetze. Jeder merkt sich Koerper und Kleidung. Ueberschreiben fragt einmal nach */const o3=[0,1,2].map(i=>outfit(i));c=`<p class="ofh_">${W('Speichere bis zu 3 Outfits und zieh sie mit einem Tipp wieder an.','Save up to 3 outfits and put them on again with one tap.')}</p><div class="of_">`+o3.map((o,i)=>{const an=o&&o===lookAlt,b=o?portrait(o,1):'',fr=ofFrage===i;return`<div class="ofk${an?' an':''}${o?'':' leer'}"><b>Outfit ${i+1}</b><span class="ofb">${b?`<img alt="" src="${b}">`:o?FIG_:'<i>+</i>'}</span>${o?`<button data-c="oa${i}"${an?' disabled':''}>${an?W('Angezogen','Wearing'):W('Anziehen','Put on')}</button>`:''}${an?'':`<button class="${o?'zwei':''}" data-c="os${i}">${!o?W('Speichern','Save'):fr?W('Wirklich ersetzen?','Really replace?'):W('Ersetzen','Replace')}</button>`}${o?`<button class="zwei weg2" data-c="od${i}">${ofFrage===i+10?W('Wirklich löschen?','Really delete?'):W('Löschen','Delete')}</button>`:''}</div>`}).join('')+'</div>'}
  else if(lookTab==='koerper'){c=`<h4>${W('Körper','Body')}</h4>`+seg([['g0',W('Mann','Man'),!a[0]],['g1',W('Frau','Woman'),a[0]]])+`<h4>${W('Figur','Build')}</h4>`+`<div class="fett_"><span>${W('Schlank','Slim')}</span><input type="range" id="figs" min="7" max="35" step="1" value="${a[42]??21}" aria-label="${W('Körperfett','Body fat')}"><span>${W('Dick','Big')}</span></div>`+seg([['zuf',W('Zufälliges Aussehen aus deinen Sachen','Random look from what you own'),0]]);f=reihe(W('Hautfarbe','Skin tone'),farb(Look.HAUT,a[1],'1'))}
@@ -159,6 +159,6 @@ let xpEnde=0;
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_aufW=v=>aufW=v,setz_lookTab=v=>lookTab=v,setz_lookWaffe=v=>lookWaffe=v,setz_lookZ=v=>lookZ=v,
  setz_xpEnde=v=>xpEnde=v;
-export{setz_spO,zbTakt,mehrTakt,setz_spF,BI,DAUER,HUEFTEN,LAUF,MZ,PEGEL,SCHLOSS,TANZ,WKB,WKBH,ZB,aufAlle_,aufTipp,aufVorschau,aufW,bilArg,bilanz,bogenVon,farbSetz,fern,hm,katW,kumpel,laufMerk,laufNach,
+export{LT,setz_spO,zbTakt,mehrTakt,setz_spF,BI,DAUER,HUEFTEN,LAUF,MZ,PEGEL,SCHLOSS,TANZ,WKB,WKBH,ZB,aufAlle_,aufTipp,aufVorschau,aufW,bilArg,bilanz,bogenVon,farbSetz,fern,hm,katW,kumpel,laufMerk,laufNach,
  listDr,lookAuf_,lookMenue,lookRoll,lookSetz,lookTab,lookWaffe,lookZ,mehrVon,nurEigen,outfit,schluss,setz_aufW,setz_lookTab,setz_lookWaffe,setz_lookZ,setz_xpEnde,teileMit,
  wbAn,wbWaffe,werkbank,xpEnde,zbAttr,zbLack,zbShader};

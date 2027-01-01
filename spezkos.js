@@ -1,8 +1,8 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=5103ac81';import{zielNeu}from'./ziele.js?v=5103ac81';
+import{schweif}from'./kleiddev.js?v=2972f698';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=2972f698';import{zielNeu}from'./ziele.js?v=2972f698';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
-export{teuer}from'./preise.js?v=5103ac81';
-export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Schöpfer','Creator'],['Schöpfer','Creator']];
+export{teuer}from'./preise.js?v=2972f698';
+export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Ganzer Körper','Whole body'],['Kopf und Rücken','Head and back'],['Schweife','Tails']];
 /* Wort de|en, Rang je Ort */
 const W=`flamme|Flammen|Flame|5
 blitz|Blitz|Lightning|6
@@ -57,6 +57,7 @@ maden|Maden|Maggot
 splitter|Splitter|Shard`.split('\n').map(z=>z.split('|')),f_=h=>h.split(' ').map(h=>[0,2,4].map(k=>(parseInt(h.slice(k,k+2),16)/255)**2.2));
  ORT.slice(0,5).forEach((o,j)=>NW.forEach(([a,de,en],i)=>{const alt=SP.filter(q=>q.a===a&&q.r>4&&q.re===undefined),q=alt[(j+i)%alt.length],r=5+(i+j)%2,t=T[j][0];LISTE.push({o:j,a,r,f:f_(q.f),s:((i*5+j*7)%23)/23,b:r>5?DAZU[a]:'',K:KRAFT[6],p:zielNeu(50,j*12+i,r,0,.3),de:de+t,en:en+' '+T[j][1]})}));
  [0,3,4].forEach((j,jj)=>W.forEach(([a,de,en],i)=>{const alt=SP.slice(0,ALT_N).filter(q=>q.a===a&&q.r>2&&q.re===undefined),q=alt[(j+i*3+1)%alt.length],r=i%3?5:6;LISTE.push({o:j,a,r,f:f_(q.f).reverse(),s:((i*11+j*5)%23)/23,b:NW[(i+jj*5)%12][0],K:KRAFT[6],p:zielNeu(51,jj*30+i,r,0,.3),de:'Untoten-'+de+T[j][0],en:'Undead '+en+' '+T[j][1]})}))}
+/* Ganz hinten: Schoepferflammen (DEV) und das Geschenk */LISTE.push({o:6,a:'flamme',r:6,f:FM('ff6a10','ffe04a'),s:.3,b:'blitz',K:KRAFT[6],p:['macher',1],de:'Schöpferflammen',en:'Creator flames'},{o:5,a:'sterne',r:6,f:FM('1f7bff','7fe8ff'),s:.5,b:'funken',K:KRAFT[6].map(v=>v*.7),p:['fluff',1],de:'Fuchsfeuer',en:'Foxfire'},{o:7,a:'flamme',r:6,f:FM('0f5cff','4fc8ff'),s:.2,b:'blitz',K:[.62,.80,1.05,.80],p:['fluff',1],de:'Brennende Schweife',en:'Burning tails'});
 export const N=LISTE.length,nr=n=>/^z\d+$/.test(n)?+n.slice(1):-1,PREIS=Object.fromEntries(LISTE.map((q,i)=>['z'+i,q.p])),NAMEN=Object.fromEntries(LISTE.map((q,i)=>['z'+i,[q.de,q.en]]));
 /* Getragen: hoechstens einer je Ort und zwei zugleich, damit es nicht zu voll wird */
 export const an=P=>(Array.isArray(P.spz)?P.spz:[]).filter(n=>LISTE[n]).slice(0,2);
@@ -67,4 +68,4 @@ export const mit=(P,n)=>{if(n<0||an(P).includes(n))return an(P);const Q={spz:an(
 /* Stellen am Koerper: [Knochen, Mitte, Achse, halbe Laenge, Reichweite nach aussen, Dicke des Koerperteils]. Jedes Glied einzeln, damit der Effekt dem Umriss folgt */
 const paar=(a,b,x,y,z,ax,hl,R,r)=>[[a,[x,y,z],ax,hl,R,r],[b,[-x,y,z],ax,hl,R,r]],GL=k=>[[3,[0,1.24,0],'y',.30,.17*k,.155],...paar(7,11,.31,1.45,0,'x',.15,.125*k,.055),...paar(8,12,.57,1.45,.01,'x',.14,.12*k,.045),...paar(14,17,.11,.70,0,'y',.22,.13*k,.085),...paar(15,18,.13,.30,.02,'y',.20,.125*k,.065)];
 /* Fluegel: je Seite drei Federn vom Schulterblatt aus, gefaechert */const FLUEG=g=>[1,-1].flatMap(s=>[[.72,.66,-.22,.40],[.95,.22,-.22,.37],[.90,-.34,-.26,.27]].map(([x,y,z,hl])=>{const l=Math.hypot(x,y,z),d=[x*s/l,y/l,z/l];return[3,[.10*s+d[0]*hl*g,1.40+d[1]*hl*g,-.15+d[2]*hl*g],d,hl*g,.115*g,.014]}));
-export const LAGE=[GL(1),paar(9,13,.80,1.45,.02,'x',.16,.15,.05),paar(15,18,.14,.20,.03,'y',.22,.16,.075),[[5,[0,1.72,.01],'y',.15,.19,.125]],FLUEG(1),GL(1.15),[[5,[0,1.72,.01],'y',.15,.24,.125],...FLUEG(1.3)]];
+export const LAGE=[GL(1),paar(9,13,.80,1.45,.02,'x',.16,.15,.05),paar(15,18,.14,.20,.03,'y',.22,.16,.075),[[5,[0,1.72,.01],'y',.15,.19,.125]],FLUEG(1),GL(1.15),[[5,[0,1.72,.01],'y',.15,.24,.125],...FLUEG(1.3)],/* die neun Schweife des Sonnenfuchses, aeussere Haelfte */Array.from({length:9},(_,i)=>{const a=schweif(i,.52),b=schweif(i,1.06),z=p=>[-p[0],p[1]+.99,-p[2]-.10],A=z(a),B=z(b),d=B.map((v,j)=>v-A[j]),l=Math.hypot(...d);return[0,A.map((v,j)=>(v+B[j])/2),d.map(v=>v/l),l/2,.125,.035]})];

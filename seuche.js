@@ -1,7 +1,7 @@
 // Selbst erspielte Kleidung lebt: fuenfzehn Arten Seuche liegen ueber dem Stoff. Die Art haengt daran, wofuer man das Teil bekommt.
 // Gespeichert wird nichts davon, look.js schreibt die Art in die oberen vier Bit von A.z
 // 1 Glut 2 Adern 3 Blut 4 Schleim 5 Blitz 6 Seelen 7 Augen 8 Runen 9 Frost 10 Befall 11 Goldadern 12 Geisterfeuer 13 Sterne 14 Gift 15 Magma
-const AUS=/^(lv|pl|pr|tagn|macher|duells|pist|ghalle|spiele|neujahr)/,
+const AUS=/^(lv|pl|pr|tagn|macher|fluff|duells|pist|ghalle|spiele|neujahr)/,
 WORT=[[/zkrabb/,2],[/zspuck/,4],[/zfett/,14],[/zknall/,1],[/zpanzer/,11],[/zschrei/,6],[/zgreif/,7],[/blut|messer|nahk/,3],[/napalm|feuer|thermo/,1],[/blitz|plasma|schock|strobe|turm/,5],[/frost|eis/,9],[/gas|seuche|chemie/,4],[/loch|schlund|karten/,13],[/hirn|hund/,7],[/gold|geldm|verd/,11],[/kult|geheim/,8],[/boss|^b_/,15],[/rett|heil/,10],[/nukk|bombe|gran/,15]],
 ORT=[5,10,1,6,2,15,8,12,14,9,4,12,13];
 export const stil=p=>{if(!Array.isArray(p)||AUS.test(p[0]))return 0;for(const[r,n]of WORT)if(r.test(p[0]))return n;const m=/^(?:kk|kb|kr|zg|zm|u|v|m)_?(\d+)/.exec(p[0]);if(m&&ORT[+m[1]])return ORT[+m[1]];let h=7;for(const c of p[0]+p[1])h=(h*31+c.charCodeAt(0))%9973;return 1+h%15};

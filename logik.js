@@ -1,6 +1,6 @@
-import*as Kr from'./krake.js?v=5103ac81';import*as Fu from'./fund.js?v=5103ac81';import*as Pr from'./prof.js?v=5103ac81';
-import{drin}from'./form.js?v=5103ac81';import*as K_ from'./karte.js?v=5103ac81';import*as See from'./see.js?v=5103ac81';import*as Wg from'./wagen.js?v=5103ac81';import*as We from'./welt.js?v=5103ac81';
-import*as Wa from'./waffen.js?v=5103ac81';import*as Gr from'./greif.js?v=5103ac81';import*as Sz from'./spezial.js?v=5103ac81';import*as Bo from'./bosse.js?v=5103ac81';import*as Pv from'./pvp.js?v=5103ac81';import*as Da from'./damm.js?v=5103ac81';import*as Ki from'./kits.js?v=5103ac81';import*as Geh from'./geheim.js?v=5103ac81';
+import*as Kr from'./krake.js?v=2972f698';import*as Fu from'./fund.js?v=2972f698';import*as Pr from'./prof.js?v=2972f698';
+import{drin}from'./form.js?v=2972f698';import*as K_ from'./karte.js?v=2972f698';import*as See from'./see.js?v=2972f698';import*as Wg from'./wagen.js?v=2972f698';import*as We from'./welt.js?v=2972f698';
+import*as Wa from'./waffen.js?v=2972f698';import*as Gr from'./greif.js?v=2972f698';import*as Sz from'./spezial.js?v=2972f698';import*as Bo from'./bosse.js?v=2972f698';import*as Pv from'./pvp.js?v=2972f698';import*as Da from'./damm.js?v=2972f698';import*as Ki from'./kits.js?v=2972f698';import*as Geh from'./geheim.js?v=2972f698';
 // Kurzschluss: Spielregeln ohne Grafik. x nach rechts, z nach vorn (zum Spieler). Einheiten = Meter.
 export const FELD={x:11,z:15};
 export const SAEULEN=[[-5.6,-7.6],[5.6,-7.6],[-5.6,.4],[5.6,.4],[-5.6,8.4],[5.6,8.4]],SR=.62;

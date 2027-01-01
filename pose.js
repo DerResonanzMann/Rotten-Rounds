@@ -1,6 +1,6 @@
 // Posen fuer Menue, Lobby und Profil. Jede Pose ist ein kleiner Bauplan aus Armen, Beinen und Oberkoerper; daraus entstehen 15 Gelenkpunkte,
 // aus denen ragdoll.js dieselben 20 Knochen rechnet wie bei einem fallenden Koerper. 1 bis 250 stehen, 251 bis 500 bewegen sich.
-import*as Rag from'./ragdoll.js?v=5103ac81';import{TAENZE}from'./taenze.js?v=5103ac81';
+import*as Rag from'./ragdoll.js?v=2972f698';import{TAENZE}from'./taenze.js?v=2972f698';
 /* Richtungen: nach aussen, nach oben, nach vorn. Oberarm, Unterarm */
 const ARM={0:[.15,-1,0,.08,-1,.12],1:[.75,-.65,-.15,-.8,-.45,.35],2:[.12,-.85,.45,-.9,.12,.32],3:[.25,1,0,.1,1,0],4:[.95,.12,.1,0,1,.1],5:[1,0,0,1,0,0],6:[.1,0,1,0,.05,1],7:[.85,.45,.1,.15,1,.1],8:[.9,.2,.35,-.85,.45,.12],9:[.75,.75,-.1,-.85,-.05,-.5],a:[.3,-.85,.35,-.5,.6,.65],b:[.15,-.8,.55,.1,.15,1],c:[.7,.6,.35,.7,.65,.3],d:[.35,-.9,-.35,-.7,-.35,-.5],e:[.15,-.75,.65,-.35,.95,.2],f:[.1,.1,1,.05,-.12,1],g:[-.15,-.3,.9,-.35,.12,1],h:[-.5,.35,.8,-.8,.5,.25],i:[.75,-.65,0,.7,-.7,.1],j:[.6,-.7,.4,-.6,-.3,.75],k:[.25,.1,.95,-.45,.65,-.45],l:[.35,-.6,.6,-.1,.5,.85],m:[.25,-.75,.6,-.65,.6,.45],n:[.35,-.85,.1,.85,.25,.45],o:[.55,-.45,.4,-.25,1,-.05],p:[.55,-.6,.45,-.7,-.5,.55],q:[.35,-.8,.45,-.9,.2,.38],r:[.55,-.2,-.8,.45,-.1,-.85],s:[.7,.7,0,.75,.7,0],t:[.7,.4,.6,-.55,.8,-.05]};
 /* Beine: links Oberschenkel, links Unterschenkel, rechts beides, wie hoch er schwebt */
@@ -519,7 +519,8 @@ Zaubershow|Magic Show|3nb.,n35.,7cfu|1|d
 Auto fahren|Road Rage|fflS,bblF,f3lu|0.75|d
 Laufstegdrehung|Runway Turn|10mt,91mT|1.6|
 Bogenschuss|Bow Shot|6lbT,69bT|1.5|
-Allmacht|Almighty|ii9u,779b,ss9u,779b|1.5|`.split('\n');
+Allmacht|Almighty|ii9u,779b,ss9u,779b|1.5|
+Fuchsgeist|Fox Spirit|cc9b,aa9f,779u,bb9f|1.2|`.split('\n');
 /* Taenze aus taenze.js an ihre Plaetze: [Nummer, Name, Name, Stationen, Sekunden je Station, M gespiegelt wiederholen, w weich, h hart] */
 const TANZ=(l=>{const q=l.split('|'),v=q[3].split(',').map(tanzV);return[+q[0],{n:[q[1],q[2]],k:q[5].includes('M')?[...q[3].split(','),...q[3].split(',')]:q[3].split(','),v:q[5].includes('M')?[...v,...v.map(spiegel)]:v,s:+q[4],x:'',tanz:1,art:q[5].includes('h')?'h':q[5].includes('w')?'w':'m'}]});
 export const PO=PL.map(l=>ZEILE(0,l));for(const l of TAENZE.split('\n')){const[n,p]=TANZ(l);PO[n-1]=p}

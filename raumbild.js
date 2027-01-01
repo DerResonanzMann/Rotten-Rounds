@@ -1,13 +1,13 @@
 // Raeume der Zombie-Karten: Netze, Texturen, Tueren. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
 import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=5103ac81';
-import*as Ra from'./raum.js?v=5103ac81';
+import*as K_ from'./karte.js?v=2972f698';
+import*as Ra from'./raum.js?v=2972f698';
 import{ACHT,BODF,CLUB,HALLE,HANDY,HF,HOU,HOY,KR,LEER,LI,LICHT,LICHTV,LS,QUAD,R,RB,RU,S,TAU,TL,TP,U,VC,WB,bk1,bk2,breit,etB,lei_,lkarte,modus,objekte,ring,s,schnittU,stufe,
- wbM,zeit,zuf}from'./spiel.js?v=5103ac81';
-import{EGO,imBild,quad,we}from'./koerper.js?v=5103ac81';
-import{hautMale}from'./waffenbild.js?v=5103ac81';
-import{ALTM,funken}from'./effekte.js?v=5103ac81';
-import{amRand}from'./form.js?v=5103ac81';
+ wbM,zeit,zuf}from'./spiel.js?v=2972f698';
+import{EGO,imBild,quad,we}from'./koerper.js?v=2972f698';
+import{hautMale}from'./waffenbild.js?v=2972f698';
+import{ALTM,funken}from'./effekte.js?v=2972f698';
+import{amRand}from'./form.js?v=2972f698';
 const AUTOART={techno:'fass',dnb:'box',electro:'box',rap:'auto'};
 const TEX={};
 function tex(n){return TEX[n]??=TL.load('texturen/'+n+'.jpg',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());t.needsUpdate=true})}
@@ -114,7 +114,7 @@ const OU={};
 function offenUnten(q,v){const k=K_.NR+q.x0+'/'+q.z0+'/'+etB;if(OU[k]!==undefined)return OU[k];let n=0,m=0;const o=K_.RAUM.filter(r=>r.e===etB);for(let x=q.x0+1;x<q.x1;x+=2)for(let z=q.z0+1;z<q.z1;z+=2){m++;if(!o.some(r=>x+v>r.x0&&x+v<r.x1&&z>r.z0&&z<r.z1))n++}return OU[k]=m?n/m:0}
 function raeume(fx,fz){const zm=(s.art==='zombie'||s.arena)&&modus!=='start';HALLE.m.visible=!zm;if(!zm){if(raumJetzt!==-1){for(const i in RB)wirf(i);raumJetzt=-1}return}
  const j=s.arena?0:K_.raumVon(fx,fz),r=j<0?raumJetzt:j;if(r<0)return;const soll=new Set([r]);K_.TUER.forEach((t,i)=>{if(K_.offen(s,i)){if(t.a===r)soll.add(t.b);if(t.b===r)soll.add(t.a)}});/* Ego-Ansicht: Man schaut durch offene Tueren weiter. Auch die Raeume dahinter laden */if(EGO()&&!s.arena)for(let n=HANDY?lei_()>1?0:1:2;n--;){/* die naechsten zuerst, und nicht zu viele: jeder Raum braucht Speicher */const l=[],voll=HANDY?5:9;for(const j of soll)K_.TUER.forEach((t,i)=>{const z=t.a===j?t.b:t.b===j?t.a:-1;if(z>=0&&!soll.has(z)&&K_.offen(s,i)){const d=Math.hypot(t.x-fx,t.z-fz)-(RB[z]?2:0);if(d<(HANDY?18:34))l.push([d,z])}});l.sort((a,b)=>a[0]-b[0]);for(const[,z]of l)if(soll.size<voll)soll.add(z)}if(K_.ET&&etB>0&&!(K_.SEE&&etB===K_.SEE.e)){const l=[];K_.RAUM.forEach((q,i)=>{if(q.e>=etB||soll.has(i))return;const v=K_.ET.dx[etB]-K_.ET.dx[q.e],d=Math.hypot(Math.max(q.x0+v-fx,0,fx-q.x1-v),Math.max(q.z0-fz,0,fz-q.z1));if(d<(EGO()?9:15)&&offenUnten(q,v)>.07)l.push([d,i])});l.sort((a,b)=>a[0]-b[0]);for(const[,i]of l.slice(0,HANDY?3:6))soll.add(i)}if(K_.SEE&&etB===K_.SEE.e){const l=[];K_.RAUM.forEach((q,i)=>{if(q.e!==etB||soll.has(i))return;const d=Math.hypot(Math.max(q.x0-fx,0,fx-q.x1),Math.max(q.z0-fz,0,fz-q.z1));if(d<(EGO()?34:17)&&(q.aussen||q.treppe||d<9||EGO()))l.push([d+(q.aussen||q.treppe?0:6),i])});l.sort((a,b)=>a[0]-b[0]);for(const[,i]of l.slice(0,HANDY?4:7))soll.add(i)}if(K_.RAUM[r].str||K_.ZK[s.karte]?.hor){/* offene Stadt: auch die naechsten Strassen und Haeuser, an denen man vorbeilaeuft */const l=[],w=EGO()?34:17;K_.RAUM.forEach((q,i)=>{if(soll.has(i))return;const d=Math.hypot(Math.max(q.x0-fx,0,fx-q.x1),Math.max(q.z0-fz,0,fz-q.z1));if(d<w&&(q.str||d<9))l.push([d+(q.str?0:6),i])});l.sort((a,b)=>a[0]-b[0]);for(const[,i]of l.slice(0,HANDY?3:6))soll.add(i)}raumJetzt=r;
- for(const i in RB)if(!soll.has(+i)){if((RB[i].t+=1)>240)wirf(i)}else RB[i].t=0;
+ for(const i in RB)if(!soll.has(+i)){if((RB[i].t+=1)>(HANDY?K_.ZK[s.karte]?.hor?45:140:240))wirf(i)}else RB[i].t=0;
  for(const i in RB){const q=K_.RAUM[i];RB[i].m.visible=!(K_.ET&&q.e>etB)&&!(K_.SEE&&etB===K_.SEE.e&&q.e<etB&&!q.treppe&&!K_.RAUM[r].treppe)&&imBild((q.x0+q.x1)/2,(q.z0+q.z1)/2,Math.hypot(q.x1-q.x0,q.z1-q.z0)/2+3,1.5)}
  for(const i of soll)if(!RB[i]){const m=new T.Mesh(Ra.baue(i),/* Reihenfolge: Moebel, Waende, Boden. So rechnet die Grafikkarte den Boden nur dort, wo man ihn sieht */[2,1,0].map(q=>raumMat(i,q)).reverse());m.frustumCulled=false;m.renderOrder=.6;S.add(m);RB[i]={m,t:0,tex:K_.RAUM[i].tex};{const z=tuerSchilder(+i);if(z){m.add(z);m.schild=z}}DK[i]=Ra.flecken(i);LE[i]=Ra.leichen(i);objekte.x=99;if(i!==r)break}}
 function wirf(i){const q=RB[i];q.bk?.dispose();q.wk?.dispose();q.m.schild?.weg();S.remove(q.m);q.m.geometry.dispose();for(const m of q.m.material)m.dispose();delete RB[i];delete DK[i];delete LE[i];objekte.x=99;const t=q.tex;if(t!==s.club&&!Object.values(RB).some(k=>k.tex===t))for(const e of['_b','_w'])if(TEX[t+e]){TEX[t+e].dispose();delete TEX[t+e]}}

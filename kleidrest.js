@@ -1,5 +1,5 @@
 // Neue Kleidung: Ketten, Guertel, Rueckenteile
-import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,zufall,Z}from'./kleidform.js?v=5103ac81';
+import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,zufall,Z}from'./kleidform.js?v=2972f698';
 // ---------- Ketten: r[0]={k Art, d Dicke, t Tiefe, m Werkstoff}, danach Anhaenger [Zier, Groesse, Werkstoffe, {x Versatz in Gliedern, n Anzahl, l Abstand}]
 export const ketteInfo=r=>({dick:r[0].d??.005,tief:r[0].t??.13,eng:(r[0].t??.13)<.05});
 export function kette(r,x,k){const n=new Netz(),o=r[0],{R,hz,vorn}=x,N=R.length,m=o.m||'s',d=o.d??.005,R_=zufall(k),at=i=>R[((Math.round(i))%N+N)%N],an=i=>{/* Lage auf der Kette: nach aussen gedreht */const p=at(i),q=nor([p[0],0,p[2]-hz]);return{p,a:Math.atan2(q[0],q[2]),q,t:nor(sub(at(i+1),at(i-1)))}},rund=(f,fein=1)=>{for(let i=0;i<N*fein;i++){const u=i/fein,a=at(Math.floor(u)),b=at(Math.floor(u)+1),t=u%1;f([0,1,2].map(q=>mix(a[q],b[q],t)),an(u),i)}},ringe=(rr,ab=0)=>R.map((p,i)=>{const q=an(i);return plus(p,q.q,ab)});
@@ -76,7 +76,8 @@ const PK={/* Behaelter fuer Rucksaecke: Breite, Hoehe, Tiefe */
  kiste:(n,o)=>{n.kasten([0,0,.08],[.30,.28,.15],'H',.05);for(const y of[-.09,0,.09])n.kasten([0,y,.158],[.30,.076,.008],'D',.1);for(const s of[-1,1])n.kasten([s*.13,0,.165],[.03,.28,.008],o.m2||'D',.1)},
  gestell:(n,o)=>{for(const s of[-1,1])n.rohr([[s*.12,.26,.02],[s*.12,-.24,.02]],.008,'H',7);for(const y of[-.20,-.02,.20])n.rohr([[-.12,y,.02],[.12,y,.02]],.007,'H',6);n.kasten([0,-.21,.08],[.26,.012,.12],'H')}
 };
-const RF={
+import{schweife}from'./kleidtier.js?v=2972f698';
+const RF={schweife,
  fluegel:(n,x,o)=>{const g=(o.g||.55);n.mit(lage(0,o.y??.12,.0),()=>spie(n,s=>FL[o.t||'feder'](n,s,g*(o.un&&s<0?o.un:1),o)))},
  pack:async(n,x,o)=>{if(o.gurt!==0)await gurte(n,x,o.mg||'k');n.mit(lage(0,o.y??.0,o.p==='fass'||o.p==='tonne'||o.p==='korb'||o.p==='sack'||o.p==='zylinder'||o.p==='zwei'||o.p==='glas'?(o.p==='zwei'?.07:.13):0),()=>n.mit(p=>p.map(v=>v*(o.g||1)),()=>PK[o.p||'eck'](n,o)))},
  gurt:async(n,x,o)=>gurte(n,x,o.m||'k'),

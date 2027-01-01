@@ -1,6 +1,11 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.147.0';
-export const NEU=[{v:'0.147.0',d:'01.01.2027',z:'08:22',neu:[
+export const VERSION='0.148.0';
+export const NEU=[{v:'0.148.0',d:'01.01.2027',z:'10:08',neu:[
+  ['Exklusive Sachen: Kostüme, Waffen zum Zeigen und Karten, die man nur geschenkt bekommt. Wer welche hat, findet sie in jeder Liste ganz vorn mit eigenem Schild','Exclusive items: costumes, display weapons and cards you can only get as a gift. Owners find them first in every list with their own tag']],
+  fix:[['Auf dem iPhone konnte das Spiel abstürzen, wenn man Kleidung, Spielerkarte oder Tarnungen geändert hat. Look und Spielerkarte brauchen jetzt nur noch etwa halb so viel Speicher','On iPhone the game could crash when changing clothes, player card or camos. The look and player card screens now need only about half the memory'],
+  ['Rotten City hat beim Herumlaufen immer mehr Speicher belegt. Jetzt bleibt er gleich','Rotten City used more and more memory while you walked around. Now it stays level'],
+  ['Hörner, Stacheln und Platten auf den Schultern verdecken in der Ego-Ansicht nicht mehr das Bild','Horns, spikes and plates on the shoulders no longer block the view in first person']]},
+{v:'0.147.0',d:'01.01.2027',z:'08:22',neu:[
   ['Neuer Modus „Überleben: Rotten City“: eine offene Stadt mit Geschichte in 10 Kapiteln. Tagsüber suchst du Vorräte, erledigst Aufträge und baust die Feuerwache aus. Nachts kommen sie. Dein Stand wird gesichert und geht auf Handy und PC weiter. Allein, mit Bots oder online','New mode “Survival: Rotten City”: an open city with a story in 10 chapters. By day you search for supplies, do missions and build up the fire station. At night they come. Your progress is saved and continues on phone and PC. Solo, with bots or online'],
   ['Fahrbare Wagen in Rotten City: Jeep, Panzerwagen und Buggy, zwölf Stück. Bis zu vier Leute steigen ein, alle können dabei schießen, Zombies überfahren geht auch. Zieh einfach dorthin, wo du hin willst','Drivable vehicles in Rotten City: jeep, armored truck and buggy, twelve in total. Up to four people get in, everyone can shoot while riding, and you can run zombies over. Just push where you want to go'],
   ['Alle Filmszenen neu gedreht: Die Kamera ist jetzt auf Augenhöhe und zeigt dich, dein Team, die Anführer und den Hubschrauber statt Boden und Türen','All cutscenes reshot: the camera is now at eye level and shows you, your team, the leaders and the helicopter instead of floor and doors'],

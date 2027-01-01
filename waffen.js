@@ -1,12 +1,12 @@
 // Waffen zum selbst Zielen, Zombie-Modus (Runden, Kaufen, Perks) und Duell mit Deckung
-import*as Kr from'./krake.js?v=5103ac81';import*as Hu from'./hund.js?v=5103ac81';import*as Fl from'./flut.js?v=5103ac81';import*as Sil from'./silvester.js?v=5103ac81';import*as Pr from'./prof.js?v=5103ac81';
-import{lokal,welt,waende}from'./form.js?v=5103ac81';
-import{ARTEN,E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=5103ac81';
-import*as K from'./karte.js?v=5103ac81';import{denkbar,botRang}from'./rang.js?v=5103ac81';
-import*as Geh from'./geheim.js?v=5103ac81';import*as Auf from'./auftrag.js?v=5103ac81';
-import*as Bots from'./bots.js?v=5103ac81';
-import*as Mo from'./mods.js?v=5103ac81';import*as Da from'./damm.js?v=5103ac81';import*as Ge from'./geraete.js?v=5103ac81';import*as Ki from'./kits.js?v=5103ac81';import*as Sz from'./spezial.js?v=5103ac81';
-import*as Du from'./duell.js?v=5103ac81';import{SKINS}from'./modelle.js?v=5103ac81';
+import*as Kr from'./krake.js?v=2972f698';import*as Hu from'./hund.js?v=2972f698';import*as Fl from'./flut.js?v=2972f698';import*as Sil from'./silvester.js?v=2972f698';import*as Pr from'./prof.js?v=2972f698';
+import{lokal,welt,waende}from'./form.js?v=2972f698';
+import{ARTEN,E,lebende,schaden,spawn,verletzt,platz,frei,spieler,FELD,SAEULEN,SR,ZBOSS,ZBL}from'./logik.js?v=2972f698';
+import*as K from'./karte.js?v=2972f698';import{denkbar,botRang}from'./rang.js?v=2972f698';
+import*as Geh from'./geheim.js?v=2972f698';import*as Auf from'./auftrag.js?v=2972f698';
+import*as Bots from'./bots.js?v=2972f698';
+import*as Mo from'./mods.js?v=2972f698';import*as Da from'./damm.js?v=2972f698';import*as Ge from'./geraete.js?v=2972f698';import*as Ki from'./kits.js?v=2972f698';import*as Sz from'./spezial.js?v=2972f698';
+import*as Du from'./duell.js?v=2972f698';import{SKINS}from'./modelle.js?v=2972f698';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2,dreh=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 // dmg je Kugel, t Sekunden zwischen Schuessen, mag/res Munition, lade Nachladezeit, streu, n Kugeln, w Reichweite, durch = wie viele weitere getroffen werden
 export const WAFFE={
@@ -130,6 +130,7 @@ export const muniP=(id,up)=>Math.round((WAFFE[id].preis||(WAFFE[id].wun?9000:0))
 export const TYP={pistole:'Pistole',mp:'Maschinenpistole',schrot:'Schrotflinte',sturm:'Sturmgewehr',sniper:'Scharfschütze',mg:'Maschinengewehr',spezial:'Spezialwaffe'};
 export const istPistole=id=>WAFFE[id].typ==='pistole';
 export const WL=Object.keys(WAFFE);
+/* Waffen nur zum Anzeigen: Nummer 201 und 202 auf der Spielerkarte. Sie stehen nicht in WL, also kann man sie nirgends kaufen, finden oder abfeuern */export const SCHAU=['schau_dev','schau_fluff'],karteW=n=>n>200?SCHAU[n-201]||'':WL[n-1]||'';for(const id of SCHAU)WAFFE[id]={...WAFFE.mg,name:id==='schau_dev'?'Weltenbrecher':'Fuchsfeuer',preis:0,schau:1};
 // Echte Wunderwaffen: kommen nur aus der Zufallskiste, im Schnitt bei jedem 25. Mal (mit Glueck etwas oefter). l = was man noch nicht hat
 export const ausKiste=(s,l,gl)=>{const w=s.pv?[]:l.filter(k=>WAFFE[k].wun&&!WAFFE[k].fest),f=!s.pv&&Sil.an()&&l.includes('neujahr');/* Rund um Silvester gibt es die Neujahrsrakete deutlich oefter */if(f&&s.rnd()<(gl?.09:.06))return'neujahr';return w.length&&s.rnd()<(gl?.065:.04)?w[Math.floor(s.rnd()*w.length)]:null};
 /* Wie Juggernog: doppeltes Leben, sofort voll, und die Heilung setzt frueher und schneller ein. Weg, sobald man am Boden liegt */export const TONIC=4;export const PERK={tonic:{name:'Herz Tonic',text:'Verdoppelt deine Lebenspunkte und heilt sofort voll. Danach heilst du auch schneller. Weg, sobald du am Boden liegst',preis:2500,farbe:'#ff3b52'},mate:{name:'Turbo Mate',text:'Lädt doppelt so schnell nach, läuft schneller',preis:2000,farbe:'#3dff8a'},doppel:{name:'Schnellfeuer Shot',text:'Schießt viel schneller',preis:3500,farbe:'#ffc93f'},wind:{name:'Wachmacher',text:'Steht einmal von selbst wieder auf',preis:2000,farbe:'#59e6ff'},tasche:{name:'Packesel Punsch',text:'Trägt eine dritte Langwaffe',preis:4000,farbe:'#ff7a1f'},
@@ -146,7 +147,7 @@ export const DING={automat:{name:'Getränk',text:'Heilt 2 Leben',preis:200,ab:40
 export const PAUSE=r=>Math.max(8,Math.round(20.5-r*.75));
 export const PREIS={kiste:1500,verst:0,turm:2000,minen:1200,platte:600,muni:0};
 // Zombie-Modus: was wo steht. e = braucht Strom
-export{STATION}from'./karte.js?v=5103ac81';import{STATION}from'./karte.js?v=5103ac81';
+export{STATION}from'./karte.js?v=2972f698';import{STATION}from'./karte.js?v=2972f698';
 // Deckung im Duell: x, z, Breite, Tiefe. Punktsymmetrisch, damit niemand einen Vorteil hat.
 export const DECKUNG=[[0,0,3,1],[-5.2,-3,1,2.8],[5.2,3,1,2.8],[4.6,-4.6,2.6,1],[-4.6,4.6,2.6,1],[-9.2,1.4,2,1],[9.2,-1.4,2,1],[0,-8.4,3.2,1],[0,8.4,3.2,1],[-7.4,-9.2,1.3,1.3],[7.4,9.2,1.3,1.3],[7.6,-10,1,2.4],[-7.6,10,1,2.4]].map(([x,z,w,d])=>({x,z,w,d}));
 const START=[[0,13.2],[0,-13.2],[-9.8,0],[9.8,0]],STARTI=[[0,12.9],[0,-12.9],[-8.8,0],[8.8,0]];export const irr=s=>!!(s.arena&&K.AK_[s.karte]?.irr);const start=(s,i)=>(irr(s)?STARTI:START)[i%4];
@@ -157,7 +158,7 @@ export const aktiv=s=>s.w.l[s.w.i];
 /* Schadensfaktor je Overdrive-Stufe. Waffen mit winzigem Magazin gewinnen durch die Zusatzschuesse viel mehr als andere, weil das staendige Nachladen
    wegfaellt. Dieser Vorteil wird zum Teil vom Schaden abgezogen, sonst waere eine Jagdpistole die staerkste Waffe im Spiel */
 const VFM={};export const vf=(id,up)=>{up|=0;const k=id+up;if(VFM[k])return VFM[k];const A=WAFFE[id];let v=Mo.VF[up]||1;if(up&&A&&!A.wun&&!A.expl){const T=m=>m/(m*A.t+A.lade),n=Math.max(Math.round(A.mag*(1+.3*up)),A.mag+up*magPlus(id)),F=T(n)/T(A.mag);if(F>1.4)v*=(1.4/F)**.8}return VFM[k]=v};
-import*as Az from'./aufsatz.js?v=5103ac81';import*as See from'./see.js?v=5103ac81';import*as Wg from'./wagen.js?v=5103ac81';import*as We from'./welt.js?v=5103ac81';import*as Pv from'./pvp.js?v=5103ac81';
+import*as Az from'./aufsatz.js?v=2972f698';import*as See from'./see.js?v=2972f698';import*as Wg from'./wagen.js?v=2972f698';import*as We from'./welt.js?v=2972f698';import*as Pv from'./pvp.js?v=2972f698';
 const GEG=s=>s.pv?Pv.gegner(s):Object.entries(s.koop?.mit||{}).filter(([,m])=>!m.unten),PVP=s=>!!s.d;
 export const ZOMBIE=s=>s.art==='zombie',DUELL=s=>s.art==='duell',NEU=s=>s.art==='zombie'||s.art==='duell';
 

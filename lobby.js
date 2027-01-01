@@ -1,41 +1,41 @@
 // Lobby, Mitspieler, Bots und Menschen tauschen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Wb from'./weltbild.js?v=5103ac81';import*as Sil from'./silvester.js?v=5103ac81';
-import*as Netz from'./netz.js?v=5103ac81';
-import*as Kt from'./konto.js?v=5103ac81';
-import*as Soz from'./sozial.js?v=5103ac81';
-import*as Pv from'./pvp.js?v=5103ac81';
-import*as L from'./logik.js?v=5103ac81';
-import*as K_ from'./karte.js?v=5103ac81';
-import*as Po from'./pose.js?v=5103ac81';
+import*as Wb from'./weltbild.js?v=2972f698';import*as Sil from'./silvester.js?v=2972f698';
+import*as Netz from'./netz.js?v=2972f698';
+import*as Kt from'./konto.js?v=2972f698';
+import*as Soz from'./sozial.js?v=2972f698';
+import*as Pv from'./pvp.js?v=2972f698';
+import*as L from'./logik.js?v=2972f698';
+import*as K_ from'./karte.js?v=2972f698';
+import*as Po from'./pose.js?v=2972f698';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=5103ac81';
-import*as Wa from'./waffen.js?v=5103ac81';
-import*as Mod from'./modelle.js?v=5103ac81';
-import*as Zi from'./welten.js?v=5103ac81';
-import*as Sk from'./spkarte.js?v=5103ac81';
-import*as Rang from'./rang.js?v=5103ac81';
-import*as Pad from'./pad.js?v=5103ac81';
-import*as Sp from'./sprache.js?v=5103ac81';
-import*as Look from'./look.js?v=5103ac81';
-import*as Bots_ from'./bots.js?v=5103ac81';
-import*as Bit from'./bitte.js?v=5103ac81';
-import*as Mo from'./mods.js?v=5103ac81';
-import*as Ton from'./ton.js?v=5103ac81';
-import*as Du from'./duell.js?v=5103ac81';
+import*as Rag from'./ragdoll.js?v=2972f698';
+import*as Wa from'./waffen.js?v=2972f698';
+import*as Mod from'./modelle.js?v=2972f698';
+import*as Zi from'./welten.js?v=2972f698';
+import*as Sk from'./spkarte.js?v=2972f698';
+import*as Rang from'./rang.js?v=2972f698';
+import*as Pad from'./pad.js?v=2972f698';
+import*as Sp from'./sprache.js?v=2972f698';
+import*as Look from'./look.js?v=2972f698';
+import*as Bots_ from'./bots.js?v=2972f698';
+import*as Bit from'./bitte.js?v=2972f698';
+import*as Mo from'./mods.js?v=2972f698';
+import*as Ton from'./ton.js?v=2972f698';
+import*as Du from'./duell.js?v=2972f698';
 import{$,ARTEN_,C,CLUB,EMPF,FIG,FJ,FP,GG,GJ,HANDY,HO,HP,K,KFE,MMC,R,RUHT,S,SPF,U,W,alt,art,btuer,c,cam,clamp,club,drAb,dreh,ebeneB,ego,egoA_,egoD,egoP,egoW,erb,exp_,
  farben,fow_,freiB,gehA,held,hoAn,njs_,hor_,weltNeu,hz,kListe,karteVon,koop,lernNeu,lobbyZu,mZ,mausL,modus,nBots,neuesSpiel,pMax,peil,platz_,poM4,poV,portK,profil,puffer,pvN,pvg,pvm,
- pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=5103ac81';
-import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=5103ac81';
-import{menue}from'./menue.js?v=5103ac81';
-import{welt}from'./form.js?v=5103ac81';
-import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=5103ac81';
-import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=5103ac81';
-import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=5103ac81';
-import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=5103ac81';
-import{er_}from'./fortschritt.js?v=5103ac81';
-import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=5103ac81';
-import{boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=5103ac81';
-import{LK_,lernZaehl}from'./uebung.js?v=5103ac81';
+ pz_,MUEND,ruf,s,setz_alt,setz_btuer,setz_club,setz_ego,setz_egoP,setz_egoW,setz_modus,setz_puffer,setz_s,spl_,stufe,titelStart,umP,waffM,zahl,zeige,zeit,zk,zug}from'./spiel.js?v=2972f698';
+import{bildDt,kName,misN,name0,pkL,setze}from'./anzeige.js?v=2972f698';
+import{menue}from'./menue.js?v=2972f698';
+import{welt}from'./form.js?v=2972f698';
+import{GRI,WG,dickS,halt_,hautMale,hautPlatz,wPf}from'./waffenbild.js?v=2972f698';
+import{bilanz,kumpel,lookMenue,lookTab}from'./garderobe.js?v=2972f698';
+import{B,DREH,EGO,H,SCHAU,drehL,drehLR,drehZu,inWelt}from'./koerper.js?v=2972f698';
+import{kitI,modI,tafelAuf,tafelBild}from'./tafeln.js?v=2972f698';
+import{er_}from'./fortschritt.js?v=2972f698';
+import{blende,egoK,misE,setz_blende}from'./ereignis.js?v=2972f698';
+import{boden2,eing,fangen,lauf,nurSch_,nurSchau}from'./steuerung.js?v=2972f698';
+import{LK_,lernZaehl}from'./uebung.js?v=2972f698';
 let loA='';
 const wieAuf=()=>{if(Netz.imSaal()||koop.rolle){lobbyZu();return}try{$('wname_').value=localStorage.getItem('kurzschluss-name')||''}catch{}{const n=lernNeu()||!profil.lernd&&(profil.st.spiele||0)<5;$('lernk').classList.toggle('neu_',n);$('lernk').style.order=n?0:9}zeige('wie')};
 // Name aendern. Mit Konto entscheidet die Datenbank, denn jeden Namen gibt es nur einmal
@@ -52,22 +52,22 @@ const KB={};
 function kartenBild(a,i){if(a==='pvp')a='zombie';const k=a==='zombie'?'z'+i:'a'+i;if(KB[k])return KB[k];let g='';if(a==='zombie'){const u=K_.grundriss(i),[x,z,w,h]=u.b;g=`<svg viewBox="${x-1} ${z-1} ${w+2} ${h+2}" preserveAspectRatio="xMidYMid meet">${u.l.map(([a,b,c,d,o,p,n])=>`<polygon points="${p.map(([x,z])=>[(a+c/2+(x-a-c/2)*(1-.8/c)).toFixed(1),(b+d/2+(z-b-d/2)*(1-.8/d)).toFixed(1)]).join(' ')}" fill="currentColor" fill-opacity="${o?.16:.42}" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/>${n.map(w=>`<path d="M${w[0]} ${w[1]}L${w[2]} ${w[3]}" stroke="currentColor" stroke-width=".8"/>`).join('')}`).join('')}</svg>`}else{const u=K_.aufsicht(i);g=`<svg viewBox="-16 -12 32 24" preserveAspectRatio="xMidYMid meet"><polygon points="${(u.u||[[-11,-15],[-11,15],[11,15],[11,-15]]).map(([x,z])=>z.toFixed(1)+' '+x.toFixed(1)).join(' ')}" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width=".5"/>${u.k.map(q=>`<polygon points="${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>welt(q,a*q.w/2,b*q.d/2).reverse().map(v=>v.toFixed(1)).join(' ')).join(' ')}" fill="currentColor" fill-opacity="${q.hoch||q.wand?.85:.5}"/>`).join('')}${u.s.map(q=>`<circle cx="${q[1]}" cy="${q[0]}" r=".9" fill="currentColor"/>`).join('')}</svg>`}return KB[k]=g}
 const KF_={z:['#ff5a3c','#7dd0a0','#c9a26a','#59e6ff','#ffc93f','#b46bff','#ff4a9e'],a:['#ff4a9e','#7de0c8','#8fb0ff','#b46bff','#7dff9e','#ff9a3c','#ffe08a']};
 // Echte Bilder der Mitspieler fuer die Plaetze in der Lobby: Die Figur steht kurz fuer eine eigene Kamera Modell, das Bild bleibt gemerkt
-import*as Man from'./mantel.js?v=5103ac81';import{koerperEin}from'./bild.js?v=5103ac81';
+import*as Man from'./mantel.js?v=2972f698';import{koerperEin}from'./bild.js?v=2972f698';
 const PORT=new Map(),portQ=[],PORT0=new Map();/* erstes Bild einer bewegten Pose, damit sofort etwas zu sehen ist */
 let portN=0,portRT=null;
 const portrait=(ou0,ganz)=>{if(typeof ou0!=='string'||ou0.length<8)return'';const ou=(ganz?'G':'')+ou0,b=PORT.get(ou);if(b!==undefined)return b;PORT.set(ou,'');portQ.push(ou);return''};
 /* Bild fuer die Spielerkarte: Pose und Waffe, bei bewegten Posen acht Bilder nebeneinander */
 /* Ablauf der Bilder: eine ganze Runde mit bis zu 20 Bildern je Sekunde, als Gitter statt als langer Streifen, damit das Bild am Handy nicht zu breit wird. Zwei Laeufe zusammen (quer und zeilenweise) spielen es ab */
-const fxDa=k=>!!(k.x1||k.x2||k.w&&Mod.spez(k.sk));
+const fxDa=k=>!!(k.x1||k.x2||k.w&&(k.w>200||Mod.spez(k.sk)));
 const poAb=(po,kl,fx)=>{const p=Po.PO[po-1];const still=!p||p.k.length<2&&!p.x;if(still&&(!fx||kl))return{n:1,r:1,z:1,d:1};/* Mit Spezial-Effekten bewegt sich das Bild immer */const d=still?1.6:p.x==='s'?p.s*2:p.s*p.k.length,n=8,r=clamp(Math.round(d*20/n),2,8);/* Kacheln stehen still, sonst dauert die Liste ewig. Bewegt ist das grosse Bild */if(kl)return{n:1,r:1,z:1,d,still:1};return{n,r,z:n*r,d,a:`animation:splx ${(d/r).toFixed(4)}s steps(${n},jump-none) infinite,sply ${(d/r).toFixed(4)*r}s steps(${r},jump-none) infinite`}};
 const poseBild=(ou,k,ohneW)=>{if(typeof ou!=='string'||ou.length<8)return null;const key='P'+(ohneW?'k':'')+[k.po||0,ohneW?0:k.w||0,ohneW?0:k.sk||0,ohneW?0:k.au||0,ohneW?0:k.x1||0,ohneW?0:k.x2||0].join('.')+'|'+ou,b=PORT.get(key);if(b){PORT.delete(key);PORT.set(key,b);return{u:b,...poAb(k.po,ohneW,fxDa(k))}}if(b===undefined){PORT.set(key,'');/* das grosse Bild zuerst */if(ohneW)portQ.push(key);else portQ.unshift(key)}const v=PORT0.get(key);return v?{u:v,n:1,r:1,wa:1}:null};
 /* Matrix der Waffe in der Hand. h kommt aus Po.stelle, sonst gilt die normale Haltung */
 const pkWaffe=(id,h,x,z,dr,ou)=>{const M=new T.Matrix4();if(h){M.fromArray(Po.griff(h,GJ.gg));poM4.makeRotationY(dr);poM4.scale(poV.set(1.14,1.14,1.14));poM4.setPosition(x,0,z);return M.premultiply(poM4)}const G=GRI(id,ou,.34),vor=G[2]*1.14,qx=G[0]*1.14,g=GG*WG();M.makeRotationFromEuler(new T.Euler(G[3],dr,0,'YXZ'));M.scale(poV.set(g,g,g));return M.setPosition(x+Math.sin(dr)*vor+Math.cos(dr)*qx,G[1]*1.14,z+Math.cos(dr)*vor-Math.sin(dr)*qx)};
 let portZ=null,poJob=null;
-function poseMale(key){const kl=key[1]==='k',[kopf,ou]=key.slice(kl?2:1).split('|'),[po,w,sk,au,x1,x2]=kopf.split('.').map(Number),fx=fxDa({x1,x2,w,sk}),F=SPF[3],id=w?Wa.WL[w-1]:'';if(F.ou!==ou){if(portN++>60){portQ.shift();portN=0;return}F.zieh(ou);return}if(id&&Mod.gemalt(sk)&&!Zi.bereit()){Zi.lade();if(portN++<80)return}portN=0;const ab=poAb(po,kl,fx),n=ab.z,W_=kl?110:n>1?180:200,H_=kl?176:n>1?288:320;if(poJob?.key!==key){const c=document.createElement('canvas');c.width=W_*ab.n;c.height=H_*ab.r;poJob={key,c,g:c.getContext('2d'),i:0}}/* hoechstens vier Bilder auf einmal, damit nichts ruckelt */const c=poJob.c,g=poJob.g,von=poJob.i,h=s.h,t0_=performance.now(),q=F.netze[0],sv=U.studio.value,p=po?Po.PO[po-1]:!id&&dickS(ou)?Po.STEH:null;let bis=n;if(portRT&&portRT.width!==W_){portRT.dispose();portRT=null}portRT??=new T.WebGLRenderTarget(W_,H_,{samples:4});/* Breite oder liegende Posen: Kamera zieht so weit auf, dass alles drauf ist, und schaut tiefer */const as_=p?Po.ausschnitt(p,F.z/FJ.zeilen):null,hh_=as_?Math.max(1.30,(as_.o-as_.u)/2+.18,as_.b/(W_/H_)):1.434;portZ=as_?{z:hh_/1.434,y:clamp((as_.o+as_.u)/2,.55,1.3)}:null;portK.fov=2*Math.atan(Math.tan(16*Math.PI/180)*(portZ?.z||1))*180/Math.PI;portK.aspect=W_/H_;portK.updateProjectionMatrix();let gm=null;const gl=[];
+function poseMale(key){const kl=key[1]==='k',[kopf,ou]=key.slice(kl?2:1).split('|'),[po,w,sk,au,x1,x2]=kopf.split('.').map(Number),fx=fxDa({x1,x2,w,sk}),F=SPF[3],id=w?Wa.karteW(w):'';if(F.ou!==ou){if(portN++>60){portQ.shift();portN=0;return}F.zieh(ou);return}if(id&&Mod.gemalt(sk)&&!Zi.bereit()){Zi.lade();if(portN++<80)return}portN=0;const ab=poAb(po,kl,fx),n=ab.z,W_=kl?110:n>1?180:200,H_=kl?176:n>1?288:320;if(poJob?.key!==key){const c=document.createElement('canvas');c.width=W_*ab.n;c.height=H_*ab.r;poJob={key,c,g:c.getContext('2d'),i:0}}/* hoechstens vier Bilder auf einmal, damit nichts ruckelt */const c=poJob.c,g=poJob.g,von=poJob.i,h=s.h,t0_=performance.now(),q=F.netze[0],sv=U.studio.value,p=po?Po.PO[po-1]:!id&&dickS(ou)?Po.STEH:null;let bis=n;if(portRT&&portRT.width!==W_){portRT.dispose();portRT=null}portRT??=new T.WebGLRenderTarget(W_,H_,{samples:4});/* Breite oder liegende Posen: Kamera zieht so weit auf, dass alles drauf ist, und schaut tiefer */const as_=p?Po.ausschnitt(p,F.z/FJ.zeilen):null,hh_=as_?Math.max(1.30,(as_.o-as_.u)/2+.18,as_.b/(W_/H_)):1.434;portZ=as_?{z:hh_/1.434,y:clamp((as_.o+as_.u)/2,.55,1.3)}:null;portK.fov=2*Math.atan(Math.tan(16*Math.PI/180)*(portZ?.z||1))*180/Math.PI;portK.aspect=W_/H_;portK.updateProjectionMatrix();let gm=null;const gl=[];
  if(id){const add=(geo,sk_)=>{const m=new T.InstancedMesh(geo,waffM,1);m.frustumCulled=false;m.layers.set(5);let e=sk_;if(sk_>=Mod.HAUT0||Mod.gemalt(sk_)){e=hautPlatz(sk_);const a=zeit;for(const h_ of HP)if(h_.sk===sk_)h_.z=a;hautMale()}m.setColorAt(0,C.setRGB(e,0,0));S.add(m);gl.push(m);return m};gm=add(Mod.netz(id),sk)}
  for(let i=von;i<n;i++){if(i>von&&(i-von>5||performance.now()-t0_>13)){bis=i;break}for(const k in FIG)FIG[k].leer();F.leer();const dr=.32,hd=p?Po.stelle(1,F.z/FJ.zeilen,p,ab.still?ab.d*.3:i/n*ab.d,0,dickS(ou)*.2):null;if(p)U.ragT.value.needsUpdate=true;F.setz(h.x,0,h.z,1.14,dr,'steh',.2,p?{rand:0,reihe:Rag.PLATZ+1}:id?{...halt_(id,.34,0,ou),tw:0,rand:0,g:{an:'steh',ph:.2,w:0,p:0,a:0}}:{rand:0});if(!F.n)break;F.los();FP.needsUpdate=true;q.geometry=F.A;q.geometry.instanceCount=1;q.visible=true;q.layers.enable(5);U.studio.value=1.15;if(gm){gm.count=1;gm.setMatrixAt(0,pkWaffe(id,hd,h.x,h.z,dr,ou));gm.instanceMatrix.needsUpdate=true}
-  /* Spezial-Effekte an Koerper und Waffe */if(fx&&!kl){Man.anfang();koerperEin(F,[x1-1,x2-1].filter(v=>v>=0),1,1);const sp_=id&&Mod.spez(sk);if(sp_){const o={m:pkWaffe(id,hd,h.x,h.z,dr,ou)},a=Mod.hinten(id)-.03,e=MUEND[id]+.05;Man.dazu(o,sp_.a,sp_.f[0],sp_.f[1],a,e,.085,1,sp_.K,sp_.s);}Man.ebene(5);Man.ende(3+i/n*ab.d,.95)}
+  /* Spezial-Effekte an Koerper und Waffe */if(fx&&!kl){Man.anfang();koerperEin(F,[x1-1,x2-1].filter(v=>v>=0),1,1);const sp_=id&&Mod.spezW(id,sk);if(sp_){const o={m:pkWaffe(id,hd,h.x,h.z,dr,ou)},a=Mod.hinten(id)-.03,e=MUEND[id]+.05;Man.dazu(o,sp_.a,sp_.f[0],sp_.f[1],a,e,.085,1,sp_.K,sp_.s);}Man.ebene(5);Man.ende(3+i/n*ab.d,.95)}
   portK.position.set(h.x+.15,(portZ?.y??1.14)+.08,h.z+5);portK.lookAt(h.x,portZ?.y??1.14,h.z);portK.updateMatrixWorld();const a=R.getClearAlpha(),hg=S.background;S.background=null;R.setRenderTarget(portRT);R.setClearColor(0,0);R.clear();S.updateMatrixWorld();R.render(S,portK);const px=new Uint8Array(W_*H_*4);R.readRenderTargetPixels(portRT,0,0,W_,H_,px);R.setRenderTarget(null);S.background=hg;R.setClearColor(0,a);U.studio.value=sv;if(fx&&!kl){Man.anfang();Man.ende(0)}/* Leuchtendes ohne Deckung bekommt welche, sonst waere es auf der Karte unsichtbar */for(let v=0;v<px.length;v+=4){const a=px[v+3];if(a>254)continue;const m=Math.max(px[v],px[v+1],px[v+2],a);if(!m)continue;const f=255/m;px[v]*=f;px[v+1]*=f;px[v+2]*=f;px[v+3]=m}const I=g.createImageData(W_,H_);for(let y=0;y<H_;y++)I.data.set(px.subarray((H_-1-y)*W_*4,(H_-y)*W_*4),y*W_*4);g.putImageData(I,i%ab.n*W_,(i/ab.n|0)*H_)}
  for(const m of gl){S.remove(m);m.dispose()}F.leer();F.los();poJob.i=bis;if(von===0&&n>1){const v=document.createElement('canvas');v.width=W_;v.height=H_;v.getContext('2d').drawImage(c,0,0);if(PORT0.size>12)PORT0.delete(PORT0.keys().next().value);PORT0.set(key,v.toDataURL('image/webp',.86));Soz.neuBild();Sk.neuBild()}if(bis<n)return;PORT0.delete(key);poJob=null;if(portQ[0]===key)portQ.shift();PORT.set(key,c.toDataURL('image/webp',.86));if(PORT.size>90){for(const[k,b]of PORT)if(b){PORT.delete(k);break}}Soz.neuBild();Sk.neuBild();lobbyB()}
 function portMale(){if(portQ[0]?.[0]==='P'){if(modus!=='start'||document.hidden)return;return poseMale(portQ[0])}const key=portQ[0],ganz=key?.[0]==='G',ou=ganz?key.slice(1):key;if(!ou||modus!=='start'||document.hidden)return;const F=SPF[3];if(F.ou!==ou){if(portN++>60){portQ.shift();portN=0;return}F.zieh(ou);return}portN=0;portQ.shift();const W_=ganz?240:160,H_=ganz?400:200;if(portRT&&portRT.width!==W_){portRT.dispose();portRT=null}portRT??=new T.WebGLRenderTarget(W_,H_,{samples:4});portK.fov=ganz?30:27;portK.aspect=W_/H_;portK.updateProjectionMatrix();const h=s.h,q=F.netze[0],sv=U.studio.value;for(const k in FIG)FIG[k].leer();F.leer();F.setz(h.x,0,h.z,1.14,.32,'steh',.2,{rand:0});if(!F.n)return;F.los();FP.needsUpdate=true;q.geometry=F.A;q.geometry.instanceCount=1;q.visible=true;q.layers.enable(5);U.studio.value=1.15;if(ganz){portK.position.set(h.x+.25,1.35,h.z+4.6);portK.lookAt(h.x,1.03,h.z)}else{portK.position.set(h.x+.1,1.72,h.z+2.75);portK.lookAt(h.x,1.52,h.z)}portK.updateMatrixWorld();const a=R.getClearAlpha(),hg=S.background;S.background=null;R.setRenderTarget(portRT);R.setClearColor(0,0);R.clear();S.updateMatrixWorld();R.render(S,portK);const px=new Uint8Array(W_*H_*4);R.readRenderTargetPixels(portRT,0,0,W_,H_,px);R.setRenderTarget(null);S.background=hg;R.setClearColor(0,a);U.studio.value=sv;F.leer();F.los();const c=document.createElement('canvas');c.width=W_;c.height=H_;const g=c.getContext('2d'),I=g.createImageData(W_,H_);for(let y=0;y<H_;y++)I.data.set(px.subarray((H_-1-y)*W_*4,(H_-y)*W_*4),y*W_*4);g.putImageData(I,0,0);PORT.set(key,c.toDataURL('image/webp',.85));Soz.neuBild();if(PORT.size>90)PORT.delete(PORT.keys().next().value);lobbyB();if(!$('look').hidden&&lookTab==='outfits')lookMenue()}

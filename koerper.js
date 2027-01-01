@@ -1,25 +1,25 @@
 // Ruestung, Leichen, Zerlegen, Boden, Wetter, Truemmer. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Db from'./dammbild.js?v=5103ac81';
-import*as St from'./raumstil.js?v=5103ac81';import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=5103ac81';
-import*as Ton from'./ton.js?v=5103ac81';
-import*as L from'./logik.js?v=5103ac81';
-import*as Wa from'./waffen.js?v=5103ac81';
-import*as Pr from'./prof.js?v=5103ac81';
-import*as Rd from'./rand.js?v=5103ac81';
+import*as Db from'./dammbild.js?v=2972f698';
+import*as St from'./raumstil.js?v=2972f698';import*as T from'./lib/three.module.min.js';
+import*as K_ from'./karte.js?v=2972f698';
+import*as Ton from'./ton.js?v=2972f698';
+import*as L from'./logik.js?v=2972f698';
+import*as Wa from'./waffen.js?v=2972f698';
+import*as Pr from'./prof.js?v=2972f698';
+import*as Rd from'./rand.js?v=2972f698';
 import{$,BKD,BKP,BKQ,BKS,BLP,BLS,BODF,CLUB,D,DT,ETA,ETD,F,FIG,FVL,HALLE,HANDY,HF,HOU,HOY,IY,K,KMe,LBS,LI,LINSE,MMC,R,RB,RG,RMA,RMB,RP,RQ,RS_,RT,RU,S,SL,SPF,TAU,TIEF_,TP,TS,TW,U,
  VC,VS,WS,bPV,blutT,boden,brM,cam,clamp,dekM,dekSpar,dekVoll,drAb,drTr,dreh,ego,egoW,etB,etU,etX,feinA,fein_,fertig,flM,fleM,foM,glF,grafWeg,held,hell,hoAn,hoK,hoNr,
  kamAb,knochenM,kx,kz,lboden,lei_,mess_,modus,objekte,regM,s,setz_IY,setz_etB,setz_hoAn,setz_hoNr,setz_kx,sgM,spA_,spB_,spOrt,still,strobo,stufe,tropG,tropM,tropU,unsch,
- voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=5103ac81';
-import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=5103ac81';
-import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=5103ac81';
-import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=5103ac81';
-import{blende,setz_blende}from'./ereignis.js?v=5103ac81';
-import{amRand}from'./form.js?v=5103ac81';
-import{bmZ}from'./mitfx.js?v=5103ac81';
-import{zielSicht}from'./wunder.js?v=5103ac81';
-import{fxz}from'./steuerung.js?v=5103ac81';
-import{schattenmaske}from'./lichtregie.js?v=5103ac81';
+ voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=2972f698';
+import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=2972f698';
+import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=2972f698';
+import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=2972f698';
+import{blende,setz_blende}from'./ereignis.js?v=2972f698';
+import{amRand}from'./form.js?v=2972f698';
+import{bmZ}from'./mitfx.js?v=2972f698';
+import{zielSicht}from'./wunder.js?v=2972f698';
+import{fxz}from'./steuerung.js?v=2972f698';
+import{schattenmaske}from'./lichtregie.js?v=2972f698';
 let wRT=null;
 // ---------- Ruestung und Schilde der Panzer-Zombies. Jedes Teil sitzt an seinem Knochen, faellt bei genug Schaden ab, prallt auf und bleibt eine Weile liegen
 const RSTA='#5b6470',RDUN='#232a33',RGELB='#c9a227',RSTAH='#8a939e',halbK=(c,sx,sy,sz,y=0)=>F(new T.SphereGeometry(1,14,8,0,TAU,0,Math.PI*.56).scale(sx,sy,sz).translate(0,y,0),c),schK=(c,x,y,b,h,rz=0)=>F(new T.BoxGeometry(b,h,.012).rotateZ(rz).translate(x,y,.032),c);
@@ -59,11 +59,12 @@ const bodenM_=(u,ze,q,s_)=>new T.ShaderMaterial({depthTest:false,depthWrite:fals
   fragmentShader:'uniform sampler2D rausch,bD;uniform vec4 rc,ms;uniform float mu,zerf,rel;uniform vec3 fb;varying vec2 u;float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.3);}float ns(vec2 p){return texture2D(rausch,p/64.).r;}'+RISS_+BODF.replace('vec3 bodF(',St.BODN+'vec3 bodF(').replace('al*=mix(.36,1.25,a2)','if(st.x>.5)al=bodN(q,e)*(.80+al.g*1.6);al*=mix(.36,1.25,a2)')+'void main(){vec2 q=mix(rc.xy,rc.zw,u),e=min(q-rc.xy,rc.zw-q);float a1=ns(q*1.7+rc.xy),a2=ns(q*.43+3.);vec3 c=bodF(q,a1,a2,e);if(rel>.5){/* Kanten und Koernung fangen Licht von einer Seite: wirkt plastisch */float w=.011,l0=dot(c,vec3(.33)),l1=dot(bodF(q-vec2(w,w*.8),a1,a2,e),vec3(.33));c*=clamp(1.+(l0-l1)/(l0+l1+.03)*1.1,.55,1.6);}gl_FragColor=vec4(sqrt(clamp(c,0.,1.)),ns(q*.62+9.)*.6+a2*.4);}'});
 const wandM_=(u,wo,q,s_)=>new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{rausch:U.rausch,wD:u.wD,rc:u.rc,ms:u.ms,mu:u.mu,zerf:u.zerf,fw:u.fw,rel:{value:stufe>1?1:0},wo:{value:wo},...stU(q,s_)},vertexShader:'varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D rausch,wD;uniform vec4 rc,ms;uniform vec3 fw,wo;uniform float mu,zerf,rel;varying vec2 u;float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.3);}float ns(vec2 p){return texture2D(rausch,p/64.).r;}'+RISS_+FUGE_+WANDF.replace('vec3 wandF(',St.WANDN+'vec3 wandF(').replace('if(zerf>.5){float aw=','if(st.x>.5)al=wandN(q);if(zerf>.5){float aw=').replace('(ms.w>.5?.5:1.)','(ms.w>.5?.5:1.)*(st.x>.5?st.z:1.)').replace('al*=1.-.85*riss(','al*=1.-(st.x>.5&&st.z<.5?.0:.85)*riss(').replace('al*=1.+.55*smoothstep(.590','al*=1.+(st.x>.5?st.z:1.)*.55*smoothstep(.590')+'void main(){vec2 q=vec2(wo.x+u.x*wo.y,u.y*wo.z);vec3 c=wandF(q);if(rel>.5){float w=.012,l0=dot(c,vec3(.33)),l1=dot(wandF(q+vec2(-w*.7,w)),vec3(.33));c*=clamp(1.+(l0-l1)/(l0+l1+.03)*1.1,.55,1.6);}gl_FragColor=vec4(sqrt(clamp(c,0.,1.)),1.);}'});
 function backe(i){const q=RB[i];if(!q||q.bk)return;const m=q.m.material[0],u=m.uniforms,b=u.bD.value;if(!b?.image?.width||!u.wD.value?.image?.width||!DT.image?.width||!U.rausch.value?.image)return;
- const r=K_.RAUM[i],W=r.x1-r.x0,D=r.z1-r.z0,k=Math.min(stufe>2?128:stufe>1?104:stufe?76:50,Math.min(4096,R.capabilities.maxTextureSize)/Math.max(W,D),Math.sqrt((MMC.matches?3.5e6:stufe>1?6e6:3e6)/(W*D))),rt=new T.WebGLRenderTarget(Math.round(W*k),Math.round(D*k),{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
+ const r=K_.RAUM[i],W=r.x1-r.x0,D=r.z1-r.z0,k=Math.min(stufe>2?128:stufe>1?104:stufe?76:50,Math.min(4096,R.capabilities.maxTextureSize)/Math.max(W,D),Math.sqrt((/* offene Stadt: viele Flaechen zugleich, auf dem Handy darum kleinere Bilder */STADT_()&&MMC.matches?1.4e6:MMC.matches?3.5e6:stufe>1?6e6:3e6)/(W*D))),rt=new T.WebGLRenderTarget(Math.round(W*k),Math.round(D*k),{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
  const bm=bodenM_(u,r.arena?0:1,r.sti?.b,r.sti?.s);
  BKQ.material=bm;BKD.material.uniforms.dt.value=DT;BKD.material.uniforms.rc.value.copy(u.rc.value);BKP.n=0;const L_=(DK[i]||[]).filter(f=>!s.arena||!(f[4]<4||f[4]>=6&&f[4]<=7||f[4]===15));for(const f of L_.slice(0,640)){const z=BKP.n++*8;for(let j=0;j<6;j++)BKP.a[z+j]=f[j]??1}BKP.los();
  const alt=R.getRenderTarget(),ac=R.autoClear;R.autoClear=true;R.setRenderTarget(rt);R.render(BKS,VC);R.setRenderTarget(alt);R.autoClear=ac;bm.dispose();q.bk=rt;u.bkT.value=rt.texture;u.bk.value.x=1;backeWand(q,r,k,b);/* ab jetzt das kurze Programm ohne die Rechnung fuer Belag und Tapete */for(const n of[0,1]){q.m.material[n].defines.FERTIG=1;q.m.material[n].needsUpdate=true}}
-function backeWand(q,r,k,b){const u=q.m.material[1].uniforms;q.m.geometry.boundingBox??q.m.geometry.computeBoundingBox();const B_=q.m.geometry.boundingBox,x0=Math.min(B_.min.x,B_.min.z)-.1,x1=Math.max(B_.max.x,B_.max.z)+.1,h=Math.max(1,B_.max.y+.05),f=Math.min(stufe>1?96:k,Math.min(4096,R.capabilities.maxTextureSize)/(x1-x0)),rt=new T.WebGLRenderTarget(Math.round((x1-x0)*f),Math.round(h*f),{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
+const STADT_=()=>s?.art==='zombie'&&!!K_.ZK[s.karte]?.hor;
+function backeWand(q,r,k,b){const u=q.m.material[1].uniforms;q.m.geometry.boundingBox??q.m.geometry.computeBoundingBox();const B_=q.m.geometry.boundingBox,x0=Math.min(B_.min.x,B_.min.z)-.1,x1=Math.max(B_.max.x,B_.max.z)+.1,h=Math.max(1,B_.max.y+.05),f=Math.min(STADT_()&&MMC.matches?56:stufe>1?96:k,Math.min(4096,R.capabilities.maxTextureSize)/(x1-x0)),rt=new T.WebGLRenderTarget(Math.round((x1-x0)*f),Math.round(h*f),{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});rt.texture.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
  const wm=wandM_(u,new T.Vector3(x0,x1-x0,h),r.sti?.w,r.sti?.s);
  BKQ.material=wm;BKD.visible=false;const alt=R.getRenderTarget(),ac=R.autoClear;R.autoClear=true;R.setRenderTarget(rt);R.render(BKS,VC);R.setRenderTarget(alt);R.autoClear=ac;BKD.visible=true;wm.dispose();q.wk=rt;u.wkT.value=rt.texture;u.wk.value.set(x0,1/(x1-x0),1/h,0);u.bk.value.y=1}
 // Einschussloecher im Boden

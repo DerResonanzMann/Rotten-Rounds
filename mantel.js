@@ -1,5 +1,5 @@
 // Spezial-Effekte an Waffe und Koerper: Sie wachsen wie die Ausbrueche der Spielerkarte aus dem Umriss heraus. Ein Zeichenaufruf fuer alle.
-import*as T from'./lib/three.module.min.js';import{KRAFT}from'./spezialtarn.js?v=5103ac81';
+import*as T from'./lib/three.module.min.js';import{KRAFT}from'./spezialtarn.js?v=2972f698';
 export const ART=['flamme','blitz','tentakel','eis','runen','blut','schatten','laser','disko','ranke','glitch','sog','sterne','schall','ketten','netz','augen','zaehne','schleim','helix','code','waben','galaxie','draht','gitter','sirene','funken','saege','blasen','holo','haende','schaedel','spinnen','hirn','geister','atom','feuerwerk','magma','fledermaus','zahnrad','maden','splitter'];
 /* Alle Effekte in einer Rechnung, fuer Waffe, Koerper, Geschoss und Einschlag.
    O: Abstand von der Kante (0) nach aussen (1). L: Weg an der Kante entlang. U: ganzer Umfang. up: zeigt die Stelle nach oben (1) oder unten (-1). q: Lage auf der Tafel. px: ein Bildpunkt */
