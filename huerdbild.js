@@ -1,6 +1,6 @@
 // Kleines Zeichen an niedrigen Hindernissen: Hier kommst du drueber (springen oder rutschen). Zeigt sich nur in der Naehe und nur, wenn dahinter Platz ist
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=22763473';
+import*as K from'./karte.js?v=c2b680d2';
 const N=3,M=[];let tw=0,l=[];
 function bild(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#0b0b10d8';g.beginPath();g.arc(64,64,56,0,7);g.fill();g.lineWidth=6;g.strokeStyle='#ffc93f';g.stroke();g.translate(22,20);g.scale(1.32,1.32);g.lineWidth=5;g.lineCap=g.lineJoin='round';g.strokeStyle=g.fillStyle='#fff';g.beginPath();g.arc(36,10,6,0,7);g.fill();g.stroke(new Path2D('M33 20 28 33 40 38 37 49M28 33 18 40 12 35M32 23 45 27 51 20'));g.strokeStyle='#ffc93f';g.stroke(new Path2D('M10 58h12v-8h20v8h12'));const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t}
 function neu(S){const t=bild(),g=new T.PlaneGeometry(1,1);for(let i=0;i<N;i++){const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{t:{value:t},a:{value:0}},transparent:true,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D t;uniform float a;varying vec2 v;void main(){vec4 c=texture2D(t,v);gl_FragColor=vec4(c.rgb,c.a*a);}'}));m.frustumCulled=false;m.renderOrder=40;m.visible=false;S.add(m);M.push({m,x:0,z:0,a:0,k:null})}}

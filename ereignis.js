@@ -1,39 +1,39 @@
 // Was bei jedem Ereignis zu sehen und zu hoeren ist. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import{wagenEreignis}from'./wagenbild.js?v=22763473';import{weltEreignis}from'./weltbild.js?v=22763473';import*as Db from'./dammbild.js?v=22763473';
-import*as Mo from'./mods.js?v=22763473';
-import*as Ki from'./kits.js?v=22763473';
-import*as Fu from'./fund.js?v=22763473';
-import*as Bl from'./blase.js?v=22763473';
-import*as Pv from'./pvp.js?v=22763473';
-import*as Rag from'./ragdoll.js?v=22763473';
-import*as Geh from'./geheim.js?v=22763473';
-import*as Pad from'./pad.js?v=22763473';
-import*as Rd from'./rand.js?v=22763473';
-import*as L from'./logik.js?v=22763473';
-import*as Ton from'./ton.js?v=22763473';
-import*as Sp from'./sprache.js?v=22763473';
-import*as Wa from'./waffen.js?v=22763473';
-import*as K_ from'./karte.js?v=22763473';
-import*as Bm from'./moment.js?v=22763473';
-import*as Mod from'./modelle.js?v=22763473';
-import{HAUT}from'./mutation.js?v=22763473';import*as Spg from'./spezialschuss.js?v=22763473';
+import{wagenEreignis}from'./wagenbild.js?v=c2b680d2';import{weltEreignis}from'./weltbild.js?v=c2b680d2';import*as Db from'./dammbild.js?v=c2b680d2';
+import*as Mo from'./mods.js?v=c2b680d2';
+import*as Ki from'./kits.js?v=c2b680d2';
+import*as Fu from'./fund.js?v=c2b680d2';
+import*as Bl from'./blase.js?v=c2b680d2';
+import*as Pv from'./pvp.js?v=c2b680d2';
+import*as Rag from'./ragdoll.js?v=c2b680d2';
+import*as Geh from'./geheim.js?v=c2b680d2';
+import*as Pad from'./pad.js?v=c2b680d2';
+import*as Rd from'./rand.js?v=c2b680d2';
+import*as L from'./logik.js?v=c2b680d2';
+import*as Ton from'./ton.js?v=c2b680d2';
+import*as Sp from'./sprache.js?v=c2b680d2';
+import*as Wa from'./waffen.js?v=c2b680d2';
+import*as K_ from'./karte.js?v=c2b680d2';
+import*as Bm from'./moment.js?v=c2b680d2';
+import*as Mod from'./modelle.js?v=c2b680d2';
+import{HAUT}from'./mutation.js?v=c2b680d2';import*as Spg from'./spezialschuss.js?v=c2b680d2';
 import{EU,$,egoA_,egoW,BO,CLUB,CY,FA,FIG,FJ,GE,GG,GR,K,MA,MMF,MUEND,OR,RANDL,RO,SPF,TAU,TP,W,WE,ZB_,ZFIG,ZIEL,ab,akW,clamp,ego,faktor,gesagt,held,hudArt,karten,koop,kx,kz,langsam,
  leucht,liegDr,lin,modus,neuerClub,profil,raus_,ring,ruf,s,sag,setz_ab,setz_faktor,setz_langsam,setz_tippBis,setz_wackel,sichern,still,strobo,tippBis,wackel,zahl,zeige,
- zeile_,zeit,zuf}from'./spiel.js?v=22763473';
-import{BFX,bodenArt,krater,raumJetzt,schein,wandBlut}from'./raumbild.js?v=22763473';
-import{stufe,aus,F_BL,F_MF,F_NO,blauW,blitz,feuer,flach,funken,geschoss,gr_,gw,klecks,mfeuer,rauch,spritz,stern,upF}from'./effekte.js?v=22763473';
-import{AKG,GRI,STAN,WG,flutTon,hautFarb,ichOu,stal,trinke}from'./waffenbild.js?v=22763473';
-import{EGO,bespritz,brocken,einschuss,fetzen,fleck,imBild,sprengt,tropft}from'./koerper.js?v=22763473';
-import{FF_,LIL,ORG,feldF,fxz,strich,turmSchuss,wkZeig}from'./steuerung.js?v=22763473';
+ zeile_,zeit,zuf}from'./spiel.js?v=c2b680d2';
+import{BFX,bodenArt,krater,raumJetzt,schein,wandBlut}from'./raumbild.js?v=c2b680d2';
+import{stufe,aus,F_BL,F_MF,F_NO,blauW,blitz,feuer,flach,funken,geschoss,gr_,gw,klecks,mfeuer,rauch,spritz,stern,upF}from'./effekte.js?v=c2b680d2';
+import{AKG,GRI,STAN,WG,flutTon,hautFarb,ichOu,stal,trinke}from'./waffenbild.js?v=c2b680d2';
+import{EGO,bespritz,brocken,einschuss,fetzen,fleck,imBild,sprengt,tropft}from'./koerper.js?v=c2b680d2';
+import{FF_,LIL,ORG,feldF,fxz,strich,turmSchuss,wkZeig}from'./steuerung.js?v=c2b680d2';
 import{HART,KEGELW,hoer,huete,hundTon,klagen,knaelle,krAlt,krB,krakeTon,neujahrBild,papSpur,papTon,radio_,rakKnall,regen_,reissAb,setz_radio_,setz_regen_,wunderBild,
- zerleg}from'./wunder.js?v=22763473';
-import{TOA,er_,erfEreignis,erfNeu,setz_erfNeu,toast,zaehl,zoA}from'./fortschritt.js?v=22763473';
-import{fern,hm,kumpel}from'./garderobe.js?v=22763473';
-import{leichen,randVon,sichten,skinVon}from'./lichtregie.js?v=22763473';
-import{arenaNeu,bpf,fb,letztT,name0,nurN,randF,rueckE}from'./anzeige.js?v=22763473';
-import{bmStart,bmZ,fxMerk}from'./mitfx.js?v=22763473';
-import{tafelAn}from'./lobby.js?v=22763473';
-import{kitLohn,tafelAuf}from'./tafeln.js?v=22763473';
+ zerleg}from'./wunder.js?v=c2b680d2';
+import{TOA,er_,erfEreignis,erfNeu,setz_erfNeu,toast,zaehl,zoA}from'./fortschritt.js?v=c2b680d2';
+import{fern,hm,kumpel}from'./garderobe.js?v=c2b680d2';
+import{leichen,randVon,sichten,skinVon}from'./lichtregie.js?v=c2b680d2';
+import{arenaNeu,bpf,fb,letztT,name0,nurN,randF,rueckE}from'./anzeige.js?v=c2b680d2';
+import{bmStart,bmZ,fxMerk}from'./mitfx.js?v=c2b680d2';
+import{tafelAn}from'./lobby.js?v=c2b680d2';
+import{kitLohn,tafelAuf}from'./tafeln.js?v=c2b680d2';
 let egoK=0;
 // ---------- Steuerung: Finger auflegen und ziehen = sofort volles Tempo. Zweiter Finger, Blitzknopf oder kurzer Wisch = Blitzsprung.
 // Umlenken: Wer schon laeuft und den Stick ruckartig in die Gegenrichtung reisst, springt, ohne den Finger abzusetzen.

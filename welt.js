@@ -1,7 +1,7 @@
 // Ueberleben: offene Welt mit Geschichte. Baut auf der Horde auf: s.db fuehrt Tag (ph 'bau') und Nacht ('flut'), s.we alles Uebrige. Der Gastgeber rechnet, die anderen bekommen s.we mit
 // Bild und Anzeige in weltbild.js, Texte in welttext.js
-import{E,schaden,spieler}from'./logik.js?v=22763473';import*as K from'./karte.js?v=22763473';import*as Wa from'./waffen.js?v=22763473';import*as Wg from'./wagen.js?v=22763473';
-import{BASIS,BAU,KAP}from'./welttext.js?v=22763473';
+import{E,schaden,spieler}from'./logik.js?v=c2b680d2';import*as K from'./karte.js?v=c2b680d2';import*as Wa from'./waffen.js?v=c2b680d2';import*as Wg from'./wagen.js?v=c2b680d2';
+import{BASIS,BAU,KAP}from'./welttext.js?v=c2b680d2';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),gast=s=>s.koop?.rolle==='gast';
 export const NR=100,TAG=200,TAG1=280;const P_=100,B_=120,BETT=130,L_=140;
 const leute=s=>[...(s.unten||s.geist?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist):[])],menschen=s=>leute(s).filter(m=>!m.bot);

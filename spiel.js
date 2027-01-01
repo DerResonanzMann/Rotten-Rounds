@@ -1,94 +1,94 @@
-import{GLSL as SEU_}from'./seuche.js?v=22763473';import*as So from'./sortier.js?v=22763473';
-import*as Kz from'./spezkos.js?v=22763473';
-import*as Da from'./damm.js?v=22763473';
-import*as Db from'./dammbild.js?v=22763473';
-import*as OnF from'./online.js?v=22763473';
-import{amRand,welt,weg as weg_,umriss}from'./form.js?v=22763473';
-import*as Mo from'./mods.js?v=22763473';
-import*as Ki from'./kits.js?v=22763473';
-import*as Bots_ from'./bots.js?v=22763473';
-import*as Pr from'./prof.js?v=22763473';
-import*as Du from'./duell.js?v=22763473';
-import*as Mini from'./mini.js?v=22763473';
-import*as Gd from'./gaudi.js?v=22763473';
-import*as Wert from'./wertung.js?v=22763473';
-import*as Sil from'./silvester.js?v=22763473';
-import*as Fl from'./flut.js?v=22763473';
-import*as Kr from'./krake.js?v=22763473';
-import*as KrB from'./krakenbild.js?v=22763473';
-import*as Hu from'./hund.js?v=22763473';
-import*as HuB from'./hundbild.js?v=22763473';
-import*as Bm from'./moment.js?v=22763473';
-import*as Fu from'./fund.js?v=22763473';
-import*as Fw from'./feuerwerk.js?v=22763473';
-import*as See from'./see.js?v=22763473';import*as Wg from'./wagen.js?v=22763473';import*as Kac from'./kachel.js?v=22763473';import*as We from'./welt.js?v=22763473';
-import*as Bl from'./blase.js?v=22763473';
-import*as Pv from'./pvp.js?v=22763473';
-import*as Gg from'./gang.js?v=22763473';
-import*as Rag from'./ragdoll.js?v=22763473';
-import*as Sz from'./spezial.js?v=22763473';
-import*as Bo_ from'./bosse.js?v=22763473';
-import{mutation,HAUT,HAUTGL}from'./mutation.js?v=22763473';
-import*as Soz from'./sozial.js?v=22763473';
-import*as Rang from'./rang.js?v=22763473';
-import*as Erf from'./erfolge.js?v=22763473';
-import*as Tag from'./tag.js?v=22763473';
-import*as Geh from'./geheim.js?v=22763473';
-import*as Off from './offline.js?v=22763473';
-import*as Kt from'./konto.js?v=22763473';import*as Gsk from'./geschenk.js?v=22763473';
-import*as Led from'./led.js?v=22763473';
-import*as Rei from'./reiter.js?v=22763473';
-import*as Bit from'./bitte.js?v=22763473';
-import*as Azb from'./aufsatz.js?v=22763473';
-import*as Lay from'./layout.js?v=22763473';
-import*as Pad from'./pad.js?v=22763473';
-import*as LB from'./lookbau.js?v=22763473';
-import*as Gr from'./greif.js?v=22763473';
-import*as Rd from'./rand.js?v=22763473';
-import{VERSION,NEU}from'./version.js?v=22763473';
-import*as Me from'./messung.js?v=22763473';
+import{GLSL as SEU_}from'./seuche.js?v=c2b680d2';import*as So from'./sortier.js?v=c2b680d2';
+import*as Kz from'./spezkos.js?v=c2b680d2';
+import*as Da from'./damm.js?v=c2b680d2';
+import*as Db from'./dammbild.js?v=c2b680d2';
+import*as OnF from'./online.js?v=c2b680d2';
+import{amRand,welt,weg as weg_,umriss}from'./form.js?v=c2b680d2';
+import*as Mo from'./mods.js?v=c2b680d2';
+import*as Ki from'./kits.js?v=c2b680d2';
+import*as Bots_ from'./bots.js?v=c2b680d2';
+import*as Pr from'./prof.js?v=c2b680d2';
+import*as Du from'./duell.js?v=c2b680d2';
+import*as Mini from'./mini.js?v=c2b680d2';
+import*as Gd from'./gaudi.js?v=c2b680d2';
+import*as Wert from'./wertung.js?v=c2b680d2';
+import*as Sil from'./silvester.js?v=c2b680d2';
+import*as Fl from'./flut.js?v=c2b680d2';
+import*as Kr from'./krake.js?v=c2b680d2';
+import*as KrB from'./krakenbild.js?v=c2b680d2';
+import*as Hu from'./hund.js?v=c2b680d2';
+import*as HuB from'./hundbild.js?v=c2b680d2';
+import*as Bm from'./moment.js?v=c2b680d2';
+import*as Fu from'./fund.js?v=c2b680d2';
+import*as Fw from'./feuerwerk.js?v=c2b680d2';
+import*as See from'./see.js?v=c2b680d2';import*as Wg from'./wagen.js?v=c2b680d2';import*as Kac from'./kachel.js?v=c2b680d2';import*as We from'./welt.js?v=c2b680d2';
+import*as Bl from'./blase.js?v=c2b680d2';
+import*as Pv from'./pvp.js?v=c2b680d2';
+import*as Gg from'./gang.js?v=c2b680d2';
+import*as Rag from'./ragdoll.js?v=c2b680d2';
+import*as Sz from'./spezial.js?v=c2b680d2';
+import*as Bo_ from'./bosse.js?v=c2b680d2';
+import{mutation,HAUT,HAUTGL}from'./mutation.js?v=c2b680d2';
+import*as Soz from'./sozial.js?v=c2b680d2';
+import*as Rang from'./rang.js?v=c2b680d2';
+import*as Erf from'./erfolge.js?v=c2b680d2';
+import*as Tag from'./tag.js?v=c2b680d2';
+import*as Geh from'./geheim.js?v=c2b680d2';
+import*as Off from './offline.js?v=c2b680d2';
+import*as Kt from'./konto.js?v=c2b680d2';import*as Gsk from'./geschenk.js?v=c2b680d2';
+import*as Led from'./led.js?v=c2b680d2';
+import*as Rei from'./reiter.js?v=c2b680d2';
+import*as Bit from'./bitte.js?v=c2b680d2';
+import*as Azb from'./aufsatz.js?v=c2b680d2';
+import*as Lay from'./layout.js?v=c2b680d2';
+import*as Pad from'./pad.js?v=c2b680d2';
+import*as LB from'./lookbau.js?v=c2b680d2';
+import*as Gr from'./greif.js?v=c2b680d2';
+import*as Rd from'./rand.js?v=c2b680d2';
+import{VERSION,NEU}from'./version.js?v=c2b680d2';
+import*as Me from'./messung.js?v=c2b680d2';
 import * as T from './lib/three.module.min.js';
-import * as L from './logik.js?v=22763473';
-import * as Ton from './ton.js?v=22763473';
-import * as Netz from './netz.js?v=22763473';
-import * as Sp from './sprache.js?v=22763473';
-import * as Wa from './waffen.js?v=22763473';
-import * as K_ from './karte.js?v=22763473';
-import * as Ra from './raum.js?v=22763473';
-import * as Look from './look.js?v=22763473';
-import * as Mod from './modelle.js?v=22763473';
-import*as Ha from'./haut.js?v=22763473';
-import*as Zi from'./welten.js?v=22763473';
-import*as Man from'./mantel.js?v=22763473';import*as Schau from'./neujahrsschau.js?v=22763473';import*as Spg from'./spezialschuss.js?v=22763473';import*as Schi from'./schild.js?v=22763473';
-import*as Zl from'./ziele.js?v=22763473';
-import*as Po from'./pose.js?v=22763473';
-import*as Sk from'./spkarte.js?v=22763473';
-import*as Tour from'./tour.js?v=22763473';
+import * as L from './logik.js?v=c2b680d2';
+import * as Ton from './ton.js?v=c2b680d2';
+import * as Netz from './netz.js?v=c2b680d2';
+import * as Sp from './sprache.js?v=c2b680d2';
+import * as Wa from './waffen.js?v=c2b680d2';
+import * as K_ from './karte.js?v=c2b680d2';
+import * as Ra from './raum.js?v=c2b680d2';
+import * as Look from './look.js?v=c2b680d2';
+import * as Mod from './modelle.js?v=c2b680d2';
+import*as Ha from'./haut.js?v=c2b680d2';
+import*as Zi from'./welten.js?v=c2b680d2';
+import*as Man from'./mantel.js?v=c2b680d2';import*as Schau from'./neujahrsschau.js?v=c2b680d2';import*as Spg from'./spezialschuss.js?v=c2b680d2';import*as Schi from'./schild.js?v=c2b680d2';
+import*as Zl from'./ziele.js?v=c2b680d2';
+import*as Po from'./pose.js?v=c2b680d2';
+import*as Sk from'./spkarte.js?v=c2b680d2';
+import*as Tour from'./tour.js?v=c2b680d2';
 import{distNeu,dist,B,DREH,EGO,FLN,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,bild,blNeu,blut,bodenM_,brG_,drLos,drehL,drehN,drehZu,groesse,halbK,hsh2_,imBild,inWelt,lookZoom,
- male,pass,schK,setz_blNeu,setz_drLos,setz_spRT,setz_vollWar,spRT,vollB,vollWar,vollWill,wRT,wandM_,zo_}from'./koerper.js?v=22763473';
-import{AUTOART,BODL,ECKE,FUGE_,WBN,hu_,paket,raumMat,schein,tex}from'./raumbild.js?v=22763473';
-import{BV,WG_,aus,blitze,gk,gr_,gw,inst,koerper,res0,res_,setz_blitze,teilchen}from'./effekte.js?v=22763473';
-import{AUFM,AUTOS,FELN,HAUTS,HAUTT,LAC,NAHW,PP,STAN,ZP,gewehr,hautRT,setz_hautRT,tafel}from'./waffenbild.js?v=22763473';
-import{PORT,anzeigen,aushang,beende,blickW,blitzen,botTausch,btSetz,clubSchritt,egoAn,egoWeich,egoX,egoY,gefT,gehWelt,hMax_,haltL,hupP,koopStart,kopiere,legHin,lobby,
+ male,pass,schK,setz_blNeu,setz_drLos,setz_spRT,setz_vollWar,spRT,vollB,vollWar,vollWill,wRT,wandM_,zo_}from'./koerper.js?v=c2b680d2';
+import{AUTOART,BODL,ECKE,FUGE_,WBN,hu_,paket,raumMat,schein,tex}from'./raumbild.js?v=c2b680d2';
+import{BV,WG_,aus,blitze,gk,gr_,gw,inst,koerper,res0,res_,setz_blitze,teilchen}from'./effekte.js?v=c2b680d2';
+import{AUFM,AUTOS,FELN,HAUTS,HAUTT,LAC,NAHW,PP,STAN,ZP,gewehr,hautRT,setz_hautRT,tafel}from'./waffenbild.js?v=c2b680d2';
+import{PORT,poseId,anzeigen,aushang,beende,blickW,blitzen,botTausch,btSetz,clubSchritt,egoAn,egoWeich,egoX,egoY,gefT,gehWelt,hMax_,haltL,hupP,koopStart,kopiere,legHin,lobby,
  lobbyAuf,lobbyB,lobbyNeu,maus,mausT,mausZiel,merke,nameAendern,nameMeld,nameNimm,name_,poJob,portMale,portQ,portRT,portrait,poseBild,poseMale,rausK,richt,setz_egoX,
  setz_egoY,setz_gefT,setz_hupP,setz_poJob,setz_portRT,setz_wache,springK,sprung,stellung,suche,tafelAn,taster,ult,wachBleiben,wache,wahlBot,wieAuf,zielEnde,zielLos,zielOpt,
- zielStart,zielZieh,zs,zurLobby,zurMaus}from'./lobby.js?v=22763473';
+ zielStart,zielZieh,zs,zurLobby,zurMaus}from'./lobby.js?v=c2b680d2';
 import{LIL,ORG,TKR,allesLos,eing,fangW,fangen,feldF,finger,fingerPruefe,kartNeu,knZeig,knueppelWeg,lauf,lenkWill,los,mausFang,mausFrei,padR,rennWill,schildF,setz_fangW,
- setz_padR,setz_schildF,strgT,strgTipp,tastMod,taste,umlenken}from'./steuerung.js?v=22763473';
+ setz_padR,setz_schildF,strgT,strgTipp,tastMod,taste,umlenken}from'./steuerung.js?v=c2b680d2';
 import{LT,BI,MZ,SCHLOSS,WKB,ZB,aufAlle_,aufTipp,aufW,bilanz,bogenVon,farbSetz,katW,kumpel,laufMerk,laufNach,listDr,lookAuf_,lookMenue,lookRoll,lookSetz,lookTab,lookWaffe,
- lookZ,mehrVon,nurEigen,outfit,schluss,setz_aufW,setz_lookTab,setz_lookWaffe,setz_lookZ,setz_xpEnde,setz_spO,zbTakt,mehrTakt,setz_spF,teileMit,wbAn,werkbank,xpEnde,zbAttr,zbLack}from'./garderobe.js?v=22763473';
-import{TOA,er_,erfHol,freiL,freiPruef,hatS,hatT,melde,toast,zaehl}from'./fortschritt.js?v=22763473';
-import{leichen,rohrZ,sichten,skinVon,teil}from'./lichtregie.js?v=22763473';
-import{FXK,bmAuf,bmEnde,bmLos,bmQ,bmW,bmZ,bmZu,koopSchritt,setz_bmW}from'./mitfx.js?v=22763473';
-import{MI_,duellBild,markenWeg,miniZ,misI,name0,pauseNetz,pauseT,perkI,pvWahl,rueck,schauWeiter,setz_pauseT,setze,statistik,tabelle,tuerWeg,zahlen_}from'./anzeige.js?v=22763473';
-import{DU_,KFD,SCH,dinge,schritte,stimmen,teile}from'./wunder.js?v=22763473';
-import{KMT,ereignisse,misE,misT,setz_misE,setz_misT,zielText}from'./ereignis.js?v=22763473';
-import{ANZ,FINGO,anzListe,anzStil,anz_,aufZeig,dkMat_,drehAn,himM,himNeu,mStart,menue,okB,optAuf,optVon,optionen,schaZeig,tonProz}from'./menue.js?v=22763473';
-import{KAP_,LERN_,LK_,stilZurueck,lernA,lernFenster,lernNaechster,lernTakt,miniHud,miniT,setz_miniT}from'./uebung.js?v=22763473';
-import{PU_,bonB,bonT,bonW,bonusZeig,fbBild,fbInfo,fbRein,fbSag,fbSetz,fbStart,geldB,setz_bonT}from'./rueckmeldung.js?v=22763473';
-import{MZ_,feldAn,kitFluss,kitG,kitH,kitKlick,kitMenue,setz_kitG,setz_kitH,tafelAuf,tafelBild}from'./tafeln.js?v=22763473';
-import{drehV,egoF,zeichne}from'./bild.js?v=22763473';
-import * as Auf from './auftrag.js?v=22763473';
+ lookZ,mehrVon,nurEigen,outfit,outfS,outfx,lohnMit,schluss,setz_aufW,setz_lookTab,setz_lookWaffe,setz_lookZ,setz_xpEnde,setz_spO,zbTakt,mehrTakt,setz_spF,teileMit,wbAn,werkbank,xpEnde,zbAttr,zbLack}from'./garderobe.js?v=c2b680d2';
+import{TOA,er_,erfHol,freiL,freiPruef,hatS,hatT,melde,toast,zaehl}from'./fortschritt.js?v=c2b680d2';
+import{leichen,rohrZ,sichten,skinVon,teil}from'./lichtregie.js?v=c2b680d2';
+import{FXK,bmAuf,bmEnde,bmLos,bmQ,bmW,bmZ,bmZu,koopSchritt,setz_bmW}from'./mitfx.js?v=c2b680d2';
+import{MI_,duellBild,markenWeg,miniZ,misI,name0,pauseNetz,pauseT,perkI,pvWahl,rueck,schauWeiter,setz_pauseT,setze,statistik,tabelle,tuerWeg,zahlen_}from'./anzeige.js?v=c2b680d2';
+import{DU_,KFD,SCH,dinge,schritte,stimmen,teile}from'./wunder.js?v=c2b680d2';
+import{KMT,ereignisse,misE,misT,setz_misE,setz_misT,zielText}from'./ereignis.js?v=c2b680d2';
+import{ANZ,FINGO,anzListe,anzStil,anz_,aufZeig,dkMat_,drehAn,himM,himNeu,mStart,menue,okB,optAuf,optVon,optionen,schaZeig,tonProz}from'./menue.js?v=c2b680d2';
+import{KAP_,LERN_,LK_,stilZurueck,lernA,lernFenster,lernNaechster,lernTakt,miniHud,miniT,setz_miniT}from'./uebung.js?v=c2b680d2';
+import{PU_,bonB,bonT,bonW,bonusZeig,fbBild,fbInfo,fbRein,fbSag,fbSetz,fbStart,geldB,setz_bonT}from'./rueckmeldung.js?v=c2b680d2';
+import{MZ_,feldAn,kitFluss,kitG,kitH,kitKlick,kitMenue,setz_kitG,setz_kitH,tafelAuf,tafelBild}from'./tafeln.js?v=c2b680d2';
+import{drehV,egoF,zeichne}from'./bild.js?v=c2b680d2';
+import * as Auf from './auftrag.js?v=c2b680d2';
 const W=Sp.W,zahl=Sp.zahl;
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,K=Ton.k,TAU=Math.PI*2;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,MMF=matchMedia('(pointer:fine)'),MMC=matchMedia('(pointer:coarse)');
@@ -205,7 +205,7 @@ fragmentShader:LICHT+`uniform sampler2D objT,wanD;varying vec3 p,n,e;varying vec
 // Beide grossen Dateien gleichzeitig laden und den Fortschritt zeigen
 let geladen=0;
 const holJ=async u=>{const a=await fetch(u);if(!a.ok)throw Error(u);if(!a.body)return a.json();const l=a.body.getReader(),d=new TextDecoder();let t='';for(;;){const{done,value}=await l.read();if(done)break;geladen+=value.length;window.__lade?.(Math.min(.97,geladen/5680000));t+=d.decode(value,{stream:true})}return JSON.parse(t)};
-const [OJ,FJ,FD,GJ,ZJ,SPB,ZOB,GRB]=await Promise.all([...['objekte','figuren','daten','garderobe','zombies'].map(n=>holJ('figuren/'+n+'.json?v=22763473')),fetch('figuren/spieler.bin?v=22763473').then(a=>a.arrayBuffer()),fetch('figuren/zombies.bin?v=22763473').then(a=>a.arrayBuffer()),fetch('figuren/griffe.bin?v=22763473').then(a=>a.arrayBuffer())]);
+const [OJ,FJ,FD,GJ,ZJ,SPB,ZOB,GRB]=await Promise.all([...['objekte','figuren','daten','garderobe','zombies'].map(n=>holJ('figuren/'+n+'.json?v=c2b680d2')),fetch('figuren/spieler.bin?v=c2b680d2').then(a=>a.arrayBuffer()),fetch('figuren/zombies.bin?v=c2b680d2').then(a=>a.arrayBuffer()),fetch('figuren/griffe.bin?v=c2b680d2').then(a=>a.arrayBuffer())]);
 const ent=t=>{const z=atob(t),a=new Uint8Array(z.length);for(let i=0;i<z.length;i++)a[i]=z.charCodeAt(i);return a.buffer},OB=ent(OJ.b);
 OJ.b=null;
 Look.lade(GJ);
@@ -345,7 +345,7 @@ fragmentShader:LICHT+SEU_+`uniform sampler2D bild;uniform float studio,blu;varyi
 const umrissV=KNOCHEN+'uniform float dick,zeit;uniform vec4 wind;vec3 wehe(vec3 P,float s,float zt){float g=length(wind.xy),t=wind.z+P.y*5.+wind.w*6.;P.xz+=wind.xy*s*(1.+.25*sin(t*1.7));P+=vec3(sin(t+P.x*6.),.45*cos(t*1.3+P.z*7.),cos(t*.9+P.y*4.))*s*(.028+.055*min(1.2,g*2.4));P.y+=g*s*.22;return P;}uniform vec2 ver;uniform vec3 nlv,egoV;attribute vec4 glatt,fc;void main(){vec3 P,N;figur(position,glatt.xyz,P,N);{float wh=(fc.a<.5?fc.a:1.-fc.a)*2.125;if(wh>.004)P=wehe(P,wh,zeit);}P+=nlv*nlw_();P+=egoV*arw_();vec4 q=projectionMatrix*viewMatrix*vec4(P,1.),w=projectionMatrix*viewMatrix*vec4(P+normalize(N)*.1,1.);vec2 d=w.xy/w.w-q.xy/q.w;d*=vec2(projectionMatrix[1][1]/projectionMatrix[0][0],1.);float l=length(d);if(dick>0.&&l>1e-6)q.xy+=d/l*vec2(projectionMatrix[0][0]/projectionMatrix[1][1],1.)*dick*q.w;q.xy+=ver*vec2(projectionMatrix[0][0]/projectionMatrix[1][1],1.)*q.w;gl_Position=ip.w<.01?vec4(2.,2.,2.,1.):q;}';
 const STZ={depthTest:false,depthWrite:false,stencilWrite:true,stencilRef:1,side:T.DoubleSide,transparent:true};
 function spielerFig(i,kl){const WI={value:new T.Vector4(0,0,0,i)},NL={value:new T.Vector3()},EV=i?{value:new T.Vector3()}:EU.egoV;const o=figur('held',2,'hoch'),mm=new T.ShaderMaterial({uniforms:{nlv:NL,egoV:EV,wind:WI,zeit:U.zeit,knochen:U.knochen,ragT:U.ragT,dick:{value:0},ver:{value:new T.Vector2()}},...STZ,vertexShader:umrissV,fragmentShader:'void main(){gl_FragColor=vec4(0.);}',colorWrite:false,stencilFunc:T.AlwaysStencilFunc,stencilZPass:T.ReplaceStencilOp}),um=new T.ShaderMaterial({uniforms:{nlv:NL,egoV:EV,wind:WI,zeit:U.zeit,knochen:U.knochen,ragT:U.ragT,dick:{value:.007},ver:{value:new T.Vector2()},f:{value:new T.Vector3(1,1,1)}},...STZ,vertexShader:umrissV,fragmentShader:'uniform vec3 f;void main(){gl_FragColor=vec4(pow(f,vec3(.4545)),1.);}',stencilFunc:T.NotEqualStencilFunc}),K0=o.netze[0];o.nl=NL.value;const mat=new T.ShaderMaterial({uniforms:{...U,nlv:NL,wind:WI,bild:{value:null},blu:o.blu={value:0},...(i?{egoA:{value:0},egoO:{value:new T.Vector3()},egoR:{value:new T.Vector3()}}:EU)},side:T.DoubleSide,vertexShader:figP.vertexShader,fragmentShader:figP.fragmentShader});K0.material=mat;const tx=new T.DataTexture(new Uint8Array(4),1,1,T.RGBAFormat);tx.magFilter=T.LinearFilter;tx.flipY=false;tx.generateMipmaps=true;tx.minFilter=T.LinearMipmapLinearFilter;tx.anisotropy=4;mat.uniforms.bild.value=tx;let soll='';const lieg=Array.from({length:8},(_,i)=>{const m=um.clone(),w=i*Math.PI/4;m.uniforms={nlv:NL,egoV:EV,wind:WI,zeit:U.zeit,knochen:U.knochen,ragT:U.ragT,dick:{value:0},ver:{value:new T.Vector2(Math.cos(w)*.0062,Math.sin(w)*.0062)},f:um.uniforms.f};m.liegt=1;m.grade=i%2===0;return m});if(!kl)for(const[m,ro]of[[mm,8],[um,9],...lieg.map(m=>[m,9])]){const q=new T.Mesh(K0.geometry,m);q.frustumCulled=false;q.renderOrder=ro;q.umriss=1;S.add(q);o.netze.push(q)}
- o.wind=(x,z,dt)=>{/* Stoff haengt der Bewegung hinterher */const v=WI.value,k=Math.min(1,dt*4.5),q=Math.hypot(x,z),g=Math.min(1,q/6);v.x=lerp(v.x,-x/(q||1)*g*.42,k);v.y=lerp(v.y,-z/(q||1)*g*.42,k);/* Die Welle laeuft gleichmaessig weiter. Frueher stand hier Zeit mal Tempo: Jede kleine Tempoaenderung liess den Stoff springen, das sah nach Zittern aus */v.z=(v.z+dt*(3.2+3*Math.hypot(v.x,v.y)))%62.83185};o.um=um;o.ou='';o.zieh=ou=>{if(o.ou===ou||soll===ou)return;soll=ou;LB.hol(ou,kl||(HANDY?2:0),i===0?1:0).then(e=>{if(soll===ou)o.an_(ou,e)}).catch(()=>{if(soll===ou)soll=''})};o.an_=(ou,e)=>{o.ou=ou;/* Neue Groesse heisst neue Textur auf der Karte */if(tx.image.width!==e.gr)tx.dispose();tx.image={data:e.px,width:e.gr,height:e.gr};tx.needsUpdate=true;{const n=e.fein;o.rz=n.rz;o.hx=n.hx;o.si=n.satz}const bau=(n,I)=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.BufferAttribute(n.P,3));g.setAttribute('normal',new T.BufferAttribute(n.N,4,true));g.setAttribute('jw',new T.BufferAttribute(n.W,4));g.setAttribute('uv',new T.BufferAttribute(n.U,2,true));g.setAttribute('fa',new T.BufferAttribute(n.A,4,true));g.setAttribute('fc',new T.BufferAttribute(n.C,4,true));if(n.G)g.setAttribute('glatt',new T.BufferAttribute(n.G,4,true));g.setIndex(new T.BufferAttribute(I,1));for(const k of['ip','ia','ic','ie'])g.setAttribute(k,K0.geometry.getAttribute(k));g.instanceCount=0;o.z=(2+n.satz)*FJ.zeilen;return g},A=bau(e.fein,e.fein.I),B_=kl?A:bau(e.grob,e.grob.I),C_=kl?A:bau(e.fein,e.liegt),alt=new Set(o.netze.map(q=>q.geometry));for(const q of o.netze)q.geometry=q===o.sch||q.umriss&&!q.material.liegt?B_:/* Umrisse von Liegenden: duennes Netz, spart je Figur bis zu 150.000 Dreiecke */q.umriss?C_:A;o.A=A;o.B=B_;o.C=C_;for(const g of alt)if(o.gebaut){for(const k of['ip','ia','ic','ie'])g.deleteAttribute(k);g.dispose()}o.gebaut=1};
+ o.wind=(x,z,dt)=>{/* Stoff haengt der Bewegung hinterher */const v=WI.value,k=Math.min(1,dt*4.5),q=Math.hypot(x,z),g=Math.min(1,q/6);v.x=lerp(v.x,-x/(q||1)*g*.42,k);v.y=lerp(v.y,-z/(q||1)*g*.42,k);/* Die Welle laeuft gleichmaessig weiter. Frueher stand hier Zeit mal Tempo: Jede kleine Tempoaenderung liess den Stoff springen, das sah nach Zittern aus */v.z=(v.z+dt*(3.2+3*Math.hypot(v.x,v.y)))%62.83185};o.um=um;o.ou='';o.zieh=ou=>{if(o.ou===ou||soll===ou)return;soll=ou;LB.hol(ou,kl||(HANDY?2:0),i===0?1:0).then(e=>{if(soll!==ou)return;o.an_(ou,e);e.rest?.then(()=>{if(o.ou===ou)o.rest_(e)},()=>{if(soll===ou&&o.ou===ou){soll='';o.ou=''}})}).catch(()=>{if(soll===ou)soll=''})};o.an_=(ou,e)=>{o.ou=ou;/* Neue Groesse heisst neue Textur auf der Karte */if(tx.image.width!==e.gr)tx.dispose();tx.image={data:e.px,width:e.gr,height:e.gr};tx.needsUpdate=true;{const n=e.fein;o.rz=n.rz;o.hx=n.hx;o.si=n.satz}const bau=(n,I)=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.BufferAttribute(n.P,3));g.setAttribute('normal',new T.BufferAttribute(n.N,4,true));g.setAttribute('jw',new T.BufferAttribute(n.W,4));g.setAttribute('uv',new T.BufferAttribute(n.U,2,true));g.setAttribute('fa',new T.BufferAttribute(n.A,4,true));g.setAttribute('fc',new T.BufferAttribute(n.C,4,true));if(n.G)g.setAttribute('glatt',new T.BufferAttribute(n.G,4,true));g.setIndex(new T.BufferAttribute(I,1));for(const k of['ip','ia','ic','ie'])g.setAttribute(k,K0.geometry.getAttribute(k));g.instanceCount=0;o.z=(2+n.satz)*FJ.zeilen;return g},A=bau(e.fein,e.fein.I),B_=kl||!e.grob?A:bau(e.grob,e.grob.I),C_=kl||!e.grob?A:bau(e.fein,e.liegt),alt=new Set(o.netze.map(q=>q.geometry));for(const q of o.netze)q.geometry=q===o.sch||q.umriss&&!q.material.liegt?B_:/* Umrisse von Liegenden: duennes Netz, spart je Figur bis zu 150.000 Dreiecke */q.umriss?C_:A;o.A=A;o.B=B_;o.C=C_;/* zweiter Schritt: einfaches Netz fuer Schatten und Umrisse nachreichen */o.rest_=e=>{const B=bau(e.grob,e.grob.I),C=bau(e.fein,e.liegt);for(const q of o.netze)q.geometry=q===o.sch||q.umriss&&!q.material.liegt?B:q.umriss?C:A;o.B=B;o.C=C};for(const g of alt)if(o.gebaut){for(const k of['ip','ia','ic','ie'])g.deleteAttribute(k);g.dispose()}o.gebaut=1};
  const los=o.los;o.los=()=>{if(!o.gebaut)o.n=0;else K0.geometry=modus==='start'||EGO()?o.A:o.C;los();if(o.gebaut&&!kl)o.netze.find(q=>q.material===mm).geometry=o.liegt?o.C:o.B;for(const q of o.netze)if(q.umriss)q.visible=o.n>0&&modus!=='start'&&(q.material===mm||!!q.material.liegt===!!o.liegt&&(!o.liegt||stufe>2||q.material.grade))};return o}
 // Wo ist der Mund? Aus der Kopfstellung der gerade laufenden Bewegung, damit die Kippe wirklich zwischen den Lippen steckt
 const h2f=v=>{const s=v&32768?-1:1,e=v>>10&31,m=v&1023;return e?s*2**(e-15)*(1+m/1024):s*2**-14*(m/1024)},SPH=new Uint16Array(SPB);
@@ -428,6 +428,7 @@ sgM.renderOrder=6;
 S.add(sgM);
 try{Object.assign(gr_,JSON.parse(localStorage.getItem('sr-grafik')||'{}'))}catch{}
 if(!gr_.f60){gr_.f60=1;gr_.fpsm=60}
+if(gr_.akkua===undefined)gr_.akkua=HANDY?1:0;
 if(!gr_.fps1){gr_.fps1=1;gr_.fps=1}
 if(!gr_.spieg1){gr_.spieg1=1;gr_.spieg=1}
 // Bis 0.83 war der Regler je Stufe anders geeicht: alte Werte einmal umrechnen
@@ -686,7 +687,7 @@ for(const i in RB){const q=RB[i];q.bk?.dispose();q.wk?.dispose();q.bk=q.wk=null;
 let profil={marken:0,kauf:{},held:'blitz',helden:['blitz'],nacht:1,wahl:1,ou:Look.start,teile:[],skins:{},lack:[],st:{}};
 try{Object.assign(profil,JSON.parse(localStorage.getItem('kurzschluss-profil')||'{}'))}catch{}
 if(profil.lv!==2){profil.lv=2;profil.ou=Look.start}
-profil.ou=Look.ersetze(Look.text(Look.ohneDoppelt(Look.lies(profil.ou))));if(Array.isArray(profil.outf))profil.outf=profil.outf.map(Look.ersetze);
+profil.ou=Look.ersetze(Look.text(Look.ohneDoppelt(Look.lies(profil.ou))));if(Array.isArray(profil.outf)){profil.outf=profil.outf.map(Look.ersetze);/* Outfit, das man gerade traegt: Effekte dazuschreiben */if(!Array.isArray(profil.outs))profil.outs=profil.outf.map(o=>o&&o===profil.ou?Kz.an(profil):null)}
 {/* doppelte Teile: Marken zurueck, Grundteil bekommt man dafuer */let z=0;const gr=[];profil.teile=profil.teile.filter(n=>{const d=Look.DOPPELT[n];if(!d)return true;const p=Look.preis(n),D_=profil.dop??=[];if(!D_.includes(n)){D_.push(n);z+=typeof p==='number'?p:0;if(Look.preis(d[0])&&!profil.teile.includes(d[0]))gr.push(d[0])}return false});profil.teile.push(...new Set(gr));if(z){profil.marken+=z;profil.dopR=(profil.dopR||0)+z}}
 /* Rote Punkte: Was man noch nicht angeschaut hat. gs.k = gesehene Stufen je Upgrade, gs.w = gesehenes Level je Waffe, gs.g = angeschaute Waffen. Alles waechst nur, so vertraegt es sich mit dem Abgleich der Geraete */
 function neuStart(){const alt=(profil.st?.spiele||0)>0;if(!profil.gs){const g={k:{},w:{},g:{}};for(const id in Ki.TEILE)g.k[id]=Ki.frei(profil,id);for(const id of Wa.WL){g.w[id]=Azb.level(profil.st['kw_'+id]||0);if(!alt||Wa.WL.indexOf(id)<=Wa.WL.indexOf('ksg'))g.g[id]=1}profil.gs=g}profil.gs.k??={};profil.gs.w??={};profil.gs.g??={};if(!profil.gs.t){profil.gs.t={};for(const id of Wa.WL)profil.gs.t[id]=profil.st['kw_'+id]||0}}
@@ -699,7 +700,7 @@ Tag.setzGabe(()=>{const l=[...new Set([0,1].flatMap(g=>Look.SLOTS.flatMap(q=>Loo
 let lookSkin=0;
 /* wt = wann zuletzt etwas am Aussehen oder an der Auswahl geaendert wurde. Damit gewinnt beim Abgleich das neuere Geraet */
 /* Vier Gruppen mit eigener Uhr: Wer am Handy nur die Waffe wechselt, ueberschreibt damit nicht die Spielerkarte vom PC. Es zaehlt nur, was jemand wirklich gedrueckt hat, nicht was das Spiel beim Start selbst geradezieht */
-const wahlJ=()=>({pk:JSON.stringify(profil.pk||{}),ou:JSON.stringify([profil.ou,profil.outf]),sk:JSON.stringify([profil.skins,Object.entries(profil.auf||{}).map(q=>[q[0],q[1]?.a])]),ki:JSON.stringify([profil.held,profil.kit?.an,profil.kit?.i,profil.kit?.k])});
+const wahlJ=()=>({pk:JSON.stringify(profil.pk||{}),ou:JSON.stringify([profil.ou,profil.outf,profil.outs,profil.spz]),sk:JSON.stringify([profil.skins,Object.entries(profil.auf||{}).map(q=>[q[0],q[1]?.a])]),ki:JSON.stringify([profil.held,profil.kit?.an,profil.kit?.i,profil.kit?.k])});
 let wahlA=wahlJ(),handT=-1e9;for(const e of['pointerdown','click','keydown','input','change'])addEventListener(e,()=>{handT=performance.now()},true);
 const sichern=fremd=>{const w=wahlJ();if(wahlA!==null&&fremd!==1&&performance.now()-handT<15000)for(const k in w)if(w[k]!==wahlA[k]){(profil.wtz??={})[k]=Date.now();profil.wt=Date.now()}wahlA=w;try{localStorage.setItem('kurzschluss-profil',JSON.stringify(profil))}catch{}Kt.bald()};
 let fow_=0;
@@ -857,7 +858,7 @@ const dunM=(()=>{const g=new T.BoxGeometry(1,1,1),m=new T.InstancedMesh(g,new T.
 $('gdrab').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;drAb=+q;setz_drLos(0);merke('sr-drab',q);optionen()};
 $('gdrtr').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;drTr=+q;merke('sr-drtr',q);optionen()};
 $('gdreh').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;drehW=q==='1';merke('sr-dreh',q);drehAn();optionen()};
-for(const[i,k]of[['gschatten','schatten'],['gleucht','leucht'],['gwetter','wetter'],['gspieg','spieg'],['gakku','akku'],['gzerl','zerl'],['gfps','fps'],['gzahl','zahlen'],['gwege','wege'],['gdyn','dyn'],['grand_','rand'],['gphys','phys'],['gmom','moment2']])$(i).onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;gr_[gk(k)]=+q;merke('sr-grafik',JSON.stringify(gr_));if(k==='dyn'||k==='akku'){feinA=1;groesse()}messZ();optionen()};
+for(const[i,k]of[['gschatten','schatten'],['gleucht','leucht'],['gwetter','wetter'],['gspieg','spieg'],['gakku','akku'],['gakkua','akkua'],['gzerl','zerl'],['gfps','fps'],['gzahl','zahlen'],['gwege','wege'],['gdyn','dyn'],['grand_','rand'],['gphys','phys'],['gmom','moment2']])$(i).onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;gr_[gk(k)]=+q;merke('sr-grafik',JSON.stringify(gr_));if(k==='dyn'||k==='akku'){feinA=1;groesse()}messZ();optionen()};
 $('gfpsm').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;gr_.fpsm=+q;merke('sr-grafik',JSON.stringify(gr_));gem.length=0;feinA=1;groesse();optionen()};
 $('gvollz').hidden=!vollKann;
 $('gvoll').onclick=e=>{const q=e.target.dataset.s;if(q===undefined)return;vollAn=q;merke('sr-voll',q);setz_vollWar(q==='1');vollB(q==='1');optionen()};
@@ -890,7 +891,8 @@ const portK=new T.PerspectiveCamera(27,.8,.1,12);
 portK.layers.set(5);
 const poM4=new T.Matrix4(),poM5=new T.Matrix4();
 const poV=new T.Vector3();
-setInterval(()=>{try{portMale()}catch(e){window.__pf=String(e?.stack||e);portQ.shift();setz_poJob(null)}},70);
+/* Kartenbilder malen: zuegig, solange etwas ansteht, sonst kaum wach. Ist im Hauptmenue nichts zu tun, entsteht die eigene Karte schon vorab */
+let eigT=0;const malLauf=()=>{let w=300;{/* lange nichts angefasst: auch die kleinen Bewegungen der Seite ruhen */const r=modus!=='spiel'&&ruhLang(HANDY?40:90);if(document.body.classList.contains('ruht_')!==r)document.body.classList.toggle('ruht_',r)}try{if(portQ.length){portMale();w=HANDY?34:24}else if(modus==='start'&&!document.hidden&&!$('start').hidden&&++eigT>4){eigT=0;if(!tippt_())poseBild(profil.ou,Sk.mein())}}catch(e){window.__pf=String(e?.stack||e);portQ.shift();setz_poJob(null)}setTimeout(malLauf,w)};setTimeout(malLauf,1500);
 $('hleute').onclick=e=>{rausK(e,haltL)};
 Netz.an(()=>{if(!$('halt').hidden)haltL()});
 $('sicht_').onclick=e=>{const q=e.target.closest('button')?.dataset.o;if(!q||koop.rolle!=='host'||!Netz.imSaal())return;Netz.zeigAn(q==='1'?aushang():null);lobbyB()};
@@ -1074,7 +1076,7 @@ $('lookk').onclick=()=>lookAuf_(false);
 $('lookzu').onclick=()=>{if(lookTab==='waffen')waffGesehen();profil.ou=lookAlt;lookNeu='';setz_lookWaffe('');sichern();zeige('start');menue()};
 $('ltabs').onclick=e=>{const kn=e.target.closest('button'),t=kn?.dataset.t;if(!t)return;if(t==='karte_'){profil.ou=lookAlt;lookNeu='';sichern();return Sk.auf('look')}lookAuf='';lookFi='alle';lookRoll.clear();profil.ou=lookAlt;lookNeu='';ofFrage=-1;setz_lookTab(t);setz_lookZ(1);lookY=0;lookDr={ruecken:Math.PI-.5,waffen:.72,ohr:.95,hand:.35,guertel:.2}[t]||0;lookMenue();kn.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 {/* Regler fuer das Koerperfett: die Figur folgt sofort, gespeichert wird beim Loslassen */let ft=0;const nimm=(e,fest)=>{if(e.target.id!=='figs')return;const a=Look.lies(lookAlt);a[42]=+e.target.value;profil.ou=Look.text(a);lookAlt=profil.ou;clearTimeout(ft);ft=setTimeout(sichern,300)};$('lchips').addEventListener('input',nimm)}
-$('lchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;Ton.start();if(c==='zurueck'){if(lookTab==='waffen')listDr();lookAuf='';setz_aufW('');lookFi='alle';if(lookNeu!==''){profil.ou=lookAlt;lookNeu=''}}else if(c==='or')So.klappe();else if(c.startsWith('or:')){So.setze(c.slice(3));K('klick',{laut:.4})}else if(c.startsWith('fi:'))lookFi=c.slice(3);else if(c.startsWith('sg:')){setz_spF(c.slice(3));lookFi='alle'}else if(c.startsWith('so:')){setz_spO(c==='so:alle'?-1:+c.slice(3));lookFi='alle'}else if(lookTab==='spezial'){if(c==='ohne'){profil.spz=[];lookNeu=''}else{const n=Kz.nr(c);if(n<0)return;if(hatT(c)){Kz.schalte(profil,n);lookNeu='';K('wahl',{laut:.6})}else lookNeu=lookNeu===c?'':c}}else if(lookTab==='outfits'){const i=+c[2],o=outfit(i),f=ofFrage;ofFrage=-1;if(c[1]==='d'){if(f!==i+10){ofFrage=i+10;K('klick',{laut:.4})}else{profil.outf=[0,1,2].map(k=>k===i?'':outfit(k));K('klick',{laut:.6})}}else if(c[1]==='s'){if(o&&f!==i){ofFrage=i;K('klick',{laut:.4})}else{profil.outf=[0,1,2].map(k=>k===i?Look.text(Look.lies(lookAlt)):outfit(k));K('kauf',{laut:.6})}}else if(o){const a=Look.lies(o);nurEigen(a);lookAlt=profil.ou=Look.text(a);K('wahl',{laut:.6})}}else if(lookTab==='koerper'){let a=Look.lies(lookAlt);if(c==='zuf'){for(let v=0;v<40;v++){a=Look.lies(Look.zufall(Math.random));if(Look.SLOTS.every(q=>hatT(Look.wahl(a,q))))break;for(const q of Look.SLOTS)if(!hatT(Look.wahl(a,q)))Look.setze(a,q,Look.liste(a[0],q).find(hatT))}}else if(a[0]!==+c[1])Look.tausche(a);nurEigen(a);lookAlt=profil.ou=Look.text(a)}
+$('lchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;Ton.start();if(c==='zurueck'){if(lookTab==='waffen')listDr();lookAuf='';setz_aufW('');lookFi='alle';if(lookNeu!==''){profil.ou=lookAlt;lookNeu=''}}else if(c==='or')So.klappe();else if(c.startsWith('or:')){So.setze(c.slice(3));K('klick',{laut:.4})}else if(c.startsWith('fi:'))lookFi=c.slice(3);else if(c.startsWith('sg:')){setz_spF(c.slice(3));lookFi='alle'}else if(c.startsWith('so:')){setz_spO(c==='so:alle'?-1:+c.slice(3));lookFi='alle'}else if(lookTab==='spezial'){if(c==='ohne'){profil.spz=[];lookNeu=''}else{const n=Kz.nr(c);if(n<0)return;if(hatT(c)){Kz.schalte(profil,n);lookNeu='';K('wahl',{laut:.6})}else lookNeu=lookNeu===c?'':c}}else if(lookTab==='outfits'){const i=+c[2],o=outfit(i),f=ofFrage;ofFrage=-1;if(c[1]==='d'){if(f!==i+10){ofFrage=i+10;K('klick',{laut:.4})}else{outfS(i,'',null);K('klick',{laut:.6})}}else if(c[1]==='s'){if(o&&f!==i){ofFrage=i;K('klick',{laut:.4})}else{outfS(i,Look.text(Look.lies(lookAlt)),Kz.an(profil));K('kauf',{laut:.6})}}else if(o){const a=Look.lies(o),fx=outfx(i);nurEigen(a);lookAlt=profil.ou=Look.text(a);if(fx)profil.spz=fx.filter(n=>hatT('z'+n));K('wahl',{laut:.6})}}else if(lookTab==='koerper'){let a=Look.lies(lookAlt);if(c==='zuf'){for(let v=0;v<40;v++){a=Look.lies(Look.zufall(Math.random));if(Look.SLOTS.every(q=>hatT(Look.wahl(a,q))))break;for(const q of Look.SLOTS)if(!hatT(Look.wahl(a,q)))Look.setze(a,q,Look.liste(a[0],q).find(hatT))}}else if(a[0]!==+c[1])Look.tausche(a);nurEigen(a);lookAlt=profil.ou=Look.text(a)}
  else if(lookTab==='waffen'){const id=Wa.WL[lookW];if(c.startsWith('typ:')){waffGesehen();lookW=Wa.WL.findIndex(q=>katW(q)===c.slice(4));lookNeu=''}else if(c==='tragen'){profil.pk.w=profil.pk.w===lookW+1?0:lookW+1;K('wahl',{laut:.6})}else if(c==='anpassen'){lookNeu='';lookAuf='w';lookFi='alle';wbAn();tarNeu={id,l:neuCL(id)};profil.gs.t[id]=profil.st['kw_'+id]||0}else if(c[0]==='A')aufTipp(id,c);else if(c[0]==='w'){/* Erst nur ansehen. Anpassen hat einen eigenen Knopf */lookW=+c.slice(1);lookNeu='';profil.gs.g[Wa.WL[lookW]]=1;K('wahl',{laut:.4})}else if(c==='alle'){const i=skinVon(id);for(const q of Wa.WL)if(hatS(i,q))profil.skins[q]=i;K('wahl',{laut:.6})}else{const i=+c.slice(1);if(hatS(i,id)){profil.skins[id]=i;lookNeu=''}else lookNeu=String(i)}}
  else if(lookTab==='schmuck'&&c==='ohne'||mehrVon(c)&&hatT(c)){const a=Look.lies(lookAlt);if(!Look.wechsle(a,mehrVon(c)||'schmuck',c)){K('leer',{laut:.4});return}lookAlt=profil.ou=Look.text(a);lookNeu=''}
  else{lookNF={};lookSetz(lookTab,c);if(hatT(c)){lookAlt=profil.ou;lookNeu=''}else lookNeu=c;if(!lookAuf&&!mehrVon(c)&&c!=='ohne'&&Look.motive(Look.lies(profil.ou)[0],lookTab,c).length>1){lookAuf=c;lookFi='alle'}}sichern();lookMenue()};
@@ -1172,7 +1174,7 @@ function regel(){if(ruhe_>0){ruhe_--;gem.length=0;return}if(gem.length<30)return
 const mz_={f:[],t:0,cpu:0,log:0};
 const messZ=()=>{$('mess').hidden=!gr_.fps};
 messZ();
-function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;if(!mess_&&modus!=='spiel'){mz_.f.length=0;const e=$('mess');e.className='';e.dataset.g=0;e.textContent=modus==='pause'?W('Pause · spart Akku','Paused · saving battery'):W('Menü · spart Akku','Menu · saving battery');return}const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');{e.className='';e.textContent=fps+' FPS  '+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'')+(gr_.fpsm===30||gr_.akku?W('  Limit 30 eingestellt','  limit 30 set'):geraet30?W('  Gerät begrenzt auf 30','  device limits to 30'):'')}e.dataset.g=fps>=50?0:fps>=33?1:2}
+function anzeigeM(f,t){mz_.f.push(f);if(t-mz_.t<500)return;mz_.t=t;if(!gr_.fps||!mz_.f.length)return mz_.f.length=0;if(!mess_&&modus!=='spiel'){mz_.f.length=0;const e=$('mess');e.className='';e.dataset.g=0;e.textContent=modus==='pause'?W('Pause · spart Akku','Paused · saving battery'):W('Menü · spart Akku','Menu · saving battery');return}const m=mz_.f.reduce((a,b)=>a+b,0)/mz_.f.length,fps=Math.round(1000/m),w=modus==='start'?null:Netz.mess();mz_.f.length=0;const e=$('mess');{e.className='';e.textContent=fps+' FPS  '+m.toFixed(1)+' ms'+(w?'  Ping '+w.ping:'')+(gr_.fpsm===30||gr_.akku?W('  Limit 30 eingestellt','  limit 30 set'):ruhigT&&performance.now()-ruhigT>1200?W('  ruhig, spart Akku','  calm, saving battery'):geraet30?W('  Gerät begrenzt auf 30','  device limits to 30'):'')}e.dataset.g=fps>=50?0:fps>=33?1:2}
 const FI_={c_feuer:MZ_.feuer,c_frost:MZ_.eis,c_schock:'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 4.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zm0 2a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM12 .5a11.500 11.500 0 1 1 0 23 11.500 11.500 0 0 1 0-23zm0 2a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19z',c_geist:'M12 2a7.500 7.500 0 0 1 7.500 7.500V22l-2.500-2-2.500 2-2.500-2-2.500 2-2.500-2-2.500 2V9.500A7.500 7.500 0 0 1 12 2zM9 8.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm6 0a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z',c_heil:'M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 2a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 7h4v3h3v4h-3v3h-4v-3H7v-4h3z',c_drohne:'M4 4a3 3 0 0 1 3 2l3 3h4l3-3a3 3 0 1 1 2 3l-3 2v3l3 2a3 3 0 1 1-3 3l-2-3h-4l-2 3a3 3 0 1 1-3-3l3-2v-3L5 9a3 3 0 0 1-1-5zM12 10.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z',c_zeit:'M5 1h14v3l-1 1c0 4-3 5-4 7 1 2 4 3 4 7l1 1v3H5v-3l1-1c0-4 3-5 4-7-1-2-4-3-4-7L5 4zM9 6c0 2 2 3 3 4 1-1 3-2 3-4z',c_box:'M5 1h14v22H5zM12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z',c_klon:'M8 2a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM2 21v-6c0-3 2-5 6-5s6 2 6 5v6zM17 4a3 3 0 1 1-1 5.800A6 6 0 0 0 16.500 4zM16 11c4 0 6 2 6 5v5h-6v-6c0-1.500-.5-3-1.500-4z',c_regen:'M12 1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm-1 2v6h2V3zM5 12a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM19 12a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM12 15a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'};
 let kitT={c:'',p:'',m:'',a:''};
 $('tfs').onclick=e=>{e.stopPropagation();if(Mo.verstaerke(s))tafelBild()};
@@ -1229,12 +1231,14 @@ const tippt_=()=>performance.now()-tippZ_<900;
 const ruhLang=n=>performance.now()-tippZ_>n*1000&&!Pad.da;
 let malP=0;
 /* Bildschirm darf im Menue und in der Pause nach zwei Minuten ohne Beruehrung von selbst ausgehen. In einer Lobby und im Spiel bleibt er an */
-setInterval(()=>{if(wache&&!wache.released&&modus!=='spiel'&&!koop.rolle&&!mess_&&ruhLang(120)){wache.release().catch(()=>{});setz_wache(null)}},10000);
-const grenze=()=>mess_||test_?0:modus==='pause'?66.6:modus==='start'||modus==='ende'?$('look').hidden?/* Liegt ein Blatt ueber dem Raum, sieht man kaum etwas davon. Wenige Bilder reichen, das Scrollen bleibt fluessig */modus==='start'&&$('start').hidden&&$('kaempfer').hidden&&!Pad.da?200:ruhLang(60)?200:tippt_()||MT.s||Pad.da?33.3:66.6:/* Waffen und Look: voll nur solange man dreht oder tippt */HANDY&&!tippt_()&&!Pad.da?33.3:gr_.fpsm===0?0:16.6:!$('optionen').hidden&&allein()?66.6:gr_.fpsm===30||gr_.akku?33.3:gr_.fpsm===0?0:16.6;
+setInterval(()=>{if(wache&&!wache.released&&modus!=='spiel'&&!koop.rolle&&!mess_&&ruhLang(60)){wache.release().catch(()=>{});setz_wache(null)}},10000);
+/* Akku-Automatik: Im Match reichen 30 Bilder, solange man stillsteht, nichts antippt und kein Gegner in der Naehe ist. Bei der kleinsten Bewegung sofort wieder voll. Nie gegen echte Spieler */
+let ruhigT=0;const ruhigB=()=>{if(!gr_.akkua||s.pv||s.fa||s.sprung||s.huerde||performance.now()-tippZ_<1800||Math.hypot(s.geh?.x||0,s.geh?.z||0)>.05||Pad.p.an&&Math.abs(Pad.p.lx||0)+Math.abs(Pad.p.ly||0)>.06)return ruhigT=0;for(const e of s.g)if(e.hp>0&&Math.hypot(e.x-s.h.x,e.z-s.h.z)<17)return ruhigT=0;const t=performance.now();ruhigT||=t;return t-ruhigT>1200};
+const grenze=()=>mess_||test_?0:modus==='pause'?66.6:modus==='start'||modus==='ende'?$('look').hidden?/* Liegt ein Blatt ueber dem Raum, sieht man kaum etwas davon. Wenige Bilder reichen, das Scrollen bleibt fluessig */modus==='start'&&$('start').hidden&&$('kaempfer').hidden&&!Pad.da?ruhLang(20)?500:200:ruhLang(HANDY?35:60)?HANDY?330:200:ruhLang(12)&&HANDY?100:tippt_()||Pad.da?33.3:MT.s?HANDY?50:33.3:66.6:/* Waffen und Look: voll nur solange man dreht oder tippt */HANDY&&!tippt_()&&!Pad.da?ruhLang(20)?160:ruhLang(4)?50:33.3:gr_.fpsm===0?0:16.6:!$('optionen').hidden&&allein()?66.6:gr_.fpsm===30||gr_.akku||ruhigB()?33.3:gr_.fpsm===0?0:16.6;
 /* Manche Geraete geben selbst nur 30 Bilder je Sekunde frei (Stromsparmodus, Hitze). Gemessen wird nach Bildern, in denen nichts gerechnet wurde. Dann bringt weniger Grafik nichts */
 let rafA=0,rafL=0,rafP=0,rafT=-1e9,geraet30=0;
 const rafN=[];
-function frame(t){requestAnimationFrame(frame);if(rafL&&!document.hidden){const d=t-rafA;if(d>4&&d<120){rafN.push(d);if(rafN.length>=(rafP>0||modus==='spiel'?3:12)){const m=[...rafN].sort((a,b)=>a-b)[rafN.length>>1];geraet30=m>28&&m<40?1:0;rafN.length=0}}}rafA=t;rafL=1;if(rafP>0){rafP--;return}const gz=grenze();if(gz){if(t-bildT_<gz-4)return;bildT_=t-bildT_>gz*3?t:Math.min(t,Math.max(bildT_+gz,t-gz*.5))}else bildT_=t;rafL=0;const roh_=alt?t-alt:0;const dt=alt?Math.min(.05,(t-alt)/1000):.016;alt=t;if(window.__halt)return;if(mess_&&aus.takt){if(roh_>4&&roh_<900){mz_.cpu=mz_.log=0;messSchritt(roh_)}return}if(modus==='start')demo();padTick(dt);const t1=performance.now();pauseNetz(dt);spielSchritt(dt);const t2=performance.now();mz_.log=t2-t1;if(roh_>4&&roh_<900&&!document.hidden){anzeigeM(roh_,t);if(mess_)messSchritt(roh_);if(modus==='spiel'||test_||mess_)gem.push((gr_.fpsm===30||gr_.akku)&&!mess_&&!test_?roh_/2:roh_);else gem.length=0;if(test_&&gem.length>=34){const m=[...gem.slice(8)].sort((a,b)=>a-b)[13];test_(m)}else regel()}/* In der Pause steht das Bild. Es noch einmal zu malen kostet nur Akku, einmal je Sekunde reicht */if(modus==='pause'&&!test_&&!mess_&&!tippt_()&&t-malP<1000)return;malP=t;zeichne(modus==='pause'?(test_?.001:0):langsam>0?dt*lerp(faktor,1,.35):dt);mz_.cpu=performance.now()-t2}
+function frame(t){requestAnimationFrame(frame);if(rafL&&!document.hidden){const d=t-rafA;if(d>4&&d<120){rafN.push(d);if(rafN.length>=(rafP>0||modus==='spiel'?3:12)){const m=[...rafN].sort((a,b)=>a-b)[rafN.length>>1];geraet30=m>28&&m<40?1:0;rafN.length=0}}}rafA=t;rafL=1;if(rafP>0){rafP--;return}const gz=grenze();if(gz){if(t-bildT_<gz-4)return;bildT_=t-bildT_>gz*3?t:Math.min(t,Math.max(bildT_+gz,t-gz*.5))}else bildT_=t;rafL=0;const roh_=alt?t-alt:0;const dt=alt?Math.min(.05,(t-alt)/1000):.016;alt=t;if(window.__halt)return;if(mess_&&aus.takt){if(roh_>4&&roh_<900){mz_.cpu=mz_.log=0;messSchritt(roh_)}return}if(modus==='start')demo();padTick(dt);const t1=performance.now();pauseNetz(dt);spielSchritt(dt);const t2=performance.now();mz_.log=t2-t1;if(roh_>4&&roh_<900&&!document.hidden){anzeigeM(roh_,t);if(mess_)messSchritt(roh_);if(modus==='spiel'||test_||mess_)gem.push((gr_.fpsm===30||gr_.akku||ruhigT&&gz>30)&&!mess_&&!test_?roh_/2:roh_);else gem.length=0;if(test_&&gem.length>=34){const m=[...gem.slice(8)].sort((a,b)=>a-b)[13];test_(m)}else regel()}/* In der Pause steht das Bild. Es noch einmal zu malen kostet nur Akku, einmal je Sekunde reicht */if(modus==='pause'&&!test_&&!mess_&&!tippt_()&&t-malP<1000)return;malP=t;zeichne(modus==='pause'?(test_?.001:0):langsam>0?dt*lerp(faktor,1,.35):dt);mz_.cpu=performance.now()-t2}
 Sp.binde({...L,CLUB,...Wa,RAUM:K_.RAUM});
 groesse();
 farben();
@@ -1254,12 +1258,12 @@ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__spiel={Kac,Wg,W
  const im=new Image();im.src='figuren/bilder/waffen.webp';const WM=['panzer','rost','glut','stadt','strom','neon','schatten','beton','feuer','laser','ketten','patronen','blut','platine','wut','frost'];Wa.WL.forEach((id,i)=>{const n=Wa.WAFFE[id].name,bild=(g,W_)=>{const q=BI?.waffen,j=q?q.n.indexOf(id):-1;if(j<0)return;const x=j%q.s[2]*q.s[0],y=(j/q.s[2]|0)*q.s[1];g.drawImage(im,x,y,q.s[0],q.s[1],W_*.02,W_*.26,W_*.96,W_*.48)};bild.da=()=>{if(!BI)bogenVon('waffen',id);return!!BI&&im.complete&&im.naturalWidth>0};
  L_.push({m:'w_'+id,n:[n+' · Komplett',n+' · Complete'],w:WM[i%WM.length],r:4,bild,ms:2.1,res:256,z:['kw_'+id,Azb.KILLS(Azb.MAXLV)]},{m:'w_'+id,n:[n+' · Gold',n+' · Gold'],w:'gold',w2:['nova','feuer','schatten','kristall','strom'][i%5],p:[44,46],r:6,bild,ms:2.1,res:256,z:['kw_'+id,12000]})});Zi.sonder(L_)}
 Wa.setzBotKarte(Sk.botKarte);
-Gsk.init({bogen:n=>{const a=Look.devArt(n)||Look.artVon(n),g=Look.lies(profil.ou)[0]?'w_':'m_';return bogenVon(g+a,n)},zb:zbAttr,slot:s=>({...LT(),anbau:LT().ruecken})[s]||s,pose:(ou,k)=>poseBild(ou,k,1),profil,sichern,zeige,K,name:()=>name0(),gesehen:k=>void OnF.besitz(k).catch(()=>{}),frei:()=>modus==='start'&&!document.hidden&&!$('start').hidden&&BLATT.every(k=>k==='start'||$(k).hidden)&&!Tour.offen()});
-Sk.init({besitz:async()=>Kt.da()?OnF.besitz():null,geschenk:l=>Gsk.zeige(l),tarn:n=>Mod.SKINS.findIndex(q=>q[0]==='x'+n),schwach:()=>HANDY,code:()=>OnF.code(),profil,sichern,zahl,K,zb:zbAttr,schloss:SCHLOSS,zeige:i=>zeige(i),modus:()=>modus,ou:()=>lookAlt||profil.ou,name:()=>name0(),bild:(ou,k,ohneW)=>poseBild(ou,k,ohneW),fx:()=>Kz.an(profil),waffe:i=>Wa.karteW(i+1),skin:id=>Wa.WAFFE[id].schau?0:skinVon(id),maske:id=>Wa.WAFFE[id].schau?0:Azb.maske(Azb.an(profil,id,Wa.WAFFE[id])),waffen:()=>Wa.WL.map((id,i)=>({i,n:Wa.WAFFE[id].name,b:bogenVon('waffen',id)})),ziel:(k,n)=>zielText([k,n]),zurueck:v=>{if(v==='look'){zeige('look');lookMenue()}else Soz.profilAuf()}});
+Gsk.init({zurueck:()=>Soz.profilAuf(),tarnB:t=>bogenVon('tarn','x'+t),/* auf die Waffe der Spielerkarte, sonst auf die Pistole */tarne:t=>{const j=Mod.SKINS.findIndex(q=>q[0]==='x'+t),w=profil.pk.w>0&&profil.pk.w<=200?Wa.WL[profil.pk.w-1]:Wa.WL[0];if(j>0&&w)profil.skins[w]=j},bogen:n=>{const a=Look.devArt(n)||Look.artVon(n),g=Look.lies(profil.ou)[0]?'w_':'m_';return bogenVon(g+a,n)},zb:zbAttr,slot:s=>({...LT(),anbau:LT().ruecken})[s]||s,pose:(ou,k)=>poseBild(ou,k,1),profil,sichern,zeige,K,name:()=>name0(),gesehen:k=>void OnF.besitz(k).catch(()=>{}),frei:()=>modus==='start'&&!document.hidden&&!$('start').hidden&&BLATT.every(k=>k==='start'||$(k).hidden)&&!Tour.offen()});
+Sk.init({besitz:async()=>Kt.da()?OnF.besitz():null,geschenk:l=>Gsk.zeige(l),tarn:n=>Mod.SKINS.findIndex(q=>q[0]==='x'+n),schwach:()=>HANDY,code:()=>OnF.code(),profil,sichern,zahl,K,zb:zbAttr,schloss:SCHLOSS,zeige:i=>zeige(i),modus:()=>modus,ou:()=>lookAlt||profil.ou,name:()=>name0(),bild:(ou,k,ohneW)=>poseBild(ou,k,ohneW),bildId:(ou,k)=>poseId(ou,k),ruht:n=>ruhLang(n),fx:()=>Kz.an(profil),waffe:i=>Wa.karteW(i+1),skin:id=>Wa.WAFFE[id].schau?0:skinVon(id),maske:id=>Wa.WAFFE[id].schau?0:Azb.maske(Azb.an(profil,id,Wa.WAFFE[id])),waffen:()=>Wa.WL.map((id,i)=>({i,n:Wa.WAFFE[id].name,b:bogenVon('waffen',id)})),ziel:(k,n)=>zielText([k,n]),zurueck:v=>{if(v==='look'){zeige('look');lookMenue()}else Soz.profilAuf()}});
 Sk.start();
 Soz.init({karteN:i=>K_.ZK?.[i]?.name||'',konto:w=>kontoAuf(w,'profil_'),figur:ou=>{let b='';try{b=portrait(Look.text(Look.lies(ou)),1)}catch{}return b?`<img src="${b}" alt="">`:''},inLobby:()=>koop.rolle?Netz.kollegen().map(k=>k.p?.fc).filter(Boolean):[],profil,sichern,zeige,menue,zahl,K,zRek,bestZeit,ruht:()=>ruhLang(120),modus:()=>modus,ou:()=>lookAlt||profil.ou,name:roh=>{if(!roh)return name0();try{return localStorage.getItem('kurzschluss-name')||''}catch{return''}},setzName:n=>nameAendern(n),nameDa:(n,war)=>{let jetzt='';try{jetzt=localStorage.getItem('kurzschluss-name')||''}catch{}if(!n||n===jetzt||war!==(jetzt||'Raver'))return;if(Kt.da()){if(Kt.nameVom(n))nameNimm(n);return}nameNimm(n);if(war!=='Raver')nameMeld(W(`Den Namen „${war}“ gibt es schon. Du heißt jetzt ${n}. Mit einem Passwort gehört dir ein Name fest.`,`The name “${war}” is taken. You are now ${n}. With a password you keep a name for good.`))},
  raum:async_=>{if(!async_)return Netz.imSaal()?Netz.code:'';return(async()=>{if(Netz.imSaal())return Netz.code;$('lname').value=name0();await $('lauf').onclick();menue();return Netz.imSaal()?Netz.code:''})()},
- tritt:c=>{if(koop.rolle){Netz.verlasse();koop.rolle=null}lobbyAuf();$('lcodein').value=c;$('lbeit').onclick()},hinweis:h=>sag('einl'+zeit,h,4),erfolge:erfHol,frei:()=>freiL.splice(0),teile:(k,n)=>teileMit(k,q=>q===n),teileBis:(k,a,b)=>teileMit(k,q=>q>a&&q<=b)});
+ tritt:c=>{if(koop.rolle){Netz.verlasse();koop.rolle=null}lobbyAuf();$('lcodein').value=c;$('lbeit').onclick()},hinweis:h=>sag('einl'+zeit,h,4),erfolge:erfHol,frei:()=>freiL.splice(0),teile:(k,n)=>teileMit(k,q=>q===n),teileBis:(k,a,b)=>teileMit(k,q=>q>a&&q<=b),lohn:(k,a,b)=>lohnMit(k,a,b),set:(i,z)=>Gsk.set(i,z)});
 laufNach();
 // Beim ersten Start: Name eintragen, dann laeuft das Online-Profil von selbst
 /* Einmal beim ersten Mal: kurz zeigen, was wo ist. Danach jederzeit in den Einstellungen unter Spiel */

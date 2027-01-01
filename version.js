@@ -1,6 +1,15 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.149.0';
-export const NEU=[{v:'0.149.0',d:'01.01.2027',z:'10:50',neu:[
+export const VERSION='0.150.0';
+export const NEU=[{v:'0.150.0',d:'01.01.2027',z:'12:16',neu:[
+  ['Prestige-Sets: Alle 5 Prestige gibt es ein komplettes Set mit Outfit, Spielerkarte, Waffen-Tarnung und fünf Effekten. Von der Bronzegarde bis zum Ewigen Champion bei Prestige 50','Prestige sets: every 5 prestiges you get a complete set with outfit, player card, gun camo and five effects. From the Bronze Guard to the Eternal Champion at prestige 50'],
+  ['Auf jeder Stufe dazwischen gibt es eine neue Tarnung, einen Effekt und Veteranen-Kleidung. Auch nach Prestige 30 geht es jetzt weiter','Every prestige in between brings a new camo, an effect and veteran clothing. Rewards now continue past prestige 30']],besser:[
+  ['Im Profil siehst du alle Belohnungen mit Bild, auch Kleidung, Tarnungen und Effekte','Your profile now shows every reward with a picture, clothing, camos and effects included'],
+  ['Kleidung wechselt fast sofort: Was man sieht, wird schon vorbereitet, und gerechnet wird ab dem Aufsetzen des Fingers','Clothes change almost instantly: visible items are prepared in advance and work starts when your finger touches'],
+  ['Gespeicherte Outfits merken sich jetzt auch die Spezial-Effekte und zeigen sie im Bild','Saved outfits now remember special effects too and show them in the picture'],
+  ['Spielerkarten sind viel schneller da. Zuerst bekommt jeder ein stehendes Bild, dann bewegt es sich. Beim nächsten Start sind sie sofort da','Player cards appear much faster. Everyone gets a still picture first, then it moves. Next time you start they are there right away'],
+  ['Akku: Menüs, Look und Karten rechnen viel weniger, sobald du nichts antippst. Im Match läuft das Spiel mit 30 Bildern, solange du stillstehst und nichts in der Nähe ist. Abschaltbar in den Einstellungen unter Akku-Automatik','Battery: menus, Look and cards do far less work when you are not touching anything. In a match the game runs at 30 frames while you stand still and nothing is near. Turn it off in settings under Automatic battery saver']],fix:[
+  ['Spielerkarten und Figuren in der Lobby blieben auf dem iPhone manchmal leer','Player cards and characters in the lobby sometimes stayed blank on iPhone']]},
+ {v:'0.149.0',d:'01.01.2027',z:'10:50',neu:[
   ['60 neue Spezial Cosmetics: Die Untoten-Effekte gibt es jetzt auch für Hände und Füße','60 new Special Cosmetics: undead effects now come for hands and feet too'],
   ['Du kannst jetzt an jedem Körperteil einen Effekt tragen: Kopf, Körper, Hände, Rücken und Füße zugleich','You can now wear an effect on every body part: head, body, hands, back and feet at once'],
   ['Die Spielerkarte zeigt alle Effekte, die du trägst. Andere sehen sie auch in der Rangliste und bei Freunden','The player card shows every effect you wear. Others see them in leaderboards and friends too']],besser:[

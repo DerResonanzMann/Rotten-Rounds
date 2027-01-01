@@ -1,5 +1,5 @@
 // Neue Kleidung am Kopf: Haare, Huete, Gesicht, Ohren. Masse im Kopf: Mitte zwischen den Augen ist 0, x links, y hoch, z nach vorn (Meter)
-import{TAU,PI,sin,cos,kl,mix,wei,MI,MATA,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall,Z}from'./kleidform.js?v=22763473';
+import{TAU,PI,sin,cos,kl,mix,wei,MI,MATA,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall,Z}from'./kleidform.js?v=c2b680d2';
 const HM=new Map();
 /* Vermessung des Kopfes: Tiefe des Gesichts von vorn, Halbmesser in jede Richtung */
 export async function kopfMass(x){let h=HM.get(x.g);if(h)return h;const e=x.J.teile[x.g].haut.k,dv=await x.bin(e.d),[ab,n,io,m]=e.f,au=x.info.auge,zc=x.g==='w'?.0475:.055,P=[];for(let i=0;i<n;i++)P.push([0,2,4].map(k=>dv.getInt16(ab+i*20+k,true)/32767*2.6));const X=56,Y=76,G=.004,F=new Float32Array(X*Y).fill(-9),A=72,B=48,R=new Float32Array(A*B);
@@ -42,7 +42,7 @@ function krempe(n,o,m){/* Krempe: innen Kopf, aussen b weiter. typ gibt die Bieg
 let ENG=1;const band=(n,y,h,m,r=1.03,d=.004,o={})=>(r*=ENG,n.dreh([[.099*r+d,y],[.099*r+d,y+h],[.099*r-.003,y+h],[.099*r-.003,y]],o.k||30,m,{sz:1.243,zu:1,f:o.f}));
 /* Krone eines Hutes aus einem Profil [Radius, Hoehe] in Kopfmassen */
 const profil=(n,p,m,o={})=>n.dreh([...p.map(([r,y])=>[r*.099,y]).reverse(),[p[0][0]*.099-.004,p[0][1]]],o.k||30,m,{sz:o.sz||1.243,f:o.f,hart:o.hart});
-import{fuchskopf}from'./kleidtier.js?v=22763473';
+import{fuchskopf}from'./kleidtier.js?v=c2b680d2';
 const HF={fuchskopf,
  /* Kappe: Schirm nach w (0 vorn), Naht, Knopf */
  kappe:(n,x,o)=>{schale(n,{y:.012,h:.122,r:1.02,p:2.4,k:30,f:o.netz?(w,r,y)=>[cos(w)<.2?r*(1+.012*(sin(w*30)>0)):r,y]:null},'H');for(let i=0;i<6;i++){const w=i/6*TAU+TAU/12;n.rohr(bogen(8,t=>{const q=t*PI/2,c=Math.pow(cos(q),.83),s=Math.pow(sin(q),.83);return[sin(w)*.1022*c,.012+.1225*s,cos(w)*.1022*1.243*c]}),.0009,'D',4)}n.kugel([0,.135,0],[.008,.004,.008],'D',8,5);const wi=o.w||0;n.mit(lage(0,0,0,wi),()=>{const s=o.s||'rund',L=o.l??.075;n.tuch((u,v)=>{const a=(u-.5)*(s==='schmal'?1.5:2.3),e=ell(a,1.0,.018),l=L*(s==='eck'?1:Math.pow(Math.max(0,cos((u-.5)*PI)),s==='spitz'?1.4:.55));return[e[0]*(1+.12*v*(s==='eck'?1:0)),.018-.012*v-.022*(u*2-1)**2*(o.flach?.2:1)*(.4+.6*v)+(o.hoch?.05*v*v:0),e[2]+l*v]},14,5,o.ms||'D',.0018)})},

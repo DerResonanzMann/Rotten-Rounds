@@ -1,34 +1,34 @@
 // Waffen in der Hand, Tarnungen, Deckung, Kaufstationen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import{himmel}from'./weltbild.js?v=22763473';import*as T from'./lib/three.module.min.js';
-import*as Mod from'./modelle.js?v=22763473';
-import*as Azb from'./aufsatz.js?v=22763473';
-import*as Wa from'./waffen.js?v=22763473';
-import*as Look from'./look.js?v=22763473';
-import*as Ha from'./haut.js?v=22763473';
-import*as Zi from'./welten.js?v=22763473';
-import*as Ra from'./raum.js?v=22763473';
-import*as Rag from'./ragdoll.js?v=22763473';
-import*as Bo_ from'./bosse.js?v=22763473';
-import*as Ton from'./ton.js?v=22763473';
-import*as Sz from'./spezial.js?v=22763473';
-import*as Sp from'./sprache.js?v=22763473';
-import*as K_ from'./karte.js?v=22763473';
-import*as Fl from'./flut.js?v=22763473';
-import*as See from'./see.js?v=22763473';
-import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=22763473';
+import{himmel}from'./weltbild.js?v=c2b680d2';import*as T from'./lib/three.module.min.js';
+import*as Mod from'./modelle.js?v=c2b680d2';
+import*as Azb from'./aufsatz.js?v=c2b680d2';
+import*as Wa from'./waffen.js?v=c2b680d2';
+import*as Look from'./look.js?v=c2b680d2';
+import*as Ha from'./haut.js?v=c2b680d2';
+import*as Zi from'./welten.js?v=c2b680d2';
+import*as Ra from'./raum.js?v=c2b680d2';
+import*as Rag from'./ragdoll.js?v=c2b680d2';
+import*as Bo_ from'./bosse.js?v=c2b680d2';
+import*as Ton from'./ton.js?v=c2b680d2';
+import*as Sz from'./spezial.js?v=c2b680d2';
+import*as Sp from'./sprache.js?v=c2b680d2';
+import*as K_ from'./karte.js?v=c2b680d2';
+import*as Fl from'./flut.js?v=c2b680d2';
+import*as See from'./see.js?v=c2b680d2';
+import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=c2b680d2';
 import{$,FIG,FLU,GE,GJ,HANDY,HCAP,HFIG,HP,K,KIEL,KM2,KM_,KMe,LICHT,MUEND,MUT,NEIG,R,RB,RS_,RU,S,SPF,TAF,TAU,TP,TRK,U,VC,W,WP,auE,auM,auN,auV,cam,clamp,dosM,etB,felM,figur,
  gesagt,hautG,held,hoB,hpos,knochenM,kx,kz,lacM,lerp,leucht,lin,lookSkin,modus,muA,muB,ring,s,sag,setz_MUT,setz_hoB,setz_wackel,staM,stufe,tafT,wackel,waffM,weggesteckt,
- zahl,zeit,zuf}from'./spiel.js?v=22763473';
-import{EGO,imBild}from'./koerper.js?v=22763473';
-import{fern,kumpel,lookWaffe}from'./garderobe.js?v=22763473';
-import{sichten,skinVon}from'./lichtregie.js?v=22763473';
-import{raumMat,schein}from'./raumbild.js?v=22763473';
-import{auraD,hoR}from'./bild.js?v=22763473';
-import{HAUT,mutation}from'./mutation.js?v=22763473';
-import{hutLos,krB}from'./wunder.js?v=22763473';
-import{er_}from'./fortschritt.js?v=22763473';
-import{fb,ladE}from'./anzeige.js?v=22763473';
-import{netzD}from'./steuerung.js?v=22763473';
+ zahl,zeit,zuf}from'./spiel.js?v=c2b680d2';
+import{EGO,imBild}from'./koerper.js?v=c2b680d2';
+import{fern,kumpel,lookWaffe}from'./garderobe.js?v=c2b680d2';
+import{sichten,skinVon}from'./lichtregie.js?v=c2b680d2';
+import{raumMat,schein}from'./raumbild.js?v=c2b680d2';
+import{auraD,hoR}from'./bild.js?v=c2b680d2';
+import{HAUT,mutation}from'./mutation.js?v=c2b680d2';
+import{hutLos,krB}from'./wunder.js?v=c2b680d2';
+import{er_}from'./fortschritt.js?v=c2b680d2';
+import{fb,ladE}from'./anzeige.js?v=c2b680d2';
+import{netzD}from'./steuerung.js?v=c2b680d2';
 // ================= Waffen, Deckung, Kaufstationen
 const NAHW={value:1},HAUTT={value:null},HAUTS={value:1};
 const DUCK=k=>k>.04?64+Math.round(Math.min(1,k)*10):0,SLE=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)},SLID=k=>k>.02?80+Math.round(SLE(k)*(k>.98?1-.045*(.5+.5*Math.sin(performance.now()*.021)):1)*60):0;
@@ -84,7 +84,7 @@ const hautFarb=sk=>{const q=auraQ(sk);return q?q.f_??=[lin(q[4][1]),lin(q[4][2])
 const GM=new Map();
 let GLEER=null;
 function gemaltMat(sk,g){let q=GM.get(sk);if(q)return q;const T_=typeof g==='string'?Zi.metall(g):Zi.TH[g-1],o=T_.me?new Uint8Array(4):Zi.motivFeld(T_);if(!o){Zi.lade();return GLEER??=new T.RawShaderMaterial({vertexShader:'attribute vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision mediump float;void main(){gl_FragColor=vec4(.12,.12,.13,0.);}',depthTest:false,depthWrite:false,blending:T.NoBlending})}
- const te=new T.DataTexture(o,T_.me?2:128,T_.me?2:128,T.RedFormat,T.UnsignedByteType);te.minFilter=te.magFilter=T.LinearFilter;te.unpackAlignment=1;te.needsUpdate=true;const f=Zi.farbT(T_),v=Zi.zufall(T_),still=!T_.me&&!T_.zc&&!Zi.bewegt(g);q=new T.RawShaderMaterial({uniforms:{t:still?{value:3.7+v[3]*40}:U.zeit,b:U.beat,A:{value:3},ra:{value:T_.zc?Math.max(5,T_.r):T_.r||4},ms:{value:Zi.GROESSE.ca},f1:{value:new T.Vector3(...f[0])},f2:{value:new T.Vector3(...f[1])},f3:{value:new T.Vector3(...f[2])},v:{value:new T.Vector4(...v)},mt:{value:te}},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Zi.kodeTarn(T_,'2.2'),depthTest:false,depthWrite:false,blending:T.NoBlending});q.still=still;q.te=te;GM.set(sk,q);if(GM.size>40){const[k,a]=GM.entries().next().value;a.te.dispose();a.dispose();GM.delete(k)}return q}
+ const te=new T.DataTexture(o,T_.me?2:128,T_.me?2:128,T.RedFormat,T.UnsignedByteType);te.minFilter=te.magFilter=T.LinearFilter;te.unpackAlignment=1;te.needsUpdate=true;const f=Zi.farbT(T_),v=Zi.zufall(T_),still=!T_.me&&!T_.zc&&!Zi.bewegt(g);q=new T.RawShaderMaterial({uniforms:{t:still?{value:3.7+v[3]*40}:U.zeit,b:U.beat,A:{value:3},ra:{value:T_.zc?Math.max(5,T_.r):T_.r||4},ms:{value:Zi.GROESSE.ca},f1:{value:new T.Vector3(...f[0])},f2:{value:new T.Vector3(...f[1])},f3:{value:new T.Vector3(...f[2])},v:{value:new T.Vector4(...v)},mt:{value:te}},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Zi.kodeTarn(T_,'2.2'),depthTest:false,depthWrite:false,blending:T.NoBlending});q.still=still;q.te=te;GM.set(sk,q);if(GM.size>(HANDY?18:40)){const[k,a]=GM.entries().next().value;a.te.dispose();a.dispose();GM.delete(k)}return q}
 function hautPlatz(sk){if(!Ha.NEU[sk-Mod.HAUT0]&&!Mod.gemalt(sk))return 0;const mein=modus==='start'&&lookWaffe?lookSkin:skinVon(Wa.aktiv(s)?.id);if(sk===mein){HP[0].sk=sk;HP[0].z=zeit;return 1000}let fr=-1;for(let i=1;i<9;i++){if(HP[i].sk===sk){HP[i].z=zeit;return 1000+i}if(fr<0&&(HP[i].sk<0||Math.abs(zeit-HP[i].z)>.4))fr=i}if(fr<0)return 3;HP[fr].sk=sk;HP[fr].z=zeit;return 1000+fr}
 function hautMat(sk){const g=Mod.gemalt(sk);if(g)return gemaltMat(sk,g);let m=HAMAT.get(sk);if(!m){m=new T.RawShaderMaterial({uniforms:{t:U.zeit,b:U.beat},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Ha.KOPF+'void main(){vec2 p=vec2(u.x*3.,u.y);vec3 c=vec3(0.);float g=0.;'+Ha.NEU[sk-Mod.HAUT0][5]+'gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),clamp(g,0.,1.));}',depthTest:false,depthWrite:false,blending:T.NoBlending});HAMAT.set(sk,m)}return m}
 let hautN=0;

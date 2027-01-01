@@ -1,7 +1,7 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{schweif,nurFuer}from'./kleiddev.js?v=22763473';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=22763473';import{zielNeu}from'./ziele.js?v=22763473';
+import{schweif,nurFuer}from'./kleiddev.js?v=c2b680d2';import{FX as PFX}from'./prestige.js?v=c2b680d2';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=c2b680d2';import{zielNeu}from'./ziele.js?v=c2b680d2';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
-export{teuer}from'./preise.js?v=22763473';
+export{teuer}from'./preise.js?v=c2b680d2';
 export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Ganzer Körper','Whole body'],['Kopf und Rücken','Head and back'],['Schweife','Tails']];
 /* Wort de|en, Rang je Ort */
 const W=`flamme|Flammen|Flame|5
@@ -63,13 +63,16 @@ splitter|Splitter|Shard`.split('\n').map(z=>z.split('|')),f_=h=>h.split(' ').map
 {const B=LISTE.slice(0,150),U=LISTE.slice(212,302);[1,2].forEach((j,jj)=>W.forEach(([a,de,en],i)=>{const u=U[i],r=(i+jj)%3?5:6;LISTE.push({...B[j*30+i],o:j,r,f:u.f,s:((i*13+j*5)%23)/23,b:u.b,K:KRAFT[6],p:zielNeu(52,jj*30+i,r,0,.3),de:'Untoten-'+de+T[j][0],en:'Undead '+en+' '+T[j][1]})}))}
 for(const[wem,a,d,f,s,K,de,en]of[['macher','blitz','funken','b06bff ffb21c',.2,KRAFT[6].map(v=>v*.62),'Schöpferblitz','Creator lightning'],['macher','flamme','runen','ff6a10 ffe04a',.3,KRAFT[6].map(v=>v*.62),'Schöpferflammen','Creator flame'],['macher','glitch','code','ffb21c 9a4cff',.6,KRAFT[6].map(v=>v*.62),'Schöpfercode','Creator code'],['fluff','flamme','sterne','0f5cff 7fe8ff',.5,[.62,.80,1.05,.80],'Fuchsfeuer','Foxfire'],['fluff','magma','funken','ff8a1c ffe27a',.4,KRAFT[6].map(v=>v*.8),'Sonnen','Sun']])
  ORT.forEach((_,j)=>LISTE.push({o:j,a,r:6,f:FM(...f.split(' ')),s,b:d,d:1,K,p:[wem,1],g:[de,en],de:de+T[j][0],en:en+' '+T[j][1]}));
+/* Prestige (prestige.js): je Set fuenf Stellen, dazwischen Veteranen-Ausgaben */
+for(const q of PFX){const b=LISTE.find(e=>e.a===q.a&&e.o===q.o);LISTE.push({o:q.o,a:q.a,r:q.r,f:FM(...q.c.split(' ')),s:(LISTE.length*7%23)/23,b:q.b||'',d:q.d,K:q.d?[.62,1,1.05,.58]:KRAFT[q.r],p:q.z,de:q.k?q.k[0]+T[q.o][0]:'Veteranen-'+b.de,en:q.k?q.k[1]+' '+T[q.o][1].toLowerCase():'Veteran '+b.en.toLowerCase(),gk:q.gk||'v_'+q.a,g:q.k})}
 /* Reihenfolge im Menue: gleiche Art nebeneinander, von Kopf bis Fuss. Die Nummern bleiben, wie sie sind */
-const KF=[1,2,4,0,3,-2,-1,5],UN=q=>q.de.startsWith('Untoten'),wem=q=>Array.isArray(q.p)?nurFuer(q.p):'',gr=q=>q.d?q.p[0]+q.a:wem(q)||(UN(q)?'u_':'')+q.a,GN={macher:['Schöpfer','Creator'],fluff:['Fuchs','Fox']};
+const KF=[1,2,4,0,3,-2,-1,5],UN=q=>q.de.startsWith('Untoten'),wem=q=>Array.isArray(q.p)?nurFuer(q.p):'',gr=q=>q.gk||(q.d?q.p[0]+q.a:wem(q)||(UN(q)?'u_':'')+q.a),GN={macher:['Schöpfer','Creator'],fluff:['Fuchs','Fox']};
 LISTE.forEach((q,i)=>{const g=gr(q);if(!GN[g])GN[g]=q.g||[T[q.o][0],T[q.o][1]].map((e,s)=>[q.de,q.en][s].slice(0,-e.length).trim())});
 export const ORTE=[3,0,1,4,2],trifft=(q,o)=>o<0||q.o===o||q.o===5&&o===0||q.o===6&&(o===3||o===4)||q.o===7&&o===4;
 /* l: [{n: Nummer, ...}]. fest = Standard-Reihenfolge, sonst bestimmt das zuerst gefundene Teil den Platz seiner Art */
-export function familien(l,fest){const M=new Map();if(fest)l=[...l].sort((a,b)=>a.n-b.n);for(const q of l){const g=gr(LISTE[q.n]);(M.get(g)||M.set(g,[]).get(g)).push(q)}const k=[...M.keys()],eig=k.filter(g=>/^(macher|fluff)/.test(g)),o=k.filter(g=>!eig.includes(g));const ord=fest?o.filter(g=>!g.startsWith('u_')).flatMap(g=>M.has('u_'+g)?[g,'u_'+g]:[g]):o;for(const g of o)if(!ord.includes(g))ord.push(g);
+export function familien(l,fest){const M=new Map();if(fest)l=[...l].sort((a,b)=>a.n-b.n);for(const q of l){const g=gr(LISTE[q.n]);(M.get(g)||M.set(g,[]).get(g)).push(q)}const k=[...M.keys()],eig=k.filter(g=>/^(macher|fluff)/.test(g)),o=k.filter(g=>!eig.includes(g));const ord=fest?o.filter(g=>!/^[uv]_/.test(g)).flatMap(g=>[g,'u_'+g,'v_'+g].filter(e=>M.has(e))):o;for(const g of o)if(!ord.includes(g))ord.push(g);
  return[...eig,...ord].map(g=>({name:GN[g],l:M.get(g).sort((a,b)=>KF[LISTE[a.n].o]-KF[LISTE[b.n].o]||a.n-b.n)}))}
+/* die fuenf Effekte eines Prestige-Sets */export const vonSet=i=>LISTE.map((q,n)=>q.gk==='pset'+i?n:-1).filter(n=>n>=0);
 export const N=LISTE.length,nr=n=>/^z\d+$/.test(n)?+n.slice(1):-1,PREIS=Object.fromEntries(LISTE.map((q,i)=>['z'+i,q.p])),NAMEN=Object.fromEntries(LISTE.map((q,i)=>['z'+i,[q.de,q.en]]));
 /* Getragen: einer je Koerperteil, also von Kopf bis Fuss alles zusammen. Ganzer Koerper zaehlt wie Koerper */
 export const an=P=>(Array.isArray(P.spz)?P.spz:[]).filter(n=>LISTE[n]).slice(0,5);

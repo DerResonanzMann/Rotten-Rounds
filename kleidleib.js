@@ -1,6 +1,6 @@
 // Neue Kleidung am Koerper: Oberteile, Hosen, Schuhe, Handschuhe. Vorhandene Schnitte werden beschnitten und verformt,
 // das Stoffbild wird in Ebenen gemalt, und zwar im Raum um den Koerper: So laufen Muster ohne Bruch ueber alle Naehte. Masse wie beim Mann, die Frau wird umgerechnet
-import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall}from'./kleidform.js?v=22763473';import{maskeVon}from'./kleidkopf.js?v=22763473';
+import{Netz,MAT,MATA,MI,TAU,PI,sin,cos,kl,mix,wei,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall}from'./kleidform.js?v=c2b680d2';import{maskeVon}from'./kleidkopf.js?v=c2b680d2';
 const abs=Math.abs,GR=new Map();
 /* Grundschnitt laden: Punkte, Gewichte, Bildlage, Dreiecke, verdeckte Haut */
 async function grund(x,s,n){const k=x.g+s+n;let q=GR.get(k);if(q)return q;const e=x.J.teile[x.g][s][n];if(!e)throw Error('Schnitt '+n);const dv=await x.bin(e.d),les=([ab,c,io,m])=>{const o={P:[],N:[],W:[],U:[],A:[],I:[]};for(let i=0;i<c;i++){const b=ab+i*20;for(let j=0;j<3;j++){o.P.push(dv.getInt16(b+j*2,true)/32767*2.6);o.N.push(dv.getInt8(b+8+j)/127)}o.W.push(dv.getUint8(b+6),dv.getUint8(b+7),dv.getUint8(b+11));o.U.push(dv.getUint16(b+12,true)/65535,dv.getUint16(b+14,true)/65535);for(let j=0;j<4;j++)o.A.push(dv.getUint8(b+16+j))}for(let i=0;i<m;i++)o.I.push(dv.getUint16(io+i*2,true));return o};q={e,f:les(e.f),g:les(e.g),w:e.w!==undefined?new Uint8Array(dv.buffer.slice(dv.byteOffset+e.w,dv.byteOffset+e.w+Math.ceil(x.info.nk/8))):null};

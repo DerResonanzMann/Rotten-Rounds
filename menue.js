@@ -1,32 +1,32 @@
 // Menue, Einstellungen, Buehne, Bilder der Figuren. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Rang from'./rang.js?v=22763473';
-import*as Wa from'./waffen.js?v=22763473';
-import*as Look from'./look.js?v=22763473';
-import*as Tour from'./tour.js?v=22763473';
-import*as Soz from'./sozial.js?v=22763473';
-import*as Pad from'./pad.js?v=22763473';
-import*as L from'./logik.js?v=22763473';
-import*as Ton from'./ton.js?v=22763473';
-import*as K_ from'./karte.js?v=22763473';
-import*as Netz from'./netz.js?v=22763473';
-import*as Sp from'./sprache.js?v=22763473';
-import*as Bl from'./blase.js?v=22763473';
+import*as Rang from'./rang.js?v=c2b680d2';
+import*as Wa from'./waffen.js?v=c2b680d2';
+import*as Look from'./look.js?v=c2b680d2';
+import*as Tour from'./tour.js?v=c2b680d2';
+import*as Soz from'./sozial.js?v=c2b680d2';
+import*as Pad from'./pad.js?v=c2b680d2';
+import*as L from'./logik.js?v=c2b680d2';
+import*as Ton from'./ton.js?v=c2b680d2';
+import*as K_ from'./karte.js?v=c2b680d2';
+import*as Netz from'./netz.js?v=c2b680d2';
+import*as Sp from'./sprache.js?v=c2b680d2';
+import*as Bl from'./blase.js?v=c2b680d2';
 import*as T from'./lib/three.module.min.js';
 import{$,CLUB,D,EMPF,FIG,FINGM,GJ,HSYM,K,LICHT,MMC,MMF,MT,MTX,RB,S,TP,U,W,art,bestZeit,cam,clamp,club,drAb,drTr,dreh,drehW,dunM,ego,egoW,guete,kListe,kamAb,kartName,
  koop,lin,mZ,modus,mp,nBots,neuGelesen,okSicher,optPad,pMax,profil,punkteB,s,setz_dreh,setz_egoW,setz_okSicher,spielerFig,strobo,tonAn,uhr,uml,unsch,wahlTitel,
- zMax_,zRek,zahl,zeige,zeit,zuf}from'./spiel.js?v=22763473';
-import{DPR,F_MF,aus,gr_,gw,mfeuer,rauch,res_,scharf_,stern}from'./effekte.js?v=22763473';
-import{MZ,TANZ,werkbank}from'./garderobe.js?v=22763473';
-import{lbS,marke,mk}from'./anzeige.js?v=22763473';
-import{schein}from'./raumbild.js?v=22763473';
-import{DUCK,halt_}from'./waffenbild.js?v=22763473';
-import{B,EGO,H,vollWill}from'./koerper.js?v=22763473';
-import{zpx}from'./wunder.js?v=22763473';
-import{beine}from'./lichtregie.js?v=22763473';
-import{VERSION}from'./version.js?v=22763473';
-import{lobbyB,mausLos_,zielLos,zielOpt}from'./lobby.js?v=22763473';
-import{kitMenue}from'./tafeln.js?v=22763473';
-import{umriss}from'./form.js?v=22763473';
+ zMax_,zRek,zahl,zeige,zeit,zuf}from'./spiel.js?v=c2b680d2';
+import{DPR,F_MF,aus,gr_,gw,mfeuer,rauch,res_,scharf_,stern}from'./effekte.js?v=c2b680d2';
+import{MZ,TANZ,werkbank}from'./garderobe.js?v=c2b680d2';
+import{lbS,marke,mk}from'./anzeige.js?v=c2b680d2';
+import{schein}from'./raumbild.js?v=c2b680d2';
+import{DUCK,halt_}from'./waffenbild.js?v=c2b680d2';
+import{B,EGO,H,vollWill}from'./koerper.js?v=c2b680d2';
+import{zpx}from'./wunder.js?v=c2b680d2';
+import{beine}from'./lichtregie.js?v=c2b680d2';
+import{VERSION}from'./version.js?v=c2b680d2';
+import{lobbyB,mausLos_,zielLos,zielOpt}from'./lobby.js?v=c2b680d2';
+import{kitMenue}from'./tafeln.js?v=c2b680d2';
+import{umriss}from'./form.js?v=c2b680d2';
 const MSP={weg:[['AAAAH! Nicht mein Gehirn!','AAAAH! Not my brain!'],['Ich hab doch gar nichts gemacht!','I did not even do anything!'],['Das ist kein Marathon, das ist Mord!','This is not a marathon, this is murder!'],['Hat jemand eine Waffe? Irgendwer?!','Does anyone have a gun? Anyone?!'],['Ich schmecke nicht! Fragt meine Ex!','I taste bad! Ask my ex!'],['Warum immer ich?!','Why is it always me?!'],['Ich kündige! Sofort!','I quit! Right now!'],['Meine Schuhe sind neu, ihr Idioten!','My shoes are new, you idiots!']],
  kam:[['Na, was guckst du?','What are you looking at?'],['Drück endlich auf Spielen, du Lauch!','Just hit play, you noodle!'],['Ist das Ding an? Hallooo?','Is this thing on? Hellooo?'],['Mama, ich bin im Hauptmenü!','Mom, I am in the main menu!'],['Du triffst doch eh nix.','You could not hit a barn door.'],['Runde 5 und schon tot, ja?','Dead by round 5, right?'],['Ich bin viel hübscher als deine Figur.','I am way prettier than your character.'],['Schönes Menü. Wär schade, wenn einer reinläuft.','Nice menu. Shame if someone walked in.']],
  ab:[['Tschüssikowski!','See ya!'],['Und weg!','And gone!'],['Küsschen!','Kisses!'],['Bis dann, du Pfeife!','Later, loser!']],
@@ -78,7 +78,7 @@ function menue(){Soz.karte();punkteB();const c=CLUB[club];$('mk').textContent=za
  if(!$('shop').hidden)kitMenue();
  lobbyB();$('best').textContent=art==='zombie'?zRek[club]?W('Rekord: Runde ','Best: round ')+zRek[club]:W('Runden, Waffen, Perks','Rounds, guns, perks'):art==='duell'?W('Wer zuerst fünfmal gewinnt','First to five wins'):art==='tour'?W('6 Wellen und ein Boss','6 waves and a boss'):bestZeit[club]?W('Rekord ','Best ')+uhr(bestZeit[club]):W('So lange du durchhältst','As long as you last')}
 const okB=()=>{const h=Soz.kontoKarte(modus==='start'&&!koop.rolle&&!Netz.imSaal(),okSicher),e=$('okonto');if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;Pad.halte($('optionen'))}};
-function optionen(){for(const b of $('gauto').children)b.setAttribute('aria-pressed',(b.dataset.s==='1')===L.HUERDE.an);for(const q of document.querySelectorAll('#optionen .nurt'))q.hidden=MMF.matches;for(const q of document.querySelectorAll('#optionen .nurm'))q.hidden=!MMF.matches;$('gumlt').hidden=MMF.matches;optPad();okB();zielOpt();anzListe();for(const b of $('gwege').children)b.setAttribute('aria-pressed',+b.dataset.s===(gr_.wege??1));for(const b of $('sprache').children)b.setAttribute('aria-pressed',b.dataset.l===Sp.lang);for(const b of $('stroboz').children)b.setAttribute('aria-pressed',b.dataset.s===(strobo?'1':'0'));$('gumls').value=uml;$('gumlsw').textContent=uml?uml+' ms':W('Aus','Off');$('gumlt').textContent=uml?W('So schnell muss der Finger den Ruck schaffen. Kleiner = nur ein sehr schneller Ruck löst den Slide aus. Passiert er aus Versehen, stell den Wert kleiner. Ganz links ist er aus.','How fast the pull has to be. Lower = only a very fast pull slides. If it happens by accident, lower the value. Far left turns it off.'):W('Aus. Slide nur über den Knopf oder einen zweiten Finger.','Off. Slide only with the button or a second finger.');for(const b of $('kamz').children)b.setAttribute('aria-pressed',b.dataset.s===(ego?'e':'i'));$('kamprobe').hidden=modus!=='start';$('kamt').textContent=ego?W('Ego: Du siehst durch die Augen deiner Figur und zielst durchs Visier. Am genauesten.','First person: you see through your character’s eyes and aim through the sight. Most precise.'):drehW?W('Kamera dreht mit: Du schaust über die Schulter. Links und rechts dreht das Bild, hoch und runter schiebt das Fadenkreuz.','Turning camera: you look over the shoulder. Left and right turns the picture, up and down moves the crosshair.'):W('Feste Kamera: Du schaust von schräg oben, das Bild dreht sich nie. Bester Überblick.','Fixed camera: you look from above and the picture never turns. Best overview.');$('gdrehz').hidden=ego;$('gdrehh').hidden=$('gdrabz').hidden=$('gdrtrz').hidden=ego||!drehW;for(const b of $('gdrab').children)b.setAttribute('aria-pressed',+b.dataset.s===drAb);for(const b of $('gdrtr').children)b.setAttribute('aria-pressed',+b.dataset.s===drTr);for(const b of $('gdreh').children)b.setAttribute('aria-pressed',+b.dataset.s===+drehW);for(const[i,k]of[['gschatten','schatten'],['gleucht','leucht'],['gwetter','wetter'],['gspieg','spieg'],['gakku','akku'],['gzerl','zerl'],['gfps','fps'],['gzahl','zahlen'],['gdyn','dyn'],['grand_','rand'],['gphys','phys'],['gmom','moment2']])for(const b of $(i).children)b.setAttribute('aria-pressed',+b.dataset.s===+gw(k));aufZeig();{const g=$('gqual'),n=[W('Automatisch','Automatic'),...W(['Sparsam','Mittel','Gut','Maximal'],['Low','Medium','High','Ultra'])];g.innerHTML=n.map((q,i)=>`<option value="${i-1}">${q}</option>`).join('');g.value=guete}for(const b of $('gfpsm').children)b.setAttribute('aria-pressed',+b.dataset.s===gr_.fpsm);for(const b of $('gvoll').children)b.setAttribute('aria-pressed',(b.dataset.s==='1')===vollWill());$('sempf').value=EMPF;$('guns').value=Math.round(unsch*100);$('gunsw').textContent=Math.round(unsch*100)+' %';$('gkam').value=Math.round(kamAb*100);$('gkamw').textContent=Math.round(kamAb*100)+' %';$('gzmax').value=zMax_;$('gzmaxw').textContent=zMax_;[$('smus').value,$('sfx').value]=Ton.laut();tonProz();for(const b of $('tonz').children)b.setAttribute('aria-pressed',b.dataset.s===(tonAn?'1':'0'));$('grafik').textContent=guete<0?W('Automatisch','Automatic'):W(['Sparsam','Mittel','Gut','Maximal'],['Low','Medium','High','Ultra'])[guete]}
+function optionen(){for(const b of $('gauto').children)b.setAttribute('aria-pressed',(b.dataset.s==='1')===L.HUERDE.an);for(const q of document.querySelectorAll('#optionen .nurt'))q.hidden=MMF.matches;for(const q of document.querySelectorAll('#optionen .nurm'))q.hidden=!MMF.matches;$('gumlt').hidden=MMF.matches;optPad();okB();zielOpt();anzListe();for(const b of $('gwege').children)b.setAttribute('aria-pressed',+b.dataset.s===(gr_.wege??1));for(const b of $('sprache').children)b.setAttribute('aria-pressed',b.dataset.l===Sp.lang);for(const b of $('stroboz').children)b.setAttribute('aria-pressed',b.dataset.s===(strobo?'1':'0'));$('gumls').value=uml;$('gumlsw').textContent=uml?uml+' ms':W('Aus','Off');$('gumlt').textContent=uml?W('So schnell muss der Finger den Ruck schaffen. Kleiner = nur ein sehr schneller Ruck löst den Slide aus. Passiert er aus Versehen, stell den Wert kleiner. Ganz links ist er aus.','How fast the pull has to be. Lower = only a very fast pull slides. If it happens by accident, lower the value. Far left turns it off.'):W('Aus. Slide nur über den Knopf oder einen zweiten Finger.','Off. Slide only with the button or a second finger.');for(const b of $('kamz').children)b.setAttribute('aria-pressed',b.dataset.s===(ego?'e':'i'));$('kamprobe').hidden=modus!=='start';$('kamt').textContent=ego?W('Ego: Du siehst durch die Augen deiner Figur und zielst durchs Visier. Am genauesten.','First person: you see through your character’s eyes and aim through the sight. Most precise.'):drehW?W('Kamera dreht mit: Du schaust über die Schulter. Links und rechts dreht das Bild, hoch und runter schiebt das Fadenkreuz.','Turning camera: you look over the shoulder. Left and right turns the picture, up and down moves the crosshair.'):W('Feste Kamera: Du schaust von schräg oben, das Bild dreht sich nie. Bester Überblick.','Fixed camera: you look from above and the picture never turns. Best overview.');$('gdrehz').hidden=ego;$('gdrehh').hidden=$('gdrabz').hidden=$('gdrtrz').hidden=ego||!drehW;for(const b of $('gdrab').children)b.setAttribute('aria-pressed',+b.dataset.s===drAb);for(const b of $('gdrtr').children)b.setAttribute('aria-pressed',+b.dataset.s===drTr);for(const b of $('gdreh').children)b.setAttribute('aria-pressed',+b.dataset.s===+drehW);for(const[i,k]of[['gschatten','schatten'],['gleucht','leucht'],['gwetter','wetter'],['gspieg','spieg'],['gakku','akku'],['gakkua','akkua'],['gzerl','zerl'],['gfps','fps'],['gzahl','zahlen'],['gdyn','dyn'],['grand_','rand'],['gphys','phys'],['gmom','moment2']])for(const b of $(i).children)b.setAttribute('aria-pressed',+b.dataset.s===+gw(k));aufZeig();{const g=$('gqual'),n=[W('Automatisch','Automatic'),...W(['Sparsam','Mittel','Gut','Maximal'],['Low','Medium','High','Ultra'])];g.innerHTML=n.map((q,i)=>`<option value="${i-1}">${q}</option>`).join('');g.value=guete}for(const b of $('gfpsm').children)b.setAttribute('aria-pressed',+b.dataset.s===gr_.fpsm);for(const b of $('gvoll').children)b.setAttribute('aria-pressed',(b.dataset.s==='1')===vollWill());$('sempf').value=EMPF;$('guns').value=Math.round(unsch*100);$('gunsw').textContent=Math.round(unsch*100)+' %';$('gkam').value=Math.round(kamAb*100);$('gkamw').textContent=Math.round(kamAb*100)+' %';$('gzmax').value=zMax_;$('gzmaxw').textContent=zMax_;[$('smus').value,$('sfx').value]=Ton.laut();tonProz();for(const b of $('tonz').children)b.setAttribute('aria-pressed',b.dataset.s===(tonAn?'1':'0'));$('grafik').textContent=guete<0?W('Automatisch','Automatic'):W(['Sparsam','Mittel','Gut','Maximal'],['Low','Medium','High','Ultra'])[guete]}
 let optVon='start';
 // Anzeige: Jedes Teil laesst sich einzeln abschalten. Knoepfe zum Tippen gehoeren nicht dazu
 const ANZ=[['ichz','Eigene Anzeige','Your status','#ichz'],['team','Mitspieler','Teammates','#team'],['perks','Perks','Perks','#perks'],['mitte','Runde','Round','#mitte'],['mini','Minimap','Minimap','#mini'],['mis','Mission','Mission','#mis'],['toast','Erfolge','Achievements','#toast'],['chat','Chat der Bots','Bot chat','#chat'],['kfeed','Wer hat wen erledigt','Kill feed','#kfeed'],['macht','Aktive Power-ups','Active power-ups','#macht'],['fb','Große Ansagen','Big news','#fb,#hud .ruf.g'],['info','Hinweise','Notices','#info,#rund'],['tipp','Tipps zur Steuerung','Control tips','#tipp'],['namen','Namen über Mitspielern','Names above teammates','#marken .marke'],['ziele','Wegweiser zur Mission','Mission markers','.zielm'],['preise','Preisschilder','Price tags','.lad_'],['treffer_','Trefferzeichen','Hit markers','#treffer_'],['fk','Fadenkreuz und Ziellinie','Crosshair and aim line','#fk,#fl,#fk2,#fl2']],anz_={};
