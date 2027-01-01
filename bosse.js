@@ -4,7 +4,7 @@
 // Brueterin   legt Eier und ist geschuetzt, solange eins davon steht. Dornen brechen in einer Reihe aus dem Boden
 // Speier      schwenkt einen Saeurestrahl durch den Raum: hinlegen, rutschen oder hinter Deckung. Danach hustet er
 // Giftbauch   saugt alles an und frisst es. Granaten frisst er auch
-import{E,verletzt,spreng,spawn,schaden,FELD}from'./logik.js?v=2972f698';import*as Wa from'./waffen.js?v=2972f698';import*as K from'./karte.js?v=2972f698';
+import{E,verletzt,spreng,spawn,schaden,FELD}from'./logik.js?v=22763473';import*as Wa from'./waffen.js?v=22763473';import*as K from'./karte.js?v=22763473';
 const hyp=Math.hypot,TAU=Math.PI*2,S=Math.sin,C=Math.cos,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),dif=(a,b)=>Math.atan2(S(a-b),C(a-b));
 /* Der zweite Eintrag kommt zuerst. PLAN = ruhig, WUT = ab zwei Dritteln Leben: neue Angriffe kommen dazu */
 export const PLAN={brecher:['schlag','sturm','zuend','sturm'],springer:['spring','zielt','spring','spring'],mutter:['pump','ruf','salve','pump'],speier:['ziel','zielt','ziel','zielt'],giftbauch:['schlag','pump','bass','pump']};

@@ -1,10 +1,10 @@
 // Lichtstrahlen, Teilchen, Bodenzeichen, Blitze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
 import*as T from'./lib/three.module.min.js';
-import{FL,FLUG,FO,FXT,HANDY,HUF_,LICHT,MF,RO,S,SG,TAU,TIEF_,TP,TS,TW,U,WE,WS,bA,bB,bd,bg,blitzM,bs,bv,cam,clamp,flM,foM,lerp,leucht,rotor,s,stufe,zeit,zuf}from'./spiel.js?v=2972f698';
-import{imBild}from'./koerper.js?v=2972f698';
-import{ECKE,paket,strecke}from'./raumbild.js?v=2972f698';
-import{nsp,setz_nsp}from'./bild.js?v=2972f698';
-import{boegen}from'./wunder.js?v=2972f698';
+import{FL,FLUG,FO,FXT,HANDY,HUF_,LICHT,MF,RO,S,SG,TAU,TIEF_,TP,TS,TW,U,WE,WS,bA,bB,bd,bg,blitzM,bs,bv,cam,clamp,flM,foM,lerp,leucht,rotor,s,stufe,zeit,zuf}from'./spiel.js?v=22763473';
+import{imBild}from'./koerper.js?v=22763473';
+import{ECKE,paket,strecke}from'./raumbild.js?v=22763473';
+import{nsp,setz_nsp}from'./bild.js?v=22763473';
+import{boegen}from'./wunder.js?v=22763473';
 function strahl(x,y,z,X,Y,Z,w0,w1,f,i){if(SG.n>=SG.cap||i<.01||aus.strahl||!imBild((x+X)/2,(z+Z)/2,Math.hypot(X-x,Z-z)/2+3))return;const k=SG.n++*12,a=SG.a;a[k]=x;a[k+1]=y;a[k+2]=z;a[k+3]=w0;a[k+4]=X;a[k+5]=Y;a[k+6]=Z;a[k+7]=w1;a[k+8]=f.x??f.r??f[0];a[k+9]=f.y??f.g??f[1];a[k+10]=f.z??f.b??f[2];a[k+11]=i}
 // Grafikwuensche aus den Einstellungen
 const gr_={moment2:0,spieg:1,akku:0,zerl:1,aufl:1,scharf:1,schatten:1,leucht:1,wetter:1,fps:1,zahlen:1,mini:1,wege:1,dyn:1,rand:1,phys:1,fpsm:60};

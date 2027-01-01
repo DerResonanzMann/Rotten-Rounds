@@ -1,13 +1,13 @@
 // Raeume der Zombie-Karten: Netze, Texturen, Tueren. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
 import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=2972f698';
-import*as Ra from'./raum.js?v=2972f698';
+import*as K_ from'./karte.js?v=22763473';
+import*as Ra from'./raum.js?v=22763473';
 import{ACHT,BODF,CLUB,HALLE,HANDY,HF,HOU,HOY,KR,LEER,LI,LICHT,LICHTV,LS,QUAD,R,RB,RU,S,TAU,TL,TP,U,VC,WB,bk1,bk2,breit,etB,lei_,lkarte,modus,objekte,ring,s,schnittU,stufe,
- wbM,zeit,zuf}from'./spiel.js?v=2972f698';
-import{EGO,imBild,quad,we}from'./koerper.js?v=2972f698';
-import{hautMale}from'./waffenbild.js?v=2972f698';
-import{ALTM,funken}from'./effekte.js?v=2972f698';
-import{amRand}from'./form.js?v=2972f698';
+ wbM,zeit,zuf}from'./spiel.js?v=22763473';
+import{EGO,imBild,quad,we}from'./koerper.js?v=22763473';
+import{hautMale}from'./waffenbild.js?v=22763473';
+import{ALTM,funken}from'./effekte.js?v=22763473';
+import{amRand}from'./form.js?v=22763473';
 const AUTOART={techno:'fass',dnb:'box',electro:'box',rap:'auto'};
 const TEX={};
 function tex(n){return TEX[n]??=TL.load('texturen/'+n+'.jpg',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());t.needsUpdate=true})}

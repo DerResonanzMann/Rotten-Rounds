@@ -2,7 +2,7 @@
 // Abgetaucht (spring): nur sein Schatten ist zu sehen. Er schickt Fangarme (Gegner 'ztent') an die Kaimauern, die auf den Boden schlagen oder darueber wischen.
 // Aufgetaucht (komm, salve, pump, bass): jetzt ist der Kopf verwundbar. Er spuckt Tinte, zieht Boote in einen Strudel und bruellt Wellen. Wer im Boot sitzt, trifft das Auge und macht mehr Schaden.
 // Zustaende wechselt nur der Gastgeber. Was ein Zustand anrichtet, rechnet jedes Geraet fuer die eigene Figur (ein, dann denkt/arm).
-import{E,verletzt,spawn,schaden}from'./logik.js?v=2972f698';import*as Wa from'./waffen.js?v=2972f698';import*as K from'./karte.js?v=2972f698';
+import{E,verletzt,spawn,schaden}from'./logik.js?v=22763473';import*as Wa from'./waffen.js?v=22763473';import*as K from'./karte.js?v=22763473';
 const hyp=Math.hypot,TAU=Math.PI*2,S=Math.sin,C=Math.cos,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const RUHE=1.3,LANG=7.4,WISCH=6.2,AUF=17,SOG=15,BOOTPLUS=1.6;
 /* Wo ein Bot stehen soll: aufgetaucht an der Kante vor dem Kopf, sonst schraeg neben einem Fangarm */

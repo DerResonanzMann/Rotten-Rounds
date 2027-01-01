@@ -1,16 +1,16 @@
 // Overdrive-Tafel, Upgrades, Punktetafel. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Ki from'./kits.js?v=2972f698';
-import*as Mo from'./mods.js?v=2972f698';
-import*as Pad from'./pad.js?v=2972f698';
-import*as Sp from'./sprache.js?v=2972f698';
-import*as Ton from'./ton.js?v=2972f698';
-import*as Wa from'./waffen.js?v=2972f698';
-import{PP,wPf}from'./waffenbild.js?v=2972f698';
-import{$,FI_,K,PKT,W,kitNeu,kitT,modus,neuK,neuKG,profil,s,sichern,zahl}from'./spiel.js?v=2972f698';
-import{ohneW,toast,zaehl}from'./fortschritt.js?v=2972f698';
-import{mausFang,mausFrei}from'./steuerung.js?v=2972f698';
-import{setz_tafelAn,tafelAn,wahlBild}from'./lobby.js?v=2972f698';
-import{LK_}from'./uebung.js?v=2972f698';
+import*as Ki from'./kits.js?v=22763473';
+import*as Mo from'./mods.js?v=22763473';
+import*as Pad from'./pad.js?v=22763473';
+import*as Sp from'./sprache.js?v=22763473';
+import*as Ton from'./ton.js?v=22763473';
+import*as Wa from'./waffen.js?v=22763473';
+import{PP,wPf}from'./waffenbild.js?v=22763473';
+import{$,FI_,K,PKT,W,kitNeu,kitT,modus,neuK,neuKG,profil,s,sichern,zahl}from'./spiel.js?v=22763473';
+import{ohneW,toast,zaehl}from'./fortschritt.js?v=22763473';
+import{mausFang,mausFrei}from'./steuerung.js?v=22763473';
+import{setz_tafelAn,tafelAn,wahlBild}from'./lobby.js?v=22763473';
+import{LK_}from'./uebung.js?v=22763473';
 const MZ_={eis:'M11 1h2v6l4-3 1.500 1.700L14 9.500l0 1 5-2.800 1 1.700-5 2.800 5 2.800-1 1.700-5-2.800v1l4.500 3.800L17 20.400l-4-3V23h-2v-5.600l-4 3L5.500 18.700 10 14.900v-1l-5 2.800-1-1.700 5-2.800-5-2.800 1-1.700 5 2.800v-1L5.500 5.700 7 4l4 3z',feuer:'M12 1c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 2.500 2.500 2.500C11 7 10 4 12 1z',napalm:'M12 2c1 3 4 4 4 8 2-1 2-3 2-4 2 2 4 5 4 8H2c0-4 3-6 4-9 1 2 1 3 2 4 1-3 4-4 4-7zM2 16h20l-2 5H4z',blitz:'M14 1 4 14h7l-2 9 11-14h-7z',hirn:'M9 3a4 4 0 0 1 3 1.500A4 4 0 0 1 19 7a4 4 0 0 1 1 7 4 4 0 0 1-5 5 3 3 0 0 1-3 2 3 3 0 0 1-3-2 4 4 0 0 1-5-5 4 4 0 0 1 1-7 4 4 0 0 1 4-4zM11 7v11h2V7z',chemie:'M9 2h6v2h-1v5l6 10a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3l6-10V4H9zM8.500 15h7L13 11h-2z',streu:'M12 1l2 5 4-3-2 5 6 1-5 3 5 4-6 0 1 6-5-4-4 5-1-6-6 1 4-5-5-3 6-1-2-5 5 3zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',gold:'M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 6h2v2c3 0 3 1 3 2h-2c0-1-3-1-3 .300 0 1.700 5 1 5 4 0 1.500-1 2.700-3 2.700v1h-2v-1c-3 0-3-2-3-2.700h2c0 1.300 4 1.300 4 0 0-1.700-5-1-5-4C8 9 9 8 11 8z',saege:'M12 1l2 3 3-2 1 4 4 0-1 4 2 2-3 2 1 4-4 0-1 4-3-2-2 3-2-3-3 2-1-4-4 0 1-4-2-2 3-2-1-4 4 0 1-4 3 2zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z',schall:'M3 9h4l5-5v16l-5-5H3zM14.500 8.500l1.400-1.400a7 7 0 0 1 0 9.800l-1.400-1.400a5 5 0 0 0 0-7zM17.500 5.500l1.400-1.400a11 11 0 0 1 0 15.800l-1.400-1.400a9 9 0 0 0 0-13z',loch:'M12 2a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7 5 5 0 0 0-5 5 4 4 0 0 0 1 2.600A4 4 0 1 1 16 12a7 7 0 0 1-4 6.300A10 10 0 0 1 2 12h3a7 7 0 0 0 3 5.700A8 8 0 0 1 4 10a8 8 0 0 1 8-8z',blut:'M12 1c4 6 7 9 7 13.500a7 7 0 0 1-14 0C5 10 8 7 12 1zM11 10.500V13H8.500v2H11v2.500h2V15h2.500v-2H13v-2.500z'};
 export const GZ_={turm:'M10 2h4l1 6h5v5h-5l-1 2 5 7h-3l-4-6-4 6H5l5-7-1-2H4V8h5z',flamme:'M12 1c1 4 6 6 6 11a6 6 0 0 1-4 5.700V20h4v3H6v-3h4v-2.300A6 6 0 0 1 6 12c0-3 2-4 3-6 1 1 1.500 2 1.500 2C11 6 10.500 3 12 1z',spule:'M9 1h6v3h-1.500v2H16v2.500H8V6h2.500V4H9zM8 10h8v2.500H8zM8 14h8v2.500H8zM6 18h12v5H6zM1 3l4 3-2 2 3 4-5-4 2-2zM23 3l-4 3 2 2-3 4 5-4-2-2z',heil:'M4 4h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 7v4H6v4h4v4h4v-4h4v-4h-4V7z',puppe:'M12 1a4.500 4.500 0 0 1 3 7.800l5-1.800 1 2.500-6 2.500v3l4 6.500-2.500 1.500L12 17l-4.500 6L5 21.500 9 15v-3L3 9.500 4 7l5 1.800A4.500 4.500 0 0 1 12 1z',drohne:'M1 4h9v2H7v2h3l1-1h2l1 1h3V6h-3V4h9v2h-3v2l1 3h-3l-2 5h-3v3h-2v-3H8l-2-5H3l1-3V6H1z',saege:'M12 1l2 3 3.500-1.500L18 6l3.500 1L20 10.500l3 2-3 2 1.500 3.500-3.500 1-.5 3.500L14 21l-2 3-2-3-3.500 1.500L6 19l-3.500-1L4 14.500l-3-2 3-2L2.500 7 6 6l.5-3.500L10 4zM12 9.500a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',kuppel:'M12 2a11 11 0 0 1 11 11v6H1v-6A11 11 0 0 1 12 2zm0 3a8 8 0 0 0-8 8v3h16v-3a8 8 0 0 0-8-8zM8 20h8v2H8z',frost:'M11 1h2v4l3-2 1 1.700-4 2.600V11l3.500-2 .3-4.500 2 .1-.1 3.400 3-1.500 1 1.700-3 1.700 2.900 1.500-1 1.800-4-2L14 12.500l3.600 2 4-2 1 1.800-2.900 1.500 3 1.700-1 1.700-3-1.500.1 3.300H17l-.3-4.500L13 14.500v3.700l4 2.600L16 22.500l-3-2V23h-2v-2.500l-3 2-1-1.700 4-2.600v-3.700l-3.700 2L7 21H5l.2-3.300-3 1.500-1-1.700 3-1.700-2.900-1.500 1-1.800 4 2 3.700-2-3.700-2-4 2-1-1.800 2.900-1.500-3-1.700 1-1.700 3 1.500L5 4.600l2-.1.300 4.500L11 11V7.300L7 4.700 8 3l3 2z'};
 const kitI=id=>id[0]==='p'?`<svg class="mi_ pi_" viewBox="10 0 44 34" style="--mf:${Ki.TEILE[id].f}"><path fill="currentColor" fill-rule="evenodd" d="${PP[id.slice(2)]}"/></svg>`:`<svg class="mi_" viewBox="0 0 24 24" style="--mf:${Ki.TEILE[id].f}"><path fill="currentColor" fill-rule="evenodd" d="${id[0]==='c'?FI_[id]:id[0]==='a'?GZ_[id.slice(2)]:MZ_[id.slice(2)]}"/></svg>`;

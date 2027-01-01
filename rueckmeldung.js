@@ -1,8 +1,8 @@
 // Rueckmeldung der Spieler. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Sp from'./sprache.js?v=2972f698';
-import*as Tag from'./tag.js?v=2972f698';
-import{$,MMC,W,art,fbArt,fbLauf,profil,zahl,zeige}from'./spiel.js?v=2972f698';
-import{VERSION}from'./version.js?v=2972f698';
+import*as Sp from'./sprache.js?v=22763473';
+import*as Tag from'./tag.js?v=22763473';
+import{$,MMC,W,art,fbArt,fbLauf,profil,zahl,zeige}from'./spiel.js?v=22763473';
+import{VERSION}from'./version.js?v=22763473';
 /* Ideen gehen in Stichpunkten: Punkt steht schon da, Enter macht den naechsten, Enter auf leerem Punkt hoert auf. Leere Punkte werden nicht mitgeschickt */
 const PU_='• ',fbRein=()=>$('fbt').value.split('\n').map(z=>z.trimEnd()).filter(z=>z.trim()&&z.trim()!=='•').join('\n').trim(),fbSetz=(a,b,t)=>{const e=$('fbt'),v=e.value;if(v.length-(b-a)+t.length>1000)return;e.value=v.slice(0,a)+t+v.slice(b);e.selectionStart=e.selectionEnd=a+t.length;e.dispatchEvent(new Event('input'));e.scrollTop=e.selectionEnd>=e.value.length?1e6:e.scrollTop},fbStart=()=>{const e=$('fbt');if(fbArt==='idee'&&!e.value.trim()){e.value=PU_;e.selectionStart=e.selectionEnd=2}};
 const fbInfo=()=>[`v${VERSION}`,Sp.lang,document.body.classList.contains('touch')||MMC.matches?'Touch':'PC',`${innerWidth}x${innerHeight}`,art,(navigator.userAgent.match(/(iPhone|iPad|Android|Windows|Mac OS|Linux|Xbox|PlayStation)/)||[''])[0],(navigator.userAgent.match(/(Edg|OPR|Firefox|CriOS|Chrome|Safari)\/[\d]+/)||[''])[0]].filter(Boolean).join(' | ').slice(0,200),fbBild=()=>{for(const b of $('fba').children)b.setAttribute('aria-pressed',b.dataset.f===fbArt);const g=fbArt==='bug';$('fbl').textContent=g?W('Was ist passiert, und was hast du gerade gemacht?','What happened, and what were you doing?'):W('Was gefällt dir, was fehlt dir?','What do you like, what is missing?');$('fbi').textContent=W('Mitgeschickt werden dein Spielername, die Spielversion, der Modus sowie Gerät, Browser, Sprache und Fenstergröße. Schreib bitte keine Passwörter oder privaten Daten hinein.','Your player name, game version, mode, device, browser, language and window size are sent along. Please do not include passwords or private details.');$('fbt').placeholder=g?'':W('• Mehr Karten\n• Neue Waffe: …\n• Gut finde ich …','• More maps\n• New gun: …\n• I like …');$('fbs').disabled=fbLauf||fbRein().length<5},fbSag=(t,k)=>{$('fbm').textContent=t;$('fbm').className=k||''};

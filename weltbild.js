@@ -1,8 +1,8 @@
 // Ueberleben: Bild, Anzeige, Funk. Regeln in welt.js, Texte in welttext.js
-import*as We from'./welt.js?v=2972f698';import*as Da from'./damm.js?v=2972f698';import{BAU,KAP,V}from'./welttext.js?v=2972f698';
-import*as T from'./lib/three.module.min.js';import*as K_ from'./karte.js?v=2972f698';import*as Pad from'./pad.js?v=2972f698';
-import{$,GE,GR,K,TP,W,leucht,modus,profil,ring,ruf,s,sag,sichern,zeit,zuf}from'./spiel.js?v=2972f698';
-import{schein}from'./raumbild.js?v=2972f698';import{flach,strahl}from'./effekte.js?v=2972f698';import{netz,welFilm}from'./dammbild.js?v=2972f698';import{fern}from'./garderobe.js?v=2972f698';
+import*as We from'./welt.js?v=22763473';import*as Da from'./damm.js?v=22763473';import{BAU,KAP,V}from'./welttext.js?v=22763473';
+import*as T from'./lib/three.module.min.js';import*as K_ from'./karte.js?v=22763473';import*as Pad from'./pad.js?v=22763473';
+import{$,GE,GR,K,TP,W,leucht,modus,profil,ring,ruf,s,sag,sichern,zeit,zuf}from'./spiel.js?v=22763473';
+import{schein}from'./raumbild.js?v=22763473';import{flach,strahl}from'./effekte.js?v=22763473';import{netz,welFilm}from'./dammbild.js?v=22763473';import{fern}from'./garderobe.js?v=22763473';
 const w_=t=>W(...t.split('|')),box=(w,h,d,x,y,z,ry=0)=>new T.BoxGeometry(w,h,d).rotateY(ry).translate(x,y,z),CY=[.3,1.3,1.7],FV=[[1.7,1.1,.4],[1.2,1.3,1.5],[.4,1.6,.8],[1.7,.5,.2],[1.6,1.3,.3]];
 const hex=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2)*1.7);
 let kist=null,bank=null,tagL=0,nr='';const M=new T.Matrix4(),Q=new T.Quaternion(),E_=new T.Euler(),P=new T.Vector3(),S1=new T.Vector3(1,1,1),S0=new T.Vector3(1.0,.45,1.0);

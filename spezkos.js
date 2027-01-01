@@ -1,7 +1,7 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{schweif}from'./kleiddev.js?v=2972f698';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=2972f698';import{zielNeu}from'./ziele.js?v=2972f698';
+import{schweif,nurFuer}from'./kleiddev.js?v=22763473';import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=22763473';import{zielNeu}from'./ziele.js?v=22763473';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
-export{teuer}from'./preise.js?v=2972f698';
+export{teuer}from'./preise.js?v=22763473';
 export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Ganzer Körper','Whole body'],['Kopf und Rücken','Head and back'],['Schweife','Tails']];
 /* Wort de|en, Rang je Ort */
 const W=`flamme|Flammen|Flame|5
@@ -58,10 +58,23 @@ splitter|Splitter|Shard`.split('\n').map(z=>z.split('|')),f_=h=>h.split(' ').map
  ORT.slice(0,5).forEach((o,j)=>NW.forEach(([a,de,en],i)=>{const alt=SP.filter(q=>q.a===a&&q.r>4&&q.re===undefined),q=alt[(j+i)%alt.length],r=5+(i+j)%2,t=T[j][0];LISTE.push({o:j,a,r,f:f_(q.f),s:((i*5+j*7)%23)/23,b:r>5?DAZU[a]:'',K:KRAFT[6],p:zielNeu(50,j*12+i,r,0,.3),de:de+t,en:en+' '+T[j][1]})}));
  [0,3,4].forEach((j,jj)=>W.forEach(([a,de,en],i)=>{const alt=SP.slice(0,ALT_N).filter(q=>q.a===a&&q.r>2&&q.re===undefined),q=alt[(j+i*3+1)%alt.length],r=i%3?5:6;LISTE.push({o:j,a,r,f:f_(q.f).reverse(),s:((i*11+j*5)%23)/23,b:NW[(i+jj*5)%12][0],K:KRAFT[6],p:zielNeu(51,jj*30+i,r,0,.3),de:'Untoten-'+de+T[j][0],en:'Undead '+en+' '+T[j][1]})}))}
 /* Ganz hinten: Schoepferflammen (DEV) und das Geschenk */LISTE.push({o:6,a:'flamme',r:6,f:FM('ff6a10','ffe04a'),s:.3,b:'blitz',K:KRAFT[6],p:['macher',1],de:'Schöpferflammen',en:'Creator flames'},{o:5,a:'sterne',r:6,f:FM('1f7bff','7fe8ff'),s:.5,b:'funken',K:KRAFT[6].map(v=>v*.7),p:['fluff',1],de:'Fuchsfeuer',en:'Foxfire'},{o:7,a:'flamme',r:6,f:FM('0f5cff','4fc8ff'),s:.2,b:'blitz',K:[.62,.80,1.05,.80],p:['fluff',1],de:'Brennende Schweife',en:'Burning tails'});
+/* 0.149.0, wieder nur angehaengt: Untoten-Ausgaben auch fuer Haende und Fuesse, damit jede Art von Kopf bis Fuss da ist.
+   Danach die Sets: fuer jede Stelle am Koerper ein eigenes Teil. d = zweite Art, die zugleich darueber liegt */
+{const B=LISTE.slice(0,150),U=LISTE.slice(212,302);[1,2].forEach((j,jj)=>W.forEach(([a,de,en],i)=>{const u=U[i],r=(i+jj)%3?5:6;LISTE.push({...B[j*30+i],o:j,r,f:u.f,s:((i*13+j*5)%23)/23,b:u.b,K:KRAFT[6],p:zielNeu(52,jj*30+i,r,0,.3),de:'Untoten-'+de+T[j][0],en:'Undead '+en+' '+T[j][1]})}))}
+for(const[wem,a,d,f,s,K,de,en]of[['macher','blitz','funken','b06bff ffb21c',.2,KRAFT[6].map(v=>v*.62),'Schöpferblitz','Creator lightning'],['macher','flamme','runen','ff6a10 ffe04a',.3,KRAFT[6].map(v=>v*.62),'Schöpferflammen','Creator flame'],['macher','glitch','code','ffb21c 9a4cff',.6,KRAFT[6].map(v=>v*.62),'Schöpfercode','Creator code'],['fluff','flamme','sterne','0f5cff 7fe8ff',.5,[.62,.80,1.05,.80],'Fuchsfeuer','Foxfire'],['fluff','magma','funken','ff8a1c ffe27a',.4,KRAFT[6].map(v=>v*.8),'Sonnen','Sun']])
+ ORT.forEach((_,j)=>LISTE.push({o:j,a,r:6,f:FM(...f.split(' ')),s,b:d,d:1,K,p:[wem,1],g:[de,en],de:de+T[j][0],en:en+' '+T[j][1]}));
+/* Reihenfolge im Menue: gleiche Art nebeneinander, von Kopf bis Fuss. Die Nummern bleiben, wie sie sind */
+const KF=[1,2,4,0,3,-2,-1,5],UN=q=>q.de.startsWith('Untoten'),wem=q=>Array.isArray(q.p)?nurFuer(q.p):'',gr=q=>q.d?q.p[0]+q.a:wem(q)||(UN(q)?'u_':'')+q.a,GN={macher:['Schöpfer','Creator'],fluff:['Fuchs','Fox']};
+LISTE.forEach((q,i)=>{const g=gr(q);if(!GN[g])GN[g]=q.g||[T[q.o][0],T[q.o][1]].map((e,s)=>[q.de,q.en][s].slice(0,-e.length).trim())});
+export const ORTE=[3,0,1,4,2],trifft=(q,o)=>o<0||q.o===o||q.o===5&&o===0||q.o===6&&(o===3||o===4)||q.o===7&&o===4;
+/* l: [{n: Nummer, ...}]. fest = Standard-Reihenfolge, sonst bestimmt das zuerst gefundene Teil den Platz seiner Art */
+export function familien(l,fest){const M=new Map();if(fest)l=[...l].sort((a,b)=>a.n-b.n);for(const q of l){const g=gr(LISTE[q.n]);(M.get(g)||M.set(g,[]).get(g)).push(q)}const k=[...M.keys()],eig=k.filter(g=>/^(macher|fluff)/.test(g)),o=k.filter(g=>!eig.includes(g));const ord=fest?o.filter(g=>!g.startsWith('u_')).flatMap(g=>M.has('u_'+g)?[g,'u_'+g]:[g]):o;for(const g of o)if(!ord.includes(g))ord.push(g);
+ return[...eig,...ord].map(g=>({name:GN[g],l:M.get(g).sort((a,b)=>KF[LISTE[a.n].o]-KF[LISTE[b.n].o]||a.n-b.n)}))}
 export const N=LISTE.length,nr=n=>/^z\d+$/.test(n)?+n.slice(1):-1,PREIS=Object.fromEntries(LISTE.map((q,i)=>['z'+i,q.p])),NAMEN=Object.fromEntries(LISTE.map((q,i)=>['z'+i,[q.de,q.en]]));
-/* Getragen: hoechstens einer je Ort und zwei zugleich, damit es nicht zu voll wird */
-export const an=P=>(Array.isArray(P.spz)?P.spz:[]).filter(n=>LISTE[n]).slice(0,2);
-export function schalte(P,n){const l=an(P),i=l.indexOf(n);if(i>=0)l.splice(i,1);else{const g=l.findIndex(m=>LISTE[m].o===LISTE[n].o);if(g>=0)l.splice(g,1);if(l.length>1)l.shift();l.push(n)}P.spz=l;return l}
+/* Getragen: einer je Koerperteil, also von Kopf bis Fuss alles zusammen. Ganzer Koerper zaehlt wie Koerper */
+export const an=P=>(Array.isArray(P.spz)?P.spz:[]).filter(n=>LISTE[n]).slice(0,5);
+const stelle=n=>LISTE[n].o===5?0:LISTE[n].o;
+export function schalte(P,n){const l=an(P),i=l.indexOf(n);if(i>=0)l.splice(i,1);else{const g=l.findIndex(m=>stelle(m)===stelle(n));if(g>=0)l.splice(g,1);if(l.length>4)l.shift();l.push(n)}P.spz=l;return l}
 /* Mit einem Teil, das man nur anprobiert */
 export const mit=(P,n)=>{if(n<0||an(P).includes(n))return an(P);const Q={spz:an(P)};return schalte(Q,n)};
 /* Lage in der Ruhehaltung: [Knochen, Mitte, Achse, halbe Laenge, Dicke] */

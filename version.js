@@ -1,6 +1,13 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.148.0';
-export const NEU=[{v:'0.148.0',d:'01.01.2027',z:'10:08',neu:[
+export const VERSION='0.149.0';
+export const NEU=[{v:'0.149.0',d:'01.01.2027',z:'10:50',neu:[
+  ['60 neue Spezial Cosmetics: Die Untoten-Effekte gibt es jetzt auch für Hände und Füße','60 new Special Cosmetics: undead effects now come for hands and feet too'],
+  ['Du kannst jetzt an jedem Körperteil einen Effekt tragen: Kopf, Körper, Hände, Rücken und Füße zugleich','You can now wear an effect on every body part: head, body, hands, back and feet at once'],
+  ['Die Spielerkarte zeigt alle Effekte, die du trägst. Andere sehen sie auch in der Rangliste und bei Freunden','The player card shows every effect you wear. Others see them in leaderboards and friends too']],besser:[
+  ['Spezial Cosmetics sind sortiert: gleiche Effekte stehen nebeneinander, von Kopf bis Fuß','Special Cosmetics are sorted: matching effects sit next to each other, from head to toe'],
+  ['Kleidung wechseln geht schneller. Wer schnell durchtippt, sieht gleich das letzte Teil und wartet nicht mehr auf alle davor','Changing clothes is faster. Tap through quickly and you see the last item right away instead of waiting for all the ones before'],
+  ['Solange ein Teil noch geladen wird, dreht sich auf seinem Bild ein kleiner Kreis','While an item is still loading, a small circle spins on its picture']],fix:[]},
+ {v:'0.148.0',d:'01.01.2027',z:'10:08',neu:[
   ['Exklusive Sachen: Kostüme, Waffen zum Zeigen und Karten, die man nur geschenkt bekommt. Wer welche hat, findet sie in jeder Liste ganz vorn mit eigenem Schild','Exclusive items: costumes, display weapons and cards you can only get as a gift. Owners find them first in every list with their own tag']],
   fix:[['Auf dem iPhone konnte das Spiel abstürzen, wenn man Kleidung, Spielerkarte oder Tarnungen geändert hat. Look und Spielerkarte brauchen jetzt nur noch etwa halb so viel Speicher','On iPhone the game could crash when changing clothes, player card or camos. The look and player card screens now need only about half the memory'],
   ['Rotten City hat beim Herumlaufen immer mehr Speicher belegt. Jetzt bleibt er gleich','Rotten City used more and more memory while you walked around. Now it stays level'],

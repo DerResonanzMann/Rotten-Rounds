@@ -1,5 +1,5 @@
-import*as See from'./see.js?v=2972f698';import*as Wg from'./wagen.js?v=2972f698';import*as Hu from'./hund.js?v=2972f698';import{W}from'./sprache.js?v=2972f698';
-import*as Gl from'./glatt.js?v=2972f698';
+import*as See from'./see.js?v=22763473';import*as Wg from'./wagen.js?v=22763473';import*as Hu from'./hund.js?v=22763473';import{W}from'./sprache.js?v=22763473';
+import*as Gl from'./glatt.js?v=22763473';
 // Koop im Browser: direkte Verbindung zwischen den Geraeten (WebRTC ueber PeerJS). Der Gastgeber ist die Mitte des Sterns.
 const VOR='kurzschluss-raum-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',hoerer=[];
 export let zustand='bereit',code='',meldung='';let peer=null,saal=null,takt=null,willRein=false,versuch=0;

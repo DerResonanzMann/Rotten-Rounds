@@ -1,48 +1,48 @@
 // Malt ein Bild: Kamera, Figuren, Zombies. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=2972f698';
-import*as Rk from'./reaktiv.js?v=2972f698';
-import*as Geb from'./geraetebild.js?v=2972f698';
-import*as Hue from'./huerdbild.js?v=2972f698';
-import*as Db from'./dammbild.js?v=2972f698';
-import*as Man from'./mantel.js?v=2972f698';import*as Spg from'./spezialschuss.js?v=2972f698';
-import*as Pr from'./prof.js?v=2972f698';
-import*as See from'./see.js?v=2972f698';import{wagenBild}from'./wagenbild.js?v=2972f698';import{weltBild}from'./weltbild.js?v=2972f698';
-import*as Gg from'./gang.js?v=2972f698';
-import*as Rag from'./ragdoll.js?v=2972f698';
-import*as Led from'./led.js?v=2972f698';
-import*as Azb from'./aufsatz.js?v=2972f698';
-import*as Pad from'./pad.js?v=2972f698';
+import*as Kz from'./spezkos.js?v=22763473';
+import*as Rk from'./reaktiv.js?v=22763473';
+import*as Geb from'./geraetebild.js?v=22763473';
+import*as Hue from'./huerdbild.js?v=22763473';
+import*as Db from'./dammbild.js?v=22763473';
+import*as Man from'./mantel.js?v=22763473';import*as Spg from'./spezialschuss.js?v=22763473';
+import*as Pr from'./prof.js?v=22763473';
+import*as See from'./see.js?v=22763473';import{wagenBild}from'./wagenbild.js?v=22763473';import{weltBild}from'./weltbild.js?v=22763473';
+import*as Gg from'./gang.js?v=22763473';
+import*as Rag from'./ragdoll.js?v=22763473';
+import*as Led from'./led.js?v=22763473';
+import*as Azb from'./aufsatz.js?v=22763473';
+import*as Pad from'./pad.js?v=22763473';
 import*as T from'./lib/three.module.min.js';
-import*as L from'./logik.js?v=2972f698';
-import*as Ton from'./ton.js?v=2972f698';
-import*as Wa from'./waffen.js?v=2972f698';
-import*as K_ from'./karte.js?v=2972f698';
-import*as Ra from'./raum.js?v=2972f698';
-import*as Look from'./look.js?v=2972f698';
-import*as Mod from'./modelle.js?v=2972f698';
-import*as Po from'./pose.js?v=2972f698';
-import*as Auf from'./auftrag.js?v=2972f698';
-import{HAUT}from'./mutation.js?v=2972f698';
+import*as L from'./logik.js?v=22763473';
+import*as Ton from'./ton.js?v=22763473';
+import*as Wa from'./waffen.js?v=22763473';
+import*as K_ from'./karte.js?v=22763473';
+import*as Ra from'./raum.js?v=22763473';
+import*as Look from'./look.js?v=22763473';
+import*as Mod from'./modelle.js?v=22763473';
+import*as Po from'./pose.js?v=22763473';
+import*as Auf from'./auftrag.js?v=22763473';
+import{HAUT}from'./mutation.js?v=22763473';
 import{S,NJSCH,HANDY,$,AA,ARTFIG,BO,C,CY,D,DP,EU,FIG,FJ,FL,FP,FP2,GE,GG,GR,HFIG,HO,IY,K,KUGI,LADE_,LADH,LADM,LADV,LARM,LI,LK,MT,MUEND,NEIG,OBJ,OPT_,OR,PKL,PUB,RANDL,RB,SG,SPF,SPn,TAU,
  TP,TRK,TS,TW,U,WE,ZB_,ZFIG,ZKT,ZPFIG,ab,akW,anlM,auE,auV,bPV,batM,brettM,cam,clamp,deckM,deckS,dekM,dreh,drohnen,druM,egoA_,egoD,egoP,egoW,fertig,fundM,genM,granM,hebM,
  held,herzen,hoAn,hoB,hoK,holM,kamAb,kanM,kippen,kistM,knochenM,ko,kx,kz,lerp,lichter,liegDr,lin,lookNeu,lookSkin,lookY,mineM,modus,mund,objekte,platten,profil,rak,regM,ringe,
  rotor,s,saegen,schnittU,schwingM,setz_ab,setz_egoA_,setz_egoD,setz_hoB,setz_hoK,setz_ko,setz_kx,setz_kz,setz_rotor,setz_wackel,setz_yF,setz_zeit,setz_zfW,setz_zoom,sgM,
- sicM,sichM,sprW,stTuM,still,strobo,stufe,tuerM,turmM,visier,wM,wV,wackel,wagM,weggesteckt,wenigB,yF,zeit,zfW,zoom,zuf}from'./spiel.js?v=2972f698';
-import{DK,lichtring,raeume,raumJetzt,rutschB,schein,strecke,wandBlutBild}from'./raumbild.js?v=2972f698';
-import{aus,bildchen,blitz,flach,flachLos,funken,gw,rauch,spritz,strahl,zeichneBlitze}from'./effekte.js?v=2972f698';
+ sicM,sichM,sprW,stTuM,still,strobo,stufe,tuerM,turmM,visier,wM,wV,wackel,wagM,weggesteckt,wenigB,yF,zeit,zfW,zoom,zuf}from'./spiel.js?v=22763473';
+import{DK,lichtring,raeume,raumJetzt,rutschB,schein,strecke,wandBlutBild}from'./raumbild.js?v=22763473';
+import{aus,bildchen,blitz,flach,flachLos,funken,gw,rauch,spritz,strahl,zeichneBlitze}from'./effekte.js?v=22763473';
 import{hautFarb,AKG,AUFM,AUTOS,DUCK,GRI,OHV,SLE,SLID,SLY,SLZ,WG,ZO_,anleg,aufSetz,aura,bossFx,dickS,dosen,dropBild,gewehr,halt_,hautPlatz,hordeF,huerdeY,ichOu,lNetz,ladLage,
- ladStand,magNetz,mutEi,mutTot,mutZ,nLad,nPat,nPmag,ohneVis,schild,seeBild,dachBild,spezBild,testWand,trPose,trinkT,trinke,wandG,zugLage,zugNeu,zugT}from'./waffenbild.js?v=2972f698';
-import{B,DREH,EGO,FOKUS,H,ISO,backe,bild,dist,drehL,drehN,etage,fetzenBild,fleck,hoehenBild,imBild,lichtTakt,lkR,male,ruestBild,ruestZ,truemmer,wetter,zo_}from'./koerper.js?v=2972f698';
-import{egoK,setz_egoK}from'./ereignis.js?v=2972f698';
-import{PJ,bmAuf,bmQ,bmZ,bmZu,fernSp}from'./mitfx.js?v=2972f698';
-import{DAUER,HUEFTEN,LAUF,MZ,WKB,WKBH,aufVorschau,fern,kumpel,lookTab,lookWaffe,lookZ,wbWaffe,werkbank}from'./garderobe.js?v=2972f698';
-import{buehneM,himmelB}from'./menue.js?v=2972f698';
-import{maus,pkWaffe,zs}from'./lobby.js?v=2972f698';
-import{FIG_spaet,KA_,LIL,ORG,feldRand,fxz,tentakel,wkRand,zombieBild}from'./steuerung.js?v=2972f698';
-import{DFA,DISZ,RAKH,geldBild,geldWurf,huete,hutAn,hutTot,krB_,krK,krake,ragWand,silMenue,stoss,teileBild,zielSicht,zielZeig}from'./wunder.js?v=2972f698';
-import{LGK,beine,leichen,lgDuck,lgMix,lgU,lichtregie,randVon,sichten,skinVon}from'./lichtregie.js?v=2972f698';
-import{akM,bpf,hbK,hbT,hilfBild,hud,jagdBild,pkL,pvFigur,pvLeute,schauM,setze,siB,suchOrt,teilNah,tuerWeg,zielA}from'./anzeige.js?v=2972f698';
-import{gehBild,gehWeg}from'./uebung.js?v=2972f698';
+ ladStand,magNetz,mutEi,mutTot,mutZ,nLad,nPat,nPmag,ohneVis,schild,seeBild,dachBild,spezBild,testWand,trPose,trinkT,trinke,wandG,zugLage,zugNeu,zugT}from'./waffenbild.js?v=22763473';
+import{B,DREH,EGO,FOKUS,H,ISO,backe,bild,dist,drehL,drehN,etage,fetzenBild,fleck,hoehenBild,imBild,lichtTakt,lkR,male,ruestBild,ruestZ,truemmer,wetter,zo_}from'./koerper.js?v=22763473';
+import{egoK,setz_egoK}from'./ereignis.js?v=22763473';
+import{PJ,bmAuf,bmQ,bmZ,bmZu,fernSp}from'./mitfx.js?v=22763473';
+import{DAUER,HUEFTEN,LAUF,MZ,WKB,WKBH,aufVorschau,fern,kumpel,lookTab,lookWaffe,lookZ,wbWaffe,werkbank}from'./garderobe.js?v=22763473';
+import{buehneM,himmelB}from'./menue.js?v=22763473';
+import{maus,pkWaffe,zs}from'./lobby.js?v=22763473';
+import{FIG_spaet,KA_,LIL,ORG,feldRand,fxz,tentakel,wkRand,zombieBild}from'./steuerung.js?v=22763473';
+import{DFA,DISZ,RAKH,geldBild,geldWurf,huete,hutAn,hutTot,krB_,krK,krake,ragWand,silMenue,stoss,teileBild,zielSicht,zielZeig}from'./wunder.js?v=22763473';
+import{LGK,beine,leichen,lgDuck,lgMix,lgU,lichtregie,randVon,sichten,skinVon}from'./lichtregie.js?v=22763473';
+import{akM,bpf,hbK,hbT,hilfBild,hud,jagdBild,pkL,pvFigur,pvLeute,schauM,setze,siB,suchOrt,teilNah,tuerWeg,zielA}from'./anzeige.js?v=22763473';
+import{gehBild,gehWeg}from'./uebung.js?v=22763473';
 /* Winkel weich nachfuehren. rollT: schnelles Rollen ueber die Seite, nie abrupt */const wdiff=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)),wink=(a,b,k)=>a+wdiff(a,b)*Math.min(1,k),rollT=(a,b,dt,gleich)=>{if(a===undefined||gleich)return Math.atan2(Math.sin(b),Math.cos(b));const d=wdiff(a,b),m=dt*(3+Math.abs(d)*7);return a+clamp(d,-m,m)};
 let nsp=0;
 let fk=4,fkL=4,fkH=null;
@@ -65,8 +65,8 @@ let lookNah=1;
 /* Spezial-Kosmetik an den Figuren */
 let drehHalt=0;const DRH=[.20,.17,.27];/* rechts, hoch, vor */
 const KFw=new T.Vector3(),KFm=new T.Matrix4(),KFq=new T.Quaternion(),KFv=new T.Vector3(),KFo={m:null},KFa={y:new T.Vector3(0,1,0),x:new T.Vector3(1,0,0),l:new T.Vector3(.78,.55,-.30).normalize(),r:new T.Vector3(-.78,.55,-.30).normalize()},KFz=new T.Vector3(0,0,1),KFe=new T.Vector3(1,1,1);
-function koerperEin(F,l,ich,st){if(!F?.lz)return;for(const n of l){const q=Kz.LISTE[n];if(!q)continue;for(const[b,c,ax,hl,R,r0]of Kz.LAGE[q.o]){KFo.m=knochenM(F,b,b<14).multiply(KFm.compose(KFv.set(...c),KFq.setFromUnitVectors(KFz,KFa[ax]||KFw.set(...ax)),KFe));const r=R/Math.max(.55,Math.min(1.1,hl*2/.75));const zw=q.b&&(q.o===5?b===3:q.o===6&&b===3);/* Nur das Macher-Set mischt zwei Arten, sonst bleibt jede fuer sich klar erkennbar */Man.dazu(KFo,zw?q.b:q.a,q.f[zw?1:0],q.f[zw?0:1],-hl,hl,r,st,q.K,q.s+b*.07,r0);}}}
-function koerperFx(){const l=modus==='start'&&!$('look').hidden?Kz.mit(profil,Kz.nr(lookNeu)):Kz.an(profil);if(!EGO()&&!s.geist&&s.modus!=='tot'&&(modus!=='start'||$('look').hidden||lookTab!=='waffen'))koerperEin(SPF[0],l,1,1);if(modus==='start'||!s.koop)return;let n=0;for(const k in s.koop.mit){const m=s.koop.mit[k],v=m.kx;if(!v?.length||m.geist||n>4||!imBild(m.x,m.z,1.6)||Math.hypot(m.x-s.h.x,m.z-s.h.z)>20)continue;n++;koerperEin(kumpel[k]?.F_,HANDY?v.slice(0,1):v,0,.9)}}
+function koerperEin(F,l,ich,st){if(!F?.lz)return;for(const n of l){const q=Kz.LISTE[n];if(!q)continue;for(const[b,c,ax,hl,R,r0]of Kz.LAGE[q.o]){KFo.m=knochenM(F,b,b<14).multiply(KFm.compose(KFv.set(...c),KFq.setFromUnitVectors(KFz,KFa[ax]||KFw.set(...ax)),KFe));const r=R/Math.max(.55,Math.min(1.1,hl*2/.75));const zw=q.b&&(q.o===5?b===3:q.o===6&&b===3);/* Nur das Macher-Set mischt zwei Arten, sonst bleibt jede fuer sich klar erkennbar */Man.dazu(KFo,zw?q.b:q.a,q.f[zw?1:0],q.f[zw?0:1],-hl,hl,r,st,q.K,q.s+b*.07,r0);/* Die Sets tragen zwei Arten uebereinander. Auf dem Handy nur im Menue */if(q.d&&(!HANDY||modus==='start'))Man.dazu(KFo,q.b,q.f[1],q.f[0],-hl,hl,r*1.18,st*.42,q.K,q.s+b*.11+.4,r0);}}}
+function koerperFx(){const l=modus==='start'&&!$('look').hidden?Kz.mit(profil,Kz.nr(lookNeu)):Kz.an(profil);if(!EGO()&&!s.geist&&s.modus!=='tot'&&(modus!=='start'||$('look').hidden||lookTab!=='waffen'))koerperEin(SPF[0],l,1,1);if(modus==='start'||!s.koop)return;let n=0;for(const k in s.koop.mit){const m=s.koop.mit[k],v=m.kx;if(!v?.length||m.geist||n>4||!imBild(m.x,m.z,1.6)||Math.hypot(m.x-s.h.x,m.z-s.h.z)>20)continue;n++;koerperEin(kumpel[k]?.F_,HANDY&&n>2?v.slice(0,2):v,0,.9)}}
 function zeichne(dt){if(bmQ&&!bmZ&&bmQ.o){bmAuf();try{zeichne(dt*(bmQ.v??1))}finally{bmZu()}return}auraD=Math.min(.05,dt);
  const h=s.h,TK=Ton.takt(),beat=Math.exp(-TK.p*3.8)*(.35+.65*TK.bass),tot=s.modus==='tot';setz_zeit(zeit+(dt));U.zeit.value=zeit;U.beat.value=beat;U.bass.value=TK.bass;U.hoehe.value=(TK.n+TK.p)%256;const HF3=U.heldF.value;
  setz_ko(lerp(ko,modus==='start'?.8:Math.min(1,s.combo/40),Math.min(1,dt*3)));
@@ -142,7 +142,7 @@ if(lichtTakt(dt))U.lmo.value.set(ZM?Math.round(kx/.1875)*.1875:0,ZM?Math.round(k
  FIG[l.m].setz(l.x,0,l.z,l.gr,l.dr,'tod',1,{halt:true,reihe:l.rs,ab:l.ab||0,treff:Math.max(0,.3-l.t*3),dunkel:clamp((l.t-lz+.7)/.7,0,1),rand:l.wk&&l.t<2.6?5+l.wk+.45*Math.min(1,(2.6-l.t)/1.6)+.01:l.mu?5+HAUT[l.mu]/1000:l.ba?5.04:5.06});if(l.mu)mutTot(l);if(l.hut!==undefined&&!((l.ab||0)&1))hutTot(l);continue}if(!l.gross){const pt=Math.min(dt,.04),v=Math.hypot(l.vx,l.vz);if(l.d0!==undefined&&l.t<.6){const u=Math.min(1,l.t/.4);l.dr=l.d0+(l.d1-l.d0)*u*u*(3-2*u)}if(l.y>0||l.vy>0){l.vy-=13*pt;l.y+=l.vy*pt;if(l.y<=0){l.y=0;if(l.vy<-2.5){fleck(l.x-Math.sin(l.dr)*.5,l.z-Math.cos(l.dr)*.5,zuf(.6,1));K('zg',{laut:.10*fern(l),rate:.9,var:3,min:.1})}l.vy=l.vy<-3?-l.vy*.22:0}}if(v>.06){l.x+=l.vx*pt;l.z+=l.vz*pt;const r=Math.exp(-pt*(l.y>0?1:5));l.vx*=r;l.vz*=r;if(v>.4){const u=Math.min(1,l.t/.6)*.62;stoss(l,l.x-Math.sin(l.dr)*u,l.z-Math.cos(l.dr)*u,.32,l.y)}}}FIG[l.m].setz(l.x,l.y||0,l.z,l.gr,l.dr,l.kr!==undefined?'kriech':'tod',l.kr!==undefined?(l.kr+Math.min(.12,l.t*.25))%1:l.t/(l.gross?1.5:l.tp||.8),{halt:true,ab:l.ab||0,treff:Math.max(0,.3-l.t*3),dunkel:clamp((l.t-(lz>5?lz-.7:l.gross?.6:.14))/(lz>5?.7:l.gross?.9:.46),0,1),rand:l.wk&&l.t<2.6?5+l.wk+.45*Math.min(1,(2.6-l.t)/1.6)+.01:lz>5?l.ba?5.04:5.06:.4})}
  Pr.zu('fig');
  {const sp=s.sprung,v=s.fa?0:Math.hypot(h.vx,h.vz);if(!sp)held.slT=0;held.ph=(held.ph||0)+dt*v*.235;held.lauf=lerp(held.lauf||0,v>.5?1:0,Math.min(1,dt*34));const tr=h.schutz>.3&&!sp&&modus==='spiel'&&s.zeit-(held.aua??-9)<1.5?.3+.3*Math.sin(zeit*34):0,F=FIG.held;held.blu=Math.max(0,(held.blu||0)-dt*(held.blu>.6?.05:.035));F.blu.value=modus==='start'?0:held.blu;
-  const rf=randVon('ich');SPF[0].zieh(profil.ou);U.studio.value=modus==='start'?$('look').hidden?.14:werkbank()?2.2:.46:0;{const w=modus==='start'?[Math.sin(zeit*.7)*1.1,.9]:sprW(h);SPF[0].wind(w[0],w[1],dt)}SPF[0].um.uniforms.f.value.copy(RANDL[rf]);SPF[0].um.uniforms.dick.value=.0062;const lg=!Wa.istPistole(Wa.aktiv(s).id),wid_=Wa.aktiv(s).id;void lg;anleg(held,EGO()||zeit-(held.schT??-9)<.9||maus.d||s.w.zielt>0,dt);setz_yF(modus!=='spiel'?0:s.fa?See.hoch(s.fa):huerdeY());const hl_=halt_(wid_,held.anl,Wa.aktiv(s).ak,ichOu());pkM=null;if(werkbank()){}else if(modus==='start'&&lookWaffe){/* atmet und wiegt sich leicht, die Waffe geht mit */F.setz(h.x,0,h.z,1.14,held.dr,'steh',zeit*.4,{...halt_(lookWaffe,1,0,SPF[0].ou),tw:0,rand:.3,g:{an:'steh',ph:zeit*.4,w:0,p:zeit*.16%1,a:.42}})}else if(modus==='start'&&$('look').hidden&&((profil.pk?.po|0)>0||(profil.pk?.w|0)>0||dickS(SPF[0].ou))){const k=profil.pk||{},id=Wa.karteW(k.w|0),p=Po.PO[(k.po|0)-1]||(id?null:Po.STEH);if(p){const hd=Po.stelle(0,F.z/FJ.zeilen,p,zeit,p.k.length<2?Math.sin(zeit*1.6)*.018:0,dickS(SPF[0].ou)*.2);U.ragT.value.needsUpdate=true;F.setz(h.x,0,h.z,1.14,held.dr,'steh',0,{rand:.3,reihe:Rag.PLATZ});pkM=id?[id,pkWaffe(id,hd,h.x,h.z,held.dr,F.ou)]:null}else{F.setz(h.x,0,h.z,1.14,held.dr,'steh',zeit*.4,{...halt_(id,.34,0,F.ou),tw:0,rand:.3,g:{an:'steh',ph:zeit*.4,w:0,p:zeit*.16%1,a:.42}});pkM=[id,null]}}else if(!tot&&!s.unten){const o={ab:DUCK(held.du||0),treff:Math.max(tr,held.tr>0?.8:0),rand:.3,neig:sp?.55:.12*held.lauf};held.sl=clamp((held.sl||0)+(sp&&!sp.hecht&&sp.t<.80?dt/.10:-dt/.24),0,1);if(sp&&!sp.hecht)rutschB(h.x,h.z,sp.w,dt,1);held.lg=clamp((held.lg||0)+(s.lieg||sp?.hecht?dt*(sp?.hecht?7:2.5):-dt*2.7),0,1);held.lgd=EGO()?0:lgDuck(held);if(modus!=='start'){F.ak=!!Wa.aktiv(s).ak&&!(trinkT(held)<1);{/* Zwei Ziele: Der Koerper dreht sich dazwischen, jeder Arm zeigt auf sein Ziel *//* auch beim Anlegen und Absetzen weich */held.akR=lerp(held.akR||0,F.ak&&s.w.zielt>0?s.w.r2||0:0,1-Math.exp(-dt*20));const r=F.ak?held.akR:0,L_=Math.abs(r)>.004?r>0:(s.w.s2||1)>0,v=.42*r;held.akB=v;const a=Math.abs(r),D_=F.akD??=[0,0];D_[L_?1:0]=Math.min(1.45,a-Math.abs(held.akB));D_[L_?0:1]=Math.abs(held.akB)}const g=beine(held,s.fa?0:h.vx,s.fa?0:h.vz,s.w.zielt>0?s.w.wi+(F.ak?held.akB:0):held.dr,dt);if(sp)held.sd=Math.atan2(sp.x1-sp.x0,sp.z1-sp.z0);/* Ruecklings, klettern, springen: eigene Bewegungen aus pose.js */const hu_=s.huerde&&!s.huerde.bo?s.huerde:null,ab_=hu_?hu_.hp?'sprung':'klett':'',liegt=!ab_&&held.lg>.03;held.hd=null;held.rk=0;if(!liegt)held.koH=held.ro=undefined;const z_=ab_==='klett'?hu_.w:s.w.zielt>0?s.w.wi:held.dr;
+  const rf=randVon('ich');SPF[0].zieh(profil.ou);document.body.classList.toggle('kladt',modus==='start'&&SPF[0].ou!==profil.ou);U.studio.value=modus==='start'?$('look').hidden?.14:werkbank()?2.2:.46:0;{const w=modus==='start'?[Math.sin(zeit*.7)*1.1,.9]:sprW(h);SPF[0].wind(w[0],w[1],dt)}SPF[0].um.uniforms.f.value.copy(RANDL[rf]);SPF[0].um.uniforms.dick.value=.0062;const lg=!Wa.istPistole(Wa.aktiv(s).id),wid_=Wa.aktiv(s).id;void lg;anleg(held,EGO()||zeit-(held.schT??-9)<.9||maus.d||s.w.zielt>0,dt);setz_yF(modus!=='spiel'?0:s.fa?See.hoch(s.fa):huerdeY());const hl_=halt_(wid_,held.anl,Wa.aktiv(s).ak,ichOu());pkM=null;if(werkbank()){}else if(modus==='start'&&lookWaffe){/* atmet und wiegt sich leicht, die Waffe geht mit */F.setz(h.x,0,h.z,1.14,held.dr,'steh',zeit*.4,{...halt_(lookWaffe,1,0,SPF[0].ou),tw:0,rand:.3,g:{an:'steh',ph:zeit*.4,w:0,p:zeit*.16%1,a:.42}})}else if(modus==='start'&&$('look').hidden&&((profil.pk?.po|0)>0||(profil.pk?.w|0)>0||dickS(SPF[0].ou))){const k=profil.pk||{},id=Wa.karteW(k.w|0),p=Po.PO[(k.po|0)-1]||(id?null:Po.STEH);if(p){const hd=Po.stelle(0,F.z/FJ.zeilen,p,zeit,p.k.length<2?Math.sin(zeit*1.6)*.018:0,dickS(SPF[0].ou)*.2);U.ragT.value.needsUpdate=true;F.setz(h.x,0,h.z,1.14,held.dr,'steh',0,{rand:.3,reihe:Rag.PLATZ});pkM=id?[id,pkWaffe(id,hd,h.x,h.z,held.dr,F.ou)]:null}else{F.setz(h.x,0,h.z,1.14,held.dr,'steh',zeit*.4,{...halt_(id,.34,0,F.ou),tw:0,rand:.3,g:{an:'steh',ph:zeit*.4,w:0,p:zeit*.16%1,a:.42}});pkM=[id,null]}}else if(!tot&&!s.unten){const o={ab:DUCK(held.du||0),treff:Math.max(tr,held.tr>0?.8:0),rand:.3,neig:sp?.55:.12*held.lauf};held.sl=clamp((held.sl||0)+(sp&&!sp.hecht&&sp.t<.80?dt/.10:-dt/.24),0,1);if(sp&&!sp.hecht)rutschB(h.x,h.z,sp.w,dt,1);held.lg=clamp((held.lg||0)+(s.lieg||sp?.hecht?dt*(sp?.hecht?7:2.5):-dt*2.7),0,1);held.lgd=EGO()?0:lgDuck(held);if(modus!=='start'){F.ak=!!Wa.aktiv(s).ak&&!(trinkT(held)<1);{/* Zwei Ziele: Der Koerper dreht sich dazwischen, jeder Arm zeigt auf sein Ziel *//* auch beim Anlegen und Absetzen weich */held.akR=lerp(held.akR||0,F.ak&&s.w.zielt>0?s.w.r2||0:0,1-Math.exp(-dt*20));const r=F.ak?held.akR:0,L_=Math.abs(r)>.004?r>0:(s.w.s2||1)>0,v=.42*r;held.akB=v;const a=Math.abs(r),D_=F.akD??=[0,0];D_[L_?1:0]=Math.min(1.45,a-Math.abs(held.akB));D_[L_?0:1]=Math.abs(held.akB)}const g=beine(held,s.fa?0:h.vx,s.fa?0:h.vz,s.w.zielt>0?s.w.wi+(F.ak?held.akB:0):held.dr,dt);if(sp)held.sd=Math.atan2(sp.x1-sp.x0,sp.z1-sp.z0);/* Ruecklings, klettern, springen: eigene Bewegungen aus pose.js */const hu_=s.huerde&&!s.huerde.bo?s.huerde:null,ab_=hu_?hu_.hp?'sprung':'klett':'',liegt=!ab_&&held.lg>.03;held.hd=null;held.rk=0;if(!liegt)held.koH=held.ro=undefined;const z_=ab_==='klett'?hu_.w:s.w.zielt>0?s.w.wi:held.dr;
    if(ab_&&!EGO()){held.kph=0;const hd=Po.ablauf(10,F.z/FJ.zeilen,ab_,hu_.t,0,0,dickS(ichOu())*.2);U.ragT.value.needsUpdate=true;hd.y=0;held.hd=hd;F.setz(h.x,0,h.z,1.14,z_,'steh',0,{treff:o.treff,rand:.3,reihe:Rag.PLATZ+10})}
    else if(liegt){/* Hechten und Liegen in alle Richtungen: Po.liegen */const e_=EGO(),zi=e_?egoW:z_,hk=sp?.hecht?Math.min(1,sp.t):-1,y=hk<0?0:.62*Math.sin(Math.PI*hk),v_=Math.hypot(h.vx,h.vz),lw=s.lw??zi;held.lwS=held.ro===undefined?lw:wink(held.lwS,lw,dt*14);held.ro=rollT(held.ro,zi-held.lwS,dt,hk>=0&&hk<.35);held.kph=(held.kph||0)+dt*(sp?0:v_*.75);held.rk=Math.cos(held.ro)<-.2?1:0;
     if(!e_||held.rk){const hd=Po.liegen(10,F.z/FJ.zeilen,{ego:e_,b:held.lwS-zi,ro:held.ro,q:hk>=0?SLE(Math.min(1,.12+hk/.42)):SLE(held.lg),du:hk>=0?0:1,ph:held.kph,kr:sp?0:Math.min(1,v_*.8),pi:Wa.istPistole(Wa.aktiv(s).id)&&!Wa.aktiv(s).ak},dickS(ichOu())*.2);U.ragT.value.needsUpdate=true;if(e_){held.koH=(hd.kopf-hd.steh)*1.14+y+.20*SLE(held.lg);F.setz(h.x+Math.sin(egoW)*.04,y-.04,h.z+Math.cos(egoW)*.04,1.14,egoW,'steh',0,{rand:9.5,reihe:Rag.PLATZ+10})}else{hd.y=y;held.hd=hd;F.setz(h.x,y,h.z,1.14,zi,'steh',0,{treff:o.treff,rand:.3,reihe:Rag.PLATZ+10})}}else held.koH=undefined}

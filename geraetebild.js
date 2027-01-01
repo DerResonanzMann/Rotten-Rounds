@@ -1,10 +1,10 @@
 // Aussehen der aufstellbaren Geraete (Rechnung in geraete.js): Koerper aus einfachen Teilen und Teilchen. Eigene und fremde Geraete kommen als Liste {x,z,w,m,a}
 import*as T from'./lib/three.module.min.js';
-import{D,F,HO,PH,TP,eins,inst,kiste,koerper,kug,ring,rohr,s,stufe,zeit,zuf,clamp}from'./spiel.js?v=2972f698';
-import{schein}from'./raumbild.js?v=2972f698';
-import{flach,strahl}from'./effekte.js?v=2972f698';
-import{imBild}from'./koerper.js?v=2972f698';
-import{WEIT}from'./geraete.js?v=2972f698';
+import{D,F,HO,PH,TP,eins,inst,kiste,koerper,kug,ring,rohr,s,stufe,zeit,zuf,clamp}from'./spiel.js?v=22763473';
+import{schein}from'./raumbild.js?v=22763473';
+import{flach,strahl}from'./effekte.js?v=22763473';
+import{imBild}from'./koerper.js?v=22763473';
+import{WEIT}from'./geraete.js?v=22763473';
 const DK='#17191e',GR='#4c525c',ME='#8d949e',GE='#ffc93f',TAU=6.2832;
 const drei=(r,c=GR)=>[0,1,2].flatMap(i=>{const w=i*TAU/3,x=Math.sin(w)*r,z=Math.cos(w)*r;return[kiste(.07,.05,r,c,x*.55,.04,z*.55,0,w),rohr(.07,.05,DK,x,.03,z,0,10)]});
 const rund=(n,f)=>Array.from({length:n},(_,i)=>f(i*TAU/n,i));

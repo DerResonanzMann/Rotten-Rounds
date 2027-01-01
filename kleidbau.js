@@ -1,5 +1,5 @@
 // Baut die gerechneten Kleidungsteile: Netz und Stoffbild aus dem Rezept. Laeuft im Arbeiter, geladen erst beim ersten solchen Teil
-import{Netz,MAT,HAUTI,MATA,MI,holMotive,zufall}from'./kleidform.js?v=2972f698';import{REZ}from'./kleidrez.js?v=2972f698';import{REZD}from'./kleiddev.js?v=2972f698';import{INFO}from'./kleider.js?v=2972f698';import*as Kopf from'./kleidkopf.js?v=2972f698';import*as Leib from'./kleidleib.js?v=2972f698';import*as Rest from'./kleidrest.js?v=2972f698';
+import{Netz,MAT,HAUTI,MATA,MI,holMotive,zufall}from'./kleidform.js?v=22763473';import{REZ}from'./kleidrez.js?v=22763473';import{REZD}from'./kleiddev.js?v=22763473';import{INFO}from'./kleider.js?v=22763473';import*as Kopf from'./kleidkopf.js?v=22763473';import*as Leib from'./kleidleib.js?v=22763473';import*as Rest from'./kleidrest.js?v=22763473';
 export{MAT,HAUTI};Object.assign(REZ,REZD);/* Zombie-Ausgaben nehmen den Schnitt ihres Vorbilds */for(const k in INFO)if(INFO[k].basis)REZ[k]??=REZ[INFO[k].basis];export const bereite=holMotive;
 const BAU={haar:Kopf.haar,hut:Kopf.hut,brille:Kopf.brille,ohr:Kopf.ohr,top:Leib.top,hose:Leib.hose,schuh:Leib.schuh,hand:Leib.hand,ruecken:Rest.ruecken,anbau:Rest.anbau};
 /* Hauptfarbe eines Teils: erster Eintrag im Rezept ist der Werkstoff, der die gewaehlte Farbe annimmt */
