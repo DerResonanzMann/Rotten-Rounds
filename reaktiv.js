@@ -1,5 +1,5 @@
 // Reaktive Tarnungen: Wie stark lebt der Mantel gerade? 0 ruhig, 1 voll. Jeder rechnet das fuer sich selbst und aus dem, was er von den anderen sieht
-import{modus,s,zeit}from'./spiel.js?v=e07f95d6';
+import{modus,s,zeit}from'./spiel.js?v=b0c9f8e0';
 const Z=new Map(),clamp=v=>Math.max(0,Math.min(1,v));
 /* Zustand einer Figur: h Hitze durch Schuesse, k frischer Kill, l Nachladen, r Serie */
 function stand(k,m){let q=Z.get(k);if(!q){if(Z.size>12)Z.clear();Z.set(k,q={t:zeit,n:0,ki:0,h:0,k:0,r:0,l:0})}const dt=Math.min(.25,Math.max(0,zeit-q.t));if(!dt)return q;q.t=zeit;const ich=k==='ich',n=ich?s.w?.n||0:m.f?.[0]??m.n??0,ki=ich?s.kills||0:m.tb?.[0]??m.kills??0,lad=ich?s.w?.lad>0:m.lad>0||m.f?.[10]>0;

@@ -1,7 +1,7 @@
 // Fahrbare Wagen: Bild und Ton. Regeln in wagen.js
-import*as Wg from'./wagen.js?v=e07f95d6';import*as K_ from'./karte.js?v=e07f95d6';import*as Pad from'./pad.js?v=e07f95d6';
-import{K,S,TP,W,gesagt,kx,kz,modus,s,sag,setz_wackel,wackel,zeit,zuf}from'./spiel.js?v=e07f95d6';import{fern}from'./garderobe.js?v=e07f95d6';
-import{fahrBau}from'./waffenbild.js?v=e07f95d6';import{schein}from'./raumbild.js?v=e07f95d6';import{flach,funken,rauch}from'./effekte.js?v=e07f95d6';import{fetzen,imBild}from'./koerper.js?v=e07f95d6';
+import*as Wg from'./wagen.js?v=b0c9f8e0';import*as K_ from'./karte.js?v=b0c9f8e0';import*as Pad from'./pad.js?v=b0c9f8e0';
+import{K,S,TP,W,gesagt,kx,kz,modus,s,sag,setz_wackel,wackel,zeit,zuf}from'./spiel.js?v=b0c9f8e0';import{fern}from'./garderobe.js?v=b0c9f8e0';
+import{fahrBau}from'./waffenbild.js?v=b0c9f8e0';import{schein}from'./raumbild.js?v=b0c9f8e0';import{flach,funken,rauch}from'./effekte.js?v=b0c9f8e0';import{fetzen,imBild}from'./koerper.js?v=b0c9f8e0';
 const M=[];let nr='',mt=0;
 const weg=()=>{for(const m of M){S.remove(m);m.geometry.dispose();m.material.dispose()}M.length=0;nr=''};
 export function wagenBild(dt){const an=!!s?.wg&&modus!=='start';if(!an){if(M.length)weg();return}if(nr!==K_.NR||M.length!==s.wg.length){weg();nr=K_.NR;for(const q of s.wg)M.push(fahrBau(Wg.TYP[q.typ].id))}

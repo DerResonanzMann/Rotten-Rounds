@@ -1,6 +1,6 @@
 // Sturmflut auf der Sturmfeste: ab Runde 4 laeuft in jeder vierten Runde der Keller voll. Reine Rechnung, Bild und Ton in spiel.js.
 // s.z.fl = Sekunden seit dem Alarm (null = keine Flut). Der Gastgeber zaehlt, Gaeste bekommen die Zeit (netz.js: fl). Jedes Geraet rechnet Luft und Schaden der eigenen Figur
-import*as K from'./karte.js?v=e07f95d6';import{E,verletzt}from'./logik.js?v=e07f95d6';
+import*as K from'./karte.js?v=b0c9f8e0';import{E,verletzt}from'./logik.js?v=b0c9f8e0';
 export const WARN=15,STEIG=24,HALT=32,FALL=16,GANZ=WARN+STEIG+HALT+FALL,HOCH=1.75,KOPF=1.36,LUFT=11,LOHN=500;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),weich=u=>u*u*(3-2*u);
 export const ist=s=>!!K.SEE&&s.art==='zombie'&&!s.pv;

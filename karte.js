@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as St from'./raumstil.js?v=e07f95d6';import*as Pr from'./prof.js?v=e07f95d6';
-import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=e07f95d6';
-import{nahtK,TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=e07f95d6';
+import*as St from'./raumstil.js?v=b0c9f8e0';import*as Pr from'./prof.js?v=b0c9f8e0';
+import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=b0c9f8e0';
+import{nahtK,TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=b0c9f8e0';
 // Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
 export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
 export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
@@ -56,6 +56,7 @@ export const tuerBox=t=>t.v?{x:t.x,z:t.z,w:.5,d:TB,wand:1}:{x:t.x,z:t.z,w:TB,d:.
 export const offen=(s,i)=>TUER[i]?.tor===1||(s.z.tuer>>i&1)===1;
 // Was niedriger ist als eine Waffe im Anschlag: Drueber schauen und schiessen geht, durchlaufen nicht
 const NIEDRIG=new Set(('schaukel korb bank podest stuhldoppel stuhlreihe hantel brunnen bett boller tisch sandsack ltisch schmink obst mkiste fassp wkorb kasse trage sofa feuer karte sperre kuehlt becken pflanze labor wagen werkbank optisch drehkreuz hecke bude theke wtisch tresen htresen reifen klima palette geraet schreibtisch schrank2 schrank3 ausgabe tonne case case2 kisten pult laterne mast hbett koffer kommode pool liege herd luester piano rtisch kofferwagen stroh billard waschm altar boot rollstuhl tropf karton hocker2 muell').split(' '));
+export const niedrigP=p=>NIEDRIG.has(p.o);
 export const kasten=p=>{const k=kasten_(p);if(NIEDRIG.has(p.o))k.nied=1;return k},kasten_=p=>p.dr?{x:p.x,z:p.z,w:p.lw,d:p.ld,c:Math.cos(p.ry),s:Math.sin(p.ry)}:{x:p.x,z:p.z,w:p.w,d:p.d};
 // Loecher zwischen zwei Raeumen: Sind beide offen, kommt dort kein Zombie mehr herein, und jeder kann hindurchgehen
 export const durch=(s,i)=>!!s.z.durch?.has(i);

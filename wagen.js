@@ -1,7 +1,7 @@
 // Fahrbare Wagen in der offenen Stadt: offene Jeeps, damit man die Leute darin sieht und jeder hinausschiessen kann. Reine Rechnung, das Bild macht wagenbild.js
 // s.wg = [{n,typ,x,z,w,v,hp,ben,tot}] steht auf jedem Geraet gleich. Wer lenkt, rechnet seinen Wagen selbst: fa = {art:'wagen',n,x,z,w,v}. Mitfahrer: fa = {...,mit:<wer lenkt>,platz}
 // Der Gastgeber schickt ab und zu alle Plaetze (stand), nach dem Aussteigen meldet der Fahrer seinen letzten Ort (wx)
-import{E,schaden}from'./logik.js?v=e07f95d6';import*as K from'./karte.js?v=e07f95d6';import*as Wa from'./waffen.js?v=e07f95d6';
+import{E,schaden}from'./logik.js?v=b0c9f8e0';import*as K from'./karte.js?v=b0c9f8e0';import*as Wa from'./waffen.js?v=b0c9f8e0';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dr=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),weich=u=>u*u*(3-2*u),EIN=.4;
 /* vm Hoechsttempo, be Beschleunigung, hp Haltbarkeit, st Steuern, ra Wucht */
 export const TYP=[{id:'wjeep',de:'Jeep',en:'Jeep',vm:13,be:1.5,hp:100,st:2.5,ra:1},{id:'wpick',de:'Panzerwagen',en:'Armored truck',vm:10.5,be:1.1,hp:200,st:2,ra:1.7},{id:'wbuggy',de:'Buggy',en:'Buggy',vm:16,be:2,hp:65,st:3,ra:.75}];

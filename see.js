@@ -1,7 +1,7 @@
 // Meer, Boote und Seilrutschen. Reine Rechnung, das Bild macht spiel.js.
 // Boot: frei steuerbar mit der Laufrichtung, stoesst an Inseln ab, anlegen geht an jedem Steg. Seil: rauscht von allein zum anderen Ende.
 // s.fa bzw. m.fa = {art:'boot',x,z,w,v,von} oder {art:'seil',x0,z0,x1,z1,t,d}. Beides reist als kurze Zahl mit (netz.js: fa)
-import{E}from'./logik.js?v=e07f95d6';import*as K from'./karte.js?v=e07f95d6';import*as Wg from'./wagen.js?v=e07f95d6';
+import{E}from'./logik.js?v=b0c9f8e0';import*as K from'./karte.js?v=b0c9f8e0';import*as Wg from'./wagen.js?v=b0c9f8e0';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dr=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 export const VB=9.5,VS=12;
 export const stege=()=>K.STATION.filter(q=>q.id==='boot'),seile=()=>K.STATION.filter(q=>q.id==='seil');

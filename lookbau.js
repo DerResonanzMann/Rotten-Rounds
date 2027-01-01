@@ -1,6 +1,6 @@
 // Eine Figur anziehen: Stoffbild, feines und grobes Netz in einem Rutsch. Das dauert je Figur mehrere hundert Millisekunden,
 // darum laeuft es in einem eigenen Arbeiter (lookarbeit.js) und nicht dort, wo das Spiel laeuft. Kann der Browser das nicht, rechnet es hier.
-import*as Look from'./look.js?v=e07f95d6';
+import*as Look from'./look.js?v=b0c9f8e0';
 let MS=null,msP=null;const vereinfacher=()=>msP??=import('./lib/meshopt_simplifier.js').then(async m=>{await m.MeshoptSimplifier.ready;if(m.MeshoptSimplifier.supported)MS=m.MeshoptSimplifier}).catch(()=>{});
 const duenn=(n,I0,teil,fehler)=>{if(!MS)return I0;try{const I=new Uint32Array(I0),[q]=MS.simplify(I,n.P,3,Math.floor(I.length*teil/3)*3,fehler,[]);if(q.length>=I.length*.92)return I0;return n.P.length/3<65536?new Uint16Array(q):new Uint32Array(q)}catch{return I0}};
 /* kl: 0 = alles, 1 = kleine Figur fuers Menue, 2 = Handy, dort ist das Netz fuer die Ansicht von oben noch schlanker */

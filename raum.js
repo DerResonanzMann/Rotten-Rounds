@@ -1,9 +1,9 @@
 // Baut die Raeume der Zombie-Karte als einzelne Stuecke. Nur was in der Naehe ist, liegt im Speicher.
 import*as T from'./lib/three.module.min.js';
-import*as K from'./karte.js?v=e07f95d6';
-import{umriss,kurz,wandK,weg}from'./form.js?v=e07f95d6';
-import{PERK}from'./waffen.js?v=e07f95d6';
-import moebel,{rund}from'./moebel.js?v=e07f95d6';
+import*as K from'./karte.js?v=b0c9f8e0';
+import{umriss,kurz,wandK,weg}from'./form.js?v=b0c9f8e0';
+import{PERK}from'./waffen.js?v=b0c9f8e0';
+import moebel,{rund}from'./moebel.js?v=b0c9f8e0';
 const C=new T.Color();
 // Sammler fuer Quader: art 0 Boden, 1 Wand, 2 Moebel, 3 Licht immer, 4 Licht nur mit Strom, 5 Licht nur ohne Strom
 export class Bau{constructor(){this.Z=[];this.zs=null;this.P=[];this.N=[];this.F=[];this.A=[];this.I=[]}
@@ -247,7 +247,7 @@ export function baue(i){sd=i*7919+77;const r=K.RAUM[i],b=new Bau(),W=r.x1-r.x0,D
   wt(s,ende)}
  b.zs=null;
  // Moebel und Stationen
- for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const H=hoeher(p.o),q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>{if(H){const u=H(y-h/2),v=H(y+h/2);h=v-u;y=(u+v)/2}b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz)};Object.assign(q,rund(b,C,rn)(([x,y,z],[a,e,g])=>[[p.x+x*co+z*si,H?H(y):y,p.z+z*co-x*si],[a*co+g*si,e,g*co-a*si]]));MOB[p.o](q,p.lw??p.w,p.ld??p.d)}
+ for(const p of K.PROP){if(p.r!==i||!MOB[p.o])continue;const co=Math.cos(p.ry),si=Math.sin(p.ry);const H=hoeher(p.o),q=(w,h,d,f,x,y,z,art=2,ry=0,rz=0)=>{if(H){const u=H(y-h/2),v=H(y+h/2);h=v-u;y=(u+v)/2}b.q(w,h,d,f,p.x+x*co+z*si,y,p.z+z*co-x*si,art,ry+p.ry,rz)};Object.assign(q,rund(b,C,rn)(([x,y,z],[a,e,g])=>[[p.x+x*co+z*si,H?H(y):y,p.z+z*co-x*si],[a*co+g*si,e,g*co-a*si]]));const n0=b.I.length;MOB[p.o](q,p.lw??p.w,p.ld??p.d);if(!r.arena&&K.niedrigP(p)){/* fuer genaue Treffer ueber und unter niedrigen Moebeln (treffer.js) */const n=b.I.length-n0,d=new Int16Array(n*3);let R=0,h=0;for(let k=0;k<n;k++){const v=b.I[n0+k]*3,x=b.P[v]-p.x,y=b.P[v+1],z=b.P[v+2]-p.z;d[k*3]=x*2000;d[k*3+1]=Math.min(16,y)*2000;d[k*3+2]=z*2000;R=Math.max(R,Math.hypot(x,z));h=Math.max(h,y)}p.tri=R<16?{d,r:R+.05,h:h+.02}:null}}
  // Missionsorte: fester Teil. Hebel, Lampen und die Platte selbst bewegen sich und kommen aus spiel.js
  for(const o of K.MISO)if(o.r===i){const w=o.q*1.5708,co=Math.cos(w),si=Math.sin(w),k_=o.art==='druck'?1:.8,q=(a,h,d,f,x,y,z,art=2,ry=0,rz=0)=>b.q(a*k_,h*k_,d*(k_<1?.9:1),f,o.x+x*k_*co+z*si,k_<1?1.1+(y-1.0)*k_:y,o.z+z*co-x*k_*si,art,ry+w,rz);
   if(o.art==='hebel'){q(.86,1.5,.26,'#3a3f49',0,.95,-.12);q(.94,.12,.34,'#ffc93f',0,1.74,-.1);q(.94,.12,.34,'#ffc93f',0,.18,-.1);q(.5,.72,.05,'#15161b',0,.92,.03);q(.10,.6,.04,'#8d959c',0,.92,.06);for(const x of[-.34,.34])for(let n=0;n<4;n++)q(.1,.12,.03,n%2?'#15161b':'#ffc93f',x,.62+n*.2,.03)}

@@ -1,36 +1,36 @@
 // Aussehen: Figur, Waffen, Aufsaetze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kac from'./kachel.js?v=e07f95d6';import*as Kz from'./spezkos.js?v=e07f95d6';
-import*as Da from'./damm.js?v=e07f95d6';
-import*as Db from'./dammbild.js?v=e07f95d6';
-import*as Rg from'./rang.js?v=e07f95d6';import*as Man from'./mantel.js?v=e07f95d6';import*as Mod from'./modelle.js?v=e07f95d6';
-import*as Zi from'./welten.js?v=e07f95d6';
+import*as Kac from'./kachel.js?v=b0c9f8e0';import*as Kz from'./spezkos.js?v=b0c9f8e0';
+import*as Da from'./damm.js?v=b0c9f8e0';
+import*as Db from'./dammbild.js?v=b0c9f8e0';
+import*as Rg from'./rang.js?v=b0c9f8e0';import*as Man from'./mantel.js?v=b0c9f8e0';import*as Mod from'./modelle.js?v=b0c9f8e0';
+import*as Zi from'./welten.js?v=b0c9f8e0';
 import*as T from'./lib/three.module.min.js';
-import*as Look from'./look.js?v=e07f95d6';import*as LB from'./lookbau.js?v=e07f95d6';import{NUR,nurFuer}from'./kleiddev.js?v=e07f95d6';
-import*as Wa from'./waffen.js?v=e07f95d6';
-import*as Erf from'./erfolge.js?v=e07f95d6';
-import*as Azb from'./aufsatz.js?v=e07f95d6';
-import*as Pad from'./pad.js?v=e07f95d6';
-import*as Sp from'./sprache.js?v=e07f95d6';
-import*as Pv from'./pvp.js?v=e07f95d6';
-import*as Wert from'./wertung.js?v=e07f95d6';
-import*as Soz from'./sozial.js?v=e07f95d6';
-import*as L from'./logik.js?v=e07f95d6';
-import*as Ton from'./ton.js?v=e07f95d6';
-import*as K_ from'./karte.js?v=e07f95d6';
-import*as So from'./sortier.js?v=e07f95d6';
+import*as Look from'./look.js?v=b0c9f8e0';import*as LB from'./lookbau.js?v=b0c9f8e0';import{NUR,nurFuer}from'./kleiddev.js?v=b0c9f8e0';
+import*as Wa from'./waffen.js?v=b0c9f8e0';
+import*as Erf from'./erfolge.js?v=b0c9f8e0';
+import*as Azb from'./aufsatz.js?v=b0c9f8e0';
+import*as Pad from'./pad.js?v=b0c9f8e0';
+import*as Sp from'./sprache.js?v=b0c9f8e0';
+import*as Pv from'./pvp.js?v=b0c9f8e0';
+import*as Wert from'./wertung.js?v=b0c9f8e0';
+import*as Soz from'./sozial.js?v=b0c9f8e0';
+import*as L from'./logik.js?v=b0c9f8e0';
+import*as Ton from'./ton.js?v=b0c9f8e0';
+import*as K_ from'./karte.js?v=b0c9f8e0';
+import*as So from'./sortier.js?v=b0c9f8e0';
 import{HANDY,$,C,CLUB,K,PKT,QUER,R,U,VC,W,WP,aufNe_,bestZeit,cam,flagS,hautG,koop,lerp,lookAlt,lookAuf,lookDr,lookFi,lookNF,lookNeu,lookSkin,lookW,lookY,modus,neuA,neuAL,neuCL,
  neuW,ofFrage,profil,pvN,rekord,s,schildN,setz_aufNe_,setz_lookAlt,setz_lookAuf,setz_lookDr,setz_lookFi,setz_lookNeu,setz_lookSkin,setz_lookY,setz_modus,setz_rekord,
- sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=e07f95d6';
-import{ANK,GLEER,hautMat}from'./waffenbild.js?v=e07f95d6';
-import{FIG_,merke,portrait}from'./lobby.js?v=e07f95d6';
-import{endeKnoepfe,zielText}from'./ereignis.js?v=e07f95d6';
-import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=e07f95d6';
-import{skinVon}from'./lichtregie.js?v=e07f95d6';
-import{tabelle,xpJetzt}from'./anzeige.js?v=e07f95d6';
-import{kitEnde}from'./tafeln.js?v=e07f95d6';
-import{fxz}from'./steuerung.js?v=e07f95d6';
-import{bmZ}from'./mitfx.js?v=e07f95d6';
-import{B,H}from'./koerper.js?v=e07f95d6';
+ sichern,tarNeu,tmp,uhr,waffM,wbE,wbV,zRek,zahl,zahlN,zeige,zeit,zuf}from'./spiel.js?v=b0c9f8e0';
+import{ANK,GLEER,hautMat}from'./waffenbild.js?v=b0c9f8e0';
+import{FIG_,merke,portrait}from'./lobby.js?v=b0c9f8e0';
+import{endeKnoepfe,zielText}from'./ereignis.js?v=b0c9f8e0';
+import{erfEnde,hatS,hatT,zaehl}from'./fortschritt.js?v=b0c9f8e0';
+import{skinVon}from'./lichtregie.js?v=b0c9f8e0';
+import{tabelle,xpJetzt}from'./anzeige.js?v=b0c9f8e0';
+import{kitEnde}from'./tafeln.js?v=b0c9f8e0';
+import{fxz}from'./steuerung.js?v=b0c9f8e0';
+import{bmZ}from'./mitfx.js?v=b0c9f8e0';
+import{B,H}from'./koerper.js?v=b0c9f8e0';
 let lookZ=1;
 // ---------- Aussehen: Figur und Waffen
 let lookTab='koerper';
@@ -69,7 +69,7 @@ function mehrTakt(){for(const e of document.querySelectorAll('.mehr_,.kamehr,but
 let spF_='alle',spO_=-1;const setz_spF=v=>{spF_=v},setz_spO=v=>{spO_=v};
 /* Erspielte Kleidung: das Seuchenmuster (seuche.js) liegt in der Form des Teils auf der Kachel */
 const seuB_=(q,bi)=>{const[z,hu]=q.b&&bi&&q.b[0]!=='tarn'?Look.seuche(q.b[1]):[0,0];if(!z)return'';const m=bi.slice(7,-1);return`<s class="seu_" style="--z:${z};${hu>=1?`filter:hue-rotate(${Math.floor(hu)*45}deg);`:''}${hu%1?'background-color:#0a0a0e9c;':''}${m.replace(/background-/g,'-webkit-mask-')};${m.replace(/background-/g,'mask-')}"></s>`};
-const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return Kac.stil(q.url,8,8,Math.round(q.x*.07),Math.round(q.y*.07))}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=e07f95d6').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return Kac.stil(`figuren/bilder/${n}.webp?v=e07f95d6`,sp,z,c,y)};
+const bogenVon=(n,k)=>{if(n==='spz')return zbAttr('kz'+k.slice(1));{const q=Look.kachelNeu(n,k);if(q)return Kac.stil(q.url,8,8,Math.round(q.x*.07),Math.round(q.y*.07))}if(n==='tarn'){const j=Mod.SKINS.findIndex(z=>z[0]===k);if(j>=Mod.HAUT0||Mod.gemalt(j))return zbAttr('sh'+j);if(LACKB.has(j))return zbAttr('li'+j)}if(!BI){if(!biL){biL=1;fetch('figuren/bilder.json?v=b0c9f8e0').then(r=>r.json()).then(j=>{BI=j;if(!$('look').hidden)lookMenue()}).catch(()=>{biL=0})}return''}const q=BI[n],i=q?q.n.indexOf(k):-1;if(i<0){const j=n==='tarn'?Mod.SKINS.findIndex(z=>z[0]===k):-1;return j>=Mod.HAUT0?zbAttr('sh'+j):''}const sp=q.s[2],z=Math.ceil(q.n.length/sp),c=i%sp,y=i/sp|0;return Kac.stil(`figuren/bilder/${n}.webp?v=b0c9f8e0`,sp,z,c,y)};
 const SCHLOSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const NICHTS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.500 17.500 17.500 6.500"/></svg>';
 const outfit=i=>{const o=profil.outf?.[i];if(typeof o!=='string'||o.length<8||o.length>400)return'';try{return Look.text(Look.lies(o))}catch{return''}};
@@ -128,7 +128,8 @@ const fern=e=>1/(1+Math.max(0,Math.hypot((e.x??e.x0??fxz.x)-fxz.x,(e.z??e.z0??fx
 // Trefferzeichen: kleines Kreuz am Gegner, rot und groesser beim letzten Treffer
 const HM=[];
 let hmT=0;
-function hm(x,z,tod){if(bmZ)return;if(!tod&&zeit-hmT<.05)return;hmT=zeit;tmp.set(x,1.4,z).hoh().project(cam);let e=HM.length<7?null:HM.shift();if(!e){e=document.createElement('div');e.innerHTML='<svg viewBox="0 0 20 20"><path d="M2 2l5 5M18 2l-5 5M2 18l5-5M18 18l-5-5"/></svg>';$('treffer_').append(e)}HM.push(e);e.className=tod?'tod':'';e.style.left=(tmp.x+1)/2*B+'px';e.style.top=(1-tmp.y)/2*H+'px';e.an1_?.cancel();e.an1_=e.firstChild.animate?.([{opacity:1,transform:'scale(1.35)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(.9)'}],{duration:tod?330:170,fill:'forwards'});K(tod?'hitk':'hit',{laut:tod?.55:.36,rate:zuf(.94,1.06),min:tod?.09:.06})}
+/* mitte: eigener Treffer in der Ego-Ansicht, das Zeichen sitzt genau im Fadenkreuz */
+function hm(x,z,tod,mitte){if(bmZ)return;if(!tod&&zeit-hmT<.05)return;hmT=zeit;tmp.set(x,1.4,z).hoh().project(cam);let e=HM.length<7?null:HM.shift();if(!e){e=document.createElement('div');e.innerHTML='<svg viewBox="0 0 20 20"><path d="M2 2l5 5M18 2l-5 5M2 18l5-5M18 18l-5-5"/></svg>';$('treffer_').append(e)}HM.push(e);e.className=tod?'tod':'';e.style.left=(mitte?.5:(tmp.x+1)/2)*B+'px';e.style.top=(mitte?.5:(1-tmp.y)/2)*H+'px';e.an1_?.cancel();e.an1_=e.firstChild.animate?.([{opacity:1,transform:'scale(1.35)'},{opacity:1,transform:'scale(1)',offset:.35},{opacity:0,transform:'scale(.9)'}],{duration:tod?330:170,fill:'forwards'});K(tod?'hitk':'hit',{laut:tod?.55:.36,rate:zuf(.94,1.06),min:tod?.09:.06})}
 function pvEnde(){setz_modus('ende');const D=s.d,g=Pv.gewonnen(s),tm=D.tm[s.ichId]||0,T_=Pv.teams(s);s.marken+=Math.round((D.st[s.ichId]||0)/4)+(g?5:2);xpEnde=xpJetzt(1);bilanz(1);profil.marken+=s.marken;sichern();$('emk').textContent=W(`+${s.marken} Marken, jetzt ${profil.marken}`,`+${s.marken} tokens, now ${profil.marken}`);$('hud').hidden=true;$('et').textContent=g?W('Gewonnen!','You win!'):s.abbruch?W('Spiel beendet','Match ended'):W('Verloren','You lose');const l=Object.entries(D.st).sort((a,b)=>b[1]-a[1]),pl=l.findIndex(q=>q[0]===s.ichId)+1;$('epkt').textContent=T_?D.pt[tm]+' : '+D.pt[1-tm]:W('Platz ','Place ')+pl;$('ep').textContent='PVP · '+pvN()[s.pv.m]+' · '+K_.ZK[s.karte].name+'. '+(T_?W(`Du hast ${D.st[s.ichId]||0} Kills geholt.`,`You got ${D.st[s.ichId]||0} kills.`):g?W('Keiner war besser.','Nobody did better.'):(s.koop?.mit[D.ende]?.name||'?')+W(' gewinnt.',' wins.'));$('nacht').hidden=true;$('nochmal').className='';$('etab').innerHTML=wertR+tabelle();$('kendz').innerHTML='';zeige('ende');Ton.gedaempft(true);Ton.start();K(g?'sieg':'ende',{laut:.8})}
 function schluss2(){setz_modus('ende');const z=s.art==='zombie',n=z?s.z.runde:0,sieg=!z&&s.d.ende===s.ichId,neu=z&&!s.test&&!s.horde&&n>(zRek[s.club]||0),alt_=zRek[s.club];s.marken+=z?n:sieg?4:1;xpEnde=xpJetzt(1);bilanz(1);profil.marken+=s.marken;sichern();if(neu){zRek[s.club]=n;merke('sr-runden',JSON.stringify(zRek))}
  $('emk').textContent=W(`+${s.marken} Marken, jetzt ${profil.marken}`,`+${s.marken} tokens, now ${profil.marken}`);$('hud').hidden=true;$('et').textContent=z?neu?W('Neuer Rekord!','New record!'):s.raus_?W('Rausgeworfen','Removed'):s.abbruch?W('Runde beendet','Run ended'):s.db?.sieg?W('Entkommen!','Escaped!'):W('Überrannt','Overrun'):sieg?W('Gewonnen!','You win!'):s.abbruch?W('Spiel beendet','Match ended'):W('Verloren','You lose');

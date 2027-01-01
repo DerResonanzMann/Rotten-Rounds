@@ -1,6 +1,12 @@
 // Fassung und "Was ist neu". Schema 0.NEUES.KORREKTUR: mittlere Zahl bei neuen Inhalten, letzte bei Korrekturen. 1.0.0 erst, wenn das Spiel fertig ist.
-export const VERSION='0.151.1';
-export const NEU=[{v:'0.151.1',d:'01.01.2027',z:'14:09',neu:[],besser:[
+export const VERSION='0.151.2';
+export const NEU=[{v:'0.151.2',d:'01.01.2027',z:'17:29',neu:[],besser:[
+  ['Ego-Ansicht: Schüsse gehen jetzt vom Fadenkreuz aus. Jede Waffe behält dabei ihre eigene Streuung, und Anvisieren macht sie genauer','First person: shots now start from the crosshair. Every weapon keeps its own spread, and aiming makes it tighter'],
+  ['Ego-Ansicht: Das Treffer-X sitzt immer genau im Fadenkreuz','First person: the hit marker always sits exactly on the crosshair'],
+  ['Beim Anvisieren zeigt ein kleiner roter Punkt die genaue Mitte','While aiming, a small red dot shows the exact center']],fix:[
+  ['Ego-Ansicht: Du kannst jetzt auch weit entfernte Zombies treffen. Vorher schoss die Waffe ab einer bestimmten Entfernung nicht mehr. Weit weg macht sie weniger Schaden','First person: you can now hit zombies far away. Before, the gun stopped firing beyond a certain distance. Far shots deal less damage'],  ['Ego-Ansicht: Als Treffer zählt nur noch der Körper, den man sieht, also Kopf, Rumpf, Arme und Beine. Vorher galt ein unsichtbarer breiter Bereich um den Zombie, deshalb ging die Waffe auch neben ihm los','First person: only the body you see counts as a hit: head, torso, arms and legs. Before, a wide invisible area around the zombie counted, so the gun also went off next to it'],
+  ['Ego-Ansicht: Tresen, Tische und Kisten halten Schüsse genau dort auf, wo man sie sieht','First person: counters, tables and crates stop shots exactly where you see them']]},
+{v:'0.151.1',d:'01.01.2027',z:'14:09',neu:[],besser:[
   ['Handy, Ego-Ansicht: Lass den Finger auf dem Knopf zum Anvisieren liegen und zieh. So schaust du dich um und schießt, wenn ein Gegner im Fadenkreuz steht. Kurz antippen legt die Waffe wieder ab','Phone, first person: keep your finger on the aim button and drag. You look around and fire when an enemy is in the crosshair. A short tap lowers the gun again']],fix:[]},
 {v:'0.151.0',d:'01.01.2027',z:'13:05',neu:[
   ['Handy: Neuer Knopf zum Anvisieren in der Ego-Ansicht. Antippen: durchs Visier schauen, noch mal antippen: zurück. Verschieben geht unter „Knöpfe und Anzeigen verschieben“','Phone: new button to aim down sights in first person. Tap to look through the sight, tap again to go back. You can move it under “Move buttons and displays”']],besser:[
