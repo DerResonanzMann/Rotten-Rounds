@@ -1,6 +1,6 @@
 // Kleine 2D-Karte am Rand: Raeume, Tueren, Team, Automaten, Munition, Kiste, Strom, Overdrive und das Ziel der Mission.
 // Raeume und Tueren liegen in einem eigenen Bild, das nur neu entsteht, wenn sich etwas oeffnet. Der Rest wird achtmal je Sekunde gemalt
-import{umriss}from'./form.js?v=61160334';
+import{umriss}from'./form.js?v=5103ac81';
 const M=9;let G=null,gk='';
 function grundbild(R0,T,offen,key,e){if(gk===key&&G)return G;gk=key;const R=e<0?R0:R0.filter(r=>r.e===e);const x0=Math.min(...R.map(r=>r.x0))-2,z0=Math.min(...R.map(r=>r.z0))-2,x1=Math.max(...R.map(r=>r.x1))+2,z1=Math.max(...R.map(r=>r.z1))+2,c=G?.c||document.createElement('canvas');c.width=Math.ceil((x1-x0)*M);c.height=Math.ceil((z1-z0)*M);const x=c.getContext('2d');x.setTransform(M,0,0,M,-x0*M,-z0*M);
  // Erreichbar ist, was ueber offene Tueren am Startraum haengt

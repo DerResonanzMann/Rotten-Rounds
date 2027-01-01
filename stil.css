@@ -688,3 +688,33 @@ body.dfilm.njs #njm,body.dfilm.njs #njc{opacity:0!important}
 @media(max-width:480px){#shop .kgr button{font-size:12.5px}}
 @media(min-width:600px){#proinh .vtb_ .vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:600px) and (orientation:portrait){#runde:not(.gast) #modi{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
+
+/* Horde: eigene grosse Kachel auf der Seite Spielen */#wie .w4{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;margin-top:8px;padding:16px;box-shadow:inset 0 0 0 1.5px #ff7a2a66;background:radial-gradient(90% 140% at 100% 0,#ff5a1a77,#0000 60%),linear-gradient(160deg,#33120c,#15101a)}#wie .w4 svg{width:40px;height:40px;flex:none;color:#ff8a3a}#wie .w4 span{display:grid;gap:4px}#wie .w4 b{font-size:24px}#wie .w4 small{color:#ffffffc8}
+
+/* Sortieren */
+.insg_{display:flex;align-items:center;gap:6px}
+.ork_{display:inline-flex;align-items:center;gap:6px;height:34px;min-width:40px;padding:0 10px;border-radius:17px;background:#ffffff14;color:#fff;font-size:12.5px;font-weight:700;justify-content:center}
+.ork_ span,.insg_ .ork_ span{color:inherit}
+.ork_ svg{width:18px;height:18px;flex:none}
+.ork_.an_{background:#fff;color:#101018}
+.ork_[aria-expanded=true]{outline:2px solid #ff3b52;outline-offset:1px}
+.insg_ .ork_{margin-left:auto}
+.kafil .ork_{min-height:28px;height:28px;padding:0 10px;margin-left:auto}
+.orz_{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.orz_ button{min-height:34px;padding:0 13px;border-radius:17px;background:#ffffff14;color:#fff;font-weight:700;font-size:13px}
+.orz_ [aria-pressed=true]{background:#ff3b52;color:#fff}
+/* Uebungsrunde: Steuerung aussuchen */
+.stw_{display:grid;gap:8px;width:100%}
+.stw_ button{display:grid;gap:2px;text-align:left;padding:11px 14px;border-radius:14px;background:#ffffff14;color:#fff;min-height:52px}
+.stw_ b{font-size:16px}.stw_ span{font-size:13px;color:#b9b9c8}
+.stw_ [aria-pressed=true]{background:#14361f;outline:3px solid #35e07a}
+@media(min-width:700px),(orientation:landscape){.stw_{grid-template-columns:repeat(3,1fr)}}
+
+/* Erspielte Kleidung im Look-Menue */.kt i{position:relative}.seu_{position:absolute;inset:0;display:block;background:url(figuren/bilder/zt.webp) calc(var(--z)/15*100%) 50%/1600% 100% no-repeat;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}@media(prefers-reduced-motion:no-preference){.kt[aria-pressed=true] .seu_,.kt:hover .seu_,.kt.pf_ok .seu_{animation:seup_ 1.5s ease-in-out infinite alternate}}@keyframes seup_{from{opacity:1}to{opacity:.35}}
+
+/* Ueberleben: Kachel, Ziel, Vorraete, Wagen */#wie .w5{box-shadow:inset 0 0 0 1.5px #ffc93f66;background:radial-gradient(90% 140% at 100% 0,#ffb01a66,#0000 60%),linear-gradient(160deg,#2b230c,#12141c)}#wie .w5 svg{color:#ffc93f}
+#dwelt{display:grid;gap:3px;height:auto!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}#dwelt[hidden]{display:none}#dwelt p{font-size:12px;color:#ffffffb0}#dwelt em{font-style:normal}#dwelt b{font-size:15px;line-height:1.2;color:#fff}#dwelt b i{font-style:normal;color:#ffc93f;white-space:nowrap}#dwelt small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:#ffffffc0}#dwelt small u{text-decoration:none;font-weight:800;color:#fff}#dwelt .leer u{color:#ff5a4a}
+@media(max-width:600px) and (orientation:portrait){#runde:not(.gast) #modi{grid-template-columns:repeat(3,minmax(0,1fr))}#dwelt b{font-size:14px}}
+#damm:has(#dwelt:not([hidden])) #dmk{display:none}
+@media(orientation:portrait){#dwelt small{max-width:calc(100% - 78px);display:grid;grid-template-columns:auto auto;justify-content:start}}
+#hud#hud#hud#hud:has(#dwelt:not([hidden])) #info{top:calc(122px + env(safe-area-inset-top))!important}@media(orientation:portrait){#hud#hud#hud#hud:has(#dwelt:not([hidden])) #info{top:calc(246px + env(safe-area-inset-top))!important}}

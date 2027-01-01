@@ -1,7 +1,7 @@
 // Zombie-Karte: laedt eine Karte aus karten.js und rechnet Waende, begehbare Flaeche und Wegfeld. Reine Daten, keine Grafik.
-import*as St from'./raumstil.js?v=61160334';import*as Pr from'./prof.js?v=61160334';
-import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=61160334';
-import{TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=61160334';
+import*as St from'./raumstil.js?v=5103ac81';import*as Pr from'./prof.js?v=5103ac81';
+import{lokal,welt,drin,weg,umriss,waende}from'./form.js?v=5103ac81';
+import{nahtK,TSCHALT,zombieKarte,arena,clubDeck,ZK,AK_,TB,grundriss}from'./karten.js?v=5103ac81';
 // Etagen: Gerechnet wird alles flach. Nur das Bild hebt jede Stelle um hoehe(x,z) an. Je Meterfeld eine kleine Ebene: Hoehe in der Mitte, Steigung nach x und z
 export let HODAT=null;const hoR=(r,z)=>(r.h||0)+(r.st?r.st*(r.z1-z)/(r.z1-r.z0):0);
 export function hoehe(x,z){const q=HODAT;if(!q)return 0;const i=Math.floor(x-q.x0),j=Math.floor(z-q.z0);if(i<0||j<0||i>=q.w||j>=q.h)return 0;const k=(j*q.w+i)*4,d=q.d;return d[k]+d[k+2]*(z-q.z0-j-.5)}
@@ -11,7 +11,7 @@ export let ET=null,TORE=[],SEE=null;let LF=null;export const band=x=>!ET||x<ET.b
 export function tor(e,f){if(!TORE.length||e.tor_===1)return 0;for(const t of TORE){const dx=t.dx;if(e.x>t.x0&&e.x<t.x1&&e.z>t.z0&&e.z<t.z-.35)return versetze(e,dx,f);if(e.x>t.x0+dx&&e.x<t.x1+dx&&e.z<t.z1&&e.z>t.z+.35)return versetze(e,-dx,f)}return 0}
 function versetze(e,dx,f){e.x+=dx;e.wp=null;e.kx=e.kz=0;if(e.gx!==undefined)e.gx+=dx;if(e.wpT!==undefined)e.wpT=0;if(e.ax!==undefined)e.ax=undefined;f?.(dx);return dx}
 function hoehen(){if(!RAUM.some(r=>r.h||r.st)){HODAT=null;return}const w=GX,h=GZ,d=new Float32Array(w*h*4);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const x=X0+i+.5,z=Z0+j+.5,k=(j*w+i)*4;let r=RAUM.find(r=>x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1);if(r){d[k]=hoR(r,z);d[k+2]=r.st?-r.st/(r.z1-r.z0):0;d[k+3]=1}else{r=RAUM.find(r=>x>r.x0-1&&x<r.x1+1&&z>r.z0-1&&z<r.z1+1);d[k]=r?hoR(r,Math.max(r.z0,Math.min(r.z1,z))):0;d[k+3]=r?1:0;if(!r&&SEE&&band(x)===SEE.e){d[k]=ET.h[SEE.e];d[k+3]=1}}}HODAT={x0:X0,z0:Z0,w,h,d,nr:NR}}
-export{TSCHALT,ZK,AK_,TB,grundriss,drin as drin_};
+export{nahtK,TSCHALT,ZK,AK_,TB,grundriss,drin as drin_};
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export let RAUM=[],TUER=[],EIN=[],PROP=[],FASS=[],KISTENORT=[],STATION=[],DECKUNG=[],SAEULE=[],CLUBDECK=null,NR='',GRENZE=60;
 let LK=null,WAND=[],X0=0,Z0=0,GX=1,GZ=1,Q=new Int32Array(1);
@@ -25,14 +25,21 @@ function groesser(K){if(PROP.gr_)return;PROP.gr_=1;const S_=(K.stat||[]).map(q=>
     /* zu Nachbarn: entweder ein Durchgang von gut einem Meter oder schon vorher eng */if(PROP.some(o=>{if(o===p||!o.w)return false;const[c,e]=o.dr?[o.w/2,o.d/2]:[o.w/2,o.d/2],g=Math.max(Math.abs(o.x-x)-a-c,Math.abs(o.z-z)-b-e),g0=Math.max(Math.abs(o.x-p.x)-alt[0]-c,Math.abs(o.z-p.z)-alt[1]-e);return g<.05||g<1.05&&g0>1.05}))continue;
     /* zur Wand: durchlaufen koennen oder ganz dran */const wa=[x-a-r.x0,r.x1-x-a,z-b-r.z0,r.z1-z-b],w0=[p.x-alt[0]-r.x0,r.x1-p.x-alt[0],p.z-alt[1]-r.z0,r.z1-p.z-alt[1]];if(wa.some((g,i)=>g<1.1&&w0[i]>1.1&&g>.5))continue;gut={x,z,w,d,a,b};break}if(gut)break}
   if(!gut)continue;p.x=gut.x;p.z=gut.z;p.lw=gut.w;p.ld=gut.d;if(p.dr){p.w=gut.a*2;p.d=gut.b*2}else if(ry&&Math.abs(Math.sin(2*ry))>.02){p.w=gut.w;p.d=gut.d}else{p.w=quer?gut.d:gut.w;p.d=quer?gut.w:gut.d}}}
+/* Offene Stadt: In der Mitte jeder Strasse bleibt eine Fahrspur frei. Was dort steht, rueckt an den Rand oder die Strasse entlang, sonst faellt es weg */
+export const SPUR=[['z',-29],['z',1],['z',31],['x',-29],['x',27]];
+function spur(K){PROP.sp_=1;const H=2.3,S_=(K.stat||[]).map(q=>[q[2],q[3],1.5]).concat((K.kiste||[]).map(q=>[q[0],q[1],1.5]),(K.fass||[]).map(q=>[q[0],q[1],1.1]),K.tuer.filter(t=>!t.str).map(t=>[t.x,t.z,2.2]),K.ein.map(e=>[e.x,e.z,1.5])),inS=(x,z,a,b,r)=>SPUR.some(([k,m])=>(k==='x'?Math.abs(x-m)<H+a:Math.abs(z-m)<H+b)&&(k==='x'?r.x0<m&&r.x1>m:r.z0<m&&r.z1>m)),
+ gut=(p,x,z,a,b)=>{const r=RAUM[p.r];return x-a>r.x0+.2&&x+a<r.x1-.2&&z-b>r.z0+.2&&z+b<r.z1-.2&&!inS(x,z,a,b,r)&&!S_.some(([u,v,m])=>hyp(Math.max(0,Math.abs(u-x)-a),Math.max(0,Math.abs(v-z)-b))<m-.5)&&!PROP.some(o=>o!==p&&o.w&&!o.weg_&&Math.abs(o.x-x)<a+o.w/2+.25&&Math.abs(o.z-z)<b+o.d/2+.25)};
+ for(const p of PROP){const r=RAUM[p.r];if(!p.w||!r?.str)continue;let a=p.w/2,b=(p.d||p.w)/2;if(!inS(p.x,p.z,a,b,r))continue;let g=null,bd=1e9;const X=p.x,Z=p.z;for(let x=r.x0+a+.3;x<=r.x1-a-.3;x+=.5)for(let z=r.z0+b+.3;z<=r.z1-b-.3;z+=.5){const d=hyp(x-X,z-Z);if(d<bd&&gut(p,x,z,a,b)){bd=d;g=[x,z]}}if(g){p.x=g[0];p.z=g[1]}else p.weg_=1}
+ for(let i=PROP.length;i--;)if(PROP[i].weg_)PROP.splice(i,1)}
 export function lade(art,nr=0,duell=false,saat=0){const k=art+nr+(duell?'d'+(saat||''):'');if(k===NR)return;NR=k;const K=art==='arena'?arena(nr,duell,saat):zombieKarte(nr);ET=K.et||null;TORE=K.tore||[];SEE=K.see||null;RAUM=K.raum;/* eigenes Aussehen je Raum */if(art!=='arena')RAUM.forEach((r,i)=>{r.sti??=St.stil(ZK[nr]?.id,r.id,i)});TUER=K.tuer;/* Niemand faellt mehr mitten im Raum aus der Luft: Diese Stellen sind jetzt Schaechte im Boden */EIN=K.ein.map(e=>e.art==='decke'?{...e,art:'gully'}:e);PROP=K.prop;FASS=K.fass;KISTENORT=K.kiste;DECKUNG=K.deckung||[];SAEULE=K.saeulen||[];
  for(const p of PROP)p.r=raumVon(p.x,p.z);
  groesser(K);
  /* Schmale Gaenge: Was im Weg steht, rueckt an die naechste Wand */for(const p of PROP){const r=RAUM[p.r];if(!p.w||!r||Math.min(r.x1-r.x0,r.z1-r.z0)>5.5||Math.abs(Math.sin(2*(p.ry||0)))>.2)continue;const v=r.x1-r.x0<r.z1-r.z0,q=Math.abs(Math.cos(p.ry||0))>.7,h=(v===q?p.w:p.d||p.w)/2,k=v?'x':'z',m=(r[k+0]??r[k+'0']);const lo=r[k+'0']+h+.26,hi=r[k+'1']-h-.26;if(hi>lo)p[k]=p[k]<(lo+hi)/2?Math.max(lo,p[k]-.7):Math.min(hi,p[k]+.7);void m}
+ if(ZK[nr]?.hor&&art!=='arena'&&!PROP.sp_)spur(K);
  STATION=[...K.stat.map(([art,id,x,z,q])=>({art,id,x,z,q,e:art==='perk'||art==='bar'||art==='turm'||art==='verst'||art==='ding'&&id!=='melder'?1:0})),...KISTENORT.map(([x,z,q],i)=>({art:'kiste',id:'kiste',x,z,q,nr:i}))].concat(K.fahrt||[]).map(q=>({...q,r:raumVon(q.x,q.z),...(q.id==='schranke'?{tn:TUER.map((t,i)=>[hyp(t.x-q.x,t.z-q.z),i]).sort((a,b)=>a[0]-b[0])[0]?.[1]}:{})}));
  X0=Math.min(...RAUM.map(r=>r.x0))-1;Z0=Math.min(...RAUM.map(r=>r.z0))-1;GX=Math.max(...RAUM.map(r=>r.x1))+1-X0;GZ=Math.max(...RAUM.map(r=>r.z1))+1-Z0;if(SEE){const a=X0+GX,b=Z0+GZ;X0=Math.floor(Math.min(X0,SEE.x0-1));Z0=Math.floor(Math.min(Z0,SEE.z0-1));GX=Math.ceil(Math.max(a,SEE.x1+1))-X0;GZ=Math.ceil(Math.max(b,SEE.z1+1))-Z0}Q=new Int32Array(GX*GZ*(K.fahrt?3:1));
  // Waende: Kanten aller Raeume in Ein-Meter-Stuecken sammeln, damit gemeinsame Waende nur einmal vorkommen
- const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}
+ const L=new Map(),dazu=(v,c,a,b)=>{const m=L.get(v+'/'+c)||new Set();for(let t=a;t<b;t++)m.add(t);L.set(v+'/'+c,m)};if(art!=='arena')for(const r of RAUM){dazu(1,r.x0,r.z0,r.z1);dazu(1,r.x1,r.z0,r.z1);dazu(0,r.z0,r.x0,r.x1);dazu(0,r.z1,r.x0,r.x1)}if(RAUM.some(r=>r.str))for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number);for(const t of[...m])if(nahtK(RAUM,v,c,t+.5))m.delete(t)}
  /* Boote und Seile: Wegfeld springt hinueber, aber teuer. So laufen Zombies nicht zum Steg, sondern steigen drueben neu ein */LF=null;if(K.fahrt)for(const a of K.fahrt)for(const b of K.fahrt)if(a!==b&&a.id===b.id&&(a.id==='boot'||a.paar===b.paar)){const c=zelle(a.x,a.z);(LF??=new Map()).set(c,[...(LF.get(c)||[]),[zelle(b.x,b.z),a.id==='boot'?70:55]])}
  LK=TORE.length?new Map():null;for(const t of TORE)for(let x=t.x0+.5;x<t.x1;x++)for(let z=Math.floor(t.z)-2.5;z<t.z+3;z++){const a=zelle(x,z),b=zelle(x+t.dx,z);LK.set(a,b);LK.set(b,a)}
  WAND=[];for(const[k_,m]of L){const[v,c]=k_.split('/').map(Number),t=[...m].sort((a,b)=>a-b);let a=t[0];t.forEach((q,i)=>{if(t[i+1]===q+1)return;linie(v,c,a,q+1);a=t[i+1]})}if(art!=='arena')for(const r of RAUM)if(r.eigen)WAND.push(...r.eigen);KANTE=K.kante||[];MISO=K.miso||[];hoehen();/* ueber Gelaender kann man schiessen */if(ET)for(const w of WAND){const l=w.w>w.d,n=Math.max(1,Math.round(Math.max(w.w,w.d)));let luft=0;for(let i=0;i<n;i++){const t=(i+.5)/n-.5,x=w.x+(l?t*w.w:0),z=w.z+(l?0:t*w.d);for(const g of[-.7,.7]){const a=RAUM.find(r=>r.gel&&(l?x:x-g)>r.x0&&(l?x:x-g)<r.x1&&(l?z-g:z)>r.z0&&(l?z-g:z)<r.z1);if(a&&raumVon(l?x:x+g,l?z+g:z)<0){luft++;break}}}if(luft>=n*.9)w.nied=1}}

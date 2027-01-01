@@ -1,26 +1,26 @@
 // Erfolge, Ziele, Freischalten. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Look from'./look.js?v=61160334';
-import*as Zi from'./welten.js?v=61160334';
-import*as Zl from'./ziele.js?v=61160334';
-import*as Erf from'./erfolge.js?v=61160334';
-import*as Mod from'./modelle.js?v=61160334';
-import*as Sp from'./sprache.js?v=61160334';
-import*as Lay from'./layout.js?v=61160334';
-import*as Tag from'./tag.js?v=61160334';
-import*as Mo from'./mods.js?v=61160334';
-import*as Ki from'./kits.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
-import*as Azb from'./aufsatz.js?v=61160334';
-import*as Ton from'./ton.js?v=61160334';
-import*as Sk from'./spkarte.js?v=61160334';
-import{HANDY,$,K,W,ZIEL,ego,lookAlt,modus,profil,s,sichern,zahl,zeit}from'./spiel.js?v=61160334';
-import{bmZ}from'./mitfx.js?v=61160334';
-import{poseBild}from'./lobby.js?v=61160334';
-import{bogenVon,zbShader}from'./garderobe.js?v=61160334';
-import{hautTod}from'./waffenbild.js?v=61160334';
-import{lernEreignis}from'./uebung.js?v=61160334';
-import{kitLohn}from'./tafeln.js?v=61160334';
-import{zielText}from'./ereignis.js?v=61160334';
+import*as Look from'./look.js?v=5103ac81';
+import*as Zi from'./welten.js?v=5103ac81';
+import*as Zl from'./ziele.js?v=5103ac81';
+import*as Erf from'./erfolge.js?v=5103ac81';
+import*as Mod from'./modelle.js?v=5103ac81';
+import*as Sp from'./sprache.js?v=5103ac81';
+import*as Lay from'./layout.js?v=5103ac81';
+import*as Tag from'./tag.js?v=5103ac81';
+import*as Mo from'./mods.js?v=5103ac81';
+import*as Ki from'./kits.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
+import*as Azb from'./aufsatz.js?v=5103ac81';
+import*as Ton from'./ton.js?v=5103ac81';
+import*as Sk from'./spkarte.js?v=5103ac81';
+import{HANDY,$,K,W,ZIEL,ego,lookAlt,modus,profil,s,sichern,zahl,zeit}from'./spiel.js?v=5103ac81';
+import{bmZ}from'./mitfx.js?v=5103ac81';
+import{poseBild}from'./lobby.js?v=5103ac81';
+import{bogenVon,zbShader}from'./garderobe.js?v=5103ac81';
+import{hautTod}from'./waffenbild.js?v=5103ac81';
+import{lernEreignis}from'./uebung.js?v=5103ac81';
+import{kitLohn}from'./tafeln.js?v=5103ac81';
+import{zielText}from'./ereignis.js?v=5103ac81';
 let meinF=[];
 // ---------- Erfolge: zaehlen im Spiel, alle halbe Sekunde nachsehen, melden, was neu ist
 let freiL=[],erfL=[],erfT=0,erfS=0,erfNeu=0;
@@ -28,7 +28,7 @@ let freiL=[],erfL=[],erfT=0,erfS=0,erfNeu=0;
 const ohneW=()=>!!(s?.test||s?.db)&&modus!=='start';
 /* 1m_: Bestwert in einem einzigen Match, nur fuer Zaehler, an denen etwas haengt */
 let EMK=null;
-const geae=new Map(),em_=(k,n)=>{if(!EMK){EMK=new Set();for(const a of['hg','ra','ba','rf','re','ti','ca','po'])for(const p of Zl[a])if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const p of Zl.sp)if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const a in Zl.zo)for(const p of Zl.zo[a])if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const T_ of Zi.TH)if(Array.isArray(T_?.z)&&T_.z[0].startsWith('1m_'))EMK.add(T_.z[0].slice(3));for(const q in Look.NAMEN){const p=Look.preis(q);if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3))}}if(!EMK.has(k)||!s||modus!=='spiel')return;const e=s.er??={treff:0,unten:0,lang:0,schuss:0,perk:0,tuer:0,von:0,dn:0},g=e.em??={},v=g[k]=(g[k]||0)+n,j='1m_'+k,o=profil.st[j]||0;if(v>o){if(!geae.has(j))geae.set(j,o);profil.st[j]=v;erfNeu=1}};
+const geae=new Map(),em_=(k,n)=>{if(!EMK){EMK=new Set();for(const a of['hg','ra','ba','rf','re','ti','ca','po'])for(const p of Zl[a])if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const p of Zl.sp)if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const a in Zl.zo)for(const p of Zl.zo[a])if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3));for(const q of Mod.SKINS)if(Array.isArray(q[3])&&q[3][0].startsWith('1m_'))EMK.add(q[3][0].slice(3));for(const T_ of Zi.TH)if(Array.isArray(T_?.z)&&T_.z[0].startsWith('1m_'))EMK.add(T_.z[0].slice(3));for(const q in Look.NAMEN){const p=Look.preis(q);if(Array.isArray(p)&&p[0].startsWith('1m_'))EMK.add(p[0].slice(3))}}if(!EMK.has(k)||!s||modus!=='spiel')return;const e=s.er??={treff:0,unten:0,lang:0,schuss:0,perk:0,tuer:0,von:0,dn:0},g=e.em??={},v=g[k]=(g[k]||0)+n,j='1m_'+k,o=profil.st[j]||0;if(v>o){if(!geae.has(j))geae.set(j,o);profil.st[j]=v;erfNeu=1}};
 const er_=(k,n=1,max=0)=>{if(ohneW()||bmZ)return;const v=profil.st[k]||0,q=max?Math.max(v,n):v+n;if(q!==v&&q===q){if(!geae.has(k))geae.set(k,v);profil.st[k]=q;erfNeu=1}if(!max)em_(k,n);if(!max&&s?.art==='zombie'&&Erf.JEKARTE.has(k)){const m='zx_'+s.karte+'_'+k;profil.st[m]=(profil.st[m]||0)+n}};
 // Kleines Fenster oben rechts. Immer eins nach dem anderen, bei vielen auf einmal fasst das letzte den Rest zusammen
 const TOA=[];

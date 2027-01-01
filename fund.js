@@ -1,17 +1,17 @@
 // Fundstuecke: Wer das Geheimnis einer Karte loest, bekommt etwas, das es nur dort gibt. Es wirkt bis zum Ende der Partie, fuer jeden im Team.
 // s.fund = Menge der Karten-Nummern. Die Wirkung haengt an den Stellen in kits.js, waffen.js und logik.js. Dazu gibt es je Karte eine eigene Tarnung (haut.js, gh_<Karte>)
-import{E,schaden}from'./logik.js?v=61160334';import*as Wa from'./waffen.js?v=61160334';
+import{E,schaden}from'./logik.js?v=5103ac81';import*as Wa from'./waffen.js?v=5103ac81';
 const hyp=Math.hypot;
 export const FUND=[
  [['Goldene Platte','Golden Record'],['Jeder zehnte Kill löst eine Druckwelle aus','Every tenth kill sets off a shockwave'],'#ffc93f','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
  [['Gegenmittel','Antidote'],['Du heilst alle 9 Sekunden, auch mitten im Kampf','You heal every 9 seconds, even in the middle of a fight'],'#5dffa0','M9 2h6v5l5 10a3 3 0 0 1-3 5H7a3 3 0 0 1-3-5L9 7zM7 14h10'],
- [['Nachtfalterflügel','Night Moth Wings'],['Dein Dash lädt doppelt so schnell','Your dash recharges twice as fast'],'#b08cff','M12 6c-2-4-9-4-9 1 0 4 4 6 9 5 5 1 9-1 9-5 0-5-7-5-9-1zM12 6v14M12 13c-4 0-6 3-5 6 2 1 5-1 5-4 0 3 3 5 5 4 1-3-1-6-5-6z'],
+ [['Nachtfalterflügel','Night Moth Wings'],['Dein Slide lädt doppelt so schnell','Your slide recharges twice as fast'],'#b08cff','M12 6c-2-4-9-4-9 1 0 4 4 6 9 5 5 1 9-1 9-5 0-5-7-5-9-1zM12 6v14M12 13c-4 0-6 3-5 6 2 1 5-1 5-4 0 3 3 5 5 4 1-3-1-6-5-6z'],
  [['Geisterfahrkarte','Ghost Ticket'],['Du läufst 12 % schneller','You run 12% faster'],'#8fd0ff','M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10'],
  [['Goldene Kundenkarte','Golden Customer Card'],['Alles kostet 30 % weniger','Everything costs 30% less'],'#ffb02e','M2 6h20v12H2zM2 10h20M6 15h5'],
  [['Generalschlüssel','Master Key'],['Türen und Fallen sind für dich umsonst','Doors and traps are free for you'],'#ffd9a0','M8 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h10v4M18 12v3'],
  [['Schlüssel zu Zimmer 1313','Key to Room 1313'],['Einmal alle vier Runden stehst du von selbst wieder auf','Once every four rounds you get back up by yourself'],'#ff7ab0','M12 2a5 5 0 0 0-2 9.600V22l4-2v-2l-2-1 2-1v-4.400A5 5 0 0 0 12 2zM12 6v.1'],
  [['Strahlenkern','Radiation Core'],['Zombies in deiner Nähe verlieren ständig Leben','Zombies near you constantly lose health'],'#9dff3a','M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM12 3a9 9 0 0 1 7.800 4.500L15 10M4.200 7.500A9 9 0 0 1 12 3M9 14l-4.800 2.500A9 9 0 0 1 3 12M15 14l4.800 2.500A9 9 0 0 0 21 12'],
- [['Geweih des Waldgeists','Antlers of the Forest Spirit'],['Dein Dash spießt Zombies auf','Your dash skewers zombies'],'#c89a5a','M12 22v-8M12 14C7 14 5 10 5 4M12 14c5 0 7-4 7-10M5 9H2V5M19 9h3V5M8 12 6 7M16 12l2-5'],
+ [['Geweih des Waldgeists','Antlers of the Forest Spirit'],['Dein Slide spießt Zombies auf','Your slide skewers zombies'],'#c89a5a','M12 22v-8M12 14C7 14 5 10 5 4M12 14c5 0 7-4 7-10M5 9H2V5M19 9h3V5M8 12 6 7M16 12l2-5'],
  [['Passierschein','Transit Pass'],['Zu jeder Runde bekommst du eine Panzerplatte','You get an armor plate every round'],'#6ab0ff','M5 2h14v20H5zM8 7h8M8 11h8M14 17a2 2 0 1 0 .1 0'],
  [['Kristallauge','Crystal Eye'],['Jeder fünfte Treffer mehr ist ein Volltreffer','One in five extra hits is a critical'],'#5affd8','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 8l3 4-3 4-3-4z'],
  [['Herz der Tiefe','Heart of the Deep'],['Wirst du getroffen, lähmt schwarze Tinte alle Zombies um dich herum','When you get hit, black ink stuns every zombie around you'],'#8a6aff','M12 21C5 16 3 12 3 8a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 4-2 8-9 13zM12 9v6M9 12h6'],

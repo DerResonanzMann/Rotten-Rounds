@@ -1,0 +1,7 @@
+// Namen fuer die grosse Zombie-Sammlung (ab 0.147.0): Vorderteil + Hinterteil. Die Reihenfolge ist fest, denn die Nummer gehoert zum Teil. Nie aendern, nur neue Listen anfangen
+const A=`Blut/Blood,Knochen/Bone,Hirn/Brain,Grab/Grave,Leichen/Corpse,Seuchen/Plague,Gift/Poison,Nacht/Night,Schatten/Shadow,Fleisch/Flesh,Schädel/Skull,Aschen/Ash,Toten/Dead,Pest/Pest,Moder/Mould,Höllen/Hell,Geister/Ghost,Gruft/Crypt,Sarg/Coffin,Krallen/Claw,Adern/Vein,Horden/Horde,Säure/Acid,Frost/Frost,Nebel/Mist,Feuer/Fire,Donner/Thunder,Eiter/Pus,Wolfs/Wolf,Raben/Raven,Ratten/Rat,Neon/Neon,Atom/Atom,Phantom/Phantom,Mond/Moon,Kanal/Sewer,Beton/Concrete,Galgen/Gallows,Hexen/Witch,Maden/Maggot,Reaktor/Reactor,Keller/Cellar,Dämonen/Demon,Schrott/Scrap,Klingen/Blade`.split(','),
+B=`ernte/Harvest,rausch/Frenzy,fürst/Lord,tanz/Dance,wacht/Watch,herz/Heart,zahn/Fang,glut/Embers,riss/Rift,schrei/Scream,fluch/Curse,regen/Rain,jagd/Hunt,brut/Brood,nest/Nest,thron/Throne,krone/Crown,mahl/Feast,pfad/Path,grube/Pit,sturm/Storm,spur/Trail,ruf/Call,biss/Bite,blick/Gaze,tor/Gate,messe/Mass,fieber/Fever,schlag/Strike,falle/Trap,funke/Spark,welle/Wave,hammer/Hammer,kuss/Kiss,rost/Rust,wut/Fury,netz/Web,auge/Eye,turm/Tower,garten/Garden,markt/Market,maske/Mask,uhr/Clock,lied/Song`.split(',');
+const N_=A.length,M_=B.length;
+/* 1980 verschiedene: die Schrittweite ist teilerfremd zur Anzahl */
+export const name=i=>{const k=(i*323)%(N_*M_),[a,c]=A[k/M_|0].split('/'),[b,d]=B[k%M_].split('/');return[a+b,c+' '+d]};
+export const MENGE=N_*M_;

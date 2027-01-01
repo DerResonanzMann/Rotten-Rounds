@@ -1,6 +1,6 @@
 // Posen fuer Menue, Lobby und Profil. Jede Pose ist ein kleiner Bauplan aus Armen, Beinen und Oberkoerper; daraus entstehen 15 Gelenkpunkte,
 // aus denen ragdoll.js dieselben 20 Knochen rechnet wie bei einem fallenden Koerper. 1 bis 250 stehen, 251 bis 500 bewegen sich.
-import*as Rag from'./ragdoll.js?v=61160334';import{TAENZE}from'./taenze.js?v=61160334';
+import*as Rag from'./ragdoll.js?v=5103ac81';import{TAENZE}from'./taenze.js?v=5103ac81';
 /* Richtungen: nach aussen, nach oben, nach vorn. Oberarm, Unterarm */
 const ARM={0:[.15,-1,0,.08,-1,.12],1:[.75,-.65,-.15,-.8,-.45,.35],2:[.12,-.85,.45,-.9,.12,.32],3:[.25,1,0,.1,1,0],4:[.95,.12,.1,0,1,.1],5:[1,0,0,1,0,0],6:[.1,0,1,0,.05,1],7:[.85,.45,.1,.15,1,.1],8:[.9,.2,.35,-.85,.45,.12],9:[.75,.75,-.1,-.85,-.05,-.5],a:[.3,-.85,.35,-.5,.6,.65],b:[.15,-.8,.55,.1,.15,1],c:[.7,.6,.35,.7,.65,.3],d:[.35,-.9,-.35,-.7,-.35,-.5],e:[.15,-.75,.65,-.35,.95,.2],f:[.1,.1,1,.05,-.12,1],g:[-.15,-.3,.9,-.35,.12,1],h:[-.5,.35,.8,-.8,.5,.25],i:[.75,-.65,0,.7,-.7,.1],j:[.6,-.7,.4,-.6,-.3,.75],k:[.25,.1,.95,-.45,.65,-.45],l:[.35,-.6,.6,-.1,.5,.85],m:[.25,-.75,.6,-.65,.6,.45],n:[.35,-.85,.1,.85,.25,.45],o:[.55,-.45,.4,-.25,1,-.05],p:[.55,-.6,.45,-.7,-.5,.55],q:[.35,-.8,.45,-.9,.2,.38],r:[.55,-.2,-.8,.45,-.1,-.85],s:[.7,.7,0,.75,.7,0],t:[.7,.4,.6,-.55,.8,-.05]};
 /* Beine: links Oberschenkel, links Unterschenkel, rechts beides, wie hoch er schwebt */
@@ -579,3 +579,22 @@ const BV={};const flachV=q=>[...q[1],...q[2],...q[3],...q[4],q[5],...q.slice(6,1
 export function ablauf(i,k,art,q,ph=0,kr=0,weit=0){const B=BV[art],n=B.z.length;q=Math.max(0,Math.min(1,q));let a=0;while(a<n-2&&q>B.z[a+1])a++;const f=(q-B.z[a])/(B.z[a+1]-B.z[a]),A=B.v[Math.max(0,a-1)],X=B.v[a],Y=B.v[a+1],Z=B.v[Math.min(n-1,a+2)],v=X.map((x,j)=>.5*(2*x+(Y[j]-A[j])*f+(2*A[j]-5*x+4*Y[j]-Z[j])*f*f+(3*x-A[j]-3*Y[j]+Z[j])*f*f*f));
  if(kr>.01){const s=Math.sin(ph*6.28319)*kr;v[13]+=.22*s;v[14]+=.30*s;v[17]-=.35*s;v[19]-=.22*s;v[20]-=.30*s;v[23]+=.35*s;v[27]+=.12*s}
  const G=Rag.gestell(k),o=punkte(G,{k:[0],v:[v],s:1,fix:1},0,0,weit);Rag.baue(o.Q,G,(Rag.PLATZ+i)*240,{kopf:o.KP,fuss:o.fuss});return{p:o.Q[8],l:o.Q[6],f:o.f,kopf:o.Q[4][1],steh:G.P[4][1]}}
+
+/* Liegen in alle Richtungen (0.147.0): Der Koerper bleibt liegen, wie er gelandet ist, und rollt mit dem Ziel mit: vorn auf dem Bauch, zur Seite auf der Flanke, nach hinten auf dem Ruecken.
+   Die Figur schaut immer nach +z (zum Ziel). b: wohin der Kopf zeigt, ro: gerollt (0 Bauch, 90 Grad Seite, 180 Ruecken), q: 0 steht bis 1 liegt, du: geht vorher in die Hocke */
+const KRZ=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],SKP=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],quer=(v,h)=>no(zu(v,h,-SKP(v,h))),HOCH=[0,1,0];
+export function liegen(i,k,o,weit=0){const G=Rag.gestell(k),P=G.P,q=Math.max(0,Math.min(1,o.q)),{b,ro}=o,kr=o.kr||0,ph=(o.ph||0)*6.28319,h0=[S(b),0,C(b)],r0=[C(b),0,-S(b)],cr=C(ro),sr=S(ro),w=q*Math.PI/2,gl=q*q*(3-2*q),bell=(o.du||0)*S(Math.PI*q)*(1-.3*q),wb=cr<0?cr*cr:0,wf=cr>0?cr*cr:0,ws=sr*sr;
+ const h=no(zu([0,C(w),0],h0,S(w)+1e-6)),cl=[r0[0]*sr,-cr,r0[2]*sr],c=quer(zu([cl[0]*gl,cl[1]*gl,cl[2]*gl],[0,0,1],1.02-gl),h),x=KRZ(h,c),um=(m,v)=>[0,1,2].map(j=>m[0][j]*v[0]+m[1][j]*v[1]+m[2][j]*v[2]),B=[x,h,c],Q=Array(15),hm=[0,(P[0][1]+P[1][1])/2,(P[0][2]+P[1][2])/2],ab=(a,b)=>zu(a,b,-1);
+ for(const j of[0,1,14])Q[j]=um(B,ab(P[j],hm));
+ /* Oberkoerper angehoben und zum Ziel gedreht */const th=(o.ego?.10:.34*wf+.42*ws+.40*wb)*gl,hu=no(zu(h,HOCH,Math.tan(th))),cu=quer(zu(c,[0,0,1],(.30*wf+.45*ws+.10*wb)*gl),hu),O=[KRZ(hu,cu),hu,cu];
+ for(const j of[2,3,13])Q[j]=zu(Q[14],um(O,ab(P[j],P[14])));
+ const z=no([0,-.04*gl,1]),yk=quer(zu(hu,HOCH,.25+.75*gl),z),K=[KRZ(yk,z),yk,z];Q[4]=zu(Q[13],um(K,ab(P[4],P[13])));
+ const li=P[0][0]>0?1:-1,oben=x[1]>0?1:-1,D=(s,l)=>{const v=[0,0,0];for(const[g,a]of l)for(let j=0;j<3;j++)v[j]+=a[j]*g;v[0]*=1;return no(um(B,v))};
+ for(const[a,e,f,s]of[[0,9,10,li],[1,11,12,-li]]){const up=s===oben,g=S(ph+(s>0?0:Math.PI)),z_=Math.max(0,g)*kr,st=1-gl,u=s>0?1:0;
+  const T1=D(s,[[st,[.09*s,-1,.02]],[wf*gl,[(.17+.55*z_)*s,-1+.35*z_,-.02]],[ws*gl,up?[.12*s,-.72+.2*g*kr,.62+.25*g*kr]:[.03*s,-1,.20]],[wb*gl,u?[.20*s,-.60,.70+.25*g*kr]:[.24*s,-.88,.42+.25*g*kr]],[bell,[.25*s,0,u?1.15:.45]]]),
+   T2=D(s,[[st,[.05*s,-1,-.05]],[wf*gl,[(.10-.35*z_)*s,-1,-.05]],[ws*gl,up?[-.02*s,-.80,-.58]:[0,-1,-.20]],[wb*gl,u?[.05*s,-.42,-.90]:[.08*s,-.80,-.55]],[bell,[0,0,u?-.75:-1.6]]]);
+  Q[e]=zu(Q[a],T1,len(P[a],P[e]));Q[f]=zu(Q[e],T2,len(P[e],P[f]))}
+ const R_={0:.13,1:.13,2:.13,3:.13,4:.12,14:.13,9:.075,11:.075,10:P[10][1],12:P[12][1]};let t=9;for(const j in R_)t=Math.min(t,Q[j][1]-(j==10||j==12?R_[j]*(1-.35*gl):R_[j]));const mx=Q[4][0]-P[4][0],mz=Q[4][2]-P[4][2];for(const j of[0,1,2,3,4,9,10,11,12,13,14]){Q[j][0]-=mx;Q[j][1]-=t;Q[j][2]-=mz}
+ /* Beide Haende an die Waffe, die zum Ziel zeigt. Ellbogen nach unten */const H=Q[4],lp=P[2][0]>0?1:-1,wip=.05*S(ph)*kr,zr=[-.09,H[1]-.40+.27*gl+.04*wb*gl,H[2]+.30+wip],arm=(a,e,f,T,s)=>{const l1=len(P[a],P[e]),l2=len(P[e],P[f]);T=[T[0],Math.max(.09,T[1]),T[2]];let v=zu(T,Q[a],-1),d=Math.hypot(...v);const u=no(v);d=Math.max(.12,Math.min(d,(l1+l2)*.985));const n=(l1*l1-l2*l2+d*d)/(2*d),y=Math.sqrt(Math.max(0,l1*l1-n*n)),p=quer([s*(.55+weit),-1,-.15],u);Q[f]=zu(Q[a],u,d);Q[e]=zu(zu(Q[a],u,n),p,y);if(Q[e][1]<.055)Q[e][1]=.055;return no(zu(Q[f],Q[e],-1))};
+ const fr=arm(3,7,8,zr,-1);arm(2,5,6,o.pi?[.03,zr[1]-.03,zr[2]+.015]:[.02,zr[1]+.01,zr[2]+.27-2*wip],1);void lp;
+ Rag.baue(Q,G,(Rag.PLATZ+i)*240,{kopf:K});return{p:Q[8],l:Q[6],f:fr,kopf:Q[4][1],steh:P[4][1]}}

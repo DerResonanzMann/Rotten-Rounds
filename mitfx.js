@@ -1,32 +1,32 @@
 // Effekte der anderen Spieler. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Kz from'./spezkos.js?v=61160334';
-import*as L from'./logik.js?v=61160334';
-import*as Mo from'./mods.js?v=61160334';
-import*as Ki from'./kits.js?v=61160334';
-import*as Hu from'./hund.js?v=61160334';
-import*as See from'./see.js?v=61160334';
-import*as Azb from'./aufsatz.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
-import*as Netz from'./netz.js?v=61160334';
-import*as Bots_ from'./bots.js?v=61160334';
-import*as Bl from'./blase.js?v=61160334';
-import*as Pv from'./pvp.js?v=61160334';
-import*as Bit from'./bitte.js?v=61160334';
-import*as Ton from'./ton.js?v=61160334';
-import*as K_ from'./karte.js?v=61160334';
-import*as Auf from'./auftrag.js?v=61160334';
-import*as Sp from'./sprache.js?v=61160334';
-import*as Bm from'./moment.js?v=61160334';
-import{$,CY,FXI,GE,GR,IY,K,MA,RO,TAU,TP,TW,W,WE,ZB_,bmS,held,koop,lerp,leucht,lichter,mess_,modus,profil,ring,ringe,s,sag,setz_bmS,setz_s,test_,zuf}from'./spiel.js?v=61160334';
-import{blitz,feuer,flach,funken,rauch,stern}from'./effekte.js?v=61160334';
-import{ISO,fleck,imBild}from'./koerper.js?v=61160334';
-import{LIL,strich}from'./steuerung.js?v=61160334';
-import{hoer}from'./wunder.js?v=61160334';
-import{fern,kumpel}from'./garderobe.js?v=61160334';
-import{leichen,skinVon}from'./lichtregie.js?v=61160334';
-import{bannerN,name0,pkZ,schuesse,tb_,zp}from'./anzeige.js?v=61160334';
-import{botTausch,erbe,wahlGast}from'./lobby.js?v=61160334';
-import{tast}from'./uebung.js?v=61160334';
+import*as Kz from'./spezkos.js?v=5103ac81';
+import*as L from'./logik.js?v=5103ac81';
+import*as Mo from'./mods.js?v=5103ac81';
+import*as Ki from'./kits.js?v=5103ac81';
+import*as Hu from'./hund.js?v=5103ac81';
+import*as See from'./see.js?v=5103ac81';
+import*as Azb from'./aufsatz.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
+import*as Netz from'./netz.js?v=5103ac81';
+import*as Bots_ from'./bots.js?v=5103ac81';
+import*as Bl from'./blase.js?v=5103ac81';
+import*as Pv from'./pvp.js?v=5103ac81';
+import*as Bit from'./bitte.js?v=5103ac81';
+import*as Ton from'./ton.js?v=5103ac81';
+import*as K_ from'./karte.js?v=5103ac81';
+import*as Auf from'./auftrag.js?v=5103ac81';
+import*as Sp from'./sprache.js?v=5103ac81';
+import*as Bm from'./moment.js?v=5103ac81';
+import{$,CY,FXI,GE,GR,IY,K,MA,RO,TAU,TP,TW,W,WE,ZB_,bmS,held,koop,lerp,leucht,lichter,mess_,modus,profil,ring,ringe,s,sag,setz_bmS,setz_s,test_,zuf}from'./spiel.js?v=5103ac81';
+import{blitz,feuer,flach,funken,rauch,stern}from'./effekte.js?v=5103ac81';
+import{ISO,fleck,imBild}from'./koerper.js?v=5103ac81';
+import{LIL,strich}from'./steuerung.js?v=5103ac81';
+import{hoer}from'./wunder.js?v=5103ac81';
+import{fern,kumpel}from'./garderobe.js?v=5103ac81';
+import{leichen,skinVon}from'./lichtregie.js?v=5103ac81';
+import{bannerN,name0,pkZ,schuesse,tb_,zp}from'./anzeige.js?v=5103ac81';
+import{botTausch,erbe,wahlGast}from'./lobby.js?v=5103ac81';
+import{tast}from'./uebung.js?v=5103ac81';
 let bmZ=null;
 // ---------- Effekte fuer die anderen: Alles, was man bei sich selbst sieht (Dash, Laser, Einschlaege, Platten ...), geht mit laufender Nummer mit.
 // Jede Sendung enthaelt die letzten 0,7 Sekunden, darum schadet eine verlorene Nachricht nicht. Bots schickt der Gastgeber unter seinem Namen mit.
@@ -62,7 +62,7 @@ function fernFx(c,a,b,x1,z1){const k=FXK[c];if(!k)return;if(window.FXL)FXL[k]=(F
  else if(k==='blendung'){K('bereit',{laut:.25*l,rate:1.6});ring(a,b,6.5,WE,.35);leucht(a,3,b,WE,1.6,.25)}else if(k==='perfekt'){stern(a,1,b,GE,2,.25);ring(a,b,3.2,GE,.4)}
  else if(k==='gekauft'){K('kauf',{laut:.35*l});leucht(a,1.5,b,GE,1.2,.3)}else if(k==='kippe'||k==='husten'){if(k==='husten')K('husten',{laut:.5*l,var:2,rate:zuf(.9,1.08)});rauch(a,1.3,b,5,1,[.55,.55,.6],1.4)}
  else if(k==='eisSp'){K('glas',{laut:.3*l,rate:1.2,min:.08});funken(a,1,b,[.7,1.2,1.7],10,5,3,.5)}else if(k==='laden')K('laden',{laut:.3*l,min:.2});void lau}
-const paket_=(m,w,n,wi,pd)=>({...(m===s&&s.hu?.st&&!s.geist?{hd:Hu.packe(s.hu)}:{}),...(m===s&&s.hz&&koop.rolle!=='gast'?{hz:s.hz}:{}),...(m===s?{fx:fxPack(),pj:s.spl||s.art!=='zombie'?pjPack():[],kl:s.spl||s.art!=='zombie'&&s.art!=='duell'?klPack():''}:{}),ou:m===s?profil.ou:m.ou,tb:tb_(m),...(b=>b?{bk:b}:{})(bannerN('',m===s?{ich:1}:m)),...(m.ulN?{ul:m.ulN}:{}),...(m===s&&s.karten?{wl:1}:{}),...((m===s?s.lieg||s.sprung?.hecht:m.lieg||m.li)?{li:(m===s?s.rueck:m.li===2)?2:1}:{}),...(m===s&&s.huerde&&!s.huerde.bo||m!==s&&m.hu?{hu:(m===s?s.huerde.hp:m.hu===2)?2:1}:{}),...(m!==s&&m.em?{em:m.em}:{}),...(m.fa&&m.fa.art!=='aus'?{fa:See.packe(m.fa,m===s?s.h:m)}:{}),...(m===s&&typeof s.nj==='number'&&koop.rolle!=='gast'?{nj:+s.nj.toFixed(1)}:{}),...(m===s&&s.z?.fl!=null&&koop.rolle!=='gast'?{fl:+s.z.fl.toFixed(1)}:{}),...(m===s&&s.sb?{sb:s.sb}:{}),...(m===s&&Kz.an(profil).length?{kx:Kz.an(profil)}:m!==s&&m.kx?{kx:m.kx}:{}),...(m===s&&s.fu?{fu:[...s.fu.slice(0,5),s.art==='zombie'?Ki.helf(s):1]}:m!==s&&m.fu?{fu:[...m.fu.slice(0,5),1]}:{}),...(s.d&&m.unten&&m.durch?{kf:m.durch}:{}),...(m===s&&s.pm?{pm:s.pm}:{}),f:[n,Wa.WL.indexOf(w.id),+Math.atan2(Math.sin(wi),Math.cos(wi)).toFixed(2),w.up||0,m===s?skinVon(w.id):m.skin||0,Mo.code(w),m===s?+(s.w.bo||0).toFixed(1):0,...(m===s?s.w.l:m.l||[]).filter(q=>q!==w).slice(0,2).map(q=>Wa.WL.indexOf(q.id)+1).concat([0,0]).slice(0,2),Azb.maske(w.auf),m===s?(s.w.lad>0?+s.w.ladG.toFixed(1):0):m.lad>0?+m.lad.toFixed(1):0,...(m===s?s.w.l:m.l||[]).filter(q=>q!==w).slice(0,2).flatMap(q=>[m===s?skinVon(q.id):q.sk??0,q.up||0]).concat([0,0,0,0]).slice(0,4)],pd:{s:koop.start,...pd}});
+const paket_=(m,w,n,wi,pd)=>({...(m===s&&s.hu?.st&&!s.geist?{hd:Hu.packe(s.hu)}:{}),...(m===s&&s.hz&&koop.rolle!=='gast'?{hz:s.hz}:{}),...(m===s?{fx:fxPack(),pj:s.spl||s.art!=='zombie'?pjPack():[],kl:s.spl||s.art!=='zombie'&&s.art!=='duell'?klPack():''}:{}),ou:m===s?profil.ou:m.ou,tb:tb_(m),...(b=>b?{bk:b}:{})(bannerN('',m===s?{ich:1}:m)),...(m.ulN?{ul:m.ulN}:{}),...(m===s&&s.karten?{wl:1}:{}),...((m===s?s.lieg||s.sprung?.hecht:m.lieg||m.li)?{li:(m===s?s.rueck:m.li===2)?2:1,...(typeof m.lw==='number'?{lw:Math.round(m.lw/6.28319*64)&63}:{})}:{}),...(m===s&&s.huerde&&!s.huerde.bo||m!==s&&m.hu?{hu:(m===s?s.huerde.hp:m.hu===2)?2:1}:{}),...(m!==s&&m.em?{em:m.em}:{}),...(m.fa&&m.fa.art!=='aus'?{fa:See.packe(m.fa,m===s?s.h:m,s)}:{}),...(m===s&&typeof s.nj==='number'&&koop.rolle!=='gast'?{nj:+s.nj.toFixed(1)}:{}),...(m===s&&s.z?.fl!=null&&koop.rolle!=='gast'?{fl:+s.z.fl.toFixed(1)}:{}),...(m===s&&s.wx?{wx:s.wx}:{}),...(m===s&&s.sb?{sb:s.sb}:{}),...(m===s&&Kz.an(profil).length?{kx:Kz.an(profil)}:m!==s&&m.kx?{kx:m.kx}:{}),...(m===s&&s.fu?{fu:[...s.fu.slice(0,5),s.art==='zombie'?Ki.helf(s):1]}:m!==s&&m.fu?{fu:[...m.fu.slice(0,5),1]}:{}),...(s.d&&m.unten&&m.durch?{kf:m.durch}:{}),...(m===s&&s.pm?{pm:s.pm}:{}),f:[n,Wa.WL.indexOf(w.id),+Math.atan2(Math.sin(wi),Math.cos(wi)).toFixed(2),w.up||0,m===s?skinVon(w.id):m.skin||0,Mo.code(w),m===s?+(s.w.bo||0).toFixed(1):0,...(m===s?s.w.l:m.l||[]).filter(q=>q!==w).slice(0,2).map(q=>Wa.WL.indexOf(q.id)+1).concat([0,0]).slice(0,2),Azb.maske(w.auf),m===s?(s.w.lad>0?+s.w.ladG.toFixed(1):0):m.lad>0?+m.lad.toFixed(1):0,...(m===s?s.w.l:m.l||[]).filter(q=>q!==w).slice(0,2).flatMap(q=>[m===s?skinVon(q.id):q.sk??0,q.up||0]).concat([0,0,0,0]).slice(0,4)],pd:{s:koop.start,...pd}});
 // PVP: Bots reisen klein, und vom Schaden nur, was sich gerade geaendert hat. Der Gast merkt sich den Rest
 const pvPaket=(m,k)=>({name:m.name,lv:m.lv,pr:m.pr,h:[+m.x.toFixed(2),+m.z.toFixed(2),+m.vx.toFixed(1),+m.vz.toFixed(1),+Math.atan2(Math.sin(m.blick),Math.cos(m.blick)).toFixed(2),Math.max(0,Math.round(m.hp)),m.max,m.unten?1:0,m.sprung?1:0,0,0,0,0,0,0,Netz.uhr_()],f:[m.n,Wa.WL.indexOf(m.w.id),+Math.atan2(Math.sin(m.wi||0),Math.cos(m.wi||0)).toFixed(2),0,m.skin||0,Mo.code(m.w)],...(m.gLetzt?{gr:m.gLetzt}:{}),...(m.unten&&m.durch?{kf:m.durch}:{}),...(m.sb?{sb:m.sb}:{}),tb:[m.kills||0,Math.round(m.scha||0),0,m.tode||0,0],pd:{s:koop.start,...Object.fromEntries(Object.entries(m.pd).filter(([b])=>s.zeit-(s.pdT?.[k+b]??-9)<4))}});
 function koopSchritt(dt){if(koop.rolle!=='gast'&&modus==='spiel')Bl.takt(s,dt,name0());if(modus==='spiel'&&!s.lern)Bl.selbst(s,dt,name0());if(s.koop.lokal){s.koop.mit={...s.bots};Bit.schritt(s);return}koopNetz(dt);if(s.bots&&s.art==='zombie'&&!s.pv){/* Das Netz kennt nur die Menschen. Fuer Bitten an der Tuer muessen die eigenen Bots mit in die Liste, sonst hoert keiner ihre Antwort */const nur=s.koop.mit;s.koop.mit={...nur,...s.bots};Bit.schritt(s);s.koop.mit=nur}else Bit.schritt(s);

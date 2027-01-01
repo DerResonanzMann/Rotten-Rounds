@@ -1,34 +1,34 @@
 // Waffen in der Hand, Tarnungen, Deckung, Kaufstationen. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as T from'./lib/three.module.min.js';
-import*as Mod from'./modelle.js?v=61160334';
-import*as Azb from'./aufsatz.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
-import*as Look from'./look.js?v=61160334';
-import*as Ha from'./haut.js?v=61160334';
-import*as Zi from'./welten.js?v=61160334';
-import*as Ra from'./raum.js?v=61160334';
-import*as Rag from'./ragdoll.js?v=61160334';
-import*as Bo_ from'./bosse.js?v=61160334';
-import*as Ton from'./ton.js?v=61160334';
-import*as Sz from'./spezial.js?v=61160334';
-import*as Sp from'./sprache.js?v=61160334';
-import*as K_ from'./karte.js?v=61160334';
-import*as Fl from'./flut.js?v=61160334';
-import*as See from'./see.js?v=61160334';
-import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=61160334';
+import{himmel}from'./weltbild.js?v=5103ac81';import*as T from'./lib/three.module.min.js';
+import*as Mod from'./modelle.js?v=5103ac81';
+import*as Azb from'./aufsatz.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
+import*as Look from'./look.js?v=5103ac81';
+import*as Ha from'./haut.js?v=5103ac81';
+import*as Zi from'./welten.js?v=5103ac81';
+import*as Ra from'./raum.js?v=5103ac81';
+import*as Rag from'./ragdoll.js?v=5103ac81';
+import*as Bo_ from'./bosse.js?v=5103ac81';
+import*as Ton from'./ton.js?v=5103ac81';
+import*as Sz from'./spezial.js?v=5103ac81';
+import*as Sp from'./sprache.js?v=5103ac81';
+import*as K_ from'./karte.js?v=5103ac81';
+import*as Fl from'./flut.js?v=5103ac81';
+import*as See from'./see.js?v=5103ac81';
+import{aus,blitz,flach,funken,inst,stern,strahl}from'./effekte.js?v=5103ac81';
 import{$,FIG,FLU,GE,GJ,HANDY,HCAP,HFIG,HP,K,KIEL,KM2,KM_,KMe,LICHT,MUEND,MUT,NEIG,R,RB,RS_,RU,S,SPF,TAF,TAU,TP,TRK,U,VC,W,WP,auE,auM,auN,auV,cam,clamp,dosM,etB,felM,figur,
  gesagt,hautG,held,hoB,hpos,knochenM,kx,kz,lacM,lerp,leucht,lin,lookSkin,modus,muA,muB,ring,s,sag,setz_MUT,setz_hoB,setz_wackel,staM,stufe,tafT,wackel,waffM,weggesteckt,
- zahl,zeit,zuf}from'./spiel.js?v=61160334';
-import{EGO,imBild}from'./koerper.js?v=61160334';
-import{fern,kumpel,lookWaffe}from'./garderobe.js?v=61160334';
-import{sichten,skinVon}from'./lichtregie.js?v=61160334';
-import{raumMat,schein}from'./raumbild.js?v=61160334';
-import{auraD,hoR}from'./bild.js?v=61160334';
-import{HAUT,mutation}from'./mutation.js?v=61160334';
-import{hutLos,krB}from'./wunder.js?v=61160334';
-import{er_}from'./fortschritt.js?v=61160334';
-import{fb,ladE}from'./anzeige.js?v=61160334';
-import{netzD}from'./steuerung.js?v=61160334';
+ zahl,zeit,zuf}from'./spiel.js?v=5103ac81';
+import{EGO,imBild}from'./koerper.js?v=5103ac81';
+import{fern,kumpel,lookWaffe}from'./garderobe.js?v=5103ac81';
+import{sichten,skinVon}from'./lichtregie.js?v=5103ac81';
+import{raumMat,schein}from'./raumbild.js?v=5103ac81';
+import{auraD,hoR}from'./bild.js?v=5103ac81';
+import{HAUT,mutation}from'./mutation.js?v=5103ac81';
+import{hutLos,krB}from'./wunder.js?v=5103ac81';
+import{er_}from'./fortschritt.js?v=5103ac81';
+import{fb,ladE}from'./anzeige.js?v=5103ac81';
+import{netzD}from'./steuerung.js?v=5103ac81';
 // ================= Waffen, Deckung, Kaufstationen
 const NAHW={value:1},HAUTT={value:null},HAUTS={value:1};
 const DUCK=k=>k>.04?64+Math.round(Math.min(1,k)*10):0,SLE=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)},SLID=k=>k>.02?80+Math.round(SLE(k)*(k>.98?1-.045*(.5+.5*Math.sin(performance.now()*.021)):1)*60):0;
@@ -78,13 +78,13 @@ const HAMAT=new Map();
 let hautRT=null,hautSz=null,hautMe=null;
 const AUW={blut:'tropfen',adern:'glut',augen:'rauch',zaehne:'tropfen',tentakel:'sog',schleim:'tropfen',seuche:'rauch',knochen:'rauch',schaedel:'flamme',strom:'strom',plasma:'blitz',feuer:'flamme',lava:'glut',glut:'funken',frost:'schnee',geist:'geist',laser:'strom',strobo:'blitz',bass:'welle',disko:'glitzer',neon:'strom',glitch:'strom',code:'strom',platine:'strom',visier:'kreis',rost:'funken',panzer:'funken',draht:'funken',ketten:'rauch',warn:'glut',beton:'rauch',runen:'kreis',portal:'sog',leere:'sog',gold:'glitzer',kristall:'glitzer',schuppen:'glut',dornen:'schwarm',netz:'schwarm',tiefsee:'blasen',patronen:'funken',saege:'funken',wut:'flamme',kaefer:'schwarm',haende:'rauch',friedhof:'geist',stadt:'glut',sirene:'kreis',klinik:'welle',schatten:'rauch',nova:'blitz'};
 /* Erst ab Rang 4 steigt etwas von der Waffe auf */
-const GAUR=new Map(),auraQ=sk=>{const g=Mod.gemalt(sk),q=!g&&Ha.NEU[sk-Mod.HAUT0];if(q)return q;if(!(g>0)||Zi.rang(g)<4)return null;let a=GAUR.get(sk);if(!a){const f=Zi.farben(g-1);a=[0,0,0,0,[AUW[Zi.welt(g)]||'funken',f.c,f.d]];GAUR.set(sk,a)}return a};
+const GAUR=new Map(),auraQ=sk=>{const g=Mod.gemalt(sk),q=!g&&Ha.NEU[sk-Mod.HAUT0];if(q)return q;if(!(g>0)||Zi.rang(g)<4&&!Zi.TH[g-1].zc)return null;let a=GAUR.get(sk);if(!a){const f=Zi.farben(g-1);a=[0,0,0,0,[AUW[Zi.welt(g)]||'funken',f.c,f.d]];GAUR.set(sk,a)}return a};
 const hautFarb=sk=>{const q=auraQ(sk);return q?q.f_??=[lin(q[4][1]),lin(q[4][2])].map(c=>[c.r*2+.05,c.g*2+.05,c.b*2+.05]):null};
 /* Tarnungen aus welten.js: dieselben Leuchtprogramme wie auf der Spielerkarte, hier fuer die Kachel, die der Waffenshader liest */
 const GM=new Map();
 let GLEER=null;
 function gemaltMat(sk,g){let q=GM.get(sk);if(q)return q;const T_=typeof g==='string'?Zi.metall(g):Zi.TH[g-1],o=T_.me?new Uint8Array(4):Zi.motivFeld(T_);if(!o){Zi.lade();return GLEER??=new T.RawShaderMaterial({vertexShader:'attribute vec3 position;void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'precision mediump float;void main(){gl_FragColor=vec4(.12,.12,.13,0.);}',depthTest:false,depthWrite:false,blending:T.NoBlending})}
- const te=new T.DataTexture(o,T_.me?2:128,T_.me?2:128,T.RedFormat,T.UnsignedByteType);te.minFilter=te.magFilter=T.LinearFilter;te.unpackAlignment=1;te.needsUpdate=true;const f=Zi.farbT(T_),v=Zi.zufall(T_),still=!T_.me&&!Zi.bewegt(g);q=new T.RawShaderMaterial({uniforms:{t:still?{value:3.7+v[3]*40}:U.zeit,b:U.beat,A:{value:3},ra:{value:T_.r||4},ms:{value:Zi.GROESSE.ca},f1:{value:new T.Vector3(...f[0])},f2:{value:new T.Vector3(...f[1])},f3:{value:new T.Vector3(...f[2])},v:{value:new T.Vector4(...v)},mt:{value:te}},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Zi.kodeTarn(T_),depthTest:false,depthWrite:false,blending:T.NoBlending});q.still=still;q.te=te;GM.set(sk,q);if(GM.size>40){const[k,a]=GM.entries().next().value;a.te.dispose();a.dispose();GM.delete(k)}return q}
+ const te=new T.DataTexture(o,T_.me?2:128,T_.me?2:128,T.RedFormat,T.UnsignedByteType);te.minFilter=te.magFilter=T.LinearFilter;te.unpackAlignment=1;te.needsUpdate=true;const f=Zi.farbT(T_),v=Zi.zufall(T_),still=!T_.me&&!T_.zc&&!Zi.bewegt(g);q=new T.RawShaderMaterial({uniforms:{t:still?{value:3.7+v[3]*40}:U.zeit,b:U.beat,A:{value:3},ra:{value:T_.zc?Math.max(5,T_.r):T_.r||4},ms:{value:Zi.GROESSE.ca},f1:{value:new T.Vector3(...f[0])},f2:{value:new T.Vector3(...f[1])},f3:{value:new T.Vector3(...f[2])},v:{value:new T.Vector4(...v)},mt:{value:te}},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Zi.kodeTarn(T_,'2.2'),depthTest:false,depthWrite:false,blending:T.NoBlending});q.still=still;q.te=te;GM.set(sk,q);if(GM.size>40){const[k,a]=GM.entries().next().value;a.te.dispose();a.dispose();GM.delete(k)}return q}
 function hautPlatz(sk){if(!Ha.NEU[sk-Mod.HAUT0]&&!Mod.gemalt(sk))return 0;const mein=modus==='start'&&lookWaffe?lookSkin:skinVon(Wa.aktiv(s)?.id);if(sk===mein){HP[0].sk=sk;HP[0].z=zeit;return 1000}let fr=-1;for(let i=1;i<9;i++){if(HP[i].sk===sk){HP[i].z=zeit;return 1000+i}if(fr<0&&(HP[i].sk<0||Math.abs(zeit-HP[i].z)>.4))fr=i}if(fr<0)return 3;HP[fr].sk=sk;HP[fr].z=zeit;return 1000+fr}
 function hautMat(sk){const g=Mod.gemalt(sk);if(g)return gemaltMat(sk,g);let m=HAMAT.get(sk);if(!m){m=new T.RawShaderMaterial({uniforms:{t:U.zeit,b:U.beat},vertexShader:'attribute vec3 position;varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:Ha.KOPF+'void main(){vec2 p=vec2(u.x*3.,u.y);vec3 c=vec3(0.);float g=0.;'+Ha.NEU[sk-Mod.HAUT0][5]+'gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),clamp(g,0.,1.));}',depthTest:false,depthWrite:false,blending:T.NoBlending});HAMAT.set(sk,m)}return m}
 let hautN=0;
@@ -234,7 +234,11 @@ const KAI=[];
 let kaiNR='';
 function kaiBild(an){if(kaiNR!==K_.NR||!K_.SEE){if(kaiNR){for(const m of KAI)if(m){S.remove(m);m.geometry.dispose();m.material.dispose()}KAI.length=0;kaiNR=''}if(!K_.SEE||!an)return;kaiNR=K_.NR;kuesteBau();K_.RAUM.forEach((r,i)=>{if(r.e!==K_.SEE.e)return;const g=r.treppe?Ra.schacht(i,K_.ET.h[K_.SEE.e]):Ra.kai(i);if(!g)return;const m=new T.Mesh(g,festMat(r.treppe?K_.RAUM.findIndex(q=>q.aussen):i));if(r.treppe)m.material.vertexShader='/* vec4 HH( */'+m.material.vertexShader;m.frustumCulled=false;m.renderOrder=.7;m.ort=[(r.x0+r.x1)/2,(r.z0+r.z1)/2,Math.hypot(r.x1-r.x0,r.z1-r.z0)/2+2];S.add(m);KAI.push(m)})}for(const m of KAI)m.visible=an&&imBild(...m.ort)}
 const festMat=r=>{const mat=raumMat(r);/* Mondlicht auf Mauern, Felsen und Booten: Dort draussen haengt keine Lampe */mat.fragmentShader=mat.fragmentShader.replace('c=al*lichter(p,M_,v,34.','c=al*mond*(1.9+.9*n.y+.8*n.x-.5*n.z)+al*lichter(p,M_,v,34.');mat.vertexShader='attribute vec3 farbe;attribute float art;varying vec3 p,n,f;varying float gv,ab_;void main(){p=(modelMatrix*vec4(position,1.)).xyz;n=mat3(modelMatrix)*normal;f=farbe;gv=art;ab_=0.;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}';return mat};
-function fahrBau(id){const mat=festMat(Math.max(0,K_.RAUM.findIndex(r=>r.aussen)));const m=new T.Mesh(Ra.automat({art:'ding',id}),mat);m.frustumCulled=false;m.renderOrder=.7;S.add(m);return m}
+/* Daecher der offenen Stadt */
+const DACH=[];let dachNR='';
+function dachBild(){const an=s.art==='zombie'&&modus!=='start'&&!!K_.ZK[s.karte]?.hor;if(dachNR&&(!an||dachNR!==K_.NR)){for(const m of DACH){S.remove(m);m.geometry.dispose();m.material.dispose()}DACH.length=0;dachNR=''}if(!an)return;{const t=himmel();U.mond.value.set(.050+.50*t,.064+.46*t,.098+.36*t)}if(!dachNR){dachNR=K_.NR;K_.RAUM.forEach((r,i)=>{if(r.str||r.aussen)return;const mat=festMat(i);mat.fragmentShader=mat.fragmentShader.replace('void main(){','void main(){{float hd_=distance(p.xz,held.xz);if(hd_<7.5&&smoothstep(5.,7.5,hd_)<.04+.92*fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00583)))))discard;}');const m=new T.Mesh(Ra.dach(i),mat);m.frustumCulled=false;m.renderOrder=.7;m.ri=i;m.ort=[(r.x0+r.x1)/2,(r.z0+r.z1)/2,Math.hypot(r.x1-r.x0,r.z1-r.z0)/2+2];S.add(m);DACH.push(m)})}
+ const h=s.h,hr=K_.RAUM[K_.raumVon(h.x,h.z)],drin=hr&&!hr.str;for(const m of DACH){const r=K_.RAUM[m.ri],da=s.z.da.has(m.ri),d=Math.hypot(Math.max(r.x0-h.x,0,h.x-r.x1),Math.max(r.z0-h.z,0,h.z-r.z1));m.visible=!EGO()&&!(da&&RB[m.ri]&&(drin||d<4))&&d<40&&imBild(...m.ort)}}
+export function fahrBau(id){const mat=festMat(Math.max(0,K_.RAUM.findIndex(r=>r.aussen)));const m=new T.Mesh(Ra.automat({art:'ding',id}),mat);m.frustumCulled=false;m.renderOrder=.7;S.add(m);return m}
 function seilBau(){if(seilM){S.remove(seilM);seilM.geometry.dispose();seilM=null}const l=See.seile(),P=[],I=[];for(const q of l){const o=l.find(o=>o!==q&&o.paar===q.paar);if(!o||l.indexOf(o)<l.indexOf(q))continue;const N=20,L_=Math.hypot(o.x-q.x,o.z-q.z),a=(o.z-q.z)/L_*.035,b=-(o.x-q.x)/L_*.035;for(let i=0;i<=N;i++){const u=i/N,x=q.x+(o.x-q.x)*u,z=q.z+(o.z-q.z)*u,y=2.98-Math.sin(Math.PI*u)*.75,k=P.length/3;P.push(x-a,y,z-b,x+a,y,z+b,x,y+.06,z);if(i)for(const[c,d]of[[0,1],[1,2],[2,0]])I.push(k-3+c,k-3+d,k+c,k-3+d,k+d,k+c)}}if(!P.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);seilM=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:LICHT+'varying vec3 p;void main(){vec3 l=karte(p.xz)+raum(p.xz);gl_FragColor=vec4(ton(vec3(.10,.105,.12)+l*.25),1.);}'}));seilM.frustumCulled=false;seilM.renderOrder=.8;S.add(seilM)}
 function seeBild(dt){const an=s.art==='zombie'&&modus!=='start'&&!!K_.SEE;U.mond.value.setScalar(0);if(an)U.mond.value.set(.045,.065,.095);kaiBild(an&&etB===K_.SEE?.e);if(!an){if(seeM)seeM.visible=false;if(seilM)seilM.visible=false;for(const o of FAHR)o.m.visible=false;return}if(!seeM){seeM=seeBau();S.add(seeM)}if(seilNR!==K_.NR){seilNR=K_.NR;seilBau()}const oben=etB===K_.SEE.e;seeM.visible=oben;if(seilM)seilM.visible=oben;seeM.material.uniforms.mitte.value.set(Math.round(kx),K_.ET.h[K_.SEE.e]-.62,Math.round(kz));
  /* Boote und Griffe: eins fuer jeden, der gerade faehrt */const l=[];See.sitze(s);const rein=(k,m,f,ich)=>{if(!f||f.mit||f.art==='aus')return;const b=f.art==='boot',[x,z]=b?See.mitte(m,f):[m.x,m.z];l.push([f,x,z,ich||b&&s.fa?.mit===k?1:0,k,b?ich?Math.abs(f.v):Math.hypot(m.vx||0,m.vz||0):0,Math.hypot(x-kx,z-kz)])};rein('ich',s.h,s.fa,1);for(const k in s.koop?.mit||{})rein(k,s.koop.mit[k],s.koop.mit[k].fa,0);/* Leere Boote liegen am Steg. Wer einsteigt, nimmt genau dieses, ein neues treibt erst heran, wenn es weg ist */{const bes=l.filter(q=>q[0].art==='boot');for(const q of See.stege()){const[x,z]=See.vor(q,See.LIEG);if(q.bnr!==K_.NR){q.bnr=K_.NR;q.bp=null}if(bes.some(b=>Math.hypot(b[1]-x,b[2]-z)<(q.bp?3:11))){const b=bes.find(b=>Math.hypot(b[1]-x,b[2]-z)<11);q.bp=null;q.bl=[b[1],b[2],b[0].w];continue}const zw=See.liegW(q);if(!q.bp){const a=q.bl&&Math.hypot(q.bl[0]-x,q.bl[1]-z)<6.5?q.bl:[x,z,zw];q.bp={x:a[0],z:a[1],w:a[2]};q.bl=null}const p=q.bp,k=Math.min(1,dt*2.2);p.x+=(x-p.x)*k;p.z+=(z-p.z)*k;/* Boot ist vorn wie hinten recht, der kuerzere Dreh zaehlt */p.w+=Math.atan2(Math.sin(zw-p.w),Math.cos(zw-p.w))*k;l.push([{art:'boot',w:p.w,leer:1},p.x,p.z,0,'steg'+q.x+'/'+q.z,0,99+Math.hypot(x-kx,z-kz)])}}l.sort((a,b)=>a[6]-b[6]);for(const o of FAHR)o.da=0;let ki=0;for(const q of KIEL)q.w=-1;for(const[f,x,z,ich,wk,vb]of l){const id=f.art==='boot'?'bootf':'griff';let o=FAHR.find(o=>!o.da&&o.id===id&&o.k===wk)||FAHR.find(o=>!o.da&&o.id===id&&!l.some(q=>q[4]===o.k));if(!o)FAHR.push(o={id,m:fahrBau(id)});if(o.k!==wk||!o.m.visible)o.w=undefined;o.k=wk;o.da=1;o.m.visible=oben;/* Drehung anderer Boote glaetten, das Netz meldet sie nur in Stufen */if(id==='bootf')o.w=o.w===undefined||wk==='ich'||f.leer?f.w:o.w+Math.atan2(Math.sin(f.w-o.w),Math.cos(f.w-o.w))*Math.min(1,dt*14);if(f.art==='boot'&&!f.leer&&ki<4)KIEL[ki++].set(x,z,o.w,vb);const w=f.art==='boot'?o.w:Math.atan2((f.x1??x)-(f.x0??0),(f.z1??z)-(f.z0??0)),sw=Math.sin(zeit*1.7+x*.2)*.05;o.m.position.set(x,f.art==='boot'?-.62+Math.sin(zeit*1.3)*.03:See.hoch(f)-.02,z);o.m.rotation.set(f.art==='boot'?sw*.6-Math.min(.10,vb*.012):0,w,f.art==='boot'?sw:Math.sin(zeit*5)*.05,'YXZ');if(f.art==='boot'){const v=vb;if(v>1.5&&Math.random()<dt*v*4)TP.neu(x-Math.sin(w)*1.9,-.45,z-Math.cos(w)*1.9,(Math.random()-.5)*1.6,.8+Math.random(),(Math.random()-.5)*1.6,.7,[.5,.6,.65],.5,2,.8,1.4);if(!f.leer)schein(x+Math.sin(w)*3.5,z+Math.cos(w)*3.5,3.6,[1.2,1.05,.7],.55);if(ich&&v>2)motor(dt,v);if(!ich&&v>2&&Math.hypot(x-s.h.x,z-s.h.z)<13)motor(dt,v,.45);if(wk==='ich'&&f.rum){f.rum=0;if(v>3){K('hit',{laut:.4,rate:.6,min:.4});setz_wackel(Math.max(wackel,.18))}}}else if(ich&&(seilT-=dt)<0){seilT=.11;K('laden',{laut:.18,rate:1.9,min:.05});funken(x,2.9,z,[1.8,1.3,.5],2,2,2,.3)}}for(const o of FAHR)if(!o.da)o.m.visible=false}
@@ -263,6 +267,6 @@ const schildBau=()=>{const g=new T.BufferGeometry(),P=[],V=[],Q0=[],alle=[...K_.
  m.neu=()=>{const I=g.index.array;let n=0;alle.forEach((q,i)=>{const da=q.art==='tuer'?!K_.offen(s,q.i)&&!ladE.has('t'+q.i)&&(RB[q.a]||RB[q.b]):RB[q.r]&&Wa.da_(s,q);if(da){I.set([i*4,i*4+3,i*4+1,i*4+1,i*4+3,i*4+2],n);n+=6}});g.index.needsUpdate=true;g.setDrawRange(0,n)};return m};
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_hautRT=v=>hautRT=v;
-export{AKG,ANK,AUFM,AUTOS,DUCK,FELN,GLEER,GRI,HAUTS,HAUTT,LAC,NAHW,OHV,PP,SF,SLE,SLID,SLY,SLZ,STAN,WG,ZO_,ZP,anleg,aufSetz,aura,autoBild,bossFx,dickS,dosen,dropBild,dzSvg,
+export{dachBild,AKG,ANK,AUFM,AUTOS,DUCK,FELN,GLEER,GRI,HAUTS,HAUTT,LAC,NAHW,OHV,PP,SF,SLE,SLID,SLY,SLZ,STAN,WG,ZO_,ZP,anleg,aufSetz,aura,autoBild,bossFx,dickS,dosen,dropBild,dzSvg,
  flutBild,flutTon,gewehr,halt_,hautFarb,hautMale,hautMat,hautPlatz,hautRT,hautTod,hordeF,huerdeY,ichOu,lNetz,ladLage,ladStand,magNetz,mutEi,mutTot,mutZ,nLad,nPat,nPmag,
  ohneVis,schild,schildB,seeBild,setz_hautRT,spezBild,stal,tText,tafel,testWand,trPose,trinkT,trinke,twName,wPf,wandG,zugLage,zugNeu,zugT};

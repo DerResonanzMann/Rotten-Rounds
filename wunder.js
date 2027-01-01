@@ -1,34 +1,34 @@
 // Wunderwaffen und besondere Effekte im Kampf. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Njb from'./njbild.js?v=61160334';
-import*as Db from'./dammbild.js?v=61160334';
-import{menue}from'./menue.js?v=61160334';
-import*as Fw from'./feuerwerk.js?v=61160334';
-import*as Ton from'./ton.js?v=61160334';
+import*as Njb from'./njbild.js?v=5103ac81';
+import*as Db from'./dammbild.js?v=5103ac81';
+import{menue}from'./menue.js?v=5103ac81';
+import*as Fw from'./feuerwerk.js?v=5103ac81';
+import*as Ton from'./ton.js?v=5103ac81';
 import*as T from'./lib/three.module.min.js';
-import*as Rag from'./ragdoll.js?v=61160334';
-import*as Sil from'./silvester.js?v=61160334';
-import*as KrB from'./krakenbild.js?v=61160334';
-import*as K_ from'./karte.js?v=61160334';
-import*as Pad from'./pad.js?v=61160334';
-import*as HuB from'./hundbild.js?v=61160334';
-import*as Look from'./look.js?v=61160334';
-import*as Hu from'./hund.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
+import*as Rag from'./ragdoll.js?v=5103ac81';
+import*as Sil from'./silvester.js?v=5103ac81';
+import*as KrB from'./krakenbild.js?v=5103ac81';
+import*as K_ from'./karte.js?v=5103ac81';
+import*as Pad from'./pad.js?v=5103ac81';
+import*as HuB from'./hundbild.js?v=5103ac81';
+import*as Look from'./look.js?v=5103ac81';
+import*as Hu from'./hund.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
 import{NJSCH,zeige,$,CY,DKUG,FIG,FW,GE,GJ,HUTF,IY,K,KM2,KM_,LICHT,MA,OD,OR,S,TAU,TP,U,W,WE,WP,cam,clamp,ego,egoW,etB,gesagt,knochenM,lerp,leucht,lin,modus,mp,profil,ring,ruf,s,sag,
- scheinM,setz_wackel,sichern,strobo,stufe,wackel,zahl,zeit,zuf}from'./spiel.js?v=61160334';
-import{raumJetzt,schein,wandBlut}from'./raumbild.js?v=61160334';
-import{aus,band,bildchen,flach,funken,gw,inst,spritz,strahl,upF}from'./effekte.js?v=61160334';
-import{B,EGO,H,ISO,fetzen,fleck,imBild,we}from'./koerper.js?v=61160334';
-import{fern}from'./garderobe.js?v=61160334';
-import{setz_erfNeu,TOA,er_}from'./fortschritt.js?v=61160334';
-import{blende,setz_blende}from'./ereignis.js?v=61160334';
-import{leichen,randVon}from'./lichtregie.js?v=61160334';
-import{bildDt,fb,name0,nurN,schieb,setze}from'./anzeige.js?v=61160334';
-import{NAHW,flutBild}from'./waffenbild.js?v=61160334';
-import{feldBild,fxz,lochBild,setz_wkN,wkN}from'./steuerung.js?v=61160334';
-import{fkY}from'./bild.js?v=61160334';
-import{maus}from'./lobby.js?v=61160334';
-import{amRand}from'./form.js?v=61160334';
+ scheinM,setz_wackel,sichern,strobo,stufe,wackel,zahl,zeit,zuf}from'./spiel.js?v=5103ac81';
+import{raumJetzt,schein,wandBlut}from'./raumbild.js?v=5103ac81';
+import{aus,band,bildchen,flach,funken,gw,inst,spritz,strahl,upF}from'./effekte.js?v=5103ac81';
+import{B,EGO,H,ISO,fetzen,fleck,imBild,we}from'./koerper.js?v=5103ac81';
+import{fern}from'./garderobe.js?v=5103ac81';
+import{setz_erfNeu,TOA,er_}from'./fortschritt.js?v=5103ac81';
+import{blende,egoRohr,setz_blende}from'./ereignis.js?v=5103ac81';
+import{leichen,randVon}from'./lichtregie.js?v=5103ac81';
+import{bildDt,fb,name0,nurN,schieb,setze}from'./anzeige.js?v=5103ac81';
+import{NAHW,flutBild}from'./waffenbild.js?v=5103ac81';
+import{feldBild,fxz,lochBild,setz_wkN,wkN}from'./steuerung.js?v=5103ac81';
+import{fkY}from'./bild.js?v=5103ac81';
+import{maus}from'./lobby.js?v=5103ac81';
+import{amRand}from'./form.js?v=5103ac81';
 let radio_=null,regen_=null;
 // ---------- Wunderwaffen: Discokugel mit Lichtflecken, die Zombies tanzen darunter
 const KEGELW=new Set(['frostbiss','orkan']);
@@ -38,10 +38,10 @@ const bt_=()=>zeit*2.2,DISZ=e=>(s.mw||[]).some(q=>q.id==='disco'&&q.t<4.6&&Math.
 function wunderBild(e){const l=fern(e),vx=Math.sin(e.wi),vz=Math.cos(e.wi);if(e.id==='mahl'){Ton.syn('loch',{l:.95*l});ring(e.x1,e.z1,5.8,[1,.45,2.2],.5);ring(e.x1,e.z1,3,WE,.3);leucht(e.x1,1.2,e.z1,[1,.45,2.2],2.6,.5);setz_wackel(Math.max(wackel,.25*l));return}
  if(e.id==='rakete'){Ton.feuerwerk('pfiff',.9*l,1.5);K('dash',{laut:.4*l,rate:.8});const n=Math.max(4,Math.round(Math.hypot(e.x1-e.x,e.z1-e.z)*3));for(let i=0;i<n;i++){const u=i/n;TP.neu(lerp(e.x,e.x1,u),1.25+Math.sin(u*Math.PI)*.35,lerp(e.z,e.z1,u),zuf(-.6,.6),zuf(-.4,.8),zuf(-.6,.6),zuf(.3,.8),i%2?[2.6,1.6,.5]:Fw.FARBE[i%7],zuf(.06,.14),0,1.2)}strahl(e.x,1.3,e.z,e.x1,1.2,e.z1,.05,.5,GE,.7);FW.konfetti(e.x+vx*.8,1.4,e.z+vz*.8,14,2.6);ring(e.x1,e.z1,4,GE,.45);leucht(e.x1,1.2,e.z1,GE,2.4,.4);return}
  if(e.id==='komet'){Ton.syn('welle',{l:.8*l});K('evo',{laut:.4*l,rate:1.3});ring(e.x1,e.z1,6,[2,1.4,.4],.6);strahl(e.x,1.4,e.z,e.x1,9,e.z1,.12,1,GE,.4);return} if(e.id==='disco'){K('glas',{laut:.55*l,rate:1.4});ring(e.x1,e.z1,3.2,DFA[0],.5);for(let i=0;i<22;i++){const w=Math.random()*TAU,v=zuf(1.5,5);TP.neu(e.x1,.8,e.z1,Math.sin(w)*v,zuf(1.5,4.5),Math.cos(w)*v,zuf(.5,.9),DFA[i%5],zuf(.06,.12),0,5)}return}
- const o=e.id==='orkan',R=o?9.5:8,B=o?.62:.46,n=[14,24,34,46][stufe];if(o){Ton.syn('welle',{l:l});K('explosion',{laut:.55*l,rate:.62});setz_wackel(Math.max(wackel,.42*l))}else{K('glas',{laut:.6*l,rate:.75});K('zg',{laut:.35*l,var:3,rate:1.7})}
+ const o=e.id==='orkan',R=o?9.5:8,B=o?.62:.46,n=[14,24,34,46][stufe],ro=Math.hypot(e.x-s.h.x,e.z-s.h.z)<.3?egoRohr(.6):null,co=ro?ro.c:1,si=ro?ro.k:0,hy=ro?ro.y-1.15:0;if(o){Ton.syn('welle',{l:l});K('explosion',{laut:.55*l,rate:.62});setz_wackel(Math.max(wackel,.42*l))}else{K('glas',{laut:.6*l,rate:.75});K('zg',{laut:.35*l,var:3,rate:1.7})}
  leucht(e.x+vx*2,1.2,e.z+vz*2,o?[1.5,1.2,.6]:[.5,1.2,1.8],1.5*l,.22);
- for(let i=0;i<n;i++){const w=e.wi+zuf(-B,B)*.95,v=zuf(.55,1)*R*(o?3.1:2.5),X=e.x+Math.sin(w)*.9,Z=e.z+Math.cos(w)*.9;if(o)TP.neu(X,zuf(.4,1.8),Z,Math.sin(w)*v,zuf(-.2,.9),Math.cos(w)*v,zuf(.28,.5),[1.1,1,.75],zuf(.07,.14),1,-2.6);else TP.neu(X,zuf(.7,1.6),Z,Math.sin(w)*v,zuf(-.6,.8),Math.cos(w)*v,zuf(.35,.7),[.75,1.4,1.9],zuf(.05,.13),i%4?0:6,-2.4,.3)}
- for(let i=0;i<(o?9:7);i++){const w=e.wi+zuf(-B,B)*.8,v=R*(o?2.6:2);TP.neu(e.x+Math.sin(w)*1.1,zuf(.4,1.3),e.z+Math.cos(w)*1.1,Math.sin(w)*v,.3,Math.cos(w)*v,zuf(.5,.9),o?[.55,.5,.42]:[.55,.8,1],zuf(.7,1.1),2+Math.floor(Math.random()*4),-2.4,1.6,Math.random()*6)}
+ for(let i=0;i<n;i++){const w=e.wi+zuf(-B,B)*.95,v=zuf(.55,1)*R*(o?3.1:2.5),X=e.x+Math.sin(w)*.9*co,Z=e.z+Math.cos(w)*.9*co;if(o)TP.neu(X,zuf(.4,1.8)+hy,Z,Math.sin(w)*v*co,zuf(-.2,.9)+si*v,Math.cos(w)*v*co,zuf(.28,.5),[1.1,1,.75],zuf(.07,.14),1,-2.6);else TP.neu(X,zuf(.7,1.6)+hy,Z,Math.sin(w)*v*co,zuf(-.6,.8)+si*v,Math.cos(w)*v*co,zuf(.35,.7),[.75,1.4,1.9],zuf(.05,.13),i%4?0:6,-2.4,.3)}
+ for(let i=0;i<(o?9:7);i++){const w=e.wi+zuf(-B,B)*.8,v=R*(o?2.6:2);TP.neu(e.x+Math.sin(w)*1.1,zuf(.4,1.3)+hy,e.z+Math.cos(w)*1.1,Math.sin(w)*v*co,.3+si*v,Math.cos(w)*v*co,zuf(.5,.9),o?[.55,.5,.42]:[.55,.8,1],zuf(.7,1.1),2+Math.floor(Math.random()*4),-2.4,1.6,Math.random()*6)}
  /* Fronten: zwei Boegen laufen nach vorn */for(const[r,t]of[[2.6,0],[5.2,.07],[R*.93,.15]])BOEG.push({x:e.x,z:e.z,wi:e.wi,b:B,r,t:-t,f:o?[1.7,1.35,.7]:[.45,1.25,1.9]})}
 const BOEG=[];
 function boegen(dt){for(const b of BOEG){b.t+=dt;if(b.t<0)continue;const k=1-b.t/.22;if(k<=0)continue;const N=8;for(let i=0;i<N;i++){const w=b.wi+(i/N*2-1)*b.b,v=b.wi+((i+1)/N*2-1)*b.b,r=b.r*(1+.12*(1-k));band([b.x+Math.sin(w)*r,.9,b.z+Math.cos(w)*r],[b.x+Math.sin(v)*r,.9,b.z+Math.cos(v)*r],.34*k,b.f,k)}}for(let i=BOEG.length;i--;)if(BOEG[i].t>.22)BOEG.splice(i,1)}
@@ -71,15 +71,15 @@ const NJM=500;function njGeschenk(){const j=Sil.jahr();if(profil.njG===j)return 
 const figur=n=>()=>{const l=[...Object.values(s.bots||{}),...Object.values(s.koop?.mit||{})].filter(m=>m&&!m.unten&&!m.geist&&Math.hypot(m.x-s.h.x,m.z-s.h.z)<30),m=l[n%Math.max(1,l.length)];return m?[m.x,m.z]:null},horde_=()=>{const e=s.g.filter(e=>e.hp>0&&e.art!=='boss').sort((a,b)=>Math.hypot(a.x-s.h.x,a.z-s.h.z)-Math.hypot(b.x-s.h.x,b.z-s.h.z))[0];return e?[e.x,e.z]:null};
 const MARA='Mara|Mara',ALT_='Das alte Jahr|The old year',ZOM='Zombie|Zombie';
 /* Eine Minute vorher: kurze Szene, danach brennt die Lunte am Bildschirmrand */
-function njVorfilm(){const j=Sil.jahr();Ton.schau('glocke');Njb.rand({licht:1});Db.njFilm({d:11,titel:W('Noch eine Minute','One minute left'),frei:3,weg:()=>Njb.rand({licht:0}),K:[[0,null,[12,6],[9,3],[1,1.2],[-.6,.1]],[4,figur(0),[3,2.4],[1.7,1.5],[1.2,1.35],[.5,.1]],[7.5,horde_,[4.2,3],[1.1,1.4],[1.2,1.3],[-.4,.1]]],X:[[.6,3.2,MARA,'Leute, guckt auf die Uhr! Noch eine Minute.|Guys, look at the clock! One minute left.'],[4.1,3.2,MARA,'Und wer hat die Lunte da am Rand angezündet?|And who lit that fuse around the edge?'],[7.6,3.2,ZOM,'Hrrrngh … Böööller?|Hrrrngh … firewooorks?']],TU:[[4,()=>{Ton.feuerwerk('pfiff',.6,1)}]]})}
+function njVorfilm(){const j=Sil.jahr();Ton.schau('glocke');Njb.rand({licht:1});Db.njFilm({d:11,titel:W('Noch eine Minute','One minute left'),frei:3,weg:()=>Njb.rand({licht:0}),K:[[0,null,[8,4.6],[2.6,1.7],[1,1.3],[-.6,.1]],[4,figur(0),[3,2.4],[1.7,1.5],[1.2,1.35],[.5,.1]],[7.5,horde_,[4.2,3],[1.1,1.4],[1.2,1.3],[-.4,.1]]],X:[[.6,3.2,MARA,'Leute, guckt auf die Uhr! Noch eine Minute.|Guys, look at the clock! One minute left.'],[4.1,3.2,MARA,'Und wer hat die Lunte da am Rand angezündet?|And who lit that fuse around the edge?'],[7.6,3.2,ZOM,'Hrrrngh … Böööller?|Hrrrngh … firewooorks?']],TU:[[4,()=>{Ton.feuerwerk('pfiff',.6,1)}]]})}
 /* Die letzten zehn Sekunden */
-function njZehn(){Njb.rand({licht:1,rot:.5});Db.njFilm({d:10.6,frei:99,K:[[0,null,[9,7],[7,4],[1,1.2],[.7,.2]],[3.2,figur(0),[2.8,2.3],[1.6,1.5],[1.3,1.35],[-.4,0]],[5.1,figur(1),[2.8,2.3],[1.5,1.6],[1.3,1.35],[.5,.1]],[7,null,[3.2,1.8],[1,1.4],[1.6,1.5],[-.3,.1]]],weg:()=>Njb.rand({licht:0,rot:0})})}
+function njZehn(){Njb.rand({licht:1,rot:.5});Db.njFilm({d:10.6,frei:99,K:[[0,null,[7,4.8],[2.4,1.7],[1,1.3],[.7,.2]],[3.2,figur(0),[2.8,2.3],[1.6,1.5],[1.3,1.35],[-.4,0]],[5.1,figur(1),[2.8,2.3],[1.5,1.6],[1.3,1.35],[.5,.1]],[7,null,[3.2,1.8],[1,1.4],[1.6,1.5],[-.3,.1]]],weg:()=>Njb.rand({licht:0,rot:0})})}
 /* Der grosse Film ab null Uhr, eine knappe Minute. Laeuft in der Runde und im Hauptmenue */
 function njHaupt(){const im=modus==='spiel',h=()=>s.h,b=(t,x,y,g)=>[t,()=>Njb.feuer(x,y,g)],TU=[[2.6,()=>Njb.rand({rot:1,licht:.3})],[6.2,()=>Njb.rand({sog:1,rot:.4})],[7.3,()=>{Njb.rand({sog:0,rot:0,licht:1,bogen:1});for(let i=0;i<5;i++)Njb.feuer(.1+i*.2,.2+.15*(i%2),1.2)}],[13,()=>Njb.rand({bogen:.35})],[18.5,()=>{Njb.rand({bogen:0});Ton.schau('glocke')}],[21,()=>Ton.feuerwerk('pfiff',.9,1)],[26,()=>{Njb.rand({bogen:.3});Njb.salve(0);Njb.salve(1);Ton.syn('fusion')}],[29.3,()=>Njb.salve(0)],[32.6,()=>Njb.salve(1)],[36,()=>{Njb.rand({bogen:.55});Ton.schau('bumm')}],[45.5,()=>Ton.schau('sog')],[46.5,()=>{Njb.rand({bogen:1,licht:1});schauBild(7.3)}],[53.6,()=>{Njb.rand({bogen:.5});Njb.schrift('Rotten Rounds',W('Auf ein neues Jahr ','Here is to ')+Sil.jahr(),4.6);Ton.schau('glocke')}]];
  for(let t=9.4;t<18;t+=.95)TU.push(b(t,(t*3.7)%1<.5?zuf(.06,.24):zuf(.76,.94),zuf(.2,.5),.9));for(let t=22;t<25.8;t+=.8)TU.push(b(t));for(let t=26.5;t<35.5;t+=1.1)TU.push(b(t,(t*2.3)%1<.5?zuf(.05,.2):zuf(.8,.95),zuf(.2,.45),.8));for(let t=36.2;t<45.4;t+=.62-(t-36)*.035)TU.push(b(t,undefined,undefined,zuf(.9,1.5)));for(let t=47;t<53.5;t+=.3)TU.push(b(t,undefined,zuf(.15,.6),1));for(let t=36.2;t<53;t+=1.05)TU.push([t,()=>Ton.feuerwerk(Math.random()<.35?'knister':'knall',zuf(.35,.7),zuf(.7,1.3))]);TU.sort((p,q)=>p[0]-q[0]);
  if(!im)document.body.classList.add('njs');
  Db.njFilm({d:58.4,TU,weg:neu=>{document.body.classList.remove('njs');if(!neu)Njb.aus()},
-  K:[[0,null,[4.6,3.8],[.7,.9],[2.3,2.8],[-.6,-.1]],[4.6,null,[3,2.6],[1.5,1.6],[1.5,1.6],[.5,.3]],[7.3,null,[3,11],[1.8,8],[1.8,1],[.2,.7]],[12.6,null,[5.6,4.6],[.8,.8],[2.4,2.9],[-.4,.2]],[18.5,horde_,[3.4,4.2],[1.2,1.3],[1.2,1.4],[.4,.1]],[22,horde_,[5.5,7],[1.1,1.3],[1.6,4.6],[-.3,.1]],[26,figur(0),[2.7,2.3],[1.7,1.5],[1.3,1.4],[.5,-.2]],[29.3,figur(1),[2.7,2.3],[1.4,1.6],[1.3,1.4],[-.5,.1]],[32.6,null,[2.7,2.1],[1.4,1.5],[1.3,1.45],[.3,-.1]],[36,null,[5,5.6],[.6,.5],[2.6,4.2],[-.35,.35]],[46.3,null,[4,14],[2,10],[1.4,1],[-.5,.3]],[53.6,null,[4.4,3.4],[1.3,1.4],[1.4,1.5],[.2,0]]],
+  K:[[0,null,[4.6,3.8],[.7,.9],[2.3,2.8],[-.6,-.1]],[4.6,null,[3,2.6],[1.5,1.6],[1.5,1.6],[.5,.3]],[7.3,null,[3,8],[1.8,3],[1.8,1.6],[.2,.7]],[12.6,null,[5.6,4.6],[.8,.8],[2.4,2.9],[-.4,.2]],[18.5,horde_,[3.4,4.2],[1.2,1.3],[1.2,1.4],[.4,.1]],[22,horde_,[5.5,7],[1.1,1.3],[1.6,4.6],[-.3,.1]],[26,figur(0),[2.7,2.3],[1.7,1.5],[1.3,1.4],[.5,-.2]],[29.3,figur(1),[2.7,2.3],[1.4,1.6],[1.3,1.4],[-.5,.1]],[32.6,null,[2.7,2.1],[1.4,1.5],[1.3,1.45],[.3,-.1]],[36,null,[5,5.6],[.6,.5],[2.6,4.2],[-.35,.35]],[46.3,null,[4,9],[2,3.2],[1.4,2.2],[-.5,.3]],[53.6,null,[4.4,3.4],[1.3,1.4],[1.4,1.5],[.2,0]]],
   X:[[2.7,2.4,ALT_,'HAHAHA! Ich gehe NIRGENDWO hin!|HAHAHA! I am not going ANYWHERE!'],[5.1,1.3,MARA,'Doch. Und zwar genau jetzt.|Oh yes you are. Right now.'],[6.4,.9,ALT_,'He! Wer zieht denn da?!|Hey! Who is pulling me?!'],[9.2,3.2,MARA,'Frohes neues Jahr, ihr Verrückten!|Happy New Year, you maniacs!'],[13,4.4,MARA,'Der Himmel hält sogar noch. Meistens.|Even the sky is still in one piece. Mostly.'],
    [18.7,3.1,MARA,im?'Psst, guckt mal: Die da wollen auch feiern.|Psst, look: they want to party too.':'Hörst du das? Die ganze Stadt feiert.|Hear that? The whole city is partying.'],[22,3.6,MARA,im?'Na gut. Eine Rakete für jeden!|All right then. One rocket for everyone!':'Sogar die Zombies. Auf ihre Art.|Even the zombies. In their own way.'],
    [26.2,3,MARA,'Auf alle, die noch stehen.|To everyone still standing.'],[29.5,3,MARA,'Auf alle, die wir wieder aufheben mussten.|To everyone we had to pick back up.'],[32.8,3.1,MARA,'Und auf dich. Ohne dich wären wir Zombiefutter.|And to you. Without you we would be zombie food.'],
@@ -137,13 +137,13 @@ function modBild(dt){hundBild(dt);silBild(dt);flutBild(dt);lochBild();discoBild(
  for(const e of s.g||[])if(e.hp>0){if(e.brennt>0&&Math.random()<dt*14)TP.neu(e.x+zuf(-.2,.2),zuf(.5,1.5),e.z+zuf(-.2,.2),0,zuf(.8,1.5),0,.4,[1.7,.6,.12],zuf(.3,.5),8,-2,.2,zuf(0,6));if(e.hirn>0){schein(e.x,e.z,1.9,[1.7,.35,1.3],.8+.3*Math.sin(zeit*8));flach(7,e.x,e.z,.72,.72,[1.9,.45,1.5],.9);if(Math.random()<dt*7)TP.neu(e.x+zuf(-.25,.25),1.9,e.z+zuf(-.25,.25),0,zuf(.5,.9),0,.7,[1.9,.5,1.5],zuf(.08,.15),0,-.2)}if(e.eis>0)schein(e.x,e.z,1.3,[.4,1,1.5],.55)}}
 // Ton und Spur der verstaerkten Schuesse
 function papTon(e,A,v){if(!e.up)return;const g=A.typ==='schrot'||A.typ==='sniper'||A.expl||A.dmg>15;Ton.syn('pap'+clamp(e.up|0,1,5),{l:v*(g?1.7:A.t<.12?.8:1.25),r:zuf(.95,1.06)*(A.typ==='pistole'?1.08:A.typ==='mp'?1.16:g?.86:1)},A.t<.12?.07:.05);if(e.up>=4&&!e.fremd&&g)setz_wackel(Math.max(wackel,.16))}
-function papSpur(e,d){if(e.i>2||!stufe&&e.i>0||!imBild((e.x0+e.x1)/2,(e.z0+e.z1)/2)&&!imBild(e.x1,e.z1))return;const u=clamp(e.up|0,1,5),f=upF(u),rx=(e.x1-e.x0)/d,rz=(e.z1-e.z0)/d,wenig=(Wa.WAFFE[e.w].t<.12?.5:1)*(stufe>1?1:.6),p=(n,fn)=>{n=n*wenig;for(let i=0;i<n;i++)if(i+1<=n||Math.random()<n-i){const w=Math.random()*Math.min(d,9);fn(e.x0+rx*w,1.3,e.z0+rz*w)}};
+function papSpur(e,d){if(e.i>2||!stufe&&e.i>0||!imBild((e.x0+e.x1)/2,(e.z0+e.z1)/2)&&!imBild(e.x1,e.z1))return;const u=clamp(e.up|0,1,5),f=upF(u),rx=(e.x1-e.x0)/d,rz=(e.z1-e.z0)/d,wenig=(Wa.WAFFE[e.w].t<.12?.5:1)*(stufe>1?1:.6),p=(n,fn)=>{n=n*wenig;for(let i=0;i<n;i++)if(i+1<=n||Math.random()<n-i){const w=Math.random()*Math.min(d,9);fn(e.x0+rx*w,e.y0===undefined?1.3:e.y0+(e.y1-e.y0)*w/d,e.z0+rz*w)}};
  if(u===2)p(2,(x,y,z)=>TP.neu(x,y,z,rx*2,0,rz*2,.16,f,.07,0,0));
  if(u===3)p(4,(x,y,z)=>TP.neu(x,y+zuf(-.15,.15),z,zuf(-.5,.5),zuf(.1,.9),zuf(-.5,.5),zuf(.25,.5),f,zuf(.05,.10),0,1.2));
  if(u===1)p(4,(x,y,z)=>TP.neu(x,y,z,zuf(-.3,.3),zuf(-.2,.5),zuf(-.3,.3),zuf(.35,.6),f,zuf(.07,.13),0,7));
  if(u===5)p(5,(x,y,z)=>TP.neu(x,y,z,zuf(-.4,.4),zuf(.3,1.3),zuf(-.4,.4),zuf(.25,.45),[1.7,.62,.12],zuf(.16,.32),8,-2,.3,zuf(0,6)));
  if(u===4){p(5,(x,y,z)=>TP.neu(x,y+zuf(-.2,.2),z,zuf(-1.2,1.2),zuf(-.4,1.2),zuf(-1.2,1.2),zuf(.25,.5),Math.random()<.5?[2.4,2.2,1.8]:f,zuf(.06,.13),0,.5));if(e.i<1&&Math.random()<wenig)ring(e.x1,e.z1,1.1,f,.22)}
- if(e.i<1&&!e.bo){funken(e.x1,1.1,e.z1,f,2+u,2+u*.5,1.4,.3);if(u>2)leucht(e.x1,1.1,e.z1,f,.5+u*.14,.12)}}
+ if(e.i<1&&!e.bo){funken(e.x1,e.y1??1.1,e.z1,f,2+u,2+u*.5,1.4,.3);if(u>2)leucht(e.x1,e.y1??1.1,e.z1,f,.5+u*.14,.12)}}
 function dinge(dt){modBild(dt);if(radio_){const r=radio_;if((r.t-=dt)<=0)radio_=null;else if((r.n-=dt)<0){r.n=.42;const f=hoer(r.x,r.z);K('zap1',{laut:.12*f,rate:zuf(1.6,2.6)});K('schlag',{laut:.30*f,rate:1.5});Ton.ort();ring(r.x,r.z,2.6,CY,.4);leucht(r.x,1.2,r.z,[CY,MA,GE][Math.floor(r.t/.42)%3],1.4,.3)}}if(regen_){const r=regen_;if((r.t-=dt)<=0)regen_=null;else for(let i=0;i<(stufe?9:4);i++){const w=Math.random()*TAU,q=Math.sqrt(Math.random())*9,x=r.x+Math.sin(w)*q,z=r.z+Math.cos(w)*q;if(K_.raumVon(x,z)>=0)TP.neu(x,2.7,z,0,-6,0,.42,[.35,.5,.62],.10,0,4)}}}
 const HART=['hackfleisch','dachschaden','rostlaube','betonfresser','schranzwerk','saeurebad','schranz'];
 // Richtung und Entfernung eines Klangs aus Sicht der Kamera

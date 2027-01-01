@@ -1,10 +1,10 @@
 // Lichtstrahlen, Teilchen, Bodenzeichen, Blitze. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
 import*as T from'./lib/three.module.min.js';
-import{FL,FLUG,FO,FXT,HANDY,HUF_,LICHT,MF,RO,S,SG,TAU,TIEF_,TP,TS,TW,U,WE,WS,bA,bB,bd,bg,blitzM,bs,bv,cam,clamp,flM,foM,lerp,leucht,rotor,s,stufe,zeit,zuf}from'./spiel.js?v=61160334';
-import{imBild}from'./koerper.js?v=61160334';
-import{ECKE,paket,strecke}from'./raumbild.js?v=61160334';
-import{nsp,setz_nsp}from'./bild.js?v=61160334';
-import{boegen}from'./wunder.js?v=61160334';
+import{FL,FLUG,FO,FXT,HANDY,HUF_,LICHT,MF,RO,S,SG,TAU,TIEF_,TP,TS,TW,U,WE,WS,bA,bB,bd,bg,blitzM,bs,bv,cam,clamp,flM,foM,lerp,leucht,rotor,s,stufe,zeit,zuf}from'./spiel.js?v=5103ac81';
+import{imBild}from'./koerper.js?v=5103ac81';
+import{ECKE,paket,strecke}from'./raumbild.js?v=5103ac81';
+import{nsp,setz_nsp}from'./bild.js?v=5103ac81';
+import{boegen}from'./wunder.js?v=5103ac81';
 function strahl(x,y,z,X,Y,Z,w0,w1,f,i){if(SG.n>=SG.cap||i<.01||aus.strahl||!imBild((x+X)/2,(z+Z)/2,Math.hypot(X-x,Z-z)/2+3))return;const k=SG.n++*12,a=SG.a;a[k]=x;a[k+1]=y;a[k+2]=z;a[k+3]=w0;a[k+4]=X;a[k+5]=Y;a[k+6]=Z;a[k+7]=w1;a[k+8]=f.x??f.r??f[0];a[k+9]=f.y??f.g??f[1];a[k+10]=f.z??f.b??f[2];a[k+11]=i}
 // Grafikwuensche aus den Einstellungen
 const gr_={moment2:0,spieg:1,akku:0,zerl:1,aufl:1,scharf:1,schatten:1,leucht:1,wetter:1,fps:1,zahlen:1,mini:1,wege:1,dyn:1,rand:1,phys:1,fpsm:60};
@@ -63,12 +63,12 @@ const WG_=[2.6,2.4,1.9];
 let flugI=0,mfI=0;
 function geschoss(x0,y0,z0,x1,y1,z1,d,l,v,w,f,up=0){if(up){const p=PAP[clamp(up|0,1,5)];l*=p.k;v*=p.v;w*=p.d}for(let n=0;n<70;n++){const q=FLUG[flugI];flugI=(flugI+1)%70;if(q.an)continue;q.an=true;q.x0=x0;q.y0=y0;q.z0=z0;q.x1=x1;q.y1=y1;q.z1=z1;q.d=d;q.t=.6;q.l=l;q.v=v;q.w=w;q.f=f;return}}
 const blauW=new Set(['tesla','schiene','bogen','mahlstrom','frostbiss','disco','spule','kometen','mikrowelle','hochdruck']);
-function mfeuer(x,y,z,w,l,b,f){const q=MF[mfI];mfI=(mfI+1)%16;q.an=true;q.x=x;q.y=y;q.z=z;q.w=w;q.l=l;q.b=b;q.f=f;q.t=q.m=.07}
+function mfeuer(x,y,z,w,l,b,f,st=0){const q=MF[mfI];mfI=(mfI+1)%16;q.an=true;q.x=x;q.y=y;q.z=z;q.w=w;q.l=l;q.b=b;q.f=f;q.st=st;q.t=q.m=.07}
 // Verstaerkte Waffen: jede Stufe hat Farbe, Geschossgroesse und Spur. k = Laenge, d = Dicke, v = Tempo
 const PAP=[null,{f:[.5,2.6,.3],k:.85,d:1.35,v:.85},{f:[.3,1.2,2.8],k:1.2,d:1.4,v:1.08},{f:[1.5,.5,2.8],k:1.1,d:1.65,v:1},{f:[2.7,1.9,.4],k:1.5,d:1.9,v:1.15},{f:[3,.25,.15],k:1.45,d:2.4,v:1.2}],upF=u=>PAP[clamp(u|0,1,5)].f;
 const F_BL=[.5,1.7,2.6],F_NO=[2.5,1.35,.35],F_MF=[2.6,1.3,.3];
 function zeichneFlug(dt){for(let i=0;i<70;i++){const q=FLUG[i];if(!q.an)continue;q.t+=dt*q.v;if(q.t-q.l>=q.d){q.an=false;continue}const a=Math.max(0,q.t-q.l)/q.d,b=Math.min(1,q.t/q.d),dx=q.x1-q.x0,dy=q.y1-q.y0,dz=q.z1-q.z0,m=a+(b-a)*.45,X=q.x0+dx*b,Y=q.y0+dy*b,Z=q.z0+dz*b;bandZ(q.x0+dx*a,q.y0+dy*a,q.z0+dz*a,X,Y,Z,q.w*2.1,q.f,.55);bandZ(q.x0+dx*m,q.y0+dy*m,q.z0+dz*m,X,Y,Z,q.w,WG_,1)}
- for(let i=0;i<16;i++){const q=MF[i];if(!q.an)continue;q.t-=dt;if(q.t<=0){q.an=false;continue}const k=q.t/q.m,s_=Math.sin(q.w),c_=Math.cos(q.w),L_=q.l*(.6+.4*k);bandZ(q.x,q.y,q.z,q.x+s_*L_,q.y-.05,q.z+c_*L_,q.b*k,q.f,k);bandZ(q.x,q.y,q.z,q.x+s_*L_*.6,q.y-.03,q.z+c_*L_*.6,q.b*.5*k,WG_,k);for(let o=-.75;o<1;o+=1.5)bandZ(q.x,q.y,q.z,q.x+Math.sin(q.w+o)*L_*.42,q.y,q.z+Math.cos(q.w+o)*L_*.42,q.b*.45*k,q.f,k*.9)}}
+ for(let i=0;i<16;i++){const q=MF[i];if(!q.an)continue;q.t-=dt;if(q.t<=0){q.an=false;continue}const k=q.t/q.m,cs=1/Math.hypot(1,q.st||0),hy=(q.st||0)*cs,s_=Math.sin(q.w)*cs,c_=Math.cos(q.w)*cs,L_=q.l*(.6+.4*k);bandZ(q.x,q.y,q.z,q.x+s_*L_,q.y-.05*cs+hy*L_,q.z+c_*L_,q.b*k,q.f,k);bandZ(q.x,q.y,q.z,q.x+s_*L_*.6,q.y-.03*cs+hy*L_*.6,q.z+c_*L_*.6,q.b*.5*k,WG_,k);for(let o=-.75;o<1;o+=1.5)bandZ(q.x,q.y,q.z,q.x+Math.sin(q.w+o)*cs*L_*.42,q.y+hy*L_*.42,q.z+Math.cos(q.w+o)*cs*L_*.42,q.b*.45*k,q.f,k*.9)}}
 function zeichneBlitze(dt){bn=0;zeichneFlug(dt);cam.getWorldDirection(bv);laserfaecher();boegen(dt);for(const b of blitze){b.l-=dt;if(b.l<=0)continue;const a=b.l/b.m;strecke(b.a[0],b.a[2],b.b[0],b.b[2],2.6+b.w*3,b.f,a*a*.24);const d=Math.hypot(b.b[0]-b.a[0],b.b[2]-b.a[2]),n=clamp(Math.ceil(d*2.6),3,14);let p=b.a;const s=b.s+Math.floor(zeit*28);
   for(let i=1;i<=n;i++){const t=i/n,k=i<n?b.zack:0,h=j=>{const v=Math.sin((s*13.7+i*7.3+j*3.1))*43758.5;return(v-Math.floor(v)-.5)*2*k};const q=[lerp(b.a[0],b.b[0],t)+h(1),lerp(b.a[1],b.b[1],t)+h(2)*.7,lerp(b.a[2],b.b[2],t)+h(3)];band(p,q,b.w*(.5+.5*a),b.f,a);if(k&&h(4)>k*.55)band(q,[q[0]+h(5)*2.4,q[1]+h(6),q[2]+h(7)*2.4],b.w*.45,b.f,a*.7);p=q}}
  blitze=blitze.filter(b=>b.l>0);bg.setDrawRange(0,bn/4*6);blitzM.visible=bn>0;bB.clearUpdateRanges();if(bn){bB.addUpdateRange(0,bn*8);bB.needsUpdate=true}}

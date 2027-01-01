@@ -1,7 +1,7 @@
 // Meer, Boote und Seilrutschen. Reine Rechnung, das Bild macht spiel.js.
 // Boot: frei steuerbar mit der Laufrichtung, stoesst an Inseln ab, anlegen geht an jedem Steg. Seil: rauscht von allein zum anderen Ende.
 // s.fa bzw. m.fa = {art:'boot',x,z,w,v,von} oder {art:'seil',x0,z0,x1,z1,t,d}. Beides reist als kurze Zahl mit (netz.js: fa)
-import{E}from'./logik.js?v=61160334';import*as K from'./karte.js?v=61160334';
+import{E}from'./logik.js?v=5103ac81';import*as K from'./karte.js?v=5103ac81';import*as Wg from'./wagen.js?v=5103ac81';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dr=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 export const VB=9.5,VS=12;
 export const stege=()=>K.STATION.filter(q=>q.id==='boot'),seile=()=>K.STATION.filter(q=>q.id==='seil');
@@ -32,9 +32,9 @@ export function sitze(s){if(!K.SEE)return;const M=s.koop?.mit||{};for(const k in
 /* Vom Steg auf den Platz: ein kurzer Satz statt eines Sprungs im Bild */
 function setzen(P,f,dt){const[x,z]=platzOrt(f.x,f.z,f.w,f.mit?f.platz:0);f.an=Math.min(1,(f.an??1)+dt/EIN);const u=weich(f.an);P.x=u<1?f.ax+(x-f.ax)*u:x;P.z=u<1?f.az+(z-f.az)*u:z}
 /* Hoehe ueber dem Boden der Etage, nur fuer das Bild */
-export const hoch=f=>!f?0:f.art==='boot'?f.an<1?-.50*weich(f.an)+Math.sin(Math.PI*f.an)*.38:-.50:f.art==='seil'?.55-Math.sin(Math.PI*clamp(f.t/f.d,0,1))*.75:0;
-export const packe=(f,m)=>!f||f.art==='aus'?null:f.art==='boot'?f.mit?[1,+f.w.toFixed(2),f.platz,f.mit]:f.an<1&&m?[1,+f.w.toFixed(2),0,+(f.x-m.x).toFixed(2),+(f.z-m.z).toFixed(2)]:[1,+f.w.toFixed(2)]:[2,+(f.t/f.d).toFixed(2)];
-export const lies=(a,zahl)=>!Array.isArray(a)?null:a[0]===2?{art:'seil',w:zahl(a[1],-9,9),t:zahl(a[1],0,1),d:1}:typeof a[3]==='string'?{art:'boot',w:zahl(a[1],-9,9),mit:a[3].slice(0,40),platz:clamp(zahl(a[2],1,3)|0,1,3)}:{art:'boot',w:zahl(a[1],-9,9),...(typeof a[3]==='number'?{dx:zahl(a[3],-9,9),dz:zahl(a[4],-9,9)}:{})};
+export const hoch=f=>!f?0:f.art==='wagen'?Wg.hoch(f):f.art==='boot'?f.an<1?-.50*weich(f.an)+Math.sin(Math.PI*f.an)*.38:-.50:f.art==='seil'?.55-Math.sin(Math.PI*clamp(f.t/f.d,0,1))*.75:0;
+export const packe=(f,m,s)=>!f||f.art==='aus'?null:f.art==='wagen'?Wg.packe(f,m,s):f.art==='boot'?f.mit?[1,+f.w.toFixed(2),f.platz,f.mit]:f.an<1&&m?[1,+f.w.toFixed(2),0,+(f.x-m.x).toFixed(2),+(f.z-m.z).toFixed(2)]:[1,+f.w.toFixed(2)]:[2,+(f.t/f.d).toFixed(2)];
+export const lies=(a,zahl)=>!Array.isArray(a)?null:a[0]===3?Wg.lies(a,zahl):a[0]===2?{art:'seil',w:zahl(a[1],-9,9),t:zahl(a[1],0,1),d:1}:typeof a[3]==='string'?{art:'boot',w:zahl(a[1],-9,9),mit:a[3].slice(0,40),platz:clamp(zahl(a[2],1,3)|0,1,3)}:{art:'boot',w:zahl(a[1],-9,9),...(typeof a[3]==='number'?{dx:zahl(a[3],-9,9),dz:zahl(a[4],-9,9)}:{})};
 export function einsteigen(s,m,q){if(m.fa)return false;const P=m===s?s.h:m;if(q.id==='boot'){const[x,z]=vor(q,LIEG),k=m===s?bootAm(s,q,ichB(s)):null;
   if(k&&!istBot(k)){const p=freiB(s,k);if(p){mitfahren(s,m,k,p,P);return true}}
   /* Sitzt ein Bot am Steuer, uebernimmt der Mensch und der Bot rutscht nach hinten */const D=k&&istBot(k)?wer(s,k):null,o=D?mitte(D.m,D.f):null;m.fa={art:'boot',x:o?o[0]:x,z:o?o[1]:z,w:D?D.f.w:liegW(q),v:0,von:q,an:0,ax:P.x,az:P.z}}else{const o=K.STATION.find(o=>o.id==='seil'&&o!==q&&o.paar===q.paar);if(!o)return false;const d=hyp(o.x-q.x,o.z-q.z)/VS;m.fa={art:'seil',x0:q.x,z0:q.z,x1:o.x,z1:o.z,t:0,d,nach:o,von:q,ex:P.x-q.x,ez:P.z-q.z}}return true}

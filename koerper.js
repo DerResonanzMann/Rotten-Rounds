@@ -1,25 +1,25 @@
 // Ruestung, Leichen, Zerlegen, Boden, Wetter, Truemmer. Gehoert zu spiel.js: Gemeinsames kommt von dort, veraenderliche Werte stehen in zustand.js
-import*as Db from'./dammbild.js?v=61160334';
-import*as St from'./raumstil.js?v=61160334';import*as T from'./lib/three.module.min.js';
-import*as K_ from'./karte.js?v=61160334';
-import*as Ton from'./ton.js?v=61160334';
-import*as L from'./logik.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
-import*as Pr from'./prof.js?v=61160334';
-import*as Rd from'./rand.js?v=61160334';
-import{$,BKD,BKP,BKQ,BKS,BLP,BLS,BODF,CLUB,D,DT,ETA,ETD,F,FIG,FVL,HALLE,HANDY,HF,HOU,HOY,IY,K,KMe,LBS,LI,MMC,R,RB,RG,RMA,RMB,RP,RQ,RS_,RT,RU,S,SL,SPF,TAU,TIEF_,TP,TS,TW,U,
- VC,VS,WS,bPV,blutT,boden,brM,cam,clamp,dekM,dekSpar,dekVoll,drAb,drTr,dreh,ego,egoW,etB,etU,etX,feinA,fein_,fertig,flM,fleM,foM,glF,grafWeg,held,hell,hoAn,hoK,hoNr,iso,
+import*as Db from'./dammbild.js?v=5103ac81';
+import*as St from'./raumstil.js?v=5103ac81';import*as T from'./lib/three.module.min.js';
+import*as K_ from'./karte.js?v=5103ac81';
+import*as Ton from'./ton.js?v=5103ac81';
+import*as L from'./logik.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
+import*as Pr from'./prof.js?v=5103ac81';
+import*as Rd from'./rand.js?v=5103ac81';
+import{$,BKD,BKP,BKQ,BKS,BLP,BLS,BODF,CLUB,D,DT,ETA,ETD,F,FIG,FVL,HALLE,HANDY,HF,HOU,HOY,IY,K,KMe,LBS,LI,LINSE,MMC,R,RB,RG,RMA,RMB,RP,RQ,RS_,RT,RU,S,SL,SPF,TAU,TIEF_,TP,TS,TW,U,
+ VC,VS,WS,bPV,blutT,boden,brM,cam,clamp,dekM,dekSpar,dekVoll,drAb,drTr,dreh,ego,egoW,etB,etU,etX,feinA,fein_,fertig,flM,fleM,foM,glF,grafWeg,held,hell,hoAn,hoK,hoNr,
  kamAb,knochenM,kx,kz,lboden,lei_,mess_,modus,objekte,regM,s,setz_IY,setz_etB,setz_hoAn,setz_hoNr,setz_kx,sgM,spA_,spB_,spOrt,still,strobo,stufe,tropG,tropM,tropU,unsch,
- voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=61160334';
-import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=61160334';
-import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=61160334';
-import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=61160334';
-import{blende,setz_blende}from'./ereignis.js?v=61160334';
-import{amRand}from'./form.js?v=61160334';
-import{bmZ}from'./mitfx.js?v=61160334';
-import{zielSicht}from'./wunder.js?v=61160334';
-import{fxz}from'./steuerung.js?v=61160334';
-import{schattenmaske}from'./lichtregie.js?v=61160334';
+ voll,vollAn,vollKann,wbM,weich,zeit,zuf}from'./spiel.js?v=5103ac81';
+import{DPR,aus,funken,gr_,gw,rauch,res_,scharf_}from'./effekte.js?v=5103ac81';
+import{fern,kumpel,lookZ,setz_lookZ}from'./garderobe.js?v=5103ac81';
+import{DK,FUGE_,RISS_,WANDF,krater,lichtkarte,raumJetzt,wandBlut}from'./raumbild.js?v=5103ac81';
+import{blende,setz_blende}from'./ereignis.js?v=5103ac81';
+import{amRand}from'./form.js?v=5103ac81';
+import{bmZ}from'./mitfx.js?v=5103ac81';
+import{zielSicht}from'./wunder.js?v=5103ac81';
+import{fxz}from'./steuerung.js?v=5103ac81';
+import{schattenmaske}from'./lichtregie.js?v=5103ac81';
 let wRT=null;
 // ---------- Ruestung und Schilde der Panzer-Zombies. Jedes Teil sitzt an seinem Knochen, faellt bei genug Schaden ab, prallt auf und bleibt eine Weile liegen
 const RSTA='#5b6470',RDUN='#232a33',RGELB='#c9a227',RSTAH='#8a939e',halbK=(c,sx,sy,sz,y=0)=>F(new T.SphereGeometry(1,14,8,0,TAU,0,Math.PI*.56).scale(sx,sy,sz).translate(0,y,0),c),schK=(c,x,y,b,h,rz=0)=>F(new T.BoxGeometry(b,h,.012).rotateZ(rz).translate(x,y,.032),c);
@@ -89,7 +89,7 @@ const pass=(u,f)=>new T.ShaderMaterial({uniforms:u,vertexShader:'varying vec2 u;
 let bild,gl1,gl2;
 const quad=(m,z)=>{voll.material=m;R.setRenderTarget(z);R.render(VS,VC)};
 const EGO=()=>ego&&!bmZ&&!Db.film&&modus!=='start'&&!s.geist&&!s.unten&&s.modus!=='tot';
-const ISO=()=>(iso||bmZ)&&modus!=='start'&&!EGO();
+const ISO=()=>modus!=='start'&&!EGO();
 const DREH=()=>dreh&&!bmZ&&ISO()&&!s.geist&&!s.unten&&s.modus!=='tot',SCHAU=()=>EGO()||DREH();
 /* drehL = wie weit man zielt, drehV = wie weit das Bild vorausschaut */
 const drehLR=()=>{const mx=Wa.WAFFE[Wa.aktiv(s).id].w,W_=zielSicht(egoW,mx);drehL=clamp(drehL,1.4,W_);return[mx,W_]},drehZu=y=>{drehL=clamp(drehL+y*14,1.4,20);drehLR()};
@@ -137,7 +137,11 @@ function lichtTakt(dt){glattD+=(Math.min(.1,dt)-glattD)*.08;const halb=modus==='
 let wmN=0,wmK=-1;
 function lagen(){const voll=wmN++%40===0||wmK!==S.children.length;wmK=S.children.length;for(const o of S.children)if(voll||o.visible)o.updateMatrixWorld()}
 function male_(dt){if(grafWeg)return;R.info.reset();lagen();blutkarte(dt);if(lichtAlt)LI.n=0;else{lichtkarte();schattenmaske();bodenlicht()}boden.visible=!aus.boden&&raumJetzt<0;spiegelbild();R.setClearColor(0,1);const b=bild&&!aus.bloom;const wh=b&&!!wRT&&!!TW.an&&!aus.halb;TW.m.visible=!!TW.an&&!wh;R.setRenderTarget(b?bild:null);R.clear();if(!aus.alles)R.render(S,cam);if(!b)return;const w=weich.uniforms,f=fertig.uniforms;f.wa.value=hell.uniforms.wa.value=wh?1:0;if(wh){TIEF_.wt.value=bild.depthTexture;TIEF_.wp.value.set(1/wRT.width,1/wRT.height,cam.near,cam.far);R.setClearColor(0,0);R.setRenderTarget(wRT);R.clear(true,false,false);R.render(WS,cam);R.setClearColor(0,1);f.w_.value=hell.uniforms.w_.value=wRT.texture}schliere(dt);
- if(!gw('leucht')){f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=0;quad(fertig,null);return}hell.uniforms.t.value=bild.texture;hell.uniforms.px.value.set(1.2/bild.width,1.2/bild.height);quad(hell,gl1);w.t.value=gl1.texture;w.d.value.set(1/gl1.width,0);quad(weich,gl2);w.t.value=gl2.texture;w.d.value.set(0,1/gl1.height);quad(weich,gl1);f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=gw('leucht')?1:0;quad(fertig,null)}
+ if(!gw('leucht')){f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=0;quad(fertig,null);linseN();return}hell.uniforms.t.value=bild.texture;hell.uniforms.px.value.set(1.2/bild.width,1.2/bild.height);quad(hell,gl1);w.t.value=gl1.texture;w.d.value.set(1/gl1.width,0);quad(weich,gl2);w.t.value=gl2.texture;w.d.value.set(0,1/gl1.height);quad(weich,gl1);f.t.value=bild.texture;f.g1.value=gl1.texture;f.sch.value.set(1/bild.width,1/bild.height,scharf_()*.0085);f.kant.value=STUFEN[stufe].k||0;f.gs.value=gw('leucht')?1:0;quad(fertig,null);linseN()}
+/* Blick durch das Zielfernrohr, ohne anzulegen: die Bildmitte klein kopiert, das Okular der eigenen Waffe zeigt sie im naechsten Bild */
+let linRT=null;const linM=pass({t:{value:null},q:{value:new T.Vector2()}},'uniform sampler2D t;uniform vec2 q;void main(){gl_FragColor=vec4(texture2D(t,.5+(u-.5)*q).rgb,1.);}');
+function linseN(){const an=EGO();LINSE.linA.value=an?1:0;if(!an)return;linRT??=new T.WebGLRenderTarget(320,320,RT);const h=.5;linM.uniforms.t.value=bild.texture;linM.uniforms.q.value.set(h*bild.height/bild.width,h);quad(linM,linRT);LINSE.linT.value=linRT.texture;R.setRenderTarget(null)}
+
 /* Fuer andere Dateien: Werte setzen, die hier wohnen */
 const setz_blNeu=v=>blNeu=v,setz_drLos=v=>drLos=v,setz_spRT=v=>spRT=v,setz_vollWar=v=>vollWar=v;
 export{B,DREH,EGO,FLN,FOKUS,H,ISO,LOE,RDUN,RGELB,RSTA,RSTAH,RUM_,SCHAU,SHAL,backe,bespritz,bild,blNeu,blut,bodenM_,brG_,bro,brocken,dist,drLos,drehL,drehLR,drehN,drehZu,distNeu,

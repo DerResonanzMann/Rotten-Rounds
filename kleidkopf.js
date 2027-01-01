@@ -1,5 +1,5 @@
 // Neue Kleidung am Kopf: Haare, Huete, Gesicht, Ohren. Masse im Kopf: Mitte zwischen den Augen ist 0, x links, y hoch, z nach vorn (Meter)
-import{TAU,PI,sin,cos,kl,mix,wei,MI,MATA,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall,Z}from'./kleidform.js?v=61160334';
+import{TAU,PI,sin,cos,kl,mix,wei,MI,MATA,lage,bogen,kreis,kreisV,sub,kreuz,nor,plus,zier,umriss,pfad,zufall,Z}from'./kleidform.js?v=5103ac81';
 const HM=new Map();
 /* Vermessung des Kopfes: Tiefe des Gesichts von vorn, Halbmesser in jede Richtung */
 export async function kopfMass(x){let h=HM.get(x.g);if(h)return h;const e=x.J.teile[x.g].haut.k,dv=await x.bin(e.d),[ab,n,io,m]=e.f,au=x.info.auge,zc=x.g==='w'?.0475:.055,P=[];for(let i=0;i<n;i++)P.push([0,2,4].map(k=>dv.getInt16(ab+i*20+k,true)/32767*2.6));const X=56,Y=76,G=.004,F=new Float32Array(X*Y).fill(-9),A=72,B=48,R=new Float32Array(A*B);

@@ -1,41 +1,43 @@
 // Horde "Dammbruch": Regeln. Der Gastgeber fuehrt Fluten, Tuer, Druck, Rueckzug und Ende (s.db). Verbesserungen, Blutrausch und Fallen rechnet jeder fuer sich (s.hv, s.hr).
 // Bild, Anzeige und Filmszenen stehen in dammbild.js, Texte in dammtext.js
-import{E,schaden,verletzt,spieler}from'./logik.js?v=61160334';
-import*as K from'./karte.js?v=61160334';
-import*as Wa from'./waffen.js?v=61160334';
-import*as Auf from'./auftrag.js?v=61160334';
-import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=61160334';
+import{E,schaden,verletzt,spieler}from'./logik.js?v=5103ac81';
+import*as K from'./karte.js?v=5103ac81';
+import*as Wa from'./waffen.js?v=5103ac81';
+import*as Auf from'./auftrag.js?v=5103ac81';import*as We from'./welt.js?v=5103ac81';import*as Wg from'./wagen.js?v=5103ac81';
+import{FLUT,KARTE,KNR,WERT,KAPITEL,RAUSCH}from'./dammtext.js?v=5103ac81';
 const hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),gast=s=>s.koop?.rolle==='gast';
 const leute=s=>[...(s.unten||s.geist?[]:[s.h]),...(s.koop?Object.values(s.koop.mit).filter(m=>!m.unten&&!m.geist):[])];
 export const ERST=26,BAU=30,RUECK=14,ZIELFLUT=10,HELI=60;
 const HP=s=>Wa.zHP(Math.max(1,s.z.runde))*Wa.HORDE_HP;
+/* Wie viel vom Leben eines normalen Zombies: am Anfang fast alles, spaeter weniger, weil es immer mehr werden. Verbesserungen rechnen mit HP, treffen also hart, toeten aber nicht mehr alles auf einmal */
+const ZAEH=r=>Math.max(.72,1-.03*(r-1));
 export const chef=n=>n%3===0||n>ZIELFLUT&&n%3===1;
-export function neu(s){s.db={ph:'bau',t:ERST,fl:0,R:-1,N:-1,N2:-1,tu:-1,tu2:-1,z:-1,dr:0,be:0,fallen:[],nr:0,mul:1,hx:0,hz:0,da:[]};s.hv={};s.hr={n:0,t:0,st:0};s.hk={n:0,tr:0};s.dbI=[0];s.z.pause=ERST;s.wahl_=null;Wa.stromAn(s)}
+export function neu(s){s.db={ph:'bau',t:ERST,fl:0,R:-1,N:-1,N2:-1,tu:-1,tu2:-1,z:-1,dr:0,be:0,fallen:[],nr:0,mul:1,hx:0,hz:0,da:[]};s.hv={};s.hr={n:0,t:0,st:0};s.hvk={n:0,tr:0};s.dbI=[0];s.z.pause=ERST;s.wahl_=null;Wa.stromAn(s)}
 /* Neujahrs-Moment laeuft: Pause, damit ihn jeder sieht */
 export const schau=s=>{if(typeof s.nj==='number'&&s.nj<4){s.njL=s.zeit;return s.nj>-61}return s.njL!==undefined&&s.zeit-s.njL<3};
 export const flut=s=>FLUT[s.db?.fl||0];
 /* ---------- Karte: Raum, Tueren, Rueckzug */
-const andere=(t,r)=>t.a===r?t.b:t.a,tuerenVon=r=>K.TUER.map((t,i)=>[t,i]).filter(([t])=>(t.a===r||t.b===r)&&!t.tor);
+const andere=(t,r)=>t.a===r?t.b:t.a,tuerenVon=r=>K.TUER.map((t,i)=>[t,i]).filter(([t])=>(t.a===r||t.b===r)&&(!t.tor||t.str));
 const raumVon=m=>{const r=K.raumVon(m.x,m.z);return r>=0?r:-1};
 function raumWahl(s){const z={};for(const m of leute(s)){const r=raumVon(m);if(r>=0)z[r]=(z[r]||0)+(m===s.h?1.5:m.bot?.4:1)}let b=-1,g=0;for(const r in z)if(z[r]>g&&!K.RAUM[r].treppe){g=z[r];b=+r}
  if(b<0){const r=raumVon(s.h),n=r>=0&&tuerenVon(r).map(([t])=>andere(t,r)).find(q=>!K.RAUM[q]?.treppe&&s.z.da.has(q));b=n??[...s.z.da].find(q=>!K.RAUM[q]?.treppe)??0}return b}
-function plane(s){const D=s.db,n=s.z.runde+1,R=D.R=raumWahl(s),l=tuerenVon(R).map(([t,i])=>{const q=andere(t,R),r=K.RAUM[q];return r?[i,q,(r.treppe?-6:0)+(K.offen(s,i)?0:2.4)+(q===D.N?-1.5:0)+s.rnd()*2]:null}).filter(Boolean).sort((a,b)=>b[2]-a[2]);
+function plane(s,still){const D=s.db,n=s.z.runde+1,R=D.R=raumWahl(s),l=tuerenVon(R).map(([t,i])=>{const q=andere(t,R),r=K.RAUM[q];return r?[i,q,(r.treppe?-6:0)+(K.offen(s,i)?0:2.4)+(q===D.N?-1.5:0)+s.rnd()*2]:null}).filter(Boolean).sort((a,b)=>b[2]-a[2]);
  const p=FLUT.map((f,i)=>i).filter(i=>FLUT[i].ab<=n&&!D.da.includes(i)&&(!FLUT[i].doppel||l.length>1)&&(n===1?i===0:FLUT[i].ab>=Math.min(5,n-4)));if(!p.length){D.da.length=0;p.push(1+Math.floor(s.rnd()*48))}
  const st=n===ZIELFLUT?49:p[Math.floor(s.rnd()*p.length)];D.fl=st===49&&l.length<2?30:st;D.da.push(D.fl);
  [D.tu,D.N]=l[0]||[-1,R];[D.tu2,D.N2]=flut(s).doppel&&l[1]?l[1]:[-1,-1];
  /* Rueckzug: ein anderer offener Raum, sonst hinter einer weiteren Tuer, die beim Bruch aufgeht */
  const w=l.filter(q=>q[1]!==D.N&&q[1]!==D.N2).sort((a,b)=>(K.offen(s,b[0])?5:0)-(K.offen(s,a[0])?5:0));D.z=w[0]?w[0][1]:-1;D.zt=w[0]?w[0][0]:-1;
  D.dr=0;D.be=0;D.fallen=fallenOrte(s,R,D.tu);D.ch=chef(n)?1:0;D.auf=0;
- E(s,'damm',{k:'plan',n})}
+ if(!still)E(s,'damm',{k:'plan',n})}
 function fallenOrte(s,R,tu){const r=K.RAUM[R],t=K.TUER[tu]||{x:(r.x0+r.x1)/2,z:r.z0},l=[],mx=(r.x0+r.x1)/2,mz=(r.z0+r.z1)/2;for(let i=0;i<3;i++){let b=null,g=-1e9;for(let v=0;v<26;v++){const x=r.x0+1.8+s.rnd()*(r.x1-r.x0-3.6),z=r.z0+1.8+s.rnd()*(r.z1-r.z0-3.6);if(K.raumVon(x,z)!==R||!K.frei(s,x,z,.7))continue;const d=hyp(x-t.x,z-t.z),q=-Math.abs(d-(3.4+i*2.2))-Math.min(0,Math.min(9,...l.map(o=>hyp(o[0]-x,o[1]-z)))-3.6)*-3-hyp(x-mx,z-mz)*.1;if(q>g){g=q;b=[+x.toFixed(1),+z.toFixed(1)]}}if(b)l.push(b)}return l}
 /* ---------- Ablauf, nur beim Gastgeber */
-export function menge(s){const n=spieler(s),f=flut(s);return Math.round(Math.min(1500,(55+s.z.runde*38)*(1+.35*(n-1))*f.z))}
-export const LEBT=s=>Math.min(s.hMax||150,46+s.z.runde*13+12*(spieler(s)-1));
-export function takt(s,dt){const D=s.db,Z=s.z;if(!D)return;if(s.unten&&!s.koop||s.modus==='tot')return;if(D.R<0){plane(s);if(KAPITEL[0])E(s,'damm',{k:'film',f:'start'})}
+export function menge(s){const n=spieler(s),f=flut(s);return Math.round(Math.min(1500,(42+s.z.runde*27)*(1+.35*(n-1))*f.z))}
+export const LEBT=s=>Math.min(s.hMax||150,44+s.z.runde*11+12*(spieler(s)-1));
+export function takt(s,dt){const D=s.db,Z=s.z;if(!D)return;if(s.unten&&!s.koop||s.modus==='tot')return;if(s.we)We.takt(s,dt);if(D.R<0){plane(s);if(KAPITEL[0]&&!s.we)E(s,'damm',{k:'film',f:'start'})}
  D.nr=Z.runde;Z.pause=D.ph==='bau'?Math.max(.05,D.t):0;
- if(D.ph==='bau'){if(schau(s)&&D.t<14)D.t=14;if((D.t-=dt)<=0){Z.runde++;D.ph='flut';D.t=0;Z.wild=0;Z.ges=Z.rest=menge(s);Z.pause=0;D.dr=0;D.hT=1.2;D.boss=D.ch;for(const i of[D.tu,D.tu2])if(i>=0){const t=K.TUER[i];Wa.oeffne(s,i);E(s,'damm',{k:'bruch',x:t.x,z:t.z})}E(s,'runde',{n:Z.runde,boss:D.ch})}
+ if(D.ph==='bau'){if(schau(s)&&D.t<14)D.t=14;if((D.t-=dt)<=0){Z.runde++;D.ph='flut';D.t=0;Z.wild=0;Z.ges=Z.rest=Math.round(menge(s)*(s.we?.75:1));Z.pause=0;D.dr=0;D.hT=1.2;D.boss=D.ch;hinten(s);for(const i of[D.tu,D.tu2])if(i>=0){const t=K.TUER[i];Wa.oeffne(s,i);E(s,'damm',{k:'bruch',x:t.x,z:t.z})}E(s,'runde',{n:Z.runde,boss:D.ch})}
   else if(D.t<4&&!D.w4){D.w4=1;E(s,'damm',{k:'gleich'})}return}
- D.w4=0;
+ D.w4=0;wege(s,dt);
  /* Finale: Hubschrauber. Erst durchhalten, dann einsteigen oder bleiben */
  if(D.ph==='heli'){D.t-=dt;if(D.t<=0){D.ph='steig';D.t=18;E(s,'damm',{k:'steig'})}}
  else if(D.ph==='steig'){D.t-=dt;const l=leute(s).filter(m=>!m.bot),da=l.filter(m=>hyp(m.x-D.hx,m.z-D.hz)<3.2);if(l.length&&da.length===l.length){D.sieg=1;D.ph='ende';D.t=3.2;E(s,'damm',{k:'film',f:'weg'})}else if(D.t<=0){D.mul*=2;D.ph='flut';Z.rest=0;E(s,'damm',{k:'bleiben'})}}
@@ -45,35 +47,50 @@ export function takt(s,dt){const D=s.db,Z=s.z;if(!D)return;if(s.unten&&!s.koop||
  if(Z.feld&&Z.rest>0&&s.g.length<mx&&(D.hT=(D.hT||0)-dt)<=0){D.hT=.16;rein(s,Math.min(3+Math.floor(r/3),mx-s.g.length,Z.rest))}
  if(D.boss&&!s.boss&&Z.rest<Z.ges*.6&&Z.feld){D.boss=0;fuehrer(s)}
  /* Druck: Wie viele stehen schon im Raum? Der Leichenberg an der Tuer hilft ihnen herein */
- if((D.dT=(D.dT||0)-dt)<=0){D.dT=.25;let n=0;for(const e of s.g)if(e.hp>0&&K.raumVon(e.x,e.z)===D.R)n+=e.art==='boss'?6:e.art==='zombie'||e.art==='zkrabb'?1:2.5;D.last=n;const halt=12+7*spieler(s)+r*1.6,q=n/halt+D.be*.25;if(D.ph==='flut'||fin)D.dr=clamp(D.dr+(q>.75?(q-.75)*.030:-.022),0,1)}
+ if((D.dT=(D.dT||0)-dt)<=0){D.dT=.25;let n=0;for(const e of s.g)if(e.hp>0&&K.raumVon(e.x,e.z)===D.R)n+=e.art==='boss'?6:e.art==='zombie'||e.art==='zkrabb'?1:2.5;D.last=n;const halt=(12+7*spieler(s)+r*1.6)*We.druck(s),q=n/halt+D.be*.25;if(D.ph==='flut'||fin)D.dr=clamp(D.dr+(q>.75?(q-.75)*.030:-.022),0,1)}
  if(D.ph==='flut'&&D.dr>=1)brich(s);
  if(D.ph==='rueck'){D.t-=dt;const alle=leute(s),da=alle.filter(m=>K.raumVon(m.x,m.z)===D.z);if(D.t<=0||alle.length&&da.filter(m=>!m.bot).length===alle.filter(m=>!m.bot).length){const alt=D.R;D.R=D.z;D.ph='flut';D.dr=.35;D.be=0;D.fallen=fallenOrte(s,D.R,D.zt);D.tu=D.zt;D.N=alt;D.tu2=-1;const w=tuerenVon(D.R).map(([t,i])=>[i,andere(t,D.R)]).filter(q=>q[1]!==alt&&K.RAUM[q[1]]).sort((a,b)=>(K.RAUM[a[1]].treppe?1:0)-(K.RAUM[b[1]].treppe?1:0));D.z=w[0]?w[0][1]:-1;D.zt=w[0]?w[0][0]:-1;E(s,'damm',{k:'gehalten'})}}
  if(D.ph==='flut'&&Z.rest<1&&!s.g.length&&!D.boss&&!s.boss)vorbei(s)}
 function brich(s){const D=s.db;if(D.z<0){D.dr=.45;s.z.wild=1;E(s,'damm',{k:'eng'});return}D.ph='rueck';D.t=RUECK;Wa.oeffne(s,D.zt);E(s,'damm',{k:'film',f:'raum'})}
 /* Landeplatz: am liebsten draussen, in einem schon offenen Raum in der Naehe */
 function lande(s){const D=s.db,R=K.RAUM[D.R],mx=(R.x0+R.x1)/2,mz=(R.z0+R.z1)/2,l=[...s.z.da].map(i=>K.RAUM[i]).filter(r=>r?.aussen&&!r.treppe&&r.e===R.e).sort((a,b)=>hyp((a.x0+a.x1)/2-mx,(a.z0+a.z1)/2-mz)-hyp((b.x0+b.x1)/2-mx,(b.z0+b.z1)/2-mz)),r=l[0]||R,p=K.nahe(s,(r.x0+r.x1)/2,(r.z0+r.z1)/2);D.hx=+p[0].toFixed(1);D.hz=+p[1].toFixed(1)}
-function vorbei(s){const D=s.db,Z=s.z,n=Z.runde;if(n===ZIELFLUT&&!D.heli){D.heli=1;D.ph='heli';D.t=HELI;lande(s);Z.rest=60;E(s,'damm',{k:'film',f:'heli'});return}
- if(n>ZIELFLUT&&n%5===0&&!D['h'+n]){D['h'+n]=1;D.ph='steig';D.t=18;lande(s);Z.rest=30;E(s,'damm',{k:'steig'});return}
- D.ph='bau';D.t=BAU;Z.pause=BAU;Z.wild=0;for(const b in s.bots||{}){const m=s.bots[b];Wa.botRein(m,n);botWahl(s,m)}E(s,'rundeEnde',{n});Wa.rundeLohn(s,n);plane(s);
+function vorbei(s){const D=s.db,Z=s.z,n=Z.runde;if(n===ZIELFLUT&&!D.heli&&!s.we){D.heli=1;D.ph='heli';D.t=HELI;lande(s);Z.rest=60;E(s,'damm',{k:'film',f:'heli'});return}
+ if(n>ZIELFLUT&&n%5===0&&!D['h'+n]&&!s.we){D['h'+n]=1;D.ph='steig';D.t=18;lande(s);Z.rest=30;E(s,'damm',{k:'steig'});return}
+ D.ph='bau';D.t=BAU;Z.pause=BAU;Z.wild=0;if(s.we)We.morgen(s);for(const b in s.bots||{}){const m=s.bots[b];Wa.botRein(m,n);botWahl(s,m)}E(s,'rundeEnde',{n});Wa.rundeLohn(s,n);plane(s);
  /* Auftrag der Geschichte: laeuft in der Pause an und in der Flut weiter */
- const k=KAPITEL[n],a=k?k[2]:n%2?['zsammel','zrepa','zliefer','zmesser','zboeller','zhalten','zgen'][Math.floor(s.rnd()*7)]:'';if(a&&!s.auftrag){Auf.starte(s,a);if(s.auftrag)s.auftrag.t=s.auftrag.d=Math.max(s.auftrag.t,130)}
- if(D.ch)E(s,'damm',{k:'film',f:'chef'})}
-function ort(s,N,tu){const r=K.RAUM[N],t=K.TUER[tu],l=leute(s);if(!r||!t)return null;let b=null,g=-1e9;for(let v=0;v<8;v++){const x=r.x0+.8+s.rnd()*(r.x1-r.x0-1.6),z=r.z0+.8+s.rnd()*(r.z1-r.z0-1.6);if(K.raumVon(x,z)!==N||!K.frei(s,x,z))continue;const d=Math.min(99,...l.map(m=>hyp(m.x-x,m.z-z))),q=-hyp(x-t.x,z-t.z)*.35-(d<7?20:0)-(d<16&&l.some(m=>Wa.sicht(s,m,{x,z}))?4:0)+s.rnd()*3;if(q>g){g=q;b=[x,z,d]}}return b}
+ const k=KAPITEL[n],a=k?k[2]:n%2?['zsammel','zrepa','zliefer','zmesser','zboeller','zhalten','zgen'][Math.floor(s.rnd()*7)]:'';if(a&&!s.auftrag&&!s.we){Auf.starte(s,a);if(s.auftrag)s.auftrag.t=s.auftrag.d=Math.max(s.auftrag.t,130)}
+ if(D.ch&&!s.we)E(s,'damm',{k:'film',f:'chef'})}
+/* Offene Welt: Raum und Tuer neu bestimmen, ohne Ansage */
+We.setzPlan(s=>{const D=s.db,f=D.fl,ph=D.ph,da=[...D.da],hx=D.hx,hz=D.hz,dr=D.dr;plane(s,1);if(ph!=='bau'){D.fl=f;D.da=da;D.dr=dr}D.hx=hx;D.hz=hz});
+/* Woher sie kommen: aus einer, bei Zangenfluten aus zwei Richtungen. Dort aber aus mehreren Raeumen, und dahinter geht auf Dauer jede Tuer auf */
+function hinten(s){const D=s.db,l=[];for(const[N]of[[D.N],[D.N2]]){if(!(N>=0))continue;const t=tuerenVon(N).filter(([t,i])=>{const q=andere(t,N);return q!==D.R&&K.RAUM[q]&&!K.RAUM[q].treppe&&!K.offen(s,i)});if(t.length&&s.z.runde>1)l.push(t[Math.floor(s.rnd()*t.length)])}for(const[t,i]of l){Wa.oeffne(s,i);E(s,'damm',{k:'bruch',x:t.x,z:t.z,leise:1})}D.sp=null}
+function quellen(s,N){const D=s.db,da=new Set([D.R,N]),l=[[N,0]];for(let k=0;k<l.length&&l.length<5;k++){const[r,t]=l[k];if(t>1)continue;for(const[tu,i]of tuerenVon(r)){const q=andere(tu,r);if(da.has(q)||!K.RAUM[q]||!K.offen(s,i))continue;da.add(q);l.push([q,t+1])}}return l.map(q=>q[0]).filter((r,i)=>!i||!K.RAUM[r].treppe)}
+/* Wege: Ein Teil nimmt den kuerzesten, die anderen suchen sich einen anderen Eingang oder biegen schon unterwegs ab. Dafuer wird der Durchgang des kuerzesten Weges gedacht zugesperrt */
+const sperre=(s,l)=>{const g=s.z.netz.slice();for(const[x,z]of l)for(let a=-2;a<=2;a+=.5)for(let b=-2;b<=2;b+=.5)if(hyp(a,b)<=2)g[K.zelle(x+a,z+b)]=1;const q=Object.create(s);q.z=Object.create(s.z);q.z.netz=g;return q};
+export function wege(s,dt){const D=s.db,Z=s.z;if(!D||gast(s)||D.ph==='bau'||!Z.feld||(D.weT=(D.weT||0)-dt)>0)return;D.weT=.55;const l=leute(s),W=D.we??=[null,null],t=K.TUER[D.tu],r=K.RAUM[D.N];D.weN=(D.weN||0)^1;if(!l.length||!t||!r){D.we=[null,null];return}
+ let p=K.nahe(s,(r.x0+r.x1)/2,(r.z0+r.z1)/2),raum=K.raumVon(p[0],p[1]);let[x,z]=p;const ue=[];for(let i=0;i<150;i++){const q=K.richtung(s,Z.feld,x,z);if(!q)break;x+=q[0]*.7;z+=q[1]*.7;const n=K.raumVon(x,z);if(n>=0&&n!==raum){ue.push([x,z]);raum=n}}
+ if(!ue.length){W[0]=W[1]=null;return}const i=D.weN;if(i&&ue.length<2){W[1]=null;return}W[i]=K.feld(sperre(s,i?ue:[ue[ue.length-1]]),l,W[i])}
+/* Welches Wegfeld nimmt dieser Zombie? null: das normale */
+export function umweg(s,e){const D=s.db,W=D.we;if(!W||e.art==='boss')return null;const k=e.id%9,f=k<3?W[0]:k<5?W[1]||W[0]:null;if(!f)return null;const c=K.zelle(e.x,e.z),a=s.z.feld[c],v=f[c];return v<9000&&a>4&&v<a*2.6+18?f:null}
+function ort(s,N,tu){{const D=s.db;if((D.spT??-9)<s.zeit){D.spT=s.zeit+2;D.sp={}}const l=D.sp?.[N]||((D.sp??={})[N]=quellen(s,N));if(l.length>1&&s.rnd()<.62){const n=l[1+Math.floor(s.rnd()*(l.length-1))],p=weiter(s,n);if(p)return p}}
+ return ortTuer(s,N,tu)}
+const weiter=(s,n)=>{const r=K.RAUM[n],l=leute(s);for(let v=0;v<6;v++){const x=r.x0+.8+s.rnd()*(r.x1-r.x0-1.6),z=r.z0+.8+s.rnd()*(r.z1-r.z0-1.6),d=Math.min(99,...l.map(m=>hyp(m.x-x,m.z-z)));if(K.raumVon(x,z)!==n||!K.frei(s,x,z)||d<8||s.z.feld?.[K.zelle(x,z)]>85||d<17&&l.some(m=>Wa.sicht(s,m,{x,z})))continue;return[x,z,d]}return null};
+function ortTuer(s,N,tu){const r=K.RAUM[N],t=K.TUER[tu],l=leute(s);if(!r||!t)return null;let b=null,g=-1e9;for(let v=0;v<8;v++){const x=r.x0+.8+s.rnd()*(r.x1-r.x0-1.6),z=r.z0+.8+s.rnd()*(r.z1-r.z0-1.6);if(K.raumVon(x,z)!==N||!K.frei(s,x,z))continue;const d=Math.min(99,...l.map(m=>hyp(m.x-x,m.z-z))),q=-hyp(x-t.x,z-t.z)*.35-(d<7?20:0)-(d<16&&l.some(m=>Wa.sicht(s,m,{x,z}))?4:0)+s.rnd()*3;if(q>g){g=q;b=[x,z,d]}}return b}
 export function rein(s,n){const D=s.db,f=flut(s);for(let i=0;i<n&&s.z.rest>0;i++){let q=s.rnd(),art='zombie';for(const[a,v]of f.a){if(q<v){art=a;break}q-=v}if(art==='zombie'&&s.z.runde>2&&s.rnd()<.05)art=s.rnd()<.7?'zkrabb':'zknall';
-  const zwei=D.tu2>=0&&s.rnd()<.5,p=ort(s,zwei?D.N2:D.N,zwei?D.tu2:D.tu),e=Wa.zNeu(s,art);e.hp=e.max=Math.max(1,Math.round(e.hp*Wa.HORDE_HP*f.h));if(p){[e.x,e.z]=p;e.ein=undefined;e.frei=0;const t=K.TUER[zwei?D.tu2:D.tu];
+  const zwei=D.tu2>=0&&s.rnd()<.5,p=ort(s,zwei?D.N2:D.N,zwei?D.tu2:D.tu),e=Wa.zNeu(s,art);e.hp=e.max=Math.max(1,Math.round(e.hp*ZAEH(s.z.runde)*f.h));if(p){[e.x,e.z]=p;e.ein=undefined;e.frei=0;const t=K.TUER[zwei?D.tu2:D.tu];
    /* Ueber den Leichenberg: Sie fallen gleich hinter der Tuer herein */
    if(!zwei&&D.be>.35&&s.rnd()<D.be*.4){const r=K.RAUM[D.R],l=hyp((r.x0+r.x1)/2-t.x,(r.z0+r.z1)/2-t.z)||1,x=t.x+((r.x0+r.x1)/2-t.x)/l*1.6+(s.rnd()-.5)*1.4,z=t.z+((r.z0+r.z1)/2-t.z)/l*1.6+(s.rnd()-.5)*1.4;if(K.frei(s,x,z)&&K.raumVon(x,z)===D.R){e.x=x;e.z=z;e.zust='faellt';e.t=.75;s.z.rest--;continue}}
    if(p[2]>15){e.zust='komm';e.t=0;e.alter=.3}else{e.zust='steigt';e.t=.5+s.rnd()*.7}}s.z.rest--}}
 function fuehrer(s){const D=s.db,r=s.z.runde,p=ort(s,D.N,D.tu)||[s.h.x+6,s.h.z],n=spieler(s);const l=['brecher','springer','mutter','speier','giftbauch'];s.bossArt=l[(Math.floor(r/3)-1+(s.saat||0))%l.length];const b=Wa.hordChef(s,p[0],p[1],s.bossArt,Wa.zHP(r)*(8+r*.55)*(1+.5*(n-1)));E(s,'boss',{x:b.x,z:b.z});E(s,'damm',{k:'chef',x:b.x,z:b.z})}
 /* ---------- Ein Zombie ist gefallen (ueberall gerufen) */
-export function tot(s,e){const D=s.db;if(!D||gast(s))return;const t=K.TUER[D.tu];if(t&&D.ph==='flut'&&hyp(e.x-t.x,e.z-t.z)<3.8)D.be=Math.min(1,D.be+.011);if(e.art==='boss'){D.dr=Math.max(0,D.dr-.5);E(s,'damm',{k:'chefTot',x:e.x,z:e.z})}
+export function tot(s,e){const D=s.db;if(!D||gast(s))return;if(s.we)We.tot(s,e);const t=K.TUER[D.tu];if(t&&D.ph==='flut'&&hyp(e.x-t.x,e.z-t.z)<3.8)D.be=Math.min(1,D.be+.011);if(e.art==='boss'){D.dr=Math.max(0,D.dr-.5);E(s,'damm',{k:'chefTot',x:e.x,z:e.z})}
  if(flut(s).brand&&D.ph!=='bau'&&(D.brN=(D.brN||0)+1)%9===0&&s.mw.length<14)s.mw.push({id:'napalm',x:e.x,z:e.z,r:1.7,t:3.5,n:.1,H:HP(s)*.5,wer:'fern',qu:'m_napalm'})}
 export function knall(s,x,z,r){const D=s.db;if(!D||D.ph==='bau')return;const t=K.TUER[D.tu];if(!t||hyp(x-t.x,z-t.z)>r+2.6||D.be<.08)return;if(gast(s))s.dbI[0]++;else{D.be=Math.max(0,D.be-.45);D.dr=Math.max(0,D.dr-.06)}E(s,'damm',{k:'berg',x:t.x,z:t.z})}
-export const lauf=(s,e)=>(s.db?flut(s).t:1)*(e.art==='boss'?1:.92+.03*Math.min(8,s.z.runde));
+export const lauf=(s,e)=>(s.db?flut(s).t:1)*(e.art==='boss'?1:1.04+.035*Math.min(9,s.z.runde));
 /* ---------- Netz */
 export const packe=s=>{const D=s.db;return[D.ph,+D.t.toFixed(1),D.fl,D.R,D.tu,D.tu2,D.z,+D.dr.toFixed(2),+D.be.toFixed(2),D.fallen,D.mul,D.hx,D.hz,D.zt,D.ch||0,D.sieg||0]};
 const PH=['bau','flut','rueck','heli','steig','ende'];
-export function entpacke(s,o){const D=s.db;if(!D||!Array.isArray(o)||!PH.includes(o[0]))return;const z=(v,a,b)=>clamp(+v||0,a,b),alt=D.ph,R=D.R,n=K.RAUM.length-1,m=K.TUER.length-1;D.t=z(o[1],0,99);D.fl=z(o[2],0,49)|0;D.R=z(o[3],-1,n)|0;D.tu=z(o[4],-1,m)|0;D.tu2=z(o[5],-1,m)|0;D.z=z(o[6],-1,n)|0;D.dr=z(o[7],0,1);D.be=z(o[8],0,1);if(Array.isArray(o[9]))D.fallen=o[9].slice(0,3).filter(Array.isArray).map(q=>[z(q[0],-60,60),z(q[1],-60,60)]);D.mul=z(o[10],1,1e6);D.hx=z(o[11],-60,60);D.hz=z(o[12],-60,60);D.zt=z(o[13],-1,m)|0;D.ch=o[14]?1:0;D.sieg=o[15]?1:0;D.nr=s.z.runde;D.ph=o[0];
+export function entpacke(s,o){const D=s.db;if(!D||!Array.isArray(o)||!PH.includes(o[0]))return;const z=(v,a,b)=>clamp(+v||0,a,b),alt=D.ph,R=D.R,n=K.RAUM.length-1,m=K.TUER.length-1;D.t=z(o[1],0,999);D.fl=z(o[2],0,49)|0;D.R=z(o[3],-1,n)|0;D.tu=z(o[4],-1,m)|0;D.tu2=z(o[5],-1,m)|0;D.z=z(o[6],-1,n)|0;D.dr=z(o[7],0,1);D.be=z(o[8],0,1);if(Array.isArray(o[9]))D.fallen=o[9].slice(0,3).filter(Array.isArray).map(q=>[z(q[0],-60,60),z(q[1],-60,60)]);D.mul=z(o[10],1,1e6);D.hx=z(o[11],-60,60);D.hz=z(o[12],-60,60);D.zt=z(o[13],-1,m)|0;D.ch=o[14]?1:0;D.sieg=o[15]?1:0;D.nr=s.z.runde;D.ph=o[0];
  if(R<0){E(s,'damm',{k:'plan',n:s.z.runde+1});if(s.z.runde<1)E(s,'damm',{k:'film',f:'start'});return}
  if(alt!==D.ph){const T_=[D.tu,D.tu2].filter(i=>i>=0).map(i=>K.TUER[i]);if(D.ph==='bau'){E(s,'damm',{k:'plan',n:s.z.runde+1});if(D.ch)E(s,'damm',{k:'film',f:'chef'})}if(D.ph==='flut'&&alt==='bau')for(const t of T_)E(s,'damm',{k:'bruch',x:t.x,z:t.z});if(D.ph==='rueck')E(s,'damm',{k:'film',f:'raum'});if(D.ph==='flut'&&alt==='rueck')E(s,'damm',{k:'gehalten'});if(D.ph==='heli')E(s,'damm',{k:'film',f:'heli'});if(D.ph==='steig')E(s,'damm',{k:'steig'});if(D.ph==='flut'&&alt==='steig')E(s,'damm',{k:'bleiben'});if(D.ph==='ende')E(s,'damm',{k:'film',f:'weg'})}}
 /* ---------- Verbesserungen: jeder fuer sich. Bots haben dieselbe Liste in m.hv */
@@ -86,7 +103,7 @@ function botWahl(s,m){m.hv??={};const l=['kraft','takt','kraft','platz','splitte
 export const schwelle=(s,i)=>Math.round(RAUSCH[i][0]*(1-w_(s,'rausch')/100));
 const rs=s=>s.hr?.st||0;
 /* Werte fuer Waffen und Figur */
-export const wTakt=s=>s.hv?(1+w_(s,'takt')/100+[0,.12,.25,.4,.4][rs(s)]+((s.hk?.ras||0)>s.zeit?w_(s,'raserei')/100:0)):1;
+export const wTakt=s=>s.hv?(1+w_(s,'takt')/100+[0,.12,.25,.4,.4][rs(s)]+((s.hvk?.ras||0)>s.zeit?w_(s,'raserei')/100:0)):1;
 export const wDurch=s=>w_(s,'durch'),wKrit=s=>w_(s,'krit')/100,wFrei=s=>!!s.hv?.frei&&Math.random()*100<w_(s,'frei'),wTempo=s=>w_(s,'tempo')/100,wGold=s=>w_(s,'gold'),wMesser=s=>1+w_(s,'vampir')/100;
 export function wKraft(s,e){if(!s.hv)return 1;let v=1+(w_(s,'kraft')+w_(s,'risiko'))/100;if(e&&s.h){const d=hyp(e.x-s.h.x,e.z-s.h.z);if(d>8)v+=w_(s,'weit')/100;if(d<4)v+=w_(s,'nah')/100;if(e.hp>=e.max)v+=w_(s,'erst')/100;const a=s.hv.letzt&&Wa.aktiv(s);if(a&&a.mag<w_(s,'letzt'))v*=3}return v}
 const nah=(s,x,z,r,aus)=>s.g.filter(e=>e.hp>0&&e!==aus&&e.zust!=='steigt'&&hyp(e.x-x,e.z-z)<r+e.r).sort((a,b)=>hyp(a.x-x,a.z-z)-hyp(b.x-x,b.z-z));
@@ -95,13 +112,13 @@ function peng(s,x,z,r,n){E(s,'modKnall',{x,z,r,id:'feld'});for(const e of nah(s,
 function kugeln(s,l,v,q=0){for(const[a,b]of l){E(s,'blitz',{x0:a.x,z0:a.z,x1:b.x,z1:b.z,q,...(q<0?{gelb:1}:{})});hau(s,b,v)}}
 let tief=0;
 /* Eine eigene Kugel hat getroffen */
-export function treff(s,e,v){if(!s.hv||tief)return;tief=1;try{const k=s.hk;k.tr++;if(s.hv.zwilling&&Math.random()*100<w_(s,'zwilling'))hau(s,e,v);if(s.hv.rest&&e.art!=='boss'&&e.hp>0&&e.hp<e.max*w_(s,'rest')/100)hau(s,e,e.hp*4+9);
+export function treff(s,e,v){if(!s.hv||tief)return;tief=1;try{const k=s.hvk;k.tr++;if(s.hv.zwilling&&Math.random()*100<w_(s,'zwilling'))hau(s,e,v);if(s.hv.rest&&e.art!=='boss'&&e.hp>0&&e.hp<e.max*w_(s,'rest')/100)hau(s,e,e.hp*4+9);
  if(s.hv.abprall&&k.abT!==s.w.n){k.abT=s.w.n;let a={x:e.x,z:e.z};const l=[],da=new Set([e]);for(let i=0;i<w_(s,'abprall');i++){const b=nah(s,a.x,a.z,5).find(q=>!da.has(q));if(!b)break;da.add(b);l.push([a,b]);a={x:b.x,z:b.z}}kugeln(s,l,v*.6,1)}
  if(s.hv.kette&&k.tr%5===0){let a={x:e.x,z:e.z};const l=[],da=new Set([e]);for(let i=0;i<w_(s,'kette');i++){const b=nah(s,a.x,a.z,4.6).find(q=>!da.has(q));if(!b)break;da.add(b);l.push([a,b]);a={x:b.x,z:b.z}}kugeln(s,l,HP(s)*1.1)}
  if(s.hv.spreng&&k.tr%10===0)peng(s,e.x,e.z,w_(s,'spreng'),HP(s)*1.6);if(s.hv.brand&&k.tr%14===0)lege(s,'napalm',e.x,e.z,2,w_(s,'brand'),.5);if(s.hv.magnet&&k.tr%30===0)lege(s,'loch',e.x,e.z,w_(s,'magnet'),1.7,0,1.2)}finally{tief=0}}
 const lege=(s,id,x,z,r,t,H,E_)=>{if(s.mw.length>18)return;s.mw.push({id,x,z,r,t,n:.1,H:HP(s)*H,...(E_?{E:HP(s)*E_}:{}),wer:'ich',qu:id==='sturm'?'':'m_'+id})};
 /* Ein eigener Kill */
-export function kill(s,e,q){if(!s.hv)return;const k=s.hk,h=s.h,R=s.hr;k.n++;if(!gast(s)||1){R.n++;R.t=4.2;let st=R.st;for(let i=1;i<=3;i++)if(R.n>=schwelle(s,i))st=Math.max(st,i);if(st>R.st){R.st=st;E(s,'damm',{k:'rausch',n:st,x:h.x,z:h.z})}if(R.n>=schwelle(s,4)&&!(R.lT>s.zeit)){R.n=0;R.st=1;R.lT=s.zeit+12;luft(s)}}
+export function kill(s,e,q){if(!s.hv)return;const k=s.hvk,h=s.h,R=s.hr;k.n++;if(!gast(s)||1){R.n++;R.t=4.2;let st=R.st;for(let i=1;i<=3;i++)if(R.n>=schwelle(s,i))st=Math.max(st,i);if(st>R.st){R.st=st;E(s,'damm',{k:'rausch',n:st,x:h.x,z:h.z})}if(R.n>=schwelle(s,4)&&!(R.lT>s.zeit)){R.n=0;R.st=1;R.lT=s.zeit+12;luft(s)}}
  if(s.hv.muni&&k.n%6===0){const w=Wa.aktiv(s);w.mag=Math.min(Wa.magGr(w),w.mag+w_(s,'muni'))}
  if(s.hv.seele&&++k.se>=w_(s,'seele')){k.se=0;heil(s)}k.se??=0;
  if(q==='messer'&&s.hv.vampir&&Math.random()<.2*s.hv.vampir)heil(s);
@@ -115,11 +132,11 @@ function welle(s){const h=s.h;s.mw.push({id:'zuend',x:h.x,z:h.z,r:0,t:.02,n:9,H:
 function blitze(s,n){const l=s.g.filter(e=>e.hp>0&&hyp(e.x-s.h.x,e.z-s.h.z)<14).sort(()=>Math.random()-.5).slice(0,n);for(const e of l){E(s,'damm',{k:'blitz',x:e.x,z:e.z});hau(s,e,HP(s)*2.4)}}
 /* Luftschlag: zehn Bomben dorthin, wo die meisten stehen */
 export function luft(s,x0,z0,n=10){E(s,'damm',{k:'luft',x:s.h.x,z:s.h.z});const l=s.g.filter(e=>e.hp>0);for(let i=0;i<n;i++){const e=x0===undefined?l[Math.floor(Math.random()*l.length)]:null,x=e?e.x:(x0??s.h.x)+(Math.random()-.5)*5,z=e?e.z:(z0??s.h.z)+(Math.random()-.5)*5;s.mw.push({id:'zuend',kom:1,x,z,r:2.8,t:.7+i*.17,n:9,H:0,E:HP(s)*3.2,wer:'ich',qu:''})}while(s.mw.length>26)s.mw.shift()}
-export function abwehr(s){/* true = der Treffer prallt ab */if(!s.hv)return false;const k=s.hk;if(s.hv.schild&&s.zeit>(k.scT||0)){k.scT=s.zeit+w_(s,'schild');s.h.schutz=Math.max(s.h.schutz,.8);E(s,'damm',{k:'schild',x:s.h.x,z:s.h.z});return true}if(s.hv.dorn)peng(s,s.h.x,s.h.z,w_(s,'dorn'),HP(s)*1.6);return false}
-export function geladen(s){if(s.hv?.raserei)s.hk.ras=s.zeit+4}
+export function abwehr(s){/* true = der Treffer prallt ab */if(!s.hv)return false;const k=s.hvk;if(s.hv.schild&&s.zeit>(k.scT||0)){k.scT=s.zeit+w_(s,'schild');s.h.schutz=Math.max(s.h.schutz,.8);E(s,'damm',{k:'schild',x:s.h.x,z:s.h.z});return true}if(s.hv.dorn)peng(s,s.h.x,s.h.z,w_(s,'dorn'),HP(s)*1.6);return false}
+export function geladen(s){if(s.hv?.raserei)s.hvk.ras=s.zeit+4}
 /* ---------- Eigener Takt: Rausch laeuft ab, Dauerwirkungen, Fallen */
 export const FALLE=[['Häcksler','Shredder',26],['Stromboden','Electric Floor',22],['Ölspur','Oil Slick',24]];
-export function eigen(s,dt){const D=s.db;if(!D)return;const h=s.h,k=s.hk,R=s.hr;
+export function eigen(s,dt){const D=s.db;if(!D)return;if(s.we)We.eigen(s,dt);const h=s.h,k=s.hvk,R=s.hr;
  if((R.t-=dt)<=0&&R.n>0){R.n=Math.max(0,R.n-dt*22);if(R.n<schwelle(s,R.st)*.5&&R.st>0){R.st--;R.t=.6}}
  if(D.ph==='bau'){if(k.zu!==s.z.runde){k.zu=s.z.runde;zuteil(s)}k.gr=0}else{if(!k.gr){k.gr=1;s.wahl_&&nimm(s,s.wahl_[0]);if(s.hv.gruss){const t=K.TUER[D.tu];if(t)luft(s,t.x,t.z,w_(s,'gruss'))}}}
  if(k.ladV&&!(s.w.lad>0))geladen(s);k.ladV=s.w.lad>0;
@@ -133,8 +150,8 @@ export function eigen(s,dt){const D=s.db;if(!D)return;const h=s.h,k=s.hk,R=s.hr;
  if(D.ph==='rueck'&&D.t<4&&K.raumVon(h.x,h.z)===D.R&&(k.feT=(k.feT||0)-dt)<=0){k.feT=2;const p=h.schutz;h.schutz=0;verletzt(s,h.x,h.z);h.schutz=Math.max(p,h.schutz)}
  /* Fallen: hingehen und druecken */
  s.fnah=-1;if(!s.fa&&D.ph!=='bau')D.fallen.forEach((f,i)=>{if(hyp(f[0]-h.x,f[1]-h.z)<1.8&&!(k['f'+i]>s.zeit))s.fnah=i})}
-export const falleZu=(s,i)=>Math.max(0,(s.hk?.['f'+i]||0)-s.zeit);
-export function falle(s,i=s.fnah){const D=s.db,f=D?.fallen[i];if(!f||falleZu(s,i)>0||s.unten)return false;s.hk['f'+i]=s.zeit+FALLE[i][2];const[x,z]=f;if(i===0)lege(s,'saege',x,z,2.9,7,1.6);else if(i===1){lege(s,'sturm',x,z,3.3,6,.6);const m={id:'plasma',x,z,r:3.3,t:6,n:.1,H:0,B:HP(s)*1.5,wer:'ich',qu:''};s.mw.push(m)}else lege(s,'napalm',x,z,3.4,8,.8);E(s,'damm',{k:'falle',n:i,x,z});return true}
+export const falleZu=(s,i)=>Math.max(0,(s.hvk?.['f'+i]||0)-s.zeit);
+export function falle(s,i=s.fnah){const D=s.db,f=D?.fallen[i];if(!f||falleZu(s,i)>0||s.unten)return false;s.hvk['f'+i]=s.zeit+FALLE[i][2];const[x,z]=f;if(i===0)lege(s,'saege',x,z,2.9,7,1.6);else if(i===1){lege(s,'sturm',x,z,3.3,6,.6);const m={id:'plasma',x,z,r:3.3,t:6,n:.1,H:0,B:HP(s)*1.5,wer:'ich',qu:''};s.mw.push(m)}else lege(s,'napalm',x,z,3.4,8,.8);E(s,'damm',{k:'falle',n:i,x,z});return true}
 /* Ausruestung in der Bauphase. Bezahlt mit den Punkten aus den Kills */
 export const LADEN=[['turm','Geschütz','Turret',1500],['mine','3 Minen','3 mines',700],['gran','3 Granaten','3 grenades',500],['muni','Munition voll','Full ammo',400],['pl','Panzerplatte','Armor plate',600],['heil','Volle Heilung','Full heal',500]];
 export function kaufe(s,i){const q=LADEN[i];if(!q||!s.db||s.db.ph!=='bau')return false;const e=s.eq,k=q[0];if(s.geld<q[3])return false;if(k==='turm'){if(e.turm>2)return false;e.turm++}else if(k==='mine'){if(e.mine>8)return false;e.mine=Math.min(9,(e.mine||0)+3)}else if(k==='gran'){if(e.gran>8)return false;e.gran=Math.min(9,e.gran+3)}else if(k==='muni')s.w.l.forEach(Wa.vorrat);else if(k==='pl'){if(e.pl>4)return false;e.pl++}else{if(s.h.hp>=s.h.max)return false;s.h.hp=s.h.max}s.geld-=q[3];return true}

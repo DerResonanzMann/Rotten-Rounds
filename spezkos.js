@@ -1,7 +1,7 @@
 // Spezial-Kosmetik: lebende Effekte an der Figur (mantel.js). Nummer = Platz in LISTE und wird gespeichert, darum nur hinten anhaengen
-import{LISTE as SP,DAZU,KRAFT}from'./spezialtarn.js?v=61160334';
+import{LISTE as SP,DAZU,KRAFT,ALT_N}from'./spezialtarn.js?v=5103ac81';import{zielNeu}from'./ziele.js?v=5103ac81';
 /* 0.146: Preise steigen, starke Sachen kosten vier Stellen */
-export const teuer=p=>{const v=p<=50?p*2:p<=200?100+(p-50)*3.33:p<=400?600+(p-200)*3:1200+(p-400),s=v<1000?10:50;return Math.round(v/s)*s};
+export{teuer}from'./preise.js?v=5103ac81';
 export const ORT=['koerper','hand','fuss','kopf','ruecken'],ORTN=[['Körper','Body'],['Hände','Hands'],['Füße','Feet'],['Kopf','Head'],['Rücken','Back'],['Schöpfer','Creator'],['Schöpfer','Creator']];
 /* Wort de|en, Rang je Ort */
 const W=`flamme|Flammen|Flame|5
@@ -37,11 +37,26 @@ holo|Holo|Hologram|4`.split('\n').map(z=>z.split('|')),T=[['mantel','Cloak'],['f
  GELD=[0,0,1000,1800,3200],ZIEL=[['lv',45],['pl',3020],['bossr',12],['pl',6030],['uk_c_schock',300],['pl',9040],['dunkk',2500],['pl',12020],['lv',90],['pl',15050]],HART=[['pl',18030],['bossr',40],['pl',22040],['geheim',12],['pl',26020],['kr_10',30],['pl',30030],['1m_sauber',6]];
 let z5=0,z6=0;
 /* Erst alle Effekte fuer den Koerper, dann Haende und so weiter. Koerper und Fluegel sind teurer */
-export const LISTE=ORT.flatMap((o,j)=>W.map(([a,de,en,r],i)=>{r=+r;const alt=SP.filter(q=>q.a===a&&q.r>3&&q.re===undefined),q=alt[(j*2+i)%alt.length]||SP[0],f=q.f.split(' ').map(h=>[0,2,4].map(k=>(parseInt(h.slice(k,k+2),16)/255)**2.2));
+export const LISTE=ORT.flatMap((o,j)=>W.map(([a,de,en,r],i)=>{r=+r;const alt=SP.slice(0,ALT_N).filter(q=>q.a===a&&q.r>3&&q.re===undefined),q=alt[(j*2+i)%alt.length]||SP[0],f=q.f.split(' ').map(h=>[0,2,4].map(k=>(parseInt(h.slice(k,k+2),16)/255)**2.2));
  const p=r<5?Math.round(GELD[r]*[1.5,1,.8,1.1,1.6][j]/50)*50:r===5?ZIEL[z5++%ZIEL.length]:HART[z6++%HART.length];return{o:j,a,r,f,s:((i*7+j*3)%23)/23,b:r>4?DAZU[a]:'',K:KRAFT[Math.max(4,r)],p,de:de+T[j][0],en:en+' '+T[j][1]}}));
 /* 150 und 151 gehoeren dem Macher: Blitze ueber den ganzen Koerper, dazu Flammen und Runen um Kopf und Fluegel */
 const FM=(...l)=>l.map(h=>[0,2,4].map(k=>(parseInt(h.slice(k,k+2),16)/255)**2.2));
 LISTE.push({o:5,a:'blitz',r:6,f:FM('b06bff','ffb21c'),s:.2,b:'flamme',K:KRAFT[6],p:['macher',1],de:'Schöpferblitze',en:'Creator lightning'},{o:6,a:'runen',r:6,f:FM('ffb21c','7a3cff'),s:.6,b:'blitz',K:KRAFT[6],p:['macher',1],de:'Schöpferaura',en:'Creator aura'});
+/* Ab 152 (0.147.0): zwoelf neue Effekte an allen fuenf Orten, dazu die alten als Untoten-Ausgabe mit einem der neuen Effekte darueber */
+{const NW=`haende|Hände|Hand
+schaedel|Schädel|Skull
+spinnen|Arachniden|Arachnid
+hirn|Hirn|Brain
+geister|Geister|Ghost
+atom|Atom|Atom
+feuerwerk|Feuerwerks|Firework
+magma|Magma|Magma
+fledermaus|Fledermaus|Bat
+zahnrad|Uhrwerk|Clockwork
+maden|Maden|Maggot
+splitter|Splitter|Shard`.split('\n').map(z=>z.split('|')),f_=h=>h.split(' ').map(h=>[0,2,4].map(k=>(parseInt(h.slice(k,k+2),16)/255)**2.2));
+ ORT.slice(0,5).forEach((o,j)=>NW.forEach(([a,de,en],i)=>{const alt=SP.filter(q=>q.a===a&&q.r>4&&q.re===undefined),q=alt[(j+i)%alt.length],r=5+(i+j)%2,t=T[j][0];LISTE.push({o:j,a,r,f:f_(q.f),s:((i*5+j*7)%23)/23,b:r>5?DAZU[a]:'',K:KRAFT[6],p:zielNeu(50,j*12+i,r,0,.3),de:de+t,en:en+' '+T[j][1]})}));
+ [0,3,4].forEach((j,jj)=>W.forEach(([a,de,en],i)=>{const alt=SP.slice(0,ALT_N).filter(q=>q.a===a&&q.r>2&&q.re===undefined),q=alt[(j+i*3+1)%alt.length],r=i%3?5:6;LISTE.push({o:j,a,r,f:f_(q.f).reverse(),s:((i*11+j*5)%23)/23,b:NW[(i+jj*5)%12][0],K:KRAFT[6],p:zielNeu(51,jj*30+i,r,0,.3),de:'Untoten-'+de+T[j][0],en:'Undead '+en+' '+T[j][1]})}))}
 export const N=LISTE.length,nr=n=>/^z\d+$/.test(n)?+n.slice(1):-1,PREIS=Object.fromEntries(LISTE.map((q,i)=>['z'+i,q.p])),NAMEN=Object.fromEntries(LISTE.map((q,i)=>['z'+i,[q.de,q.en]]));
 /* Getragen: hoechstens einer je Ort und zwei zugleich, damit es nicht zu voll wird */
 export const an=P=>(Array.isArray(P.spz)?P.spz:[]).filter(n=>LISTE[n]).slice(0,2);
@@ -49,4 +64,7 @@ export function schalte(P,n){const l=an(P),i=l.indexOf(n);if(i>=0)l.splice(i,1);
 /* Mit einem Teil, das man nur anprobiert */
 export const mit=(P,n)=>{if(n<0||an(P).includes(n))return an(P);const Q={spz:an(P)};return schalte(Q,n)};
 /* Lage in der Ruhehaltung: [Knochen, Mitte, Achse, halbe Laenge, Dicke] */
-export const LAGE=[[[3,[0,1.18,0],'y',.62,.34]],[[13,[-.86,1.45,.02],'x',.17,.115],[9,[.86,1.45,.02],'x',.17,.115]],[[15,[.14,.20,.02],'y',.24,.15],[18,[-.14,.20,.02],'y',.24,.15]],[[5,[0,1.90,0],'y',.17,.19]],[[3,[.42,1.55,-.24],'l',.50,.17],[3,[-.42,1.55,-.24],'r',.50,.17]],[[3,[0,1.18,0],'y',.62,.36],[13,[-.86,1.45,.02],'x',.20,.14],[9,[.86,1.45,.02],'x',.20,.14],[15,[.14,.20,.02],'y',.26,.16],[18,[-.14,.20,.02],'y',.26,.16]],[[5,[0,1.92,0],'y',.20,.24],[3,[.50,1.62,-.24],'l',.62,.22],[3,[-.50,1.62,-.24],'r',.62,.22]]];
+/* Stellen am Koerper: [Knochen, Mitte, Achse, halbe Laenge, Reichweite nach aussen, Dicke des Koerperteils]. Jedes Glied einzeln, damit der Effekt dem Umriss folgt */
+const paar=(a,b,x,y,z,ax,hl,R,r)=>[[a,[x,y,z],ax,hl,R,r],[b,[-x,y,z],ax,hl,R,r]],GL=k=>[[3,[0,1.24,0],'y',.30,.17*k,.155],...paar(7,11,.31,1.45,0,'x',.15,.125*k,.055),...paar(8,12,.57,1.45,.01,'x',.14,.12*k,.045),...paar(14,17,.11,.70,0,'y',.22,.13*k,.085),...paar(15,18,.13,.30,.02,'y',.20,.125*k,.065)];
+/* Fluegel: je Seite drei Federn vom Schulterblatt aus, gefaechert */const FLUEG=g=>[1,-1].flatMap(s=>[[.72,.66,-.22,.40],[.95,.22,-.22,.37],[.90,-.34,-.26,.27]].map(([x,y,z,hl])=>{const l=Math.hypot(x,y,z),d=[x*s/l,y/l,z/l];return[3,[.10*s+d[0]*hl*g,1.40+d[1]*hl*g,-.15+d[2]*hl*g],d,hl*g,.115*g,.014]}));
+export const LAGE=[GL(1),paar(9,13,.80,1.45,.02,'x',.16,.15,.05),paar(15,18,.14,.20,.03,'y',.22,.16,.075),[[5,[0,1.72,.01],'y',.15,.19,.125]],FLUEG(1),GL(1.15),[[5,[0,1.72,.01],'y',.15,.24,.125],...FLUEG(1.3)]];

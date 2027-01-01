@@ -1,0 +1,7 @@
+// Die 1000 Zombie-Ausgaben der Kleidung (0.147.0): Schnitt eines gekauften Teils, darueber eine lebende Seuche aus seuche.js in eigener Farbe.
+// Sie stehen in jeder Liste HINTER allen Teilen aus kleider.js. Die Plaetze sind gespeichert: Neue normale Teile duerfen deshalb nicht mehr in TEXT, sondern muessen hinter diese hier
+import{zielNeu}from'./ziele.js?v=5103ac81';
+const WORT=['','Glut/Ember','Adern/Vein','Blut/Blood','Schleim/Slime','Blitz/Lightning','Seelen/Soul','Augen/Eyeball','Runen/Rune','Frost/Frost','Befall/Infested','Goldader/Gold Vein','Geisterfeuer/Ghostfire','Sternen/Star','Gift/Venom','Magma/Magma'],MENGE=[91,91,91,91,91,91,91,91,91,91,90];
+export function haenge(TEXT,KZ,NEU,NAMEN,PREIS,INFO){let j=0;for(const s in TEXT){const l=NEU[s],al=TEXT[s].split('\n').length,basis=l.filter(n=>typeof PREIS[n]==='number'&&PREIS[n]>0&&!/[ \d]/.test(NAMEN[n][0])&&NAMEN[n][0].length<17),G=basis.length;let sch=37;while(G%sch===0||sch%G===0)sch+=2;const da=new Set();
+ for(let i=0;i<MENGE[j];i++){const b=basis[(i*sch+(i/G|0))%G];let st=1+(i*7+j*4+(i/15|0)*2)%15;while(da.has(b+st))st=1+st%15;da.add(b+st);/* Blut bleibt rot, Gold bleibt Gold */const hu=st===3||st===11?0:(i*5+j*3+(i/8|0))%8,k=KZ[s]+(al+i+1),n=s==='hand'?'h_'+k:k,[a,e]=WORT[st].split('/'),q=INFO[b],R=[3,4,5,3,4,6,4,5][(i*3+j)%8];
+  NAMEN[n]=[a+'-'+NAMEN[b][0],e+' '+NAMEN[b][1].toLowerCase()];PREIS[n]=zielNeu(30+j,i,R,0,.30,1);INFO[n]=INFO[k]={...q,k,basis:q.k,st,hu};l.push(n)}j++}}

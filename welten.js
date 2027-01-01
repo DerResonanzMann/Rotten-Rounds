@@ -1,7 +1,7 @@
 // Spielerkarte und Waffentarnungen: 51 Welten aus dem Spiel (Blut, Tentakel, Strom, Club ...), jede ein kleines Leuchtprogramm fuer die Grafikkarte.
 // 510 Themen mit eigenem Motiv, Namen und eigener Farbwelt: 1 bis 255 stehen still, 256 bis 510 bewegen sich. 511 bis 523 sind die Sets der Karten (Easter Egg), danach Sonderbanner.
 // Je weiter hinten ein Thema in seiner Welt steht (Rang 1 bis 6), desto mehr leuchtet und passiert, und desto schwerer ist es zu bekommen. Motive: game-icons.net, CC BY 3.0 (siehe README)
-import{KOPF as K0}from'./haut.js?v=61160334';
+import{KOPF as K0}from'./haut.js?v=5103ac81';import{name as zname}from'./namen.js?v=5103ac81';
 const FL=`blut|c|m|0,8;352,20;5,40;345,0;12,50|c=f1*(.6+1.6*fb(p*6.));float w=0.;for(int i=0;i<2;i++){float k=float(i),x=p.x*(6.+5.*k)+v.y*9.+k*3.,id=floor(x),fx=fract(x)-.5,le=h(vec2(id,k+2.+v.x)),ln=.18+.7*le*(.62+.38*sin(t*1.5+le*20.)),y=1.-p.y,br=.36*(1.-.45*S(0.,ln,y));float d=min(max(abs(fx)-br,y-ln),length(vec2(fx,(y-ln)*(6.+5.*k)*.75))-.31);w=max(w,S(.05,-.05,d));}w=max(w,S(.57,.61,fb(p*(4.+v.x*3.)+v.zw*7.)));float q=fb(p*vec2(8.,3.)+vec2(v.z*9.,t*.7)),hi=pow(max(0.,1.-abs(q-.5)*8.),3.);c=mix(c,f2*(.25+.9*q)+mix(f3,vec3(1.),.4)*hi*.6,w);g=w*(.15+hi*.5);
 adern|e|f|350,330;358,20;310,345;8,45;280,320|vec2 q=p*(2.2+v.x)+fb(p*3.+v.zw*9.)+v.xy*5.;float f=fb(q*2.),pu=pow(.5+.5*sin(t*3.6),3.),ve=clamp(L(fb(q*1.5+3.)-.5,.04)+.7*L(fb(q*3.1+9.)-.5,.035),0.,1.),fl=pow(.5+.5*sin(t*4.5-q.x*5.-q.y*3.),2.);c=mix(f1*1.6,f2*.5,f)+f2*.22*S(.4,.8,fb(q*5.));c=mix(c,f3*(.35+1.9*fl*(.4+.8*pu)),ve);c*=.72+.5*pu;g=ve*(.2+.8*fl);
 augen|e|f|355,50;120,60;200,190;280,300;30,45|vec2 z=p*(3.4+v.x*1.6)+v.yz*4.;z.x+=.5*mod(floor(z.y),2.);vec2 f=floor(z),q=fract(z)-.5;float bl=S(0.,.1,abs(fract(t*.3+h(f))-.5)-.03),li=length(q*vec2(1.,1.5/max(.08,bl)))-.44;vec2 s=.15*vec2(sin(t*1.7+h(f)*20.),cos(t*1.3+h(f)*30.));float r=length(q-s),a_=atan(q.y-s.y,q.x-s.x);c=f1*1.5+f2*.16*fb(p*18.);vec3 a=mix(vec3(.85,.8,.72),f2*.8,S(.2,.45,length(q))*n(q*26.+f));a=mix(a,f3*(.5+.8*n(vec2(a_*7.,1.))),F(r-.20));a=mix(a,vec3(0.),F(length((q-s)*vec2(1.+v.w*2.,1.))-.09));a+=F(length(q-s-vec2(.06,.06))-.03);float m=F(li);c=mix(c,a,m);g=F(r-.20)*m*.75;
@@ -105,7 +105,7 @@ sirene|police-badge,Letzter Dienst,Last Shift;handcuffs,Festnahme,Arrest;ambulan
 klinik|syringe,Spritze,Syringe;scalpel,Skalpell,Scalpel;medical-drip,Am Tropf,On the Drip;health-potion,Schmerzmittel,Painkiller;plague-doctor-profile,Pestdoktor,Plague Doctor;heart-battery,Herzschrittmacher,Pacemaker;defibrilate,Wiederbelebt,Revived;scalpel-strike,Kunstfehler,Malpractice;frankenstein-creature,Kreatur,The Creature;dna1,Versuch 51,Subject 51
 schatten|ninja-mask,Schattenläufer,Shadow Runner;hooded-assassin,Attentäter,Assassin;raven,Rabe,Raven;domino-mask,Maskiert,Masked;stiletto,Meuchler,Backstabber;evil-wings,Dunkle Schwingen,Dark Wings;crow-dive,Krähensturz,Crow Dive;cloak,Unsichtbar,Unseen;dark-squad,Schattentrupp,Shadow Squad;diablo-skull,Finsternis,Darkness
 nova|falling-star,Sternschnuppe,Shooting Star;fire-gem,Feuerstein,Fire Gem;aura,Aura,Aura;angel-wings,Racheengel,Avenging Angel;beams-aura,Strahlenkranz,Beam Halo;explosion-rays,Detonation,Detonation;ophanim,Lichtwesen,Being of Light;power-lightning,Entladung,Discharge;abstract-001,Supernova,Supernova;abstract-057,Letztes Licht,Last Light`.split('\n').map(l=>l.split('|')[1].split(';').map(x=>x.split(',')));
-export const FEST=255,ALLE=510,KS=523,/* 1001 bis 1050: Zombiekarten mit gezeichneten Koepfen. Die ersten 25 stehen still */ZOMB=1000,ZNR=50,bewegt=n=>n>ZOMB?n>ZOMB+25:n>FEST;
+export const FEST=255,ALLE=510,KS=523,/* 1001 bis 2000: Zombiekarten mit gezeichneten Koepfen. Seit 0.147.0 bewegen sich alle */ZOMB=1000,ZNR=1000,bewegt=n=>n>ZOMB||n>FEST;
 const RS=[1,1,2,2,3],RB=[3,4,4,5,6];
 export const TH=[];for(let j=0;j<10;j++)for(let w=0;w<NW;w++){const m=TT[w][j],b=j>4;TH.push({m:m[0],n:[m[1],m[2]],w,p:FL[w].pal[(b?j-3:j)%5],r:b?RB[j-5]:RS[j],s:w*10+j})}
 `bass|laser|vibrating-ball|Der letzte Tanz|The Last Dance|320,190
@@ -213,7 +213,212 @@ Verseuchtes Blut|Tainted Blood|kaefer|0,95|9,4
 Zombiekönigin|Zombie Queen|dornen|345,120|2,6
 Letztes Abendmahl der Toten|Dead Men's Dinner|glut|0,40|1,8
 Patient Null|Patient Zero|klinik|0,95|7,4
-Herrscher der Horde|Lord of the Horde|feuer|0,45|6,8`.split('\n').forEach((l,i)=>{const q=l.split('|'),b=i>24;TH[ZOMB+i]={m:['raise-zombie','shambling-zombie','grab','evil-hand','half-body-crawling'][i%5],n:[q[0],q[1]],w:WNR[q[2]],p:q[3].split(',').map(Number),r:b?[3,4,4,5,5,6][i%6]:[1,2,2,3,3][i%5],s:2600+i*3,zo:q[4].split(',').map(Number)}});
+Herrscher der Horde|Lord of the Horde|feuer|0,45|6,8`.split('\n').forEach((l,i)=>{const q=l.split('|'),b=i>24;TH[ZOMB+i]={m:['raise-zombie','shambling-zombie','grab','evil-hand','half-body-crawling'][i%5],n:[q[0],q[1]],w:WNR[q[2]],p:q[3].split(',').map(Number),r:b?[5,5,6,5,6,6][i%6]:[3,4,4,5,4][i%5],s:2600+i*3,zo:q[4].split(',').map(Number)}});
+`Blutwurst|Black Pudding|blut
+Letzter Aderlass|Last Bloodletting|blut
+Roter Teppich|Red Carpet|blut
+Nasse Wände|Wet Walls|blut
+Nervensäge|Nerve Saw|adern
+Kabelbrand im Kopf|Brain Short|adern
+Unter der Haut|Under the Skin|adern
+Hundert Blicke|Hundred Stares|augen
+Niemand blinzelt|Nobody Blinks|augen
+Schau nicht hin|Don't Look|augen
+Milchzähne|Milk Teeth|zaehne
+Knirscher|Grinder|zaehne
+Kieferbruch|Broken Jaw|zaehne
+Tiefes Maul|Deep Maw|tentakel
+Saugarme|Suction Arms|tentakel
+Was im Abfluss wohnt|What Lives in the Drain|tentakel
+Schleimspur|Slime Trail|schleim
+Grüner Auswurf|Green Phlegm|schleim
+Giftküche|Poison Kitchen|schleim
+Sumpfleiche|Bog Body|schleim
+Erste Welle|First Wave|seuche
+Maske auf|Mask On|seuche
+Zone Null|Zone Zero|seuche
+Faule Luft|Foul Air|seuche
+Rippenbogen|Rib Cage|knochen
+Knochenbrecher|Bone Breaker|knochen
+Knochenkeller|Bone Cellar|knochen
+Schädeldecke|Skullcap|schaedel
+Leere Augen|Hollow Eyes|schaedel
+Totenwache|Death Watch|schaedel
+Elektroschock|Electric Shock|strom
+Hochspannung im Hirn|High Voltage Brain|strom
+Zuckende Meute|Twitching Mob|strom
+Kurz vor Tod|Seconds from Death|strom
+Plasmabiss|Plasma Bite|plasma
+Heißes Blut|Hot Blood|plasma
+Kernfäule|Core Rot|plasma
+Brandleiche|Burnt Corpse|feuer
+Lauf, es brennt|Run, It Burns|feuer
+Fackelzug|Torch March|feuer
+Glühende Horde|Glowing Horde|feuer
+Aus der Spalte|From the Rift|lava
+Magmafresse|Magma Mug|lava
+Untertage|Below Ground|lava
+Aschegesicht|Ash Face|glut
+Kohlenkeller|Coal Cellar|glut
+Nachglühen|Afterglow|glut
+Gefrierbrand|Freezer Burn|frost
+Eiskalte Hände|Ice Cold Hands|frost
+Winterschlaf vorbei|Hibernation Over|frost
+Polarfraß|Polar Chow|frost
+Zimmer 13|Room 13|geist
+Kein Körper mehr|No Body Left|geist
+Durch die Wand|Through the Wall|geist
+Zielerfasst|Target Locked|laser
+Zerschnitten|Sliced Up|laser
+Punkt auf der Stirn|Dot on the Forehead|laser
+Flackerlicht|Flicker Light|strobo
+Letzter Tanz|Last Dance|strobo
+Zappelbude|Twitch Club|strobo
+Tiefton des Todes|Death Bass|bass
+Knochenvibration|Bone Rattle|bass
+Trommelfell geplatzt|Burst Eardrum|bass
+Disco der Toten|Disco of the Dead|disko
+Glitzernde Leichen|Glitter Corpses|disko
+Samstagnacht-Fäule|Saturday Night Rot|disko
+Leuchtreklame des Grauens|Neon Horror|neon
+Motel Ohne Ausgang|Motel No Exit|neon
+Rund um die Uhr tot|Dead 24/7|neon
+Totes Pixel|Dead Pixel|glitch
+Signal verloren|Signal Lost|glitch
+Datei beschädigt|File Corrupted|glitch
+Virus geladen|Virus Loaded|code
+Infizierter Code|Infected Code|code
+Totes Netzwerk|Dead Network|code
+Platinenfäule|Board Rot|platine
+Gelötete Schädel|Soldered Skulls|platine
+Maschinenbiss|Machine Bite|platine
+Im Visier|In the Crosshairs|visier
+Zwischen die Augen|Between the Eyes|visier
+Eine Kugel übrig|One Bullet Left|visier
+Durchgerostet|Rusted Through|rost
+Schrottplatzbrut|Scrapyard Spawn|rost
+Blutrost|Blood Rust|rost
+Panzerknacker|Tank Cracker|panzer
+Stahlgebiss|Steel Bite|panzer
+Gepanzerte Leiche|Armored Corpse|panzer
+Im Zaun verfangen|Caught in the Fence|draht
+Stacheldrahtkrone|Barbed Crown|draht
+Lager 13|Camp 13|draht
+Angekettet|Chained Up|ketten
+Kettenrassler|Chain Rattler|ketten
+Folterkeller|Torture Cellar|ketten
+Achtung, bissig|Warning, Bites|warn
+Nicht öffnen|Do Not Open|warn
+Biogefahr|Biohazard Alert|warn
+Tote voraus|Dead Ahead|warn
+Eingemauert|Walled In|beton
+Tiefgarage|Parking Garage|beton
+Unterführung|Underpass|beton
+Fluch der Ahnen|Ancestor Curse|runen
+Blutrune|Blood Rune|runen
+Sie antworten|They Answer|runen
+Tor zur Hölle|Hell Gate|portal
+Sie kommen durch|They Come Through|portal
+Falsche Seite|Wrong Side|portal
+Der Übergang|The Crossing|portal
+Nichts dahinter|Nothing Behind|leere
+Hohlkopf|Hollow Head|leere
+Verschluckt|Swallowed|leere
+Goldzahn|Gold Tooth|gold
+Reiche Leiche|Rich Corpse|gold
+Grabräuber|Grave Robber|gold
+Totengold|Dead Man's Gold|gold
+Splitterauge|Shard Eye|kristall
+Kristallfäule|Crystal Rot|kristall
+Eingefrorener Schrei|Frozen Scream|kristall
+Häutung|Shedding Skin|schuppen
+Echsenbiss|Lizard Bite|schuppen
+Kaltblütig|Cold-Blooded|schuppen
+Dornenhals|Thorn Throat|dornen
+Rosen fürs Grab|Roses for the Grave|dornen
+Gestrüpp der Toten|Thicket of the Dead|dornen
+Im Kokon|In the Cocoon|netz
+Spinnenfutter|Spider Food|netz
+Acht Beine im Nacken|Eight Legs Behind You|netz
+Wasserleiche|Floater|tiefsee
+Ertrunkene Mannschaft|Drowned Crew|tiefsee
+Druck auf den Ohren|Ear Pressure|tiefsee
+Was unten wartet|What Waits Below|tiefsee
+Leeres Magazin|Empty Mag|patronen
+Hülsenregen|Shell Rain|patronen
+Letzte Patrone|Last Round|patronen
+Sägemehl und Blut|Sawdust and Blood|saege
+Kreissägengrinsen|Buzzsaw Grin|saege
+Saubere Schnitte|Clean Cuts|saege
+Blinde Wut|Blind Rage|wut
+Rotes Tuch|Red Rag|wut
+Tollwut|Rabies|wut
+Ausgerastet|Snapped|wut
+Madenfest|Maggot Feast|kaefer
+Im Ohr|In the Ear|kaefer
+Schwarmkopf|Swarm Head|kaefer
+Käfersammlung|Beetle Collection|kaefer
+Tausend Finger|Thousand Fingers|haende
+Kein Entkommen|No Escape|haende
+Komm zu uns|Come to Us|haende
+Griff aus dem Dunkel|Grip from the Dark|haende
+Nachtschicht im Grab|Graveyard Shift|friedhof
+Umgebettet|Reburied|friedhof
+Frisch ausgehoben|Freshly Dug|friedhof
+Ruhe sanft nicht|Rest Not in Peace|friedhof
+Skyline der Toten|Skyline of the Dead|stadt
+Leere Straßen|Empty Streets|stadt
+Hauptstraße, Mitternacht|Main Street, Midnight|stadt
+Stadtgrenze|City Limits|stadt
+Alarmstufe Tot|Code Dead|sirene
+Blaulicht|Blue Light|sirene
+Evakuierung gescheitert|Evacuation Failed|sirene
+Station 6|Ward 6|klinik
+Ohne Narkose|No Anaesthetic|klinik
+Kühlfach 12|Cold Drawer 12|klinik
+Obduktion|Autopsy|klinik
+Hinter dir|Behind You|schatten
+Schattenbiss|Shadow Bite|schatten
+Licht aus|Lights Out|schatten
+Es hat Hunger|It Is Hungry|schatten
+Explodierter Kopf|Exploded Head|nova
+Gleißende Leiche|Blinding Corpse|nova
+Sternenfäule|Star Rot|nova
+Untote Sonne|Undead Sun|nova
+Schlachtplatte|Butcher's Platter|blut
+Herzstillstand|Cardiac Arrest|adern
+Sieben Augen|Seven Eyes|augen
+Zahnarzttermin|Dentist Appointment|zaehne
+Krakenbrut|Kraken Spawn|tentakel
+Verstrahlt|Irradiated|seuche
+Thron der Gebeine|Throne of Remains|knochen
+Schädelernte|Skull Harvest|schaedel
+Blitz ins Genick|Lightning Neck|strom
+Sonnenbrand|Sunburn|plasma
+Scheiterhaufen|Pyre|feuer
+Höllenschlund|Hell's Throat|lava
+Letzte Glut|Last Ember|glut
+Tiefkühlhorde|Frozen Horde|frost
+Kaltes Flüstern|Cold Whisper|geist
+Blutneon|Blood Neon|neon
+Höllenfrequenz|Hell Frequency|bass
+Jüngster Tag|Judgement Day|portal
+Goldene Seuche|Golden Plague|gold
+Dornenkönig|Thorn King|dornen
+Albtraumnetz|Nightmare Web|netz
+Bodenlos|Bottomless|tiefsee
+Kettensägenkönig|Chainsaw King|saege
+Roter Zorn|Red Wrath|wut
+Hand des Todes|Hand of Death|haende
+Totenstadt|Necropolis|stadt
+Chefarzt des Grauens|Chief Surgeon of Horror|klinik
+König der Untoten|King of the Undead|schatten
+Das Ende aller Runden|The End of All Rounds|nova`.split('\n').forEach((l,j)=>{const q=l.split('|'),i=j+50,w=WNR[q[2]],P_=FL[w].pal,g=(i*137)%360;TH[ZOMB+i]={m:['raise-zombie','shambling-zombie','grab','evil-hand','half-body-crawling'][i%5],n:[q[0],q[1]],w,p:i%3?P_[(i*3)%P_.length]:[g,(g+[28,60,180,330,150][i%5])%360],r:j>188?6:[3,4,5,4,6,5,4,5,4,6][j%10],s:2600+i*3,zo:[(i*3+(i/10|0))%10,(i*7+4+(i/7|0))%10]}});
+/* 251 bis 1000 und die Tarnungen ab 3001: Namen aus namen.js, Welt, Farben und Seltenheit gerechnet. Die Formeln nicht mehr aendern */
+const ZWELT=Object.keys(WNR).filter(k=>!['schoepfer'].includes(k)&&FL[WNR[k]]),zThema=(i,s,r)=>{const w=WNR[ZWELT[(i*17+(i/ZWELT.length|0)*5)%ZWELT.length]],P_=FL[w].pal,g=(i*149+(i/7|0)*23)%360;return{m:['raise-zombie','shambling-zombie','grab','evil-hand','half-body-crawling'][i%5],n:zname(i<1000?i-250:i),w,p:i%2?P_[(i*3)%P_.length]:[g,(g+[24,45,60,180,330,150,120][i%7])%360],r,s,zo:[(i*3+(i/10|0)*7)%10,(i*7+4+(i/7|0)*3)%10]}};
+for(let i=250;i<ZNR;i++)TH[ZOMB+i]=zThema(i,2600+i*3,i>970?6:[3,4,5,4,6,5,4,5,4,6][(i*3+(i/10|0))%10]);
+export const TARN0=3000,TARNZ=1000;for(let j=0;j<TARNZ;j++){const T=TH[TARN0+j]=zThema(j+1100,7000+j*3,j>960?6:[3,4,4,5,3,4,5,6][(j*3+(j/8|0))%8]);T.m=TH[(j*131+(j/510|0)*3)%510].m;delete T.zo;T.nur='ca';T.zc=1+(j*7+(j/16|0)*3)%16;T.n=zname(j+750)}
+/* Bildaufbau je Karte: h Hintergrund, r Rahmen, b Banner, e Randeffekt */for(let i=0;i<ZNR;i++){const T=TH[ZOMB+i];if(T.zo[0]===T.zo[1])T.zo[1]=(T.zo[1]+3)%10;T.zv={h:(i*7+(i/16|0)*3)%16,r:(i*3+(i/10|0))%10,b:(i*5+(i/8|0))%8,e:(i+(i/3|0))%3}}
 /* Metalle fuer Waffen: Farbton, Saettigung, Helligkeit */
 const METALL={gold:[45,.95,.50],kupfer:[18,.75,.42],rose:[8,.55,.55],silber:[215,.06,.62],platin:[195,.10,.80]};
 // ---------- Farben (linear)
@@ -226,7 +431,7 @@ const css=f=>'#'+f.map(v=>Math.round(255*Math.min(1,v)**.4545).toString(16).padS
 // ---------- Motive als Abstandsfeld: innen negativ, aussen positiv. Daraus entstehen Kanten, Leuchten und Praegung
 let MOT=null,mL=null;export const bereit=()=>!!MOT;
 let ZB=null,zL=0;const zombies=()=>{if(!zL){zL=1;const i=new Image();i.onload=()=>{ZB=i};i.onerror=()=>{zL=0};i.src='figuren/zombies.webp'}return ZB};
-export const lade=()=>mL??=fetch('figuren/motive.json?v=61160334').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{MOT=j}).catch(()=>{mL=null});
+export const lade=()=>mL??=fetch('figuren/motive.json?v=5103ac81').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{MOT=j}).catch(()=>{mL=null});
 let zc=null;function feld(w,h,malen,reich){zc??=document.createElement('canvas').getContext('2d',{willReadFrequently:true});zc.canvas.width=w;zc.canvas.height=h;zc.clearRect(0,0,w,h);zc.fillStyle=zc.strokeStyle='#fff';malen(zc,w,h);const d=zc.getImageData(0,0,w,h).data,N=w*h,INF=1e9,A=new Float32Array(N),B=new Float32Array(N);for(let i=0;i<N;i++){const a=d[i*4+3]/255;A[i]=a>=1?0:a<=0?INF:Math.max(0,.5-a)**2;B[i]=a<=0?0:a>=1?INF:Math.max(0,a-.5)**2}
  const m=Math.max(w,h),f=new Float32Array(m),v=new Int32Array(m),z=new Float32Array(m+1),ein=(G,o,s,n)=>{for(let q=0;q<n;q++)f[q]=G[o+q*s];let k=0;v[0]=0;z[0]=-INF;z[1]=INF;for(let q=1;q<n;q++){let s_;do{const r=v[k];s_=(f[q]-f[r]+q*q-r*r)/(q-r)/2}while(s_<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s_;z[k+1]=INF}k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k];G[o+q*s]=f[r]+(q-r)*(q-r)}};
  for(const G of[A,B]){for(let x=0;x<w;x++)ein(G,x,w,h);for(let y=0;y<h;y++)ein(G,y*w,1,w)}
@@ -302,14 +507,37 @@ const RFM=[`o=mix(f2,f3,.5+.5*sin(rs*12.566+t*2.4))*(g1*1.5+g2);`,`float pu=.35+
 /* Zombies aus dem Bild figuren/zombies.webp: 0 bis 9 Koepfe, 10 bis 15 ganze Koerper */
 const ZK=`uniform sampler2D zb;uniform vec4 zo;
 vec4 Zt(vec2 q,float i){vec2 k=q+.5;if(k.x<0.||k.y<0.||k.x>1.||k.y>1.)return vec4(0.);vec2 c=vec2(mod(i,4.),3.-floor(i/4.+.01));return texture2D(zb,(c+clamp(k,.012,.988))*.25);}
-void zomb(vec2 q,float i,float di,inout vec3 c,inout float g){float s_=i*2.7+v.x*9.,ru=step(.86,h(vec2(floor(t*7.),i)))*.05;q=R(.07*sin(t*1.9+s_)+ru)*q;q*=1.+.030*sin(t*3.1+s_);q.x+=ru*.4;vec4 s=Zt(q,i);float kp=step(i,9.5),a=s.a*mix(1.,S(-.44,-.24,q.y+.05*sin(q.x*30.)),kp);vec3 f=pow(s.rgb/max(s.a,.01),vec3(2.2))*1.55;float l=dot(f,vec3(.35,.5,.15));f=mix(f,l*mix(f2,f3,.45)*2.2,.20+.55*di)*(1.-.62*di);vec2 e=vec2(.020,.0);float ra_=clamp(s.a-Zt(q+vec2(.018,-.010),i).a,0.,1.)+clamp(s.a-Zt(q-vec2(.018,.006),i).a,0.,1.)*.6;f+=f3*ra_*(.9+.3*sin(t*4.+s_))*(1.-.4*di);c*=1.-.75*Zt(q*.93+vec2(.0,.012),i).a*(1.-di*.5)*mix(1.,S(-.44,-.24,q.y),kp);c=mix(c,f,a);
-/* Augen gluehen */vec2 A1=q-vec2(-.112,.046),A2=q-vec2(.112,.036);float au=(exp(-dot(A1,A1)*900.)+exp(-dot(A2,A2)*900.))*kp,fl=.55+.45*sin(t*5.+s_)*step(.12,h(vec2(floor(t*9.),s_)));c+=mix(f3,vec3(1.,.35,.1),.35)*au*fl*(.55+.12*ra)*(1.-.3*di);g=max(g*(1.-a),au*fl);}
+void zomb(vec2 q,float i,float di,inout vec3 c,inout float g){float s_=i*2.7+v.x*9.,ru=step(.86,h(vec2(floor(t*7.),i)))*.05;q=R(.07*sin(t*1.9+s_)+ru)*q;q*=1.+.030*sin(t*3.1+s_);q.x+=ru*.4;vec4 s=Zt(q,i);float kp=step(i,9.5),a=s.a*mix(1.,S(-.44,-.24,q.y+.05*sin(q.x*30.)),kp);vec3 f=pow(s.rgb/max(s.a,.01),vec3(2.2))*1.45;float l=dot(f,vec3(.35,.5,.15));f=mix(f,(f2*.9+f3*.35)*pow(l,1.35)*3.2,.34+.5*di)*(1.-.55*di);vec2 e=vec2(.020,.0);float r1=clamp(s.a-Zt(q+vec2(.026,-.012),i).a,0.,1.),r2=clamp(s.a-Zt(q-vec2(.026,.010),i).a,0.,1.);f+=(mix(f3,vec3(1.),.35)*r1*1.25+mix(f2,f3,.3)*r2*1.5)*(.85+.25*sin(t*4.+s_));f*=mix(.45,1.15,S(-.42,.10,q.y));c*=1.-.85*Zt(q*.93+vec2(.0,.012),i).a*(1.-di*.5)*mix(1.,S(-.44,-.24,q.y),kp);c=mix(c,f,a);
+/* Augen gluehen */vec2 A1=q-vec2(-.112,.046),A2=q-vec2(.112,.036);float au=(exp(-dot(A1,A1)*700.)+exp(-dot(A2,A2)*700.))*kp,st=(exp(-abs(A1.y)*130.)*exp(-abs(A1.x)*13.)+exp(-abs(A2.y)*130.)*exp(-abs(A2.x)*13.)+.30*(exp(-length(A1)*17.)+exp(-length(A2)*17.)))*kp,fl=.70+.30*sin(t*5.+s_)*step(.12,h(vec2(floor(t*9.),s_)));c+=(mix(f3,vec3(1.),.55)*au*1.25+mix(f3,vec3(1.,.3,.1),.15)*st*.55)*fl*(1.-.45*di);g=max(g*(1.-a),au*fl);}
 /* Blut laeuft von oben herunter, y0 ist die Oberkante */void lauf_(vec2 p,float br,float y0,float nn,inout vec3 c,inout float g){float x=p.x/br*nn+.6*n(vec2(p.x*9.+v.z*7.,1.)),id=floor(x),w=fract(x)-.5,z=h(vec2(id,v.y+3.)),z2=h(vec2(id,v.w+8.)),le=.018+(.04+.46*z*z*z)*step(.22,z2)+.07*z*sin(t*(.5+z)+id*2.6),y=y0-p.y,b=(.16+.24*z2)*(1.-.45*S(0.,le,y));float d=min(max(abs(w)-b,(y-le)*nn/br*.5),length(vec2(w,(y-le)*nn/br))-b*1.12);d=min(d,(y-.014-.050*n(vec2(p.x*11.+v.x*5.,2.)))*nn/br);float m=S(.06,-.05,d);vec3 bl=mix(vec3(.20,.0,.004),vec3(.46,.006,.012),S(-.32,.18,-w-.05))+vec3(1.,.62,.58)*S(.10,.03,length(vec2((w+.10)*1.4,(y-le)*nn/br+.04)))*.75+vec3(.8,.12,.12)*S(.05,.0,abs(w+b*.55))*.30*step(.03,y);c=mix(c*(1.-.45*S(.30,.0,d)),bl,m);g=mix(g,.25,m);}
+/* Gegenlicht, schwarze Horde davor, Glut */void licht_(vec2 q,float st,inout vec3 c){float r=length(q),a=atan(q.y,q.x),s=pow(.5+.5*sin(a*9.+t*.7+v.x*6.),5.)+.7*pow(.5+.5*sin(a*15.-t*.9),7.);c+=(mix(f2,f3,.35+.4*s)*(s*1.05+.14)+f3*.25*exp(-r*5.))*exp(-r*2.9)*st;}
+void horde_(vec2 p,float y,float gr,inout vec3 c){float N_=ceil(A/gr*3.);for(int i=0;i<16;i++){float k=float(i);if(k>N_)break;float z=h(vec2(k,v.x+2.)),x=(k+.2+.6*z)/N_*A;vec2 q=(p-vec2(x,y+.05*gr*sin(k*2.3)))/(gr*(.85+.35*z));q.x+=.03*sin(t*1.7+k*2.);if(z>.5)q.x=-q.x;float j=10.+mod(k*5.+zo.z,6.),a=Zt(q,j).a,ri=clamp(a-Zt(q+vec2(.0,.030),j).a,0.,1.);c=mix(c,f1*.05,a);c+=mix(f3,vec3(1.),.25)*ri*1.25;}c=mix(c,f1*.04,S(y-gr*.28,y-gr*.52,p.y));}
+void glut_(vec2 p,inout vec3 c){for(int i=0;i<12;i++){float k=float(i),z=t*(.15+.2*h(vec2(k,1.)))+h(vec2(k,5.));vec2 b=vec2(h(vec2(k,floor(z)+3.))*A+.04*sin(t*2.+k*2.),fract(z)*1.1-.05);c+=mix(f3,vec3(1.),.4)*.000055/(dot(p-b,p-b)+.00003)*S(1.,.6,fract(z));}}
 /* Spritzer auf dem Glas */void spritz_(vec2 p,inout vec3 c){for(int i=0;i<9;i++){float k=float(i);vec2 a=vec2(h(vec2(k,v.z+1.))*A,h(vec2(k,v.w+2.))),q=p-a;float w=atan(q.y,q.x),l=length(q),r=.012+.045*pow(h(vec2(k,v.x+4.)),3.);r*=1.+.55*pow(.5+.5*sin(w*7.+k*3.),6.);float m=S(r,r*.72,l);c=mix(c,vec3(.34,.004,.010)*(.6+.9*S(r,0.,length(q-vec2(-.3,.3)*r))),m*.92);}}
 `;
 
 const ENDE='gl_FragColor=vec4(ton(o),0.);}',ANF='void main(){vec2 p=vec2(u.x*A,u.y);vec3 c=vec3(0.);float g=0.;';
-export const kodeTarn=T=>T.me?KOPF+`void main(){vec2 p=vec2(u.x*A,u.y);vec3 c;float bu=n(vec2(p.x*3.,p.y*110.))*.5+n(vec2(p.x*7.,p.y*240.))*.5,w=.5+.5*sin(p.x*2.6+p.y*3.4+fb(p*2.)*3.),l=S(.30,0.,abs(fract(p.x*.30+p.y*.22-t*.16)-.5));c=f2*(.28+.75*w+.22*bu)+f3*pow(w,5.)*.5+vec3(1.)*(pow(l,3.)*.75+.10*bu*w);vec2 e=abs(fract(p*vec2(2.,1.))-.5);float gr=L(p.y-.18-.02*sin(p.x*12.),.012)+L(p.y-.82+.02*sin(p.x*12.),.012);c*=1.-.45*gr;c+=f3*gr*.25*l;float g=.05+.35*pow(l,3.);gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),g);}`:KOPF+WELT(T)+MOT_(T)+ANF+`{vec2 y=p*1.62+v.zw*2.;welt(vec2(3.-abs(mod(y.x,6.)-3.),1.-abs(mod(y.y,2.)-1.)),c,g);}{vec2 z=vec2(p.x/.66+v.x,p.y/.47+v.y);z.x+=.5*mod(floor(z.y),2.);vec2 id=floor(z),q=(fract(z)-.5)*vec2(.66,.47);if(h(id+v.zw*9.)>.30)motiv(R((h(id+3.)-.5)*.9)*q/(ms*(.62+.12*h(id+7.))),c,g);}${T.r<3?'c=flach_(c)*1.5;g*=.15;':''}g=clamp(g,0.,1.)*(.16+.055*ra);c=pow(ton(c),vec3(2.7))*(.50+.03*ra);gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),g);}`;
+/* Erspielte Tarnungen (T.zc 1 bis 16): ueber der Welt liegt etwas Lebendiges. Nur gerechnet, ohne Kopfbilder */
+const ZTARN=['',
+/* 1 pochende Adern */`{vec2 q=p*2.6+v.xy*7.;q+=.55*vec2(fb(q*1.3),fb(q*1.3+5.));float a=abs(n(q*1.5)-.5),k=abs(n(q*3.4+9.)-.5),pu=.55+.45*pow(.5+.5*sin(t*3.2-p.x*3.),3.);c*=.50;c=mix(c,f1*.35,S(.13,.0,a)*.7);c+=mix(f2,f3,.6)*(S(.045,.0,a)*2.2+.25*S(.16,.0,a))*pu+f2*S(.030,.0,k)*.8*pu;g+=S(.05,.0,a)*pu;}`,
+/* 2 Blut laeuft herunter */`{c*=.80;float m=0.,hi=0.,tf=0.;for(int i=0;i<2;i++){float s=float(i),N_=4.+4.*s,x=p.x*N_/1.5+s*3.7+v.y*5.,id=floor(x),z=h(vec2(id,v.x+s)),y=1.-p.y,le=.22+.66*z*(.74+.26*sin(t*.55+z*9.)),w=fract(x)-.5+.05*sin(y*11.+id*2.),b=.13+.20*exp(-y*9.)+.05*S(le-.25,le,y),sc=1.5/N_*3.2;float d=y<le?abs(w)-b:length(vec2(w,(y-le)*N_/1.5))-b;float k=S(.03,-.03,d);if(k>m){m=k;hi=S(.07,.0,abs(w+b*.42))*S(.0,.10,le-y+.06)+S(.09,.0,length(vec2(w+.05,(y-le)*N_/1.5)))*.8;tf=1.-S(.0,b,abs(w));}}float r_=S(.17,.10,1.-p.y+.06*n(p*7.+v.xy*5.));if(r_>m){tf=.6;hi=S(.55,.75,n(p*vec2(8.,20.)+v.xy*9.))*.35;}m=max(m,r_);vec3 bl=mix(vec3(.13,.0,.004),vec3(.80,.012,.02),.15+.85*tf);c=mix(c,vec3(0.),.55*S(.0,.5,m)*(1.-m));c=mix(c,bl,m);c+=vec3(1.,.60,.55)*hi*m;for(int i=0;i<10;i++){float k=float(i),z=h(vec2(k,v.z));vec2 q=p-vec2(3.*h(vec2(k,v.x+3.)),.05+.4*h(vec2(k,v.y+4.)));float r=.012+.045*z*z,d=length(q*vec2(1.,1.+.3*z));float a=S(r,r*.75,d);c=mix(c,vec3(.55,.008,.014),a);c+=vec3(1.,.6,.55)*S(r*.35,0.,length(q-vec2(-.35,.35)*r))*.8;}c+=f3*.45*S(.05,.0,p.y)*(1.-m);g+=.35*m*tf;}`,
+/* 3 Augen gehen auf und zu */`{c*=.45;c+=f1*.25*fb(p*7.);for(int j=0;j<2;j++){float s=float(j);vec2 y=p*vec2(1.55,2.05)+vec2(s*.5+v.x*4.,s*.47+.1);vec2 id=floor(y),q=fract(y)-.5;q.x+=(h(id+s*7.)-.5)*.25;float z=h(id+v.zw*9.+s),au=S(.04,.12,abs(fract(t*.11+z)-.5)),gr=.34+.12*z;q/=gr*vec2(1.25,1.);float li=abs(q.y)-au*.60*(1.-q.x*q.x);float m=S(.06,-.03,li)*step(abs(q.x),1.);vec2 b=q-vec2(.30*sin(t*.8+z*20.),.08*cos(t*.6+z*9.));float r=length(b);vec3 e=mix(vec3(.95,.82,.62),vec3(.7,.05,.03),S(.45,1.1,length(q)));e=mix(e,mix(f2,f3,S(.14,.38,r))*1.5,S(.44,.40,r));e=mix(e,vec3(0.),S(.07,.05,abs(b.x)*(1.+2.2*abs(b.y)*3.)));e+=S(.10,.04,length(b-vec2(-.13,.15)))*1.3;c=mix(c,vec3(.02,.0,.005),S(.34,.0,li)*.8*step(abs(q.x),1.15));c=mix(c,e,m);c+=f3*S(.10,.0,abs(li))*step(abs(q.x),1.)*.55;g+=m*.8;}}`,
+/* 4 Krallenrisse, darunter glueht es */`{c*=.70;for(int i=0;i<4;i++){float k=float(i),z=h(vec2(k,v.x)),x0=.34+.78*k+.25*z;vec2 q=R(-.50+.30*z)*(p-vec2(x0,.5));q.x+=.10*q.y*q.y;for(int j=0;j<4;j++){float s=float(j)-1.5,zz=.020*(n(vec2(q.y*26.,k*5.+s))-.5)+.010*(n(vec2(q.y*70.,s))-.5),x=q.x-s*.115+zz,b=.036*pow(max(0.,1.-abs(q.y-.05*s)/(.56-.06*abs(s))),.55);float d=abs(x)-b,in_=S(.004,-.004,d)*step(.003,b);vec3 gl=mix(f2*.9,mix(f3,vec3(1.),.55),S(.022,.0,abs(x+.006)))*(1.+.6*sin(t*3.+k*2.+q.y*5.))*(.6+.9*n(vec2(x*40.,q.y*9.-t*2.)));c=mix(c,vec3(.0),S(.030,.0,d)*.85*step(.003,b));c+=mix(f1*2.,vec3(1.),.5)*S(.006,.0,abs(d-.010))*step(x,0.)*step(.003,b)*.55;c=mix(c,gl*1.55,in_);g+=in_;}}}`,
+/* 5 giftiger Schleim mit Blasen */`{float y=1.-p.y,ra_=.26+.14*sin(p.x*3.1+v.x*9.)+.20*n(vec2(p.x*4.+v.y*20.,t*.25))+.16*pow(.5+.5*sin(p.x*9.+v.z*6.+.5*sin(t*.6)),5.),m=S(.03,-.03,y-ra_),f=fb(p*3.+v.zw*9.+vec2(0.,t*.35)+fb(p*4.-t*.2)*1.5);vec3 s=mix(f2*.55,mix(f3,vec3(1.),.15)*1.25,S(.25,.75,f));s+=vec3(1.)*S(.62,.80,f)*.45;s*=.75+.5*S(.0,.12,ra_-y);c*=.62;c=mix(c,vec3(0.),S(.13,.0,y-ra_)*.6);c=mix(c,s,m);c+=f3*S(.030,.0,abs(y-ra_))*1.2;for(int i=0;i<12;i++){float k=float(i),z=h(vec2(k,v.x)),a=fract(t*(.12+.14*z)+z*5.);vec2 q=p-vec2(3.*h(vec2(k,v.y)),a*1.15-.05);float r=.022+.05*z*z,d=length(q);c+=f3*(S(.012,.0,abs(d-r))*1.3+S(r,0.,d)*.35)+vec3(1.)*S(r*.35,0.,length(q-vec2(-.4,.4)*r))*.9;}g+=m*.55;}`,
+/* 6 Haende greifen von unten */`{c=c*.72+mix(f2,f3,.5)*S(1.05,.05,p.y)*.75;float m=0.,ra_=0.,na=0.;for(int i=0;i<8;i++){float k=float(i),z=h(vec2(k,v.x)),x0=(k+.5)/8.*3.+.14*(z-.5),ho=.40+.26*z+.04*sin(t*(1.2+z)+k*2.);vec2 q=(R(.45*(z-.5)+.10*sin(t*1.4+k))*(p-vec2(x0,ho-.10)))/(1.05+.25*h(vec2(k,3.)));if(z>.5)q.x=-q.x;vec2 a0=vec2(clamp(q.x,-.045,.045),clamp(q.y,-.01,.075));float d=length(q-a0)-.032;float ar=abs(q.x+.012*sin(q.y*9.+k))-.036-.030*S(-.15,-.7,q.y);d=min(d,max(ar,q.y-.01));for(int j=0;j<4;j++){float f=float(j)-1.5,w=f*.20+.05*sin(t*2.2+k+f),l1=.105-.018*abs(f);vec2 o=vec2(f*.034,.085),a=vec2(sin(w),cos(w));float l=clamp(dot(q-o,a),0.,l1);d=min(d,length(q-o-a*l)-.0155);vec2 o2=o+a*l1,a2=vec2(sin(w*1.5+.55*(.5+.5*sin(t*1.8+k*3.))),cos(w*1.5+.55));l=clamp(dot(q-o2,a2),0.,.085);d=min(d,length(q-o2-a2*l)-.0150*(1.-.72*l/.085));na=max(na,S(.010,.0,length(q-o2-a2*.082)));}{vec2 o=vec2(.055,.01),a=vec2(.80,.60);float l=clamp(dot(q-o,a),0.,.075);d=min(d,length(q-o-a*l)-.019);vec2 o2=o+a*.075,a2=vec2(.25,.97);l=clamp(dot(q-o2,a2),0.,.070);d=min(d,length(q-o2-a2*l)-.016*(1.-.7*l/.07));}m=max(m,S(.005,-.005,d));ra_=max(ra_,S(.012,.0,abs(d))*(.55+.45*S(.0,.3,q.y+.2)));}c=mix(c,vec3(.010,.005,.012)+f1*.05,m);c+=mix(f3,vec3(1.),.35)*ra_*1.1+mix(f3,vec3(1.),.6)*na*.9;for(int i=0;i<10;i++){float k=float(i),z=h(vec2(k,v.w)),l=fract(t*.18+z*7.);vec2 q=p-vec2(3.*h(vec2(k,2.+v.z))+.05*sin(t*2.+k),l);c+=mix(f3,vec3(1.),.4)*S(.012,.0,length(q))*S(1.,.4,l)*1.2;}g+=ra_*.6;}`,
+/* 7 Schaedel, in den Augen brennt es */`{c*=.55;vec2 y=p*vec2(1.5,1.62)+vec2(v.x*3.+t*.05,.19);y.x+=.5*mod(floor(y.y),2.);vec2 id=floor(y),q=(fract(y)-.5)/.49;float z=h(id+v.zw*7.);q=R((z-.5)*.6)*q;q*=.95+.2*z;float ax=abs(q.x);vec2 k0=q-vec2(0.,.22);float d=length(k0*vec2(1.04-.10*S(0.,-.5,k0.y),1.06))-.60;d=min(d,length(vec2(max(ax-.30,0.),q.y+.12))-.24);d=min(d,length(vec2(max(ax-.21,0.),max(abs(q.y+.50)-.16,0.)))-.10);float m=S(.025,-.025,d);vec2 e=R(-.42)*vec2(ax-.255,q.y-.02);float au=S(.0,-.03,length(e*vec2(.88,1.25))-.185),na=S(.02,-.02,max(ax*1.9+(q.y+.16),-(q.y+.34))),mu=S(.03,-.01,abs(q.y+.50+.05*cos(q.x*6.))-.085)*S(.29,.26,ax),za=S(.10,.16,abs(fract(q.x*7.+.5)-.5)*(1.1-1.2*abs(q.y+.50)));vec3 k=mix(vec3(.86,.76,.58),f3,.22)*(.18+.95*S(-.75,.75,q.y+q.x*.35))*(.62+.55*n(q*6.+id*5.));k*=1.-.8*S(.035,.0,abs(n(q*2.6+id*3.)-.5))*S(.0,.4,q.y);k*=1.-.65*S(.34,.20,length(e));k*=1.-.5*S(.10,.0,abs(q.y+.22-.25*ax))*S(.15,.4,ax);k=mix(k,vec3(.012),na);k=mix(k,mix(vec3(.03,.005,.005),vec3(.90,.80,.58)*(.5+.5*S(-.6,-.44,q.y)),za),mu);float fl=.62+.38*sin(t*5.+z*20.)*n(vec2(t*3.,z*9.));vec3 fe=mix(vec3(.02,.0,.0),mix(f2,f3,.5),S(.20,.06,length(e)))+mix(f3,vec3(1.),.6)*S(.075,.02,length(e))*1.6;k=mix(k,fe*fl*1.3,au);c=mix(c,vec3(0.),S(.25,.0,d)*.8);c=mix(c,k,m);c+=f3*S(.06,.0,abs(d))*.6*fl+mix(f2,f3,.5)*.28*exp(-length(vec2(ax-.255,q.y-.02))*4.5)*fl;g+=au*m*fl;}`,
+/* 8 Infektion frisst sich durch */`{float f=fb(p*2.4+v.xy*9.)+.16*sin(t*.5+p.x*2.),e=f-.52;vec3 f_=mix(f1*.35,vec3(.012,.004,.012),.6)*(.6+1.1*n(p*16.));float a=abs(n(p*9.+fb(p*5.)*2.)-.5);f_+=mix(f2,f3,.4)*S(.05,.0,a)*(.7+.5*sin(t*4.-f*30.));c=mix(c*.95,f_,S(-.015,.015,e));c+=mix(f3,vec3(1.),.45)*S(.030,.0,abs(e))*1.9+f2*S(.11,.0,abs(e))*.7;for(int i=0;i<14;i++){float k=float(i),z=h(vec2(k,v.w)),l=fract(t*.25+z*7.);vec2 q=p-vec2(3.*h(vec2(k,2.+v.z))+.05*sin(t*2.+k),l);c+=mix(f3,vec3(1.),.4)*S(.018,.0,length(q))*S(1.,.5,l)*1.6;}g+=S(.05,.0,abs(e));}`,
+/* 9 Seelen ziehen vorbei */`{c*=.48;float m=0.;for(int i=0;i<6;i++){float k=float(i),z=h(vec2(k,v.x)),x=fract(t*(.05+.03*z)+z*.25+k*.1667)*4.2-.6,y0=.26+.46*mod(k,2.)+.10*(z-.5)+.05*sin(t+k),gr=.21+.06*z;vec2 q=(p-vec2(x,y0))/gr;float ba=S(.3,-2.6,q.x);q.y+=.34*sin(q.x*2.2+t*3.+k)*ba+.18*(n(vec2(q.x*3.+t*2.,k))-.5)*ba;float d=length(vec2(max(q.x,0.)*1.15,q.y))-.66*S(-3.4,.1,q.x)+.16*(n(q*vec2(2.,5.)+vec2(t*2.5,k*3.))-.5)*S(.3,-.6,q.x);float s=S(.20,-.20,d),st=fb(q*vec2(1.3,4.6)+vec2(t*2.4,k*7.));vec3 o=mix(f2*.55,mix(f3,vec3(1.),.5),S(.05,-.55,d)*(.45+.75*st));vec2 w=q-vec2(.04,.05),e=R(-.55)*vec2(abs(w.x)-.215,w.y-.08);float mu=length(vec2(w.x*(1.35+.5*w.y),(w.y+.34)*.80))-.185-.03*sin(t*4.+k);float lo=max(S(.03,-.03,length(e*vec2(.85,1.45))-.150),S(.03,-.03,mu)),ri=S(.10,.0,abs(length(e*vec2(.85,1.45))-.165));o*=1.-.45*S(.36,.16,length(e));o=mix(o,vec3(.0),lo);o+=mix(f3,vec3(1.),.7)*S(.050,.015,length(e+vec2(0.,.01)))*1.5;o+=vec3(.9)*S(.02,-.01,mu)*S(.10,.02,w.y+.34-.13+.07*abs(fract(w.x*12.)-.5)*2.-.06)*step(-.27,w.y)*.0;c=mix(c,vec3(0.),S(.5,.0,d)*.35);c=mix(c,o*1.25,s*.95);c+=mix(f2,f3,.6)*.30*exp(-max(d,0.)*3.2);m=max(m,s*(1.-lo));}g+=m*.55;}`,
+/* 10 Eingeweide winden sich */`{float tk=0.;vec2 q=p*vec2(2.,3.2)+v.xy*5.;q.x+=.35*sin(q.y*1.7+t*.5);q.y+=.42*sin(q.x*1.9+t*.35)+.22*sin(q.x*4.1-t*.6);float r=fract(q.y),b=abs(r-.5)*2.,id=floor(q.y),l=sqrt(max(0.,1.-b*b*1.15));vec3 k=mix(f2,f3,.35+.3*h(vec2(id,v.z)))*(.12+1.0*l)*(.72+.28*sin(q.x*17.+id*3.+2.*b));k=mix(k,vec3(.55,.02,.03),.38);k+=vec3(1.)*S(.10,.0,abs(r-.70))*(.35+.5*n(vec2(q.x*5.-t,id)));k*=S(1.,.80,b);float a=S(.06,.0,abs(n(vec2(q.x*3.,q.y*2.))-.5));k+=f3*a*.55*(.5+.5*sin(t*3.+q.x*2.));float m=S(.42,.56,fb(p*1.7+v.zw*8.)+.10);c=mix(c*.55,k*1.15,m);g+=m*l*.35;}`,
+/* 11 Spinnennetze, Spinnen laufen darin */`{c*=.50;float m=0.;for(int i=0;i<5;i++){float k=float(i),z=h(vec2(k,v.x));vec2 o=vec2(.30+.62*k+.2*z,step(.5,fract(k*.5+.1))*.72+.14*z),q=p-o;float r=length(q),a=atan(q.y,q.x)+z*6.,w=a*1.9099,s=abs(fract(w)-.5)*2.,ri=r+.045*(1.-s*s)*r*4.*.35,d1=abs(s-1.)*r*.26,d2=abs(fract(ri*13.)-.5)/13.;float l=(S(.007,.0,abs(d1))+S(.007,.001,d2))*S(.44,.34,r);m=max(m,l);}c+=mix(f3,vec3(1.),.65)*m*.85;for(int i=0;i<5;i++){float k=float(i),z=h(vec2(k,v.y)),t_=t*(.10+.08*z)+z*9.;vec2 o=vec2(fract(t_*.31+z)*3.2-.1,.5+.34*sin(t_*2.1+z*20.)),d_=vec2(cos(.5+.0),sin(t_*2.1+z*20.+1.57)*.8);vec2 q=p-o;float an=atan(d_.y,d_.x);q=R(-an)*q/(.085+.05*z);float b=min(length(q*vec2(.8,1.))-.55,length(q-vec2(.72,0.))-.30),be=9.;for(int j=0;j<4;j++){float f=float(j),x0=.45-.28*f,w=.12*sin(t*9.+f*1.7+z*9.);vec2 u_=vec2(q.x-x0-(.35-.25*f)*abs(q.y)*.6-w*abs(q.y)*.5,abs(q.y));be=min(be,abs(u_.y-.55-.55*S(.0,.3,abs(u_.x))+abs(u_.x)*2.2*.0)*9.);be=min(be,max(abs(u_.x)-.045,u_.y-1.45));}b=min(b,be);float bm=S(.05,-.03,b);c=mix(c,vec3(.0),S(.30,.0,b)*.6);c=mix(c,vec3(.012,.006,.010)+f1*.15*S(.5,-.3,q.y+.3),bm);c+=mix(f3,vec3(1.),.25)*S(.10,.04,length(vec2(q.x-.86,abs(q.y)-.12)))*1.8+f2*S(.16,.05,length(q*vec2(1.,1.4)+vec2(.15,0.)))*1.2;g+=m*.3+bm*.2;}}`,
+/* 12 Maul an Maul, sie schnappen zu */`{c*=.55;for(int i=0;i<4;i++){float k=float(i),z=h(vec2(k,v.x)),au=.35+.65*pow(.5+.5*sin(t*(1.6+z)+z*20.),1.5),y0=.5+.16*(mod(k,2.)-.5)*2.,x0=.40+.74*k;vec2 q=(p-vec2(x0,y0))/vec2(.37,.34);float ra_=length(q*vec2(1.,1.15/(.55+.45*au))),in_=S(1.03,.99,ra_),li=S(.10,.0,abs(ra_-1.05));vec3 r=mix(vec3(.25,.0,.01),vec3(.02,.0,.0),S(1.,.35,ra_));r+=vec3(.5,.05,.07)*S(.30,.0,length(q-vec2(.0,-.45*au))-.28)*S(.0,-.2,q.y);float hk=(.55+.45*au)/1.15*sqrt(max(0.,1.-q.x*q.x));float x=q.x*4.6,f=abs(fract(x)-.5)*2.,zl=.42*(.75+.5*h(vec2(floor(x),k+v.y)))*S(1.,.55,abs(q.x));float o1=S(.03,-.03,(hk-q.y)-zl*(1.-f*f)),u1=S(.03,-.03,(hk+q.y)-zl*.8*(1.-f*f));float za=max(o1,u1);vec3 zf=mix(vec3(.95,.86,.62),vec3(.55,.30,.16),S(.45,.0,min(hk-q.y,hk+q.y)))*(.6+.5*(1.-f));r=mix(r,zf,za);c=mix(c,vec3(0.),S(1.35,1.,ra_)*.7);c=mix(c,r,in_);c=mix(c,mix(f1,f2,.5)*.9+vec3(.25,.01,.02),li*.9);c+=mix(f3,vec3(1.),.4)*S(.035,.0,abs(ra_-1.13))*.9+vec3(1.)*in_*za*S(.08,.0,abs(f-.25))*.25;g+=li*.5;}}`,
+/* 13 Hirn: Windungen pulsieren */`{vec2 q=p*2.1+v.xy*6.;float pu=.035*sin(t*3.2);q+=1.5*vec2(fb(q*.7),fb(q*.7+5.));float w_=fb(q*1.1)*5.5+n(q*.6)*3.,r_=abs(fract(w_)-.5)*2.,a=clamp(r_+pu,0.,1.),fu=S(.04,.34,a),hi=S(.30,.95,a);vec3 k=mix(vec3(.10,.0,.02),mix(vec3(.72,.24,.28),f2,.35),fu)*(.45+.75*hi);k+=vec3(1.,.85,.85)*S(.60,.95,a)*.30+mix(f3,vec3(1.),.2)*S(.07,.0,a)*(.5+.5*sin(t*4.+q.x*1.5))*.9;float e=abs(n(q*3.1+4.)-.5);k+=vec3(.55,.0,.03)*S(.04,.0,e)*fu*.8;c=mix(c*.4,k,S(.25,.42,fb(p*1.6+v.zw*8.)+.16));for(int i=0;i<4;i++){float j=float(i),z=h(vec2(j,v.z)),l=fract(t*.5+z*3.);vec2 w=p-vec2(3.*fract(z*7.+floor(t*.5+z*3.)*.37),h(vec2(j,floor(t*.5+z*3.))));c+=mix(f3,vec3(1.),.5)*.0025/(dot(w,w)+.0012)*S(1.,.3,l)*S(.0,.15,l);}g+=.35*S(.10,.0,a);}`,
+/* 14 Stacheldraht, Blut tropft */`{c*=.68;for(int i=0;i<3;i++){float k=float(i),z=h(vec2(k,v.x)),y0=.20+.30*k+.05*sin(p.x*2.3+k*2.+z*6.),s1=.022*sin(p.x*38.+k),d=min(abs(p.y-y0-s1),abs(p.y-y0+s1));float x=(p.x+z)*3.1,f=(fract(x)-.5)/3.1;vec2 q=vec2(f,p.y-y0);float st=min(abs(q.y-q.x*1.7)*.5,abs(q.y+q.x*1.7)*.5),le=S(.115,.10,length(q)),wi=S(.028,.022,abs(q.x))*S(.040,.034,abs(q.y));float dr=S(.0135,.007,d),sp=S(.0125*(1.-length(q)/.12),.0,st)*le,M=max(max(dr,sp),wi);c=mix(c,vec3(0.),S(.05,.0,d)*.55+le*.25);vec3 me=mix(vec3(.10,.105,.12),vec3(.95,.97,1.),pow(.5+.5*sin(p.x*76.+p.y*40.),3.))*.9+f3*.15;c=mix(c,me,M);float zt=h(vec2(floor(x),k+3.)),y=y0-.05-p.y,la=.05+.20*zt*fract(t*.16+zt*5.),b=step(.35,zt)*S(.013,.006,abs(q.x-.01))*step(0.,y)*step(y,la);b=max(b,step(.35,zt)*S(.022,.014,length(vec2(q.x-.01,y-la))));c=mix(c,vec3(.62,.008,.015),b);c+=vec3(1.,.6,.6)*b*S(.006,.0,abs(q.x-.005))*.6;g+=M*.12;}c+=mix(f2,f3,.5)*.25*S(.4,.0,abs(p.y-.5))*(.6+.4*sin(t*2.+p.x*3.));}`,
+/* 15 blutige Haende schlagen von innen dagegen */`{c*=.60;for(int i=0;i<7;i++){float k=float(i),z=h(vec2(k,v.x)),ze=t*.35+z*9.,nr=floor(ze),l=fract(ze),x0=3.*h(vec2(nr+k*3.,v.y)),y0=.18+.64*h(vec2(nr+k*5.,v.z)),si=h(vec2(nr,k+7.))>.5?1.:-1.;vec2 q=R((h(vec2(nr+1.,k))-.5)*1.3)*(p-vec2(x0,y0))/(.95+.3*z);q.x*=si;float d=length((q-vec2(0.,-.055))*vec2(1.,.92))-.072;for(int j=0;j<4;j++){float f=float(j)-1.5,w=f*.20;vec2 a=vec2(sin(w),cos(w)),o=vec2(f*.037,.008);float le=.118-.016*abs(f+.3),u=clamp(dot(q-o,a),.030,le);d=min(d,length(q-o-a*u)-.0175+.003*step(u,.06));}{vec2 a=vec2(.86,.50),o=vec2(.045,-.060);float u=clamp(dot(q-o,a),.0,.075);d=min(d,length(q-o-a*u)-.0185);}float lo=n(q*70.+nr*3.)*.55+n(q*26.+k)*.45,m=S(.006,-.006,d)*S(.22,.40,lo+.20)*S(.0,.03,l)*S(1.,.55,l),ne=S(.007,.0,abs(q.x-.02*si*.0-(floor(h(vec2(nr,k))*3.)-1.)*.034))*step(q.y,-.10)*step(-.12-.35*l,q.y)*S(1.,.55,l)*S(.25,.5,lo+.2);c=mix(c,mix(vec3(.30,.0,.008),vec3(.90,.02,.03),lo),max(m,ne));c+=mix(f3,vec3(1.),.5)*S(.14,.0,l)*S(.05,.0,abs(d))*1.6;g+=m*.35;}}`,
+/* 16 Hoellenfeuer schlaegt hoch, Fratzen darin */`{float y=p.y,f=fb(vec2(p.x*3.2+v.x*9.,y*2.2-t*1.1)+.5*fb(vec2(p.x*6.,y*4.-t*1.8))),e=f*1.95-.22-y*.72;vec3 k=mix(vec3(0.),f1*1.3+f2*.25,S(.0,.22,e));k=mix(k,f2*1.35,S(.18,.45,e));k=mix(k,mix(f3,vec3(1.),.35)*1.45,S(.42,.85,e));float m=S(-.02,.16,e);for(int i=0;i<4;i++){float j=float(i),z=h(vec2(j,v.y)),an=S(.25,.6,sin(t*.7+z*20.)*.5+.5);vec2 q=(p-vec2(.38+.75*j+.05*sin(t*1.3+j),.34+.10*z+.03*sin(t*2.+j)))/(.27+.05*z);q.x+=.06*sin(q.y*6.+t*5.);vec2 a=R(-.5)*vec2(abs(q.x)-.33,q.y-.16);float au=S(.05,-.04,length(a*vec2(.8,1.7))-.20),mu=S(.05,-.04,length(vec2(q.x*(.72+.3*q.y),(q.y+.42)*1.5))-.34),za=step(.30,abs(fract(q.x*5.+.5)-.5)*2.*S(.0,.2,abs(q.y+.42)+.05));k=mix(k,k*.06,max(au,mu*(.55+.45*za))*an);k+=mix(f3,vec3(1.),.7)*S(.10,.02,length(a+vec2(0.,.02)))*an*1.4;}c=mix(c*.55,k,m);for(int i=0;i<12;i++){float j=float(i),z=h(vec2(j,v.w)),l=fract(t*(.35+.3*z)+z*7.);vec2 q=p-vec2(3.*h(vec2(j,2.+v.z))+.06*sin(t*3.+j),l);c+=mix(f3,vec3(1.),.4)*S(.013,.0,length(q))*S(1.,.5,l)*1.9;}g+=m*.7*S(.2,.7,e);}`];
+
+/* W: auf der Waffe liegt das Muster enger, sonst erkennt man es aus der Naehe nicht */const ztarn_=(k,W)=>W?`{vec2 P0=p;${[2,4,5,6,9,11,12,14,15,16].includes(k)?`p=vec2(mod(p.x*${W},3.),fract(p.y*${W}));`:`p*=${W};`}${ZTARN[k]}p=P0;}`:ZTARN[k];
+export const kodeTarn=(T,W='')=>T.me?KOPF+`void main(){vec2 p=vec2(u.x*A,u.y);vec3 c;float bu=n(vec2(p.x*3.,p.y*110.))*.5+n(vec2(p.x*7.,p.y*240.))*.5,w=.5+.5*sin(p.x*2.6+p.y*3.4+fb(p*2.)*3.),l=S(.30,0.,abs(fract(p.x*.30+p.y*.22-t*.16)-.5));c=f2*(.28+.75*w+.22*bu)+f3*pow(w,5.)*.5+vec3(1.)*(pow(l,3.)*.75+.10*bu*w);vec2 e=abs(fract(p*vec2(2.,1.))-.5);float gr=L(p.y-.18-.02*sin(p.x*12.),.012)+L(p.y-.82+.02*sin(p.x*12.),.012);c*=1.-.45*gr;c+=f3*gr*.25*l;float g=.05+.35*pow(l,3.);gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),g);}`:KOPF+WELT(T)+MOT_(T)+ANF+`{vec2 y=p*1.62+v.zw*2.;welt(vec2(3.-abs(mod(y.x,6.)-3.),1.-abs(mod(y.y,2.)-1.)),c,g);}{vec2 z=vec2(p.x/.66+v.x,p.y/.47+v.y);z.x+=.5*mod(floor(z.y),2.);vec2 id=floor(z),q=(fract(z)-.5)*vec2(.66,.47);if(h(id+v.zw*9.)>.30)motiv(R((h(id+3.)-.5)*.9)*q/(ms*(.62+.12*h(id+7.))),c,g);}${T.zc?ztarn_(T.zc,W):T.r<3?'c=flach_(c)*1.5;g*=.15;':''}g=clamp(g,0.,1.)*(.16+.055*ra);c=pow(ton(c),vec3(2.7))*(.50+.03*ra);gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),g);}`;
 
 /* Was aus dem Bild herausbricht. O_ ist der Abstand nach aussen, L_ laeuft um die Karte herum. Die Leinwand ist 1,366 mal so breit und 1,22 mal so hoch wie die Karte */
 const SPITZ=(f)=>`float x=L_*8.5,id=floor(x),w=abs(fract(x)-.5)*2.,z=h(vec2(id,v.x)),ho=(.012+.095*z*z)*S(.30,.62,n(vec2(L_*2.1+v.y*9.,3.+floor(t*.0))))*(.86+.14*sin(t*3.+id*2.)),d=O_-ho*(1.-w);float m=S(.004,-.004,d);o=${f}*m+f3*(S(.007,0.,abs(d))*1.1+.35*exp(-max(0.,d)*50.));al=m;`;
@@ -323,7 +551,7 @@ strahl:`float s=pow(.5+.5*sin(L_*27.+t*2.4),5.)+.8*pow(.5+.5*sin(L_*43.-t*3.3),9
 pegel:`float x=L_*13.,id=floor(x),ho=.012+.080*pow(.5+.5*sin(t*(4.+4.*h(vec2(id,v.x)))+id*1.3),2.),m=step(O_,ho)*step(abs(fract(x)-.5),.32)*step(.30,fract(O_*85.));o=mix(f2,f3,O_/.08)*m*1.7;al=m*.9;`,
 glitch:`float tk=floor(t*9.),z=floor(p.y*22.),m=step(.72,h(vec2(z,tk)+floor(p.x*3.)))*step(O_,.02+.08*h(vec2(tk,z)));o=mix(f2,f3,step(.5,h(vec2(z,tk+3.))))*m*1.6*(.6+.4*sin(p.y*300.));al=m*.8;`,
 lauf:`for(int i=0;i<2;i++){float j=float(i),x=L_*(9.+5.*j),id=floor(x),m=fract(t*(.7+.5*h(vec2(id,j)))+h(vec2(id,j+3.)));vec2 q=vec2((fract(x)-.5)/(9.+5.*j)+.02*sin(t*3.+id)*m,O_-m*.105);o+=mix(f3,vec3(1.),.5)*(.00005/(dot(q,q)+.00002))*(1.-m)*.75*step(.35,h(vec2(id,j+6.)));}`};
-OV.adern=OV.tentakel;
+OV.adern=OV.tentakel;for(const k of Object.keys(OV))if(k!=='tropfen')OV['zo_'+k]=`{${OV[k]}}{vec3 o1=o;float a1=al;o=vec3(0.);al=0.;{${OV.tropfen}}o=mix(o1,o,al);al=max(a1,al);}`;OV.zo_tropfen=`{${OV.strahl}}{vec3 o1=o;float a1=al;o=vec3(0.);al=0.;{${OV.tropfen}}o=mix(o1,o,al);al=max(a1,al);}`;
 /* Das Set des Machers. Aussen: Obsidiankrallen mit Goldkante, Flammenschein, dicke Blitze, Funkenflug, Hoerner und das Wappen als Krone */
 const KRALLE=(n,l)=>`{float x=L_*${n},id=floor(x),z=h(vec2(id,3.)),w=fract(x)-.5,ho=(${l}*(.35+.65*z*z))*(.90+.10*sin(t*2.+id*1.7));w+=(.30*(z-.5))*O_/ho*sin(O_*30.+id);float b=.42*(1.-pow(clamp(O_/ho,0.,1.),.8)),d=abs(w)-b,m=S(.03,-.03,d)*step(O_,ho);vec3 k_=vec3(.022,.014,.030)*(1.+3.*S(.0,-.3,w))+vec3(1.,.36,.04)*S(.06,.0,abs(w+.10*sin(O_*60.+id*2.)))*S(ho,.0,O_)*(.55+.45*sin(t*3.+id));o=mix(o,k_,m);o+=vec3(1.,.72,.26)*S(.055,.0,abs(d))*step(O_,ho)*1.1;al=max(al,m);}`,
  SCHEIN=`{float f=fb(vec2(L_*7.,O_*9.-t*1.6)),e=f*1.7-.30-O_/.095;vec3 fl=mix(vec3(.30,.05,.95),vec3(1.,.34,.05),S(.05,.55,e));fl=mix(fl,vec3(1.,.86,.45),S(.55,1.,e));float a_=S(.0,.75,e);o+=fl*a_*a_*1.5;al=max(al,a_*a_*.55);}`,
@@ -343,15 +571,51 @@ const HGM=(x,y,s)=>`{vec2 q=(p-vec2(${x},${y}))/${s};float r=length(q),a=atan(q.
 /* Woran haengt der Ausbruch: am Effekt ab Rang 4, sonst am Rahmen ab Rang 5 */
 export const ausbruch=k=>{for(const[a,r]of[['re',4],['ra',5]]){const n=k[a]|0;if(n&&(TH[n-1]?.r||0)>=r)return n}return 0};
 export const ausbruchB=n=>n&&(TH[n-1]?.r||0)>=5?n:0;
-const ovArt=T=>T.r>6?'macher':T.zo?'tropfen':EFFW[FL[T.w].id];
+const ovArt=T=>T.r>6?'macher':T.zo?'zo_'+EFFW[FL[T.w].id]:EFFW[FL[T.w].id];
 const kodeOv=T=>KOPF+RAND+ANF+`p=vec2((u.x*1.366-.183)*A,u.y*1.22-.11);rand_(p);float O_=-rd,L_=rs*2.*(A+1.),al=0.;if(O_<-.05){gl_FragColor=vec4(0.);return;}vec3 o=vec3(0.);O_=max(O_,-.02);{${OV[ovArt(T)]}}float ma=S(-.022,-.002,-rd)*S(.0,.022,min(min(u.x,1.-u.x)*1.366*A,min(u.y,1.-u.y)*1.22))*S(.112,.080,-rd-.03*step(1.,p.y)*0.);o*=ma;al*=ma;float hm=max(o.r,max(o.g,o.b));vec3 z=ton(o)*S(.0,.16,hm);gl_FragColor=vec4(z,clamp(max(al,max(z.r,max(z.g,z.b))*.8),0.,1.));}`;
 const kodeOb=T=>KOPF+'uniform float tl;'+RAND+ANF+`p=vec2(u.x*(A+2.*tl)-tl,u.y*(1.+2.*tl)-tl);rand_(p);float O_=-rd/3.,L_,A_=A/3.,al=0.;{vec2 w_=p-vec2(A,1.)*.5;float sx=abs(w_.x)-A*.5,sy=abs(w_.y)-.5;L_=(sy>sx?w_.x+(w_.y>0.?40.:90.):w_.y+(w_.x>0.?140.:190.))/3.;}if(O_<-.02){gl_FragColor=vec4(0.);return;}p/=3.;vec3 o=vec3(0.);O_=max(O_,-.007);{${(T.r>6?OVB_M:OV[ovArt(T)]).replace(/\bA\b/g,'A_').replace(/fract\(z\)\*1\.3-\.12/g,'fract(z)*.60-.13')}}float ma=S(-.007,-.0007,-rd/3.)*S(.0,.02,min(min(u.x,1.-u.x)*(A+2.*tl),min(u.y,1.-u.y)*(1.+2.*tl))/3.);o*=ma;al*=ma;float hm=max(o.r,max(o.g,o.b));vec3 z=ton(o)*S(.0,.16,hm);gl_FragColor=vec4(z,clamp(max(al,max(z.r,max(z.g,z.b))*.8),0.,1.));}`;
 /* Zombiekarten: eigene Bilder fuer Hintergrund, Banner, Rahmen, Effekt und Titel */
-const EB='float zy=.5+.5*sin(t*.9);';
-const ZKODE={hg:T=>KOPF+WELT(T)+ZK+ANF+EB+`welt(p,c,g);c*=.80;for(int i=0;i<4;i++){float k=float(i);zomb((p-vec2(A*(.10+.27*k)+.01*sin(t+k),.40+.05*mod(k,2.)))/.44,10.+mod(k+zo.z,6.),.85,c,g);}c=mix(c,f2*.55*(.4+fb(p*3.+vec2(t*.25,0.))),.35*S(.75,.1,p.y));zomb((p-vec2(A*.5,.735))/.64,zo.y,.38,c,g);zomb((p-vec2(A*.17,.47))/.60,zo.x,.0,c,g);zomb((p-vec2(A*.86,.38))/.54,zo.w,.06,c,g);c*=S(-.05,.26,p.y)*.75+.25;spritz_(p,c);lauf_(p,A,1.,7.,c,g);gl_FragColor=vec4(ton(${T.r<3?'mix(matt(c),c,.25)*1.25':'c*1.08'}),1.);}`,
-ba:T=>KOPF+WELT(T)+ZK+ANF+`welt(p,c,g);c*=.72;for(int i=0;i<7;i++){float k=float(i);zomb((p-vec2(A*(.05+.155*k),.50))/.98,10.+mod(k*5.+zo.z,6.),.80,c,g);}c=mix(c,f2*.45*(.4+fb(p*2.+vec2(t*.3,0.))),.30);zomb((p-vec2(A-1.52,.40))/.80,zo.w,.25,c,g);zomb((p-vec2(A-.98,.46))/.98,zo.y,.08,c,g);zomb((p-vec2(A-.40,.47))/1.10,zo.x,.0,c,g);spritz_(p*vec2(1.,1.),c);lauf_(p,A,1.,floor(A*5.),c,g);c+=f3*S(.035,0.,min(p.y,1.-p.y))*(.25+.08*ra)*step(2.5,ra);gl_FragColor=vec4(ton(${T.r<3?'mix(matt(c),c,.25)*1.25':'c*1.08'}),1.);}`,
-ra:T=>KOPF+RAND+WELT(T)+ZK+ANF+`rand_(p);float d=rd*.80;${FORM[FL[T.w].form]}welt(p*1.6+.3,c,g);float al=S(.004,-.003,e),ka=S(.0065,0.,abs(e+.002)),ti=S(0.,.020,-e);vec3 o=c*(1.25+.35*g)*(.55+.6*ti);${MATF[FL[T.w].form]||''}o+=mix(f3,vec3(1.),.3)*ka*(.45+.12*ra);o*=al;o+=f3*exp(-max(0.,e)*(50.-3.*ra))*(.09+.05*min(ra,5.5))*S(.045,.0,e)*(1.-al);{vec3 b=o;float gb=0.,x0=0.;vec3 pr=vec3(-9.);lauf_(p,A,1.,9.,pr,gb);float m=S(-6.,-1.,pr.r)*S(.24,.15,rd);o=mix(o,max(pr,vec3(0.)),m);al=max(al,m);}
-{vec2 q1=(p-vec2(.105,.115))/.30,q2=(p-vec2(A-.105,.10))/.27;float a1=Zt(q1,zo.x).a*S(-.44,-.26,q1.y),a2=Zt(q2,zo.y).a*S(-.44,-.26,q2.y),x_=0.;vec3 z_=o;zomb(q1,zo.x,0.,z_,x_);zomb(q2,zo.y,.0,z_,x_);float m=max(a1,a2);o=mix(o,z_,S(.0,.5,m));al=max(al,m);}gl_FragColor=vec4(ton(o),al);gl_FragColor.a=clamp(max(al,max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b))*.8),0.,1.);}`,
+const WEFF=(T,st)=>`{rand_(p);float k=clamp(1.-rd/.30,0.,1.),al=0.;vec3 o=vec3(0.);{${EFF[EFFW[FL[T.w].id]]}}c=c*(1.-al*.55)+o*${st};}`;
+/* Fuenf verschiedene Bilder statt immer derselben drei Koepfe */const ZBILD=[
+`licht_(p-vec2(A*.5,.62),1.25,c);zomb((p-vec2(A*.5,.585))/.98,zo.x,.0,c,g);horde_(p,.10,.24,c);`,
+`{vec2 q=p-vec2(A*.5,.64);float r=length(q),m=S(.305,.298,r);licht_(q,1.,c);vec3 mo=mix(f2*.9,mix(f3,vec3(1.),.30),S(.25,.75,fb(q*9.+v.xy*5.)))*(1.05-.35*S(.0,.30,r));c=mix(c,mo*1.25,m);c+=mix(f3,vec3(1.),.3)*(S(.012,.0,abs(r-.302))*1.1+.45*exp(-max(0.,r-.30)*11.)*(1.-m));}{for(int i=0;i<3;i++){float k=float(i),s=k-1.;vec2 q=(p-vec2(A*(.5+.27*s),.37-.05*abs(s)))/(.70-.14*abs(s));if(i==2)q.x=-q.x;q=R(.03*sin(t*1.4+k*2.))*q;float j=10.+mod(k*2.+zo.z,6.),a=Zt(q,j).a,ri=clamp(a-Zt(q+vec2(.016*s,.014),j).a,0.,1.);vec3 f=pow(Zt(q,j).rgb,vec3(2.2));c=mix(c,f1*.05+f*.16,a);c+=mix(f3,vec3(1.),.35)*ri*1.5;}}horde_(p,.10,.24,c);zomb((p-vec2(A*.5,.17))/.40,zo.x,.05,c,g);`,
+`licht_(p-vec2(A*.95,.80),1.5,c);zomb((p-vec2(A*.36,.56))/1.42,zo.x,.05,c,g);horde_(p,.07,.20,c);`,
+`licht_(p-vec2(A*.5,.52),1.2,c);zomb((p-vec2(A*.20,.74))/.62,zo.y,.45,c,g);zomb((p-vec2(A*.80,.74))/.62,zo.w,.45,c,g);zomb((p-vec2(A*.5,.50))/.86,zo.x,.0,c,g);horde_(p,.08,.20,c);`,
+`{vec2 q=p-vec2(A*.5,.58);float r=length(q),a=atan(q.y,q.x);vec2 w_=R(t*.5-r*9.)*q*7.;float f=fb(w_+v.xy*4.),ri=S(.13,.0,abs(r-.32-.05*(f-.5)));c=mix(c,vec3(0.),S(.34,.26,r)*.9);c+=mix(f2,mix(f3,vec3(1.),.35),S(.35,.75,f))*(ri*ri*1.9+.35*exp(-abs(r-.32)*9.));c+=mix(f3,vec3(1.),.5)*pow(.5+.5*sin(a*5.+r*30.-t*4.),12.)*S(.26,.0,abs(r-.32))*.8;}zomb((p-vec2(A*.5,.57))/.74,zo.x,.0,c,g);zomb((p-vec2(A*.14,.24))/.46,zo.y,.30,c,g);zomb((p-vec2(A*.87,.22))/.44,zo.w,.30,c,g);`,
+/* 5 hinter vernagelten Fenstern */`licht_(p-vec2(A*.5,.60),1.9,c);zomb((p-vec2(A*.5,.56))/1.06,zo.x,.0,c,g);for(int i=0;i<4;i++){float k=float(i),y=.14+.235*k+.02*h(vec2(k,v.x)),w=(h(vec2(k,v.y))-.5)*.30;vec2 q=R(w)*(p-vec2(A*.5,y));float b=.040+.012*h(vec2(k,3.)),d=abs(q.y)-b-.004*n(vec2(q.x*30.,k)),m=S(.004,-.004,d),f=.5+.5*n(vec2(q.x*5.,q.y*90.+k*9.));vec3 ho=mix(vec3(.030,.014,.008),vec3(.17,.085,.042),f)*(.55+.9*S(-b,b,q.y));ho+=f3*S(.010,.0,abs(d))*.7+f2*.10;float na=length(vec2(abs(q.x)-A*.40,q.y));ho=mix(ho,vec3(.5),S(.012,.006,na));c=mix(c*(1.-.5*S(.035,.0,d)),ho,m);}horde_(p,.05,.20,c);`,
+/* 6 Strasse: drei Reihen im Nebel */`{float y=p.y;c=mix(c*.5,mix(f2,f3,.5)*1.1,S(.34,.60,y)*S(1.05,.55,y));licht_(p-vec2(A*.5,.60),1.3,c);for(int i=0;i<9;i++){float k=float(i),x=abs(p.x-A*.5)-.05-.045*k,ho=.50+.055*k+.10*h(vec2(k+step(A*.5,p.x)*11.,v.x));if(x>0.&&x<.045){float fe=step(.35,fract(p.x*70.))*step(.4,fract(y*42.))*step(.80,h(floor(vec2(p.x*70.,y*42.))));c=mix(c,f1*.10+f3*fe*.9,S(.004,-.004,y-ho));}}}for(int z=0;z<3;z++){float k=float(z);vec3 b4=c;horde_(p+vec2(.13*k,0.),.36-.13*k,.13+.10*k,c);c=mix(c,b4,.42-.21*k);}zomb((p-vec2(A*.5,.30))/.56,zo.x,.0,c,g);`,
+/* 7 gespiegelte Fratze */`licht_(p-vec2(A*.5,.58),1.5,c);{vec2 q=(p-vec2(A*.5,.57))/1.04;q.x=-abs(q.x)-.035;zomb(q,zo.x,.0,c,g);float z=abs(p.x-A*.5);c+=mix(f3,vec3(1.),.4)*S(.010,.0,z+.004*sin(p.y*60.+t*6.))*S(.98,.7,p.y)*.9;}horde_(p,.07,.20,c);`,
+/* 8 Heiligenbild: Strahlenkranz und Bogen */`{vec2 q=p-vec2(A*.5,.64);float r=length(q),a=atan(q.y,q.x),k=abs(fract(a*3.8197)-.5)*2.,st=S(.03,-.03,r-.335-.075*k)*S(.300,.312,r);vec3 go=mix(f2,mix(f3,vec3(1.),.45),.5+.5*sin(a*2.+t*.8));c*=.55;c=mix(c,f1*.3+f2*.16,S(.30,.295,r));c+=go*st*1.1+go*S(.008,.0,abs(r-.298))*1.5;vec2 b=abs(p-vec2(A*.5,.5))-vec2(A*.5,.5)+.030;float e=max(b.x,b.y);c+=go*(S(.004,.0,abs(e))*.9+S(.0025,.0,abs(e+.016))*.6);}zomb((p-vec2(A*.5,.585))/.84,zo.x,.0,c,g);horde_(p,.10,.22,c);zomb((p-vec2(A*.5,.15))/.34,zo.y,.20,c,g);`,
+/* 9 Doppelbelichtung: die Welt im Kopf */`{vec3 we=vec3(0.);float ge=0.;welt(p*1.5+2.,we,ge);we=pow(max(we,0.),vec3(1.1))*2.6+f3*.10;c*=.22;licht_(p-vec2(A*.5,.60),.55,c);vec2 q=(p-vec2(A*.5,.56))/1.16;float m=Zt(q,zo.x).a*S(-.44,-.20,q.y),ri=clamp(m-Zt(q+vec2(.014,-.010),zo.x).a,0.,1.);vec3 k=pow(Zt(q,zo.x).rgb,vec3(2.2));float l=dot(k,vec3(.4));c=mix(c,we*(.25+l*3.4)+f2*l*1.1,m);c+=mix(f3,vec3(1.),.5)*ri*1.6;vec2 A1=q-vec2(-.112,.046),A2=q-vec2(.112,.036);c+=mix(f3,vec3(1.),.6)*(exp(-dot(A1,A1)*600.)+exp(-dot(A2,A2)*600.))*1.3;}horde_(p,.12,.27,c);`,
+/* 10 gestoertes Bild */`{float z=floor(p.y*34.),x=(h(vec2(z,floor(t*7.)))-.5)*.10*step(.80,h(vec2(z,floor(t*5.)+3.)));vec2 q=(p-vec2(A*.5+x,.56))/1.08;c*=.35;vec3 a1=vec3(0.),b1=vec3(0.);float g1=0.;vec3 e1=c,e2=c,e3=c;zomb(q+vec2(.030,0.),zo.x,.5,e1,g1);zomb(q,zo.x,.1,e2,g1);zomb(q-vec2(.030,0.),zo.x,.5,e3,g1);c=e2*.55+vec3(1.,.08,.16)*dot(e1,vec3(.4))*.8+vec3(.0,.75,1.)*dot(e3,vec3(.4))*.8;c*=.72+.28*step(.5,fract(p.y*95.+t*2.));c+=f3*S(.02,.0,abs(fract(p.y*.8+t*.22)-.5))*.35;c=mix(c,f3*h(floor(p*60.)+floor(t*9.)),step(.965,h(vec2(floor(p.y*16.),floor(t*6.))))*.7);}`,
+/* 11 diagonal geteilt, zwei Gesichter */`{float d=(p.y-.5)-(p.x-A*.5)*.75+.02*(n(vec2(p.x*22.,t*6.))-.5);vec3 o1=c,o2=c*vec3(.5,.6,1.1);float g1=0.;licht_(p-vec2(A*.30,.82),1.4,o1);licht_(p-vec2(A*.72,.20),1.0,o2);zomb((p-vec2(A*.40,.765))/.80,zo.x,.0,o1,g1);zomb((p-vec2(A*.62,.235))/.80,zo.y,.0,o2,g1);o2=o2.bgr*.85+o2*.25;c=mix(o2,o1,S(-.003,.003,d));c+=mix(f3,vec3(1.),.6)*(S(.010,.0,abs(d))*1.7+.30*exp(-abs(d)*26.));}`,
+/* 12 aus dem Boden */`{vec2 q=p-vec2(A*.74,.84);float r=length(q);c*=.6;c+=mix(f3,vec3(1.),.45)*(S(.075,.070,r)*(.7+.3*fb(q*30.))+.25*exp(-r*7.));}licht_(p-vec2(A*.5,.36),1.1,c);zomb((p-vec2(A*.48,.50))/1.0,zo.x,.0,c,g);{float y=.30+.03*fb(vec2(p.x*9.,v.x*5.))+.05*abs(p.x-A*.5),e=p.y-y;vec2 b=vec2((p.x-A*.5)/(y-p.y+.12),1./(y-p.y+.12));float f=abs(fb(b*1.2+v.xy)-.5);vec3 bo=f1*.06+vec3(.02)+f2*.05*fb(p*40.);bo+=mix(f2,f3,S(.04,.0,f))*S(.05,.0,f)*1.5*(.75+.25*sin(t*2.));c=mix(c,bo,S(.004,-.004,e));c+=f3*S(.02,.0,abs(e))*.5;}for(int i=0;i<3;i++){float k=float(i);vec2 q=(p-vec2(A*(.14+.36*k),.19+.03*sin(t*1.3+k*2.)))/.30;float a=Zt(q,10.+mod(k*2.+zo.z,6.)).a*S(-.5,-.2,q.y);c=mix(c,f1*.05,a);c+=f3*clamp(a-Zt(q+vec2(0.,.03),10.+mod(k*2.+zo.z,6.)).a,0.,1.)*1.1;}`,
+/* 13 Kranz aus Koepfen */`{vec2 q=p-vec2(A*.5,.56);float r=length(q);licht_(q,1.7,c);c+=mix(f3,vec3(1.),.5)*(exp(-r*r*220.)*1.2+S(.006,.0,abs(r-.10-.01*sin(t*3.)))*.9);for(int i=0;i<7;i++){float k=float(i),w=k*.8976+t*.16;vec2 m=vec2(sin(w),cos(w))*.265;zomb((q-m)/.40,mod(zo.x+k*3.,10.),.10,c,g);}}horde_(p,.06,.20,c);`,
+/* 14 ganz nah */`{vec2 q=(p-vec2(A*.5,.52))/2.15+vec2(.012,.035);c*=.3;zomb(q,zo.x,.05,c,g);c*=.80;for(int i=0;i<2;i++){float s=i==0?-1.:1.;vec2 e=(p-vec2(A*.5,.52))-vec2(s*.112*2.15-.026,.02);float r=length(e*vec2(.8,1.25));c+=mix(f3,vec3(1.),.5)*(exp(-r*r*900.)*1.3+exp(-abs(e.y)*70.)*exp(-abs(e.x)*5.)*.45);}lauf_(p,A,1.,11.,c,g);}`,
+/* 15 Siebdruck */`{vec2 q=p-vec2(A*.5,.60);float a=atan(q.y,q.x),s=step(0.,sin(a*11.+t*.35)),l=0.;vec3 h1=mix(f3,vec3(1.),.12),h2=mix(f2,f1,.25)*.9;c=mix(h2*.55,h1*.62,s*S(.10,.20,length(q)));vec2 z=(p-vec2(A*.5,.55))/1.02;vec4 k=Zt(z,zo.x);float m=k.a*S(-.44,-.36,z.y);l=pow(dot(pow(k.rgb/max(k.a,.01),vec3(1.6)),vec3(.35,.5,.15)),.9);vec2 ra_=R(.5)*p*62.;float pu=length(fract(ra_)-.5),d1=step(pu,.62*S(.05,.55,l));vec3 dr=mix(f1*.05,h1*1.05,d1);dr=mix(dr,vec3(1.,.97,.90),step(.50,l));float um=clamp(Zt(z*.955,zo.x).a*S(-.47,-.40,z.y)*1.6,0.,1.);c=mix(c,vec3(.97,.95,.90),step(.5,um));c=mix(c,dr,step(.5,m));vec2 A1=z-vec2(-.112,.046),A2=z-vec2(.112,.036);c=mix(c,vec3(1.,.95,.2),S(.030,.026,min(length(A1),length(A2))));c=mix(c,vec3(.02),S(.011,.008,min(length(A1),length(A2))));}{vec3 c2=c;horde_(p,.07,.22,c2);c=mix(c,f1*.03,step(dot(c2,vec3(1.)),dot(c,vec3(1.))*.35));}`];
+/* Zehn Rahmenarten. 0 ist der Rahmen der Welt. e Umriss, m Oberflaeche, n dahinter */const ZRAHM=[null,
+{e:`float x=bew(rs,5.),s=(fract(x)-.5)/5.;vec2 q=vec2(s,d-.046);float e=max(abs(q.y)-.010-.10*s*s,abs(s)-.078);vec2 k=vec2(abs(s)-.080,abs(q.y)-.014);e=min(e,length(k)-.0185);`,m:`{float f=fb(p*26.),l=S(.004,-.016,e);o=mix(vec3(.14,.08,.05),mix(vec3(.72,.60,.42),vec3(1.,.95,.82),f),l)*(.55+.55*S(.03,-.03,q.y));o*=1.-.75*S(.035,.0,abs(fb(p*17.+4.)-.5))*.8;o=mix(o,vec3(.35,.01,.015),S(.52,.70,fb(p*8.+v.xy*6.))*.85);}`},
+{e:`float x=bew(rs,11.),i_=floor(x),s=(fract(x)-.5)/11.,ho=.050+.045*h(vec2(i_,v.x)),y=d-.030;float e=min(d-.034-.006*sin(rs*90.),max(abs(s)-.040*sqrt(max(0.,1.-y/ho)),y-ho));`,m:`{float z=S(.030,.040,d+.006*sin(rs*90.)),f=fb(p*30.);vec3 zf=vec3(.06,.002,.006)+vec3(.42,.02,.04)*(.35+f)+vec3(1.,.6,.6)*pow(S(.030,.012,abs(d-.016)),3.)*.35,za=mix(vec3(.95,.86,.62),vec3(1.,.98,.90),S(.0,.05,y))*(.60+.45*S(.03,-.03,s));za=mix(za,vec3(.40,.01,.02),S(.035,.0,y+.012*f));o=mix(zf,za,z);}`},
+{e:`float e=d-.066-.014*(fb(p*11.)-.5);`,m:`{float f=fb(p*16.+vec2(0.,t*.05)),x=bew(rs,4.5),s=(fract(x)-.5)/4.5,i_=floor(x);o=mix(vec3(.05,.004,.010),vec3(.34,.035,.05),f)+vec3(.9,.25,.2)*S(.03,.0,abs(fb(p*13.+7.)-.5))*.20;vec2 q=vec2(s,d-.036);float r=length(q),bl=step(.10,abs(fract(t*.17+h(vec2(i_,v.y)))-.5)*2.),li=S(.0,-.006,abs(q.y)*1.5+r*.35-.030*bl);vec2 bk=q-.007*vec2(sin(t*.9+i_),cos(t*.7+i_*2.));float ir=length(bk);vec3 au=mix(vec3(.85,.80,.70),vec3(.55,.05,.05),S(.014,.030,r));au=mix(au,mix(f2,mix(f3,vec3(1.),.3),S(.013,.004,ir))*1.5,S(.0150,.0135,ir));au=mix(au,vec3(.0),S(.0040,.0025,abs(bk.x)+ir*.25));au+=vec3(1.)*S(.005,.002,length(bk-vec2(-.005,.006)));o=mix(o*(1.-.6*S(.05,.0,r)),au,li);}`},
+{e:`float x=bew(rs,7.),i_=10.+mod(floor(x)*5.+zo.z,6.);vec2 hq=vec2((fract(x)-.5)*1.05,(d-.082)/.165);hq.x+=.04*sin(t*1.6+floor(x)*2.);float hz=Zt(hq,i_).a,e=d-.020;`,m:`{al=max(al,S(.25,.75,hz));o=f1*.05;float k=clamp(hz-Zt(hq+vec2(.0,.035),i_).a,0.,1.);o+=mix(f3,vec3(1.),.35)*k*1.9+mix(f2,f3,.5)*S(.024,.012,d)*.9;}`},
+null,
+{e:`float e=max(abs(d-.042-.003*n(vec2(rs*80.,2.)))-.025,-(abs(fract(bew(rs,1.5)+.13)-.5)-.035-.010*n(vec2(d*160.,rs*3.)))*.6);`,m:`{float st=step(.5,fract((p.x+p.y)*8.5+t*.04)),f=fb(p*22.);o=mix(vec3(.012),mix(f3,vec3(1.),.12)*.95,st)*(.55+.6*f);o=mix(o,vec3(.28,.005,.01),S(.56,.66,fb(p*9.+v.zw*7.)));o+=f3*.20*S(.006,.0,abs(abs(d-.042)-.021));}`},
+{e:`float x=bew(rs,8.5),e=d-.016;float fac=0.;for(int i=-1;i<2;i++){float id=floor(x)+float(i),w=h(vec2(id,v.x)),s=(x-id-.5)/8.5,ne=(h(vec2(id,3.))-.5)*1.1,ho=.060+.095*w*w,q=s-d*ne,e1=max(abs(q)-.032*(1.-max(0.,d-.02)/ho)-.004,d-ho);if(e1<e){e=e1;fac=q*26.+w;}}`,m:`{float l=.5+.5*sin(fac*5.),gz=S(.0,.10,d);o=mix(f2*.55,mix(f3,vec3(1.),.45),l*l*.8+.2*gz)*(.45+.9*gz)+vec3(1.)*pow(l,18.)*.8;o*=.8+.3*sin(t*2.+fac*3.);}`},
+{e:`float e=d-.058-.010*(n(p*vec2(16.,16.))-.5)+.030*S(.035,.0,abs(fract(bew(rs,2.2)+.3)-.5)-.0)*S(.02,.06,d);`,m:`{float f=fb(p*13.),k=abs(fb(p*6.5+v.xy*8.)-.5),z=S(.0,-.02,e);o=mix(vec3(.045,.048,.055),vec3(.30,.31,.33),f)*(.45+.7*z);o*=1.-.8*S(.040,.012,k);o+=mix(f2,mix(f3,vec3(1.),.4),S(.014,.0,k))*S(.020,.0,k)*(1.1+.5*sin(t*2.2+p.y*9.));o=mix(o,vec3(.03,.13,.02)+f2*.05,S(.55,.72,fb(p*9.+3.))*.75);}`},
+{e:`float w_=rs*floor(16.*(A+1.))*6.2832,a1=d-.046-.022*sin(w_*.5+t*.6),a2=d-.046+.022*sin(w_*.5+t*.6);float e=min(abs(a1)-.0185,abs(a2)-.0185);`,m:`{float q=abs(a1)-.0185<abs(a2)-.0185?a1:a2,y=clamp(q/.0185,-1.,1.),nz=sqrt(max(0.,1.-y*y)),se=.5+.5*sin(w_*3.);o=mix(vec3(.13,.008,.022),mix(vec3(.72,.16,.17),f2,.30),nz)*(.60+.55*se)+vec3(1.,.85,.8)*pow(max(0.,nz*.9-y*.35),14.)*.75;o+=f3*pow(.5+.5*sin(w_*.25-t*3.),10.)*.55*nz;}`}];
+/* Acht Banner. Links steht der Name, deshalb sitzt das Bild rechts */const ZBAN=[`licht_((p-vec2(A-.95,.5))*vec2(.55,1.)*.62,1.35,c);horde_(p,.30,.72,c);zomb((p-vec2(A-1.72,.44))/.86,zo.w,.35,c,g);zomb((p-vec2(A-.24,.44))/.90,zo.y,.25,c,g);zomb((p-vec2(A-.98,.47))/1.34,zo.x,.0,c,g);`,
+`licht_((p-vec2(A-.95,.5))*vec2(.55,1.)*.62,1.2,c);for(int i=0;i<6;i++){float k=float(i);zomb((p-vec2(A-.28-.50*k,.44+.05*sin(k*2.4)))/(.98-.10*mod(k,2.)),mod(zo.x+k*3.,10.),.15*mod(k,2.),c,g);}`,
+`licht_((p-vec2(A-1.9,.62))*vec2(.5,1.)*.7,1.5,c);horde_(p,.24,.60,c);zomb((p-vec2(A-.72,.40))/2.05,zo.x,.0,c,g);`,
+`{vec2 q=p-vec2(A-1.0,.34);float r=length(q);c*=.6;vec3 so=mix(f2,mix(f3,vec3(1.),.45),S(.62,.05,r));c=mix(c,so*1.15,S(.625,.605,r)*(1.-.55*step(.55,fract(q.y*13.))*S(.02,-.35,q.y)));c+=f3*.6*exp(-max(0.,r-.62)*6.);}horde_(p,.42,.66,c);horde_(p+vec2(.3,0.),.20,.95,c);`,
+`licht_((p-vec2(A-1.0,.5))*vec2(.55,1.)*.62,1.5,c);{vec2 q=(p-vec2(A-1.0,.46))/1.45;q.x=-abs(q.x)-.035;zomb(q,zo.x,.0,c,g);}zomb((p-vec2(A-1.98,.42))/.84,zo.y,.3,c,g);`,
+`{vec2 q=p-vec2(A-1.0,.5);float a=atan(q.y,q.x),s=step(0.,sin(a*13.+t*.35));vec3 h1=mix(f3,vec3(1.),.12),h2=mix(f2,f1,.25)*.9;c=mix(h2*.5,h1*.58,s);vec2 z=(p-vec2(A-1.0,.46))/1.42;for(int i=0;i<2;i++){vec2 y=i==0?(p-vec2(A-2.05,.42))/.98:z;float k_=i==0?zo.y:zo.x;vec4 k=Zt(y,k_);float m=k.a*S(-.44,-.36,y.y),l=pow(dot(pow(k.rgb/max(k.a,.01),vec3(1.6)),vec3(.35,.5,.15)),.9),pu=length(fract(R(.5)*p*19.)-.5);vec3 dr=mix(mix(f1*.05,h1*1.05,step(pu,.62*S(.05,.55,l))),vec3(1.,.97,.90),step(.50,l));c=mix(c,vec3(.97,.95,.90),step(.5,clamp(Zt(y*.955,k_).a*S(-.47,-.40,y.y)*1.6,0.,1.)));c=mix(c,dr,step(.5,m));float e_=min(length(y-vec2(-.112,.046)),length(y-vec2(.112,.036)));c=mix(c,vec3(1.,.95,.2),S(.030,.026,e_));c=mix(c,vec3(.02),S(.011,.008,e_));}}`,
+`{float z=floor(p.y*16.),x=(h(vec2(z,floor(t*7.)))-.5)*.5*step(.78,h(vec2(z,floor(t*5.)+3.)));c*=.4;vec2 q=(p-vec2(A-1.0+x,.46))/1.46;vec3 e1=c,e2=c,e3=c;float g1=0.;zomb(q+vec2(.035,0.),zo.x,.5,e1,g1);zomb(q,zo.x,.1,e2,g1);zomb(q-vec2(.035,0.),zo.x,.5,e3,g1);c=e2*.55+vec3(1.,.08,.16)*dot(e1,vec3(.4))*.8+vec3(.0,.75,1.)*dot(e3,vec3(.4))*.8;c*=.74+.26*step(.5,fract(p.y*30.+t*2.));}zomb((p-vec2(A-2.1,.42))/.84,zo.y,.45,c,g);`,
+`{c*=.22;for(int i=0;i<16;i++){float k=float(i),an=step(.12,abs(fract(t*.13+h(vec2(k,7.)))-.5)*2.);vec2 m=vec2(A*(.18+.80*h(vec2(k,v.x+1.))),.14+.72*h(vec2(k,v.y+2.)));float gr=.045+.075*h(vec2(k,4.));for(int j=0;j<2;j++){vec2 e=(p-m-vec2((float(j)-.5)*gr*2.1,0.))/gr;e.y+=abs(e.x)*.30*(float(j)>.5?1.:1.);float d=length(e*vec2(1.,1.9));c+=mix(f3,vec3(1.),.5)*(S(.62,.40,d)+.16*exp(-d*1.1))*an*(1.-.9*S(.14,.06,abs(e.x))*step(d,.6));}}}zomb((p-vec2(A-.80,.42))/1.30,zo.x,.30,c,g);`];
+/* Seuche auf Waffen: Adern, Blut, Augen (fuer 'ca' ohne Kopfbilder) */
+const ZKODE={hg:T=>KOPF+RAND+WELT(T)+ZK+ANF+`welt(p,c,g);c=pow(max(c,0.),vec3(1.3))*.50;c*=1.-.45*S(.35,1.1,dot(c,vec3(.33)));${ZBILD[T.zv.h]}${WEFF(T,'.50')}glut_(p,c);${T.zv.b%2||T.w===WNR.blut?'':'lauf_(p+vec2(0.,.05),A,1.03,6.,c,g);'}c*=1.-.35*S(.40,.85,length((p-vec2(A*.5,.52))*vec2(1.25,1.)));c=pow(max(c,0.),vec3(1.22));gl_FragColor=vec4(ton(c*1.1),1.);}`,
+ba:T=>KOPF+RAND+WELT(T)+ZK+ANF+`welt(p,c,g);c=pow(max(c,0.),vec3(1.25))*.60;${ZBAN[T.zv.b]}{vec2 p0=p;p/=3.;float A0=A;rand_(p0);float k=clamp(1.-rd/.42,0.,1.),al=0.;vec3 o=vec3(0.);p=p0;{${EFF[EFFW[FL[T.w].id]]}}c=c*(1.-al*.45)+o*.60;}glut_(p,c);lauf_(p,A,1.,floor(A*5.),c,g);c+=f3*S(.045,0.,min(p.y,1.-p.y))*(.35+.10*ra);c=pow(max(c,0.),vec3(1.15));gl_FragColor=vec4(ton(c*1.1),1.);}`,
+ra:T=>KOPF+RAND+WELT(T)+ZK+ANF+`rand_(p);float d=rd*.80;${ZRAHM[T.zv.r]?.e||FORM[FL[T.w].form]}welt(p*1.6+.3,c,g);float al=S(.004,-.003,e),ka=S(.0065,0.,abs(e+.002)),ti=S(0.,.020,-e);vec3 o=c*(1.25+.35*g)*(.55+.6*ti);${ZRAHM[T.zv.r]?ZRAHM[T.zv.r].m:MATF[FL[T.w].form]||''}o+=mix(f3,vec3(1.),.15)*ka*(.30+.08*ra);o*=al;o+=f3*exp(-max(0.,e)*(58.-3.*ra))*(.10+.045*min(ra,5.5))*S(.075,.0,e)*(1.-al);{float z=fract(rs-t*.30),z2=fract(rs-t*.30+.5);o+=mix(f3,vec3(1.),.5)*(pow(z,7.)*S(1.,.86,z)+pow(z2,7.)*S(1.,.86,z2))*2.4*exp(-abs(e)*(110.-6.*ra))*(1.6+.14*ra);}${[4,5,6,7].includes(T.zv.r)?'':`{vec3 b=o;float gb=0.,x0=0.;vec3 pr=vec3(-9.);lauf_(p,A,1.,${7+T.zv.b}.,pr,gb);float m=S(-6.,-1.,pr.r)*S(.24,.15,rd);o=mix(o,max(pr,vec3(0.)),m);al=max(al,m);}`}
+${T.zv.r===5?`for(int i=0;i<10;i++){float j=float(i),s_=mod(j,2.),z_1=floor(j*.5);vec2 m_=z_1<4.?vec2(mix(.075,A-.075,s_),.90-.235*z_1):vec2(mix(A*.36,A*.64,s_),.93);vec2 q=(p-m_)/(.215+.03*h(vec2(j,v.x)));float k=mod(zo.x+j*3.,10.),a=Zt(q,k).a*S(-.44,-.26,q.y),x_=0.;vec3 z_=o;zomb(q,k,.0,z_,x_);o=mix(o,z_,S(.0,.5,a));al=max(al,a);}`:''}${[2,3,4,7].includes(T.zv.r)?'':`{vec2 q1=(p-vec2(.118,.128))/.36,q2=(p-vec2(A-.112,.115))/.33;float a1=Zt(q1,zo.x).a*S(-.44,-.26,q1.y),a2=Zt(q2,zo.y).a*S(-.44,-.26,q2.y),x_=0.;vec3 z_=o;zomb(q1,zo.x,0.,z_,x_);zomb(q2,zo.y,.0,z_,x_);float m=max(a1,a2);o=mix(o,z_,S(.0,.5,m));al=max(al,m);}`}gl_FragColor=vec4(ton(o),al);gl_FragColor.a=clamp(max(al,max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b))*.8),0.,1.);}`,
 ti:null};
 const MACH={hg:T=>KOPF+ANF+HGM('A*.5','.60','.62')+`{float y=.22-p.y;if(y>0.){vec2 b=vec2((p.x-A*.5)/(y+.10),1./(y+.10));float f=abs(fb(b*1.5+vec2(0.,t*.12))-.5);c=mix(c,vec3(.018,.010,.022)+vec3(1.,.34,.04)*S(.045,.0,f)*1.5+vec3(1.,.8,.4)*S(.014,.0,f),S(.0,.03,y));}c+=vec3(1.,.40,.08)*exp(-abs(y)*26.)*.7;}for(int i=0;i<12;i++){float K=float(i),z=t*(.15+.2*h(vec2(K,1.)))+h(vec2(K,5.));vec2 b_=vec2(h(vec2(K,floor(z)+3.))*A+.04*sin(t*2.+K*2.),fract(z)*1.1-.05);c+=vec3(1.,.55,.14)*.000045/(dot(p-b_,p-b_)+.00003)*S(1.,.6,fract(z));}c=pow(max(c,0.),vec3(1.28))*.92;c*=1.-.45*S(.35,.80,length((p-vec2(A*.5,.55))*vec2(1.2,1.)));gl_FragColor=vec4(ton(c),1.);}`,
 ba:T=>KOPF+ANF+HGM('A-.95','.52','.80')+`{vec2 q=(p-vec2(A-.95,.50))/.62;float d=M(q),li=clamp(.5+.9*(q.y-abs(q.x)*.5)+.35*sin((q.x+q.y)*6.-t*2.6),0.,1.);c*=1.-.8*S(.10,.0,d);c+=vec3(1.,.42,.06)*exp(-max(0.,d)*13.)*.7;c=mix(c,mix(vec3(.28,.09,.01),vec3(1.,.74,.26),li)+pow(li,12.)*.9,S(.010,-.010,d));}{float f=abs(fb(vec2(p.x*2.4,p.y*3.)+vec2(t*.05,0.))-.5),l=S(A*.62,.0,p.x);c+=vec3(1.,.36,.05)*S(.030,.0,f)*l*.85+vec3(1.,.85,.45)*S(.009,.0,f)*l*.8;float fl=fb(vec2(p.x*3.6,p.y*2.-t*1.7)),e=fl*2.-.62-p.y*1.8;c=mix(c,mix(vec3(.55,.05,.02),vec3(1.,.62,.16),S(.2,.8,e)),S(.0,.45,e)*.85);}c+=vec3(1.,.68,.25)*S(.045,0.,min(p.y,1.-p.y))*.9;gl_FragColor=vec4(ton(c),1.);}`,
@@ -361,7 +625,7 @@ ra:T=>KOPF+RAND+ANF+`rand_(p);float d=rd,U=2.*(A+1.),x=rs*28.,id=floor(x),w=abs(
 const kode=(a,T)=>a==='ov'?kodeOv(T):a==='ob'?kodeOb(T):T.r>6&&MACH[a]?MACH[a](T):T.zo&&ZKODE[a]?ZKODE[a](T):a==='ca'?kodeTarn(T).replace('gl_FragColor=vec4(sqrt(clamp(c,0.,2.)*.5),g);','gl_FragColor=vec4(pow(clamp(c*1.7,0.,1.),vec3(.4545)),1.);'):a==='hg'?KOPF+WELT(T)+MOT_(T)+ANF+`welt(p*vec2(1.)+v.yz*0.,c,g);c*=.74;vec2 z=p-vec2(A*.5,.60);motiv(z/ms,c,g);funken(z,ms,c,g);c*=S(-.02,.30,p.y+.16)*(1.-.30*S(.45,.95,length((p-vec2(A*.5,.5))*vec2(1.1,1.))));vec3 o=${T.r<3?'flach_(c)':'c'};${T.r>6?'{float he=max(c.r,max(c.g,c.b));o=c*S(.10,1.15,he)*.80;o=mix(o,o*vec3(1.,.42,.75),S(.35,.0,length(p-vec2(A*.5,.55)))*.35);}':''}gl_FragColor=vec4(ton(o),1.);}`
 :a==='ba'?KOPF+WELT(T)+MOT_(T)+ANF+`vec2 y=p*vec2(1.);welt(y,c,g);vec2 z=p-vec2(A*.5,.5);float br=T_B;c*=1.-.45*S(br*1.1,br*.4,abs(z.x));motiv(z/ms,c,g);if(ra>2.5&&ms<1.2){vec3 k2=vec3(0.);for(int i=0;i<2;i++){float s=i==0?-1.:1.;motiv(R(s*.25)*(z-vec2(s*A*.29,0.))/(ms*.62),c,g);}}funken(z,ms,c,g);c+=f3*S(.035,0.,min(p.y,1.-p.y))*(.35+.1*ra)*step(2.5,ra);gl_FragColor=vec4(ton(${T.r<3?'flach_(c)':'c'}),1.);}`
 :a==='ra'?KOPF+RAND+WELT(T)+ANF+`rand_(p);float d=rd*${T.r>6?'1.55':'.80'};${FORM[FL[T.w].form]}welt(p*vec2(1.6)+.3,c,g);float al=S(.004,-.003,e),ka=S(.0065,0.,abs(e+.002)),ti=S(0.,.020,-e);vec3 o=c*(1.25+.35*g)*(.55+.6*ti);${MATF[FL[T.w].form]||''}o+=mix(f3,vec3(1.),.3)*ka*(.45+.12*ra);${T.r>6?'o=mix(vec3(.02,.004,.012),o,S(.10,.75,max(o.r,max(o.g,o.b))))*.85;':''}o*=al;float gl=exp(-max(0.,e)*(50.-3.*ra))*(.09+.050*min(ra,5.5))*(.7+.3*sin(t*3.4))*S(.045,.0,e);o+=f3*gl*(1.-al);if(ra>2.5){float z=fract(rs-t*.36),z2=fract(rs-t*.36+.5);o+=mix(f3,vec3(1.),.5)*(pow(z,7.)*S(1.,.86,z)*1.9+pow(z2,7.)*S(1.,.86,z2)*1.9)*exp(-abs(e)*(120.-6.*ra))*(1.7+.12*ra);}${T.r<3?'o=matt(o)*al*1.2;':''}gl_FragColor=vec4(ton(o),al);gl_FragColor.a=clamp(max(al,max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b))*.8),0.,1.);gl_FragColor.rgb*=1.;}`
-:a==='re'?KOPF+RAND+(T.zo?ZK:'')+ANF+`rand_(p);float k=clamp(1.-rd/.26,0.,1.),al=0.,rt=${['1.','-1.','0.'][T.s%3]};vec3 o=vec3(0.);{${T.r>6?EFF.blitz.replace('o+=f2*k*k*k*.9','o+=f2*k*k*k*.16').replace('i<4','i<7')+'o=o*vec3(1.,.8,.55);{vec3 s0=o;float al0=al;'+EFF.flamme+'o=s0*.8+o*vec3(.9,.30,.30)*.55;al=max(al0,al);}{float z=pow(fract(rs*2.-t*.5),5.)+pow(fract(-rs*3.-t*.37),7.);o+=mix(f3,f2,.5+.5*sin(t*3.+rs*18.8))*z*(S(.05,.0,abs(rd-.03-.02*sin(rs*60.+t*4.)))*2.2+.12*k*k);}':T.zo?'vec3 pr=vec3(-9.);float gb=0.;lauf_(p,A,1.,9.,pr,gb);float m=S(-6.,-1.,pr.r)*S(.30,.18,rd);o=max(pr,vec3(0.))*1.5*m+f2*k*k*k*.35;al=m;':EFF[EFFW[FL[T.w].id]]}}o*=1.05;/* Die Figur in der Mitte bleibt frei */vec2 mi_=abs(p-vec2(A,1.)*.5)/(vec2(A,1.)*.5);float fr_=max(S(.52,.93,mi_.x),max(S(.80,1.,mi_.y),S(.62,1.,1.-p.y)*.7));fr_*=max(S(.245,.07,rd),S(.32,.08,p.y)*.8);${T.r>6?'o*=.88;':''}o*=fr_;al*=fr_;${T.zo?`for(int i=0;i<2;i++){float j=float(i),m_=.5+.5*sin(t*1.1+j*2.6),s_=j<.5?0.:1.;vec2 q=(p-vec2(mix(.10,A-.10,s_),-.06+.17*m_))/.29;float i_=j<.5?zo.x:zo.y,a=Zt(q,i_).a*S(-.44,-.26,q.y),x_=0.;vec3 z_=o;zomb(q,i_,0.,z_,x_);o=mix(o,z_*1.3,S(0.,.5,a));al=max(al,a);}`:TEIL}${T.r<3?'o=matt(o)*1.1;':''}o*=.62+.05*ra;float hm=max(o.r,max(o.g,o.b));vec3 z=ton(o)*S(.0,.22,hm);gl_FragColor=vec4(z,clamp(max(al,max(z.r,max(z.g,z.b))*.72),0.,1.));}`
+:a==='re'?KOPF+RAND+(T.zo?ZK:'')+ANF+`rand_(p);float k=clamp(1.-rd/.26,0.,1.),al=0.,rt=${['1.','-1.','0.'][T.s%3]};vec3 o=vec3(0.);{${T.r>6?EFF.blitz.replace('o+=f2*k*k*k*.9','o+=f2*k*k*k*.16').replace('i<4','i<7')+'o=o*vec3(1.,.8,.55);{vec3 s0=o;float al0=al;'+EFF.flamme+'o=s0*.8+o*vec3(.9,.30,.30)*.55;al=max(al0,al);}{float z=pow(fract(rs*2.-t*.5),5.)+pow(fract(-rs*3.-t*.37),7.);o+=mix(f3,f2,.5+.5*sin(t*3.+rs*18.8))*z*(S(.05,.0,abs(rd-.03-.02*sin(rs*60.+t*4.)))*2.2+.12*k*k);}':T.zo?'{'+EFF[EFFW[FL[T.w].id]]+'}o*=1.15;{vec3 pr=vec3(-9.);float gb=0.;lauf_(p,A,1.,9.,pr,gb);float m=S(-6.,-1.,pr.r)*S(.30,.18,rd);o=mix(o,max(pr,vec3(0.))*1.7,m);al=max(al,m);}glut_(p,o);':EFF[EFFW[FL[T.w].id]]}}o*=1.05;/* Die Figur in der Mitte bleibt frei */vec2 mi_=abs(p-vec2(A,1.)*.5)/(vec2(A,1.)*.5);float fr_=max(S(.52,.93,mi_.x),max(S(.80,1.,mi_.y),S(.62,1.,1.-p.y)*.7));fr_*=max(S(.245,.07,rd),S(.32,.08,p.y)*.8);${T.r>6?'o*=.88;':''}o*=fr_;al*=fr_;${T.zo?[`for(int i=0;i<2;i++){float j=float(i),m_=.5+.5*sin(t*1.1+j*2.6),s_=j<.5?0.:1.;vec2 q=(p-vec2(mix(.10,A-.10,s_),-.06+.17*m_))/.36;float i_=j<.5?zo.x:zo.y,a=Zt(q,i_).a*S(-.44,-.26,q.y),x_=0.;vec3 z_=o;zomb(q,i_,0.,z_,x_);o=mix(o,z_*1.45,S(0.,.5,a));al=max(al,a);}`,`for(int i=0;i<5;i++){float j=float(i),m_=.5+.5*sin(t*.9+j*1.9);vec2 q=(p-vec2(A*(.06+.22*j),.02+.07*m_))/(.30+.05*h(vec2(j,v.x)));float i_=10.+mod(j*5.+zo.z,6.),a=Zt(q,i_).a,k=clamp(a-Zt(q+vec2(0.,.030),i_).a,0.,1.);o=mix(o,f1*.06+mix(f3,vec3(1.),.35)*k*2.2,a);al=max(al,a);}`,`for(int i=0;i<10;i++){float j=float(i),s_=mod(j,2.),an=step(.14,abs(fract(t*.15+h(vec2(j,7.)))-.5)*2.);vec2 m=vec2(mix(.075+.05*h(vec2(j,1.)),A-.075-.05*h(vec2(j,2.)),s_),.06+.18*floor(j*.5)+.06*h(vec2(j,3.)));float gr=.016+.016*h(vec2(j,4.));for(int y=0;y<2;y++){vec2 e=(p-m-vec2((float(y)-.5)*gr*2.2,0.))/gr;float d=length(e*vec2(1.,1.8));vec3 au=mix(f3,vec3(1.),.5)*(S(.62,.40,d)*1.5+.22*exp(-d*1.1))*an;au*=1.-.9*S(.16,.07,abs(e.x))*step(d,.6);o+=au;al=max(al,S(.7,.5,d)*an);}}`][T.zv.e]:TEIL}${T.r<3?'o=matt(o)*1.1;':''}o*=.62+.05*ra;float hm=max(o.r,max(o.g,o.b));vec3 z=ton(o)*S(.0,.22,hm);gl_FragColor=vec4(z,clamp(max(al,max(z.r,max(z.g,z.b))*.72),0.,1.));}`
 :a==='rf'?KOPF+RAND+ANF+`rand_(p);float g1=S(.024,.006,abs(rd-.015)),g2=exp(-rd*(30.-1.6*ra))*(.34+.06*ra)*S(.20,.03,rd);vec3 o=vec3(0.);{${T.r>6?'vec3 hz_=.5+.5*cos(rs*18.85-t*3.2+vec3(0.,2.1,4.2));float s=pow(fract(rs*2.-t*.55),6.)+pow(fract(-rs*2.-t*.4),6.),x=fract(t*.9);o=mix(vec3(1.,.6,.1),hz_*1.5,.6)*(g1*1.0+g2*.13)+vec3(1.,.9,.6)*s*(g1*1.6+g2*.35)+hz_*S(.014,0.,abs(rd-x*.15))*(1.-x)*1.2;o*=.64;':RFM[T.s%RFM.length]}}if(ra>2.5)o*=.45+1.25*pow(.5+.5*sin(rs*25.13-t*5.2),2.);o+=vec3(1.)*S(.010,.0,abs(rd-.014))*length(o)*.35;${T.r<3?'o=matt(o)*1.15*S(.05,.02,rd);':''}float hm=max(o.r,max(o.g,o.b));vec3 z=ton(o)*S(.0,.30,hm);gl_FragColor=vec4(z,clamp(max(z.r,max(z.g,z.b))*.85,0.,1.));}`
 :/* ti: Namensschild mit der ganzen Welt darin, Motiv links, Schrift davor */KOPF+WELT(T)+MOT_(T)+(T.zo?ZK:'')+`uniform sampler2D tx;uniform float tb,tl;`+ANF+`float H_=8.;vec2 q=vec2((u.x*A+tb)/H_,u.y);float d=(texture2D(tx,clamp(q,0.,1.)).r-.502)*.56;if(q.x<0.||q.x>1.)d=.28;vec2 z=vec2(p.x+tb,p.y);float ha=tl*.5,x=abs(z.x-ha),y=z.y-.5,ay=abs(y),sl,rs_=z.x*7.;`
 +['sl=max(x-ha+.10+ay*.55-.05,ay-.40);','sl=max(abs(z.x-ha-y*.42)-ha+.24,ay-.40);','sl=max(x-ha+.05+.05*sin(y*30.+z.x)+.05*n(vec2(y*14.,1.)),ay-.385+.05*n(vec2(z.x*7.+v.x*9.,floor(y+1.))));','float w=abs(fract(rs_)-.5)*2.;sl=max(x-ha+.06,ay-.37-.055*w);','sl=max(x-ha+.05,ay-.40);sl=max(sl,-(length(vec2(x-ha+.02,ay-.42))-.16));','sl=max(x-ha+.04+.34*max(0.,.34-ay)*step(.5,1.)*.0+.30*abs(y),ay-.39);sl=max(sl,-(abs(ay-.33)-.010));','sl=max(x-ha+.06+.10*step(.17,ay),ay-.40);','sl=max(x-ha+.03+.22*pow(ay*2.2,2.),ay-.39+.05*S(ha*.6,ha,x));'][T.s%8]+`
@@ -373,7 +637,7 @@ ${T.r<3?'o=matt(o)*mix(1.6,2.6,m);':''}float hm=max(o.r,max(o.g,o.b)),al=max(pl,
 let GL=null,GC=null,VS=null,BU=null,tot=0;const PR=new Map(),TX=new Map(),TTX=new Map();
 function gl(){if(GL&&!GL.isContextLost())return GL;if(tot>3)return null;GC=document.createElement('canvas');GC.width=GC.height=1024;GL=GC.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,preserveDrawingBuffer:true,powerPreference:'low-power'});tot++;PR.clear();TX.clear();TTX.clear();if(!GL){tot=9;return null}
  VS=GL.createShader(GL.VERTEX_SHADER);GL.shaderSource(VS,'attribute vec2 a;varying vec2 u;void main(){u=a*.5+.5;gl_Position=vec4(a,0.,1.);}');GL.compileShader(VS);BU=GL.createBuffer();GL.bindBuffer(GL.ARRAY_BUFFER,BU);GL.bufferData(GL.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),GL.STATIC_DRAW);GL.enableVertexAttribArray(0);GL.vertexAttribPointer(0,2,GL.FLOAT,false,0,0);GL.disable(GL.BLEND);GL.enable(GL.SCISSOR_TEST);GL.pixelStorei(GL.UNPACK_ALIGNMENT,1);return GL}
-const pkey=(a,T)=>(T.r<3?'s':'')+pkey_(a,T),pkey_=(a,T)=>a==='ov'||a==='ob'?a+ovArt(T):T.zo&&a!=='rf'?'z'+a+(a==='re'?'':T.w+(a==='ti'?'/'+T.s%8:'')):a+(T.r>6?'m':a==='re'?EFFW[FL[T.w].id]+T.s%3:a==='rf'?T.s%RFM.length:a+T.w+(T.w2===undefined?'':'_'+T.w2)+(a==='ti'?'/'+T.s%8:''));
+const pkey=(a,T)=>a==='ca'&&T.zc?'c'+T.zc+'/'+pkey_(a,T):(T.r<3?'s':'')+pkey_(a,T),pkey_=(a,T)=>a==='ov'||a==='ob'?a+ovArt(T):T.zo&&a!=='rf'?'z'+a+(a==='re'?EFFW[FL[T.w].id]+T.s%3+'/'+T.zv.e:T.w+'/'+(a==='ti'?T.s%8:a==='hg'?T.zv.h+(T.zv.b%2?'o':'b'):a==='ba'?T.zv.b:a==='ra'?T.zv.r+'.'+T.zv.b:0)):a+(T.r>6?'m':a==='re'?EFFW[FL[T.w].id]+T.s%3:a==='rf'?T.s%RFM.length:a+T.w+(T.w2===undefined?'':'_'+T.w2)+(a==='ti'?'/'+T.s%8:''));
 /* Programme uebersetzt der Grafiktreiber nebenher, wenn er das kann. Bis dahin bleibt das Standbild stehen, und nichts haengt */
 const WART=new Map();let PAR=null,parGL=null;let neuP=0;function prog(a,T){const k=pkey(a,T);let q=PR.get(k);if(q)return q;if(parGL!==GL){parGL=GL;WART.clear();PAR=GL.getExtension('KHR_parallel_shader_compile')}const w=WART.get(k);if(w){if(!GL.getProgramParameter(w.P,PAR.COMPLETION_STATUS_KHR))return null;WART.delete(k);return fertigP(k,w.P,w.f)}if(neuP<=0||WART.size>2)return null;neuP--;const g=GL,f=g.createShader(g.FRAGMENT_SHADER);g.shaderSource(f,kode(a,T).replace('T_B','ms').replace(T.r>6?KOPF:'',T.r>6?KOPFM:''));g.compileShader(f);const P=g.createProgram();g.attachShader(P,VS);g.attachShader(P,f);g.bindAttribLocation(P,0,'a');g.linkProgram(P);if(PAR){WART.set(k,{P,f});return null}return fertigP(k,P,f)}
 function fertigP(k,P,f){const g=GL;let q;if(!g.getProgramParameter(P,g.LINK_STATUS)){fehler.push(k+': '+(g.getShaderInfoLog(f)||g.getProgramInfoLog(P)||'').slice(0,300));q={aus:1}}else{q={P,l:{}};for(const n of['t','b','A','ra','ms','f1','f2','f3','v','mt','tx','tb','tl','zb','zo'])q.l[n]=g.getUniformLocation(P,n)}g.deleteShader(f);PR.set(k,q);if(PR.size>150){const[a_,b_]=PR.entries().next().value;if(b_.P)g.deleteProgram(b_.P);PR.delete(a_)}return q}
@@ -385,7 +649,7 @@ const eins=(a,n,x,y,w,h,t,o)=>{const T=TH[n-1];if(!T)return 0;const g=GL,q=prog(
  if(a==='ti'){if(!schriftDa())return 0;const s=o.text||T.n[0],tx=tex(TTX,s,TB,THH,()=>textFeld(s),90);if(!tx)return 0;g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tx);g.uniform1i(l.tx,1);BR.has(s)||BR.set(s,textFeld.w);const br=(96+BR.get(s)+44)/THH;/* passt die Schrift nicht in die Breite, wird alles kleiner */const A0=w/h;let hh=h;if(br>A0)hh=h*A0/br;const y0=y+(h-hh)/2;g.viewport(x,y0,w,hh);g.scissor(x,y0,w,hh);const A=w/hh;g.uniform1f(l.A,A);g.uniform1f(l.tb,o.links?0:-(A-br)/2);g.uniform1f(l.tl,br)}
  else{g.viewport(x,y,w,h);g.scissor(x,y,w,h);const m_=o.m||0;g.uniform1f(l.A,a==='ov'?w/1.366/(h/1.22):a==='ob'?(w-2*m_*h)/(h*(1-2*m_)):w/h);if(a==='ob')g.uniform1f(l.tl,m_/(1-2*m_))}
  if(l.zb){g.activeTexture(g.TEXTURE2);let z=TX.get('*zb');if(!z){z=g.createTexture();g.bindTexture(g.TEXTURE_2D,z);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,ZB);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR)}else{TX.delete('*zb');g.bindTexture(g.TEXTURE_2D,z)}TX.set('*zb',z);g.uniform1i(l.zb,2);const q_=T.zo;g.uniform4f(l.zo,q_[0],q_[1],T.s%6,(q_[0]*3+q_[1]+T.s)%10)}
- g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,m);g.uniform1i(l.mt,0);g.uniform1f(l.t,bewegt(n)?t%600:3.7+v[3]*40);if(l.b)g.uniform1f(l.b,bewegt(n)?.5+.5*Math.sin(t*5):.5);g.uniform1f(l.ra,T.r);g.uniform1f(l.ms,T.ms||GROESSE[a]||.6);g.uniform3fv(l.f1,f[0]);g.uniform3fv(l.f2,f[1]);g.uniform3fv(l.f3,f[2]);g.uniform4fv(l.v,v);g.drawArrays(g.TRIANGLES,0,3);return 2},BR=new Map();
+ g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,m);g.uniform1i(l.mt,0);g.uniform1f(l.t,bewegt(n)||a==='ca'&&T.zc?t%600:3.7+v[3]*40);if(l.b)g.uniform1f(l.b,bewegt(n)||a==='ca'&&T.zc?.5+.5*Math.sin(t*5):.5);g.uniform1f(l.ra,a==='ca'&&T.zc?Math.max(5,T.r):T.r);g.uniform1f(l.ms,T.ms||GROESSE[a]||.6);g.uniform3fv(l.f1,f[0]);g.uniform3fv(l.f2,f[1]);g.uniform3fv(l.f3,f[2]);g.uniform4fv(l.v,v);g.drawArrays(g.TRIANGLES,0,3);return 2},BR=new Map();
 /* Auftraege: {a,n,g,w,h,o}. Gibt zurueck, welche fertig sind */
 export function stapel(l,t,neu=2){if(!gl())return l.map(()=>1);neuP=neu;const N=GC.width,f=l.map(()=>0);let i=0;while(i<l.length){GL.viewport(0,0,N,N);GL.scissor(0,0,N,N);GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);let x=0,y=0,z=0;const pl=[];for(;i<l.length;i++){const q=l[i],w=Math.min(N,q.w),h=Math.min(N,q.h);if(x+w>N){x=0;y+=z+2;z=0}if(y+h>N)break;const r=eins(q.a,q.n,x,y,w,h,t,q.o||{});f[i]=r;if(r===2)pl.push([q,x,y,w,h]);x+=w+2;z=Math.max(z,h)}for(const[q,x_,y_,w,h]of pl){q.g.globalCompositeOperation='copy';q.g.drawImage(GC,x_,N-y_-h,w,h,q.x||0,q.y||0,q.w,q.h);q.g.globalCompositeOperation='source-over'}if(!pl.length&&i<l.length&&x===0&&y===0)i++}return f}
 /* ein einzelnes Bild */
